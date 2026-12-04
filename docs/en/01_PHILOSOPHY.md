@@ -13,6 +13,8 @@ Civilization
 
 3 December 2026
 
+Revised: 4 December 2026
+
 ## Contents
 Introduction
 
@@ -87,6 +89,8 @@ The system does not demand unconditional trust. It enables every participant to 
 independent opinion of other individuals, organizations and economic actors.
 Trust is not a state that can be imposed, but a relationship that develops through cooperation.
 
+Community trust granted for maintaining the network is a verifiable, challengeable and renewable authorization, not an unconditional or permanent entitlement.
+
 ### 5. Cooperation
 Individual and community interests are not necessarily in conflict.
 UCSN-Coin embodies an economic approach in which individual value creation can be linked to
@@ -135,6 +139,8 @@ formation of its value.
 A finite supply alone does not guarantee stability of value, but it provides a predictable
 framework for the community.
 
+Under predetermined rules, verifiable collective performance may influence the issuance rate of the finite supply, but must not increase its upper limit.
+
 ### 10. Participation in Maintaining the Network
 The operation of the decentralized economic system is based on cooperation among those who
 participate in maintaining it.
@@ -144,6 +150,8 @@ Maintaining the network is not solely a community responsibility, but also an ec
 opportunity.
 Even after the entire available supply has been issued, the system must ensure that those who
 maintain it continue to have an economic incentive to do so.
+
+After issuance ends, consensus based on computational competition may be replaced by energy-efficient validation based on community trust, provided security and decentralization can be demonstrated. Compensation for maintaining the network comes from transaction fees distinct from the system usage fee; the purpose of the community buffer remains unchanged.
 
 ### 11. Freedom to Hold and Save
 UCSN-Coin does not penalize the holding or accumulation of economic value.
@@ -263,6 +271,8 @@ each participant's own authority.
 The handling of personal information must respect the self-determination and privacy rights of
 the individuals concerned.
 
+The identity, authorization and service activity of those undertaking network validation must be verifiable. This is a role-specific requirement, not a general user identification requirement.
+
 ### 21. Equal Opportunities for Participation
 UCSN-Coin provides the same fundamental economic access to every participant.
 Individuals, entrepreneurs, companies, relief organizations and nations do not join the system
@@ -287,21 +297,13 @@ Financial transparency may nevertheless foster a social environment in which don
 value verifiable and credible aid.
 Over time, this approach may also encourage organizations operating outside the network.
 
-### 23. Community Reserve and Incentives for Participation
-A predetermined portion of the total finite supply of UCSN-Coin is set aside as a reserve for
-community purposes.
-This reserve is distinct from the community buffer, which is continuously replenished through
-economic activity.
-The purpose of the community reserve is to encourage use, development and wider adoption of
-the network.
+### 23. Collective Performance and Incentives for Participation
 
-Specified portions of the reserve are released periodically under conditions known in advance.
-Releases may be linked to natural transitions between issuance eras of the unit of economic
-value or to other predetermined periods.
-The opportunity to receive a share of the community reserve must be available to every user, not
-exclusively to those holding a particular social or economic role.
-The reserve must not be used to serve the interests of founders, institutions or private parties.
-Its purpose is to support community participation, not to establish individual privileges.
+Under predetermined rules, issuance from the finite mineable supply of UCSN-Coin may be linked to the network's collective economic and community performance. Conditional additional issuance must not increase total supply and is distinct from the community buffer funded by system usage fees.
+
+Eligible network participants, including network maintainers, may collectively share the benefits of issuance authorized by jointly achieved milestones. Conditions must be uniform, known in advance and objectively verifiable; they must not depend on judgments of participants' intentions or moral worth.
+
+The mechanism aims to encourage sustained use, cooperation and network development, not founder or role-based privileges. Exact issuance ratios and conditions are to be defined in the economic model.
 
 ## V. Philosophy of Autonomy and Financial Self- Determination
 ### 24. Decentralization
@@ -314,6 +316,8 @@ The founder's role is to introduce the idea and launch the initiative, not to ac
 authority over the community that emerges.
 The system operates according to mutually accepted principles, rather than the prevailing
 interests of any individual or institution.
+
+The community may grant temporary, reviewable and revocable authorization to verified participants who volunteer to maintain the network. It authorizes only service under the mutually accepted protocol, not governing authority, moral rank or control over others' assets. Termination of service must not affect ordinary economic rights. Independent verification of validators' operation must be maintained.
 
 ### 25. The Inviolability of Financial Self-Determination
 One of the inviolable principles of UCSN-Coin is that only the rightful owner may exercise control
@@ -361,7 +365,7 @@ community trust.
 ### 29. Autonomous and Predictable Operation
 The system's community functions must operate according to predetermined, publicly accessible
 and consistently applied rules.
-The collection and redistribution of community value and the release of economic reserves must
+The collection and redistribution of community value and conditional issuance must
 not depend on personal preferences, political interests or institutional discretion.
 The purpose of autonomy is independence from arbitrary human decisions, not the elimination
 of human freedom of choice.
@@ -455,6 +459,8 @@ Community relationships initially formed to provide aid may evolve into economic
 and the trust developed through that cooperation may grow into broader social connections.
 In this approach, civilizational development is not a transformation directed from above, but a
 process emerging from the free decisions of individuals, communities and nations.
+
+As the network develops, initial resource-based cooperation may evolve into economic cooperation and subsequently maintenance based on verifiable community trust. Community authorization means service, not subordination.
 
 ## VII. Philosophical Significance of the UCSN Name
 The name UCSN-Coin itself expresses the civilizational vision embodied by the system.
