@@ -12,6 +12,8 @@ ALL-is segélyezési rendszerének és Hálózatának koncepciója
 
 2026. december 3.
 
+Aktualizálva: 2026. december 4.
+
 ## Tartalom
 Bevezetés
 
@@ -89,6 +91,8 @@ résztvevő önállóan alakítsa ki véleményét más személyekről, szerveze
 szereplőkről.
 A bizalom nem kikényszeríthető állapot, hanem az együttműködés során kialakuló kapcsolat.
 
+A hálózat fenntartására adott közösségi bizalom ellenőrizhető, megkérdőjelezhető és megújítható felhatalmazás, nem feltétlen vagy végleges jogosultság.
+
 ### 5. Együttműködés
 Az egyéni és közösségi érdekek nem szükségszerűen ellentétesek egymással.
 Az UCSN-Coin olyan gazdasági szemléletet képvisel, amelyben az egyéni értékteremtés és a
@@ -139,6 +143,8 @@ hozzá értékének kialakulásához.
 A véges készlet önmagában nem garantálja az értékállóságot, de kiszámítható keretet biztosít a
 közösség számára.
 
+A közösség igazolható teljesítménye az előre meghatározott szabályok szerint befolyásolhatja a véges készlet kibocsátásának ütemét, de nem növelheti annak felső határát.
+
 ### 10. A hálózat fenntartásában való részvétel
 A decentralizált gazdasági rendszer működése a fenntartásában részt vevő szereplők
 együttműködésére épül.
@@ -147,6 +153,8 @@ rendszer működéséhez, és tevékenységükért gazdasági ellenszolgáltatá
 A hálózat fenntartása nem kizárólag közösségi kötelesség, hanem gazdasági lehetőség is.
 A rendszernek a teljes rendelkezésre álló készlet kibocsátását követően is biztosítania kell a
 fenntartásában részt vevők gazdasági érdekeltségének fennmaradását.
+
+A pénzkibocsátás lezárását követően a számítási versenyen alapuló konszenzust közösségi bizalmon alapuló, energiahatékony hitelesítés válthatja fel, amennyiben a biztonság és a decentralizáció igazolható. A hálózatfenntartás ellenszolgáltatásának forrása a rendszerhasználati jutaléktól elkülönülő tranzakciós díj; a közösségi puffer rendeltetése változatlan.
 
 ### 11. A birtoklás és megtakarítás szabadsága
 Az UCSN-Coin nem bünteti a gazdasági érték birtoklását vagy felhalmozását.
@@ -270,6 +278,8 @@ szóló döntés a résztvevő saját hatáskörében marad.
 A személyes információk kezelése során tiszteletben kell tartani az érintettek önrendelkezését és
 magánélethez való jogát.
 
+A hálózat hitelesítői szolgálatát vállaló személyek azonosságának, felhatalmazásának és szolgálati tevékenységének ellenőrizhetőnek kell lennie. Ez szerepköri követelmény, nem általános felhasználói azonosítási kötelezettség.
+
 ### 21. Egységes részvételi lehetőség
 Az UCSN-Coin minden résztvevő számára azonos alapvető gazdasági hozzáférést biztosít.
 A magánszemélyek, vállalkozók, vállalatok, segélyezési szervezetek és nemzetek nem eltérő
@@ -294,21 +304,13 @@ A pénzügyi átláthatóság ugyanakkor olyan társadalmi környezet kialakulá
 amelyben a támogatók egyre inkább értékelik az ellenőrizhető és hiteles segítségnyújtást.
 Ez a szemlélet idővel a hálózaton kívül működő szervezetekre is ösztönző hatást gyakorolhat.
 
-### 23. Közösségi tartalék és a részvétel ösztönzése
-Az UCSN-Coin teljes, véges készletének egy előre meghatározott része közösségi rendeltetésű
-tartalékként kerül elkülönítésre.
-Ez a tartalék nem azonos a gazdasági tevékenység során folyamatosan feltöltődő közösségi
-pufferrel.
-A közösségi tartalék rendeltetése a hálózat használatának, fejlődésének és szélesebb körű
-elterjedésének ösztönzése.
+### 23. Kollektív teljesítmény és a részvétel ösztönzése
 
-A tartalék meghatározott részei időszakosan, előre megismerhető feltételek mellett szabadulnak
-fel. A felszabadítás kapcsolódhat a gazdasági értékegység kibocsátásának természetes
-korszakváltásaihoz vagy más előre meghatározott időszakokhoz.
-A közösségi tartalékból való részesedés lehetőségét minden felhasználó számára biztosítani kell,
-nem kizárólag egy meghatározott társadalmi vagy gazdasági szerepkör képviselőinek.
-A tartalék felhasználása nem szolgálhat alapítói, intézményi vagy magánérdekeket.
-Rendeltetése a közösségi részvétel támogatása, nem pedig az egyéni kiváltságok kialakítása.
+Az UCSN-Coin véges, bányászható készletének kibocsátása előre meghatározott szabályok szerint kapcsolódhat a hálózat kollektív gazdasági és közösségi teljesítményéhez. A feltételes többletkibocsátás nem növelheti a teljes készletet, és nem azonos a rendszerhasználati jutalékból képződő közösségi pufferrel.
+
+A közösen elért mérföldkövek alapján engedélyezett kibocsátás előnyeiből a hálózat jogosult szereplői kollektíven részesülhetnek, beleértve a hálózat fenntartóit is. A feltételek egységesek, előre megismerhetők és objektíven ellenőrizhetők; nem alapulhatnak a résztvevők szándékainak vagy erkölcsi értékének megítélésén.
+
+A mechanizmus rendeltetése a tartós használat, az együttműködés és a hálózat fejlődésének ösztönzése, nem alapítói vagy szerepköri kiváltságok létrehozása. A pontos kibocsátási arányok és feltételek a gazdasági modellben határozandók meg.
 
 ## V. Az autonómia és a pénzügyi önrendelkezés filozófiája
 ### 24. Decentralizáció
@@ -321,6 +323,8 @@ Az alapító szerepe a gondolat és a kezdeményezés elindítása, nem pedig a 
 feletti tartós rendelkezés megszerzése.
 A rendszer a közösen elfogadott alapelvek szerint működik, nem valamely személy vagy
 intézmény mindenkori érdekei alapján.
+
+A közösség a hálózat fenntartására önként jelentkező, hitelesített résztvevőknek időszakos, felülvizsgálható és visszavonható felhatalmazást adhat. Ez kizárólag a közösen elfogadott protokoll szerinti szolgálatra jogosít, nem jelent irányítási jogot, erkölcsi rangot vagy mások vagyonával való rendelkezést. A szolgálat megszűnése nem érintheti az általános gazdasági jogosultságokat. A hitelesítők működésének független ellenőrizhetőségét fenn kell tartani.
 
 ### 25. A pénzügyi önrendelkezés sérthetetlensége
 Az UCSN-Coin egyik sérthetetlen alapelve, hogy a tárcában tárolt gazdasági érték felett kizárólag
@@ -371,7 +375,7 @@ lehetséges alapja.
 ### 29. Autonóm és kiszámítható működés
 A rendszer közösségi funkcióinak előre meghatározott, nyilvánosan megismerhető és
 következetesen alkalmazott szabályok szerint kell működniük.
-A közösségi érték összegyűjtése, visszaosztása és a gazdasági tartalékok felszabadítása nem
+A közösségi érték összegyűjtése, visszaosztása és a feltételes pénzkibocsátás nem
 függhet személyes szimpátiától, politikai érdektől vagy intézményi mérlegeléstől.
 Az autonómia célja az emberi önkénytől való függetlenség, nem pedig az emberi döntési
 szabadság megszüntetése.
@@ -469,6 +473,8 @@ együttműködéssé, az együttműködés során kialakuló bizalom pedig szél
 kapcsolódássá fejlődhet.
 A civilizációs fejlődés ebben a megközelítésben nem felülről irányított átalakulás, hanem az
 egyének, közösségek és nemzetek szabad döntéseiből kibontakozó folyamat.
+
+A hálózat fejlődésével a kezdeti erőforrás-alapú együttműködés gazdasági, majd ellenőrizhető közösségi bizalmon alapuló fenntartássá fejlődhet. A közösségi felhatalmazás szolgálatot, nem alárendeltséget jelent.
 
 ## VII. Az UCSN elnevezés filozófiai jelentősége
 Az UCSN-Coin elnevezése önmagában is kifejezi a rendszer által képviselt civilizációs szemléletet.
