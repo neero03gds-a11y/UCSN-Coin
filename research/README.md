@@ -1,0 +1,6 @@
+# Kutatási napló / Research log
+Dátumozott kutatások, nem az alapdokumentáció automatikus módosításai. / Dated research does not automatically amend canonical docs.
+Státusz: PROPOSED, RESEARCHING, ACCEPTED, INTEGRATED, SUPERSEDED, REJECTED.
+**Kötelező minden gondolatmenetben / Mandatory in every research record:** dátum, azonosító, kiinduló probléma, alternatívák, indoklás, döntések, nyitott kérdések, és az első tanulmányhoz (docs/hu/01_FILOZOFIA.md, angol párja) kapcsolódó elvek, megoldások és filozófiák tételes összevetése. Jelölés: megőrzés, kiegészítés, módosítás, új elem vagy egyeztetendő; fejezet/hivatkozás és indoklás. / Date, ID, problem, alternatives, rationale, decisions, open questions, and explicit reconciliation of principles, solutions and philosophy with the first study, including section references and preserve/extend/amend/new/reconcile labels.
+- ECO-R002 [HU](hu/2026-12-05_gazdasagi_reform.md) | [EN](en/2026-12-05_economic_reform.md)
+- ECO-R003 [HU](hu/2026-12-05_kozossegi_referencia.md) | [EN](en/2026-12-05_community_reference.md)
