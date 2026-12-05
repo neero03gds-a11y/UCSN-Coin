@@ -80,3 +80,6 @@ Community levy-funded redistribution is excluded from incoming reference turnove
 
 ## 2026-12-05 – M02: excluding collective activity rewards from reference turnover (ACCEPTED)
 Community rewards from collective activity issuance, like levy-funded redistribution, are excluded from incoming reference turnover. Both credits increase wallet balance but not incoming reference value. Treatment of ordinary mining rewards and other maintenance income is not determined by this decision. Previous G05 and M02 rules remain unchanged. First study reconciliation: sections 15–16 community redistribution and equal shares, 23 collective performance; preserve and mathematically separate community income from reference turnover. ACCEPTED, not INTEGRATED.
+
+## 2026-12-05 – M02: mining and operating fee income (ACCEPTED)
+Ordinary mining rewards and network-maintainer income from operating fees count toward incoming reference turnover, as economic compensation for work or network maintenance services. Levy-funded community redistribution and collective activity rewards remain excluded. G05 rolling reference rules remain unchanged. First study reconciliation: sections 10 compensation for network maintenance, 15–16 community redistribution, 23 collective performance; preserve and mathematically distinguish earned work income from community income. ACCEPTED, not INTEGRATED.
