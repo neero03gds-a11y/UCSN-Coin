@@ -14,3 +14,5 @@ Community income from turnover; 0.25% was an earlier research rate, not the stan
 
 ## Limitations and source
 Available project conversation extracts, 2026-12-04–05; theoretical examples, not empirical results. Complete original transcripts and execution logs unavailable. Does not amend canonical documentation.
+
+2026-12-05: Accepted G09 timing supersedes open status above: individual 30-day due dates from wallet creation, proportional divisibility. [Decision](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md).

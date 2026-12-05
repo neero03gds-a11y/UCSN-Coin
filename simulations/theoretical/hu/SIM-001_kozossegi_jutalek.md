@@ -14,3 +14,5 @@ A forgalomból képződő közösségi jövedelem; 0,25% korábbi vizsgálati r�
 
 ## Korlátok és forrás
 Projektbeszélgetések elérhető kivonatai, 2026-12-04–05; a számítások elméleti példák, nem empirikus eredmények. Teljes eredeti beszélgetésszöveg és futtatási napló nem áll rendelkezésre. Nem módosítja az alapdokumentációt.
+
+2026-12-05: G09 elfogadott időzítés felülírja a fenti nyitott státuszt: egyéni 30 napos esedékesség a tárcalétrehozástól, arányos oszthatóság. [Döntés](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md).

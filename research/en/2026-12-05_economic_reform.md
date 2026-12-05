@@ -31,3 +31,6 @@ Source: [01_PHILOSOPHY.md](../../docs/en/01_PHILOSOPHY.md), baseline commit 0cf2
 ## Open
 Maintenance fee and coverage; buffer threshold; timing, rounding, turnover accounting; donor and aid mechanisms; supply and issuance curves. Earlier issuance alternatives are not final decisions.
 [Integration](../../decisions/en/2026-12-05_ECO-R002-R003.md). This record does not yet supersede docs/.
+
+## 2026-12-05 – G09 clarification
+Previously open timing is accepted: individual 30-day due dates from wallet creation, proportional divisibility, remainder accumulation. See [consensus register](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md). Algorithm details open.

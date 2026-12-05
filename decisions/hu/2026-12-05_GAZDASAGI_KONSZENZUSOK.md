@@ -1,0 +1,38 @@
+# Gazdasági konszenzusok – 2026-12-05
+Állapot: elfogadott elvek, integrálásra várnak. Ez a nyilvántartás az újabb egyeztetéseket követi; nem módosítja automatikusan a docs/ alapállapotát.
+Forrás: december 3–5. projektbeszélgetések elérhető részletei, különösen a december 5-i kifejezett jóváhagyások; [ECO-R002](../../research/hu/2026-12-05_gazdasagi_reform.md), [ECO-R003](../../research/hu/2026-12-05_kozossegi_referencia.md).
+
+| ID | Állapot | Rögzített elv |
+|---|---|---|
+| G01 | ACCEPTED | Szabad tulajdon, kizárólagos tulajdonosi rendelkezés; nincs tartási díj, tárcaplafon vagy nemzetközi felár. |
+| G02 | ACCEPTED | Normál teljes díj 0,50%, benne fenntartás. |
+| G03 | ACCEPTED | Hitelesített jogi személy kedvezményes díja 0,25% közösségi jutalék + technológiai díj; küldő választ tranzakciónként, fizetési kérelem és minimumösszeg nélkül. |
+| G04 | ACCEPTED | Kedvezményes küldő kizárása T=K*N/F nap; fennmaradó kizárások összeadódnak, korábbi kiosztást nem vonunk vissza. |
+| G05 | ACCEPTED | Első jóváírástól tényleges 1–365 nap, majd gördülő 365 nap; beérkező forgalom elsődleges, hiányában kimenő, aktuális kiadással; mindkettő kifutásakor új tranzakció új referenciaidőszakot indít. |
+| G06 | ACCEPTED | Nulla vagy minimum alatti egyenleg és tulajdonosi inaktivitás egyidejű, folyamatos 30 napja után jogosultságszünet; tulajdon sértetlen; újraaktiválható. |
+| G07 | ACCEPTED | Egynapi alapélelmezés UCSN-ben, önkéntes egyenlő súlyú tárcaadatbevitel; 30 napos medián körüli ±50% szűrés és maradék átlaga mint elfogadott kutatási alap; kötelező külső árfolyamforrás nincs. |
+| G08 | ACCEPTED | Egyenlő, időarányos, díjmentes visszaosztás; a puffer nem finanszíroz fenntartást. |
+| G09 | ACCEPTED | Minden tárca saját 30 napos esedékessége a létrehozásától számítva, időben eltolva a terhelés mérséklésére. Kifizetés feltétele, hogy a rendelkezésre álló érték az adott időben jogosultak között arányosan elosztható legyen. Nem külön önkényes vagy élelmezési összegküszöb. A korábbi hónap elseje szerinti időzítést ez felváltja. Nem kiosztható maradvány továbbhalmozódik. |
+| G10 | PARTIAL | Véges készlet, normál felezés elfogadott; korábban elfogadott 30M = 21M + 4,5M + 4,5M történeti modell, a későbbi 21M+9M, 42M, 70/30 és 80/20 változatok miatt a jelenlegi pontos készletarány és plafon nem lezárt. |
+| G11 | PARTIAL | Normál kibocsátással fordított irányban növekvő aktivitási komponens, véges plafonon belül; első ciklus referencia, következő ciklus az előző jutalékmennyiségét meghaladja; elmaradáskor a teljes aktivitási kibocsátási ütem eltolódik, nincs kétciklusnyi dupla aktiválás. Pontos görbe, ciklus és arány nyitott. |
+| G12 | PARTIAL | Fenntartás külön díjelemből, bányászati korszak után is biztosítandó; hitelesítői átmenet vizsgálati irány, csak igazolt biztonság esetén. Pontos díj és fedezet nyitott. |
+| G13–15 | REVIEW | Adományozás, segélyezés, állami részvétel korábbi elvei visszakeresendők és az új gazdasági reformhoz illesztendők; nem állítjuk, hogy nincs korábbi konszenzus, és nem véglegesítünk találgatással. |
+
+## G09 technológiai és matematikai határ
+A 30 napos esedékesség és az arányos oszthatóság elfogadott. Az elszámolás és kifizetés elkülönítése lehetséges megvalósítás, nem végleges algoritmus. A legkisebb elszámolható egység, a maradvány könyvelése, jogosultsági időmérés, egyidejű esedékességek és pontos pufferallokáció vizsgálandó. Azonos jogosultság nem eredményezhet eltérő részesedést pusztán az eltérő esedékesség miatt.
+
+## Összefésülés az első tanulmánnyal
+[01_FILOZOFIA.md](../../docs/hu/01_FILOZOFIA.md)
+| Elv | Művelet |
+|---|---|
+| 11 gazdasági szabadság | Megőrzés; jogosultságszünet nem vagyonelvonás. |
+| 12 jutalék | Módosítás: két díjopció. |
+| 14 puffer | Megőrzés; elkülönítés és maradvány. |
+| 15 visszaosztás | Módosítás: egyéni 30 napos esedékesség, természetes oszthatóság. |
+| 16 egyenlő részesedés | Kiegészítés: időarányosság, eltolt kifizetés melletti egyenlőség. |
+| 17 díjmentesség | Megőrzés. |
+| Kollektív kibocsátás | Megőrzés és kiegészítés; fordított görbe, ciklusfeltétel és eltolás. |
+| Fenntarthatóság és autonómia | Megőrzés; külön díjfedezet és közösségi referencia. |
+
+Integráció: 01–08 magyar és angol dokumentum, továbbá SIM-001 és SIM-004 kapcsolódó feljegyzései. A korábbi G09 nyitott státuszt ez a döntés felülírja, de a végrehajtási algoritmust nem zárja le.
+A források nem teljes nyers archívum; bizonytalan korábbi döntések nem kerülnek ACCEPTED állapotba. A 70/30 és 80/20, a díjmérték és a kibocsátási görbe nem új döntések.

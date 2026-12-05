@@ -31,3 +31,6 @@ Forrás: [01_FILOZOFIA.md](../../docs/hu/01_FILOZOFIA.md), kiinduló commit 0cf2
 ## Nyitott
 Fenntartási díj és fedezet; pufferküszöb; időmérés, kerekítés, forgalom elszámolása; adományozói és segélyezési mechanizmus; készlet és kibocsátási görbék. Korábbi kibocsátási változatok nem végleges döntések.
 [Integráció](../../decisions/hu/2026-12-05_ECO-R002-R003.md). A docs/ állapotát ez az irat még nem írja felül.
+
+## 2026-12-05 – G09 pontosítás
+A korábban nyitottnak jelölt időzítés elfogadott: tárcalétrehozástól számított egyéni 30 napos esedékesség, arányos oszthatóság, maradvány továbbhalmozása. Lásd [konszenzusjegyzék](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md). Az algoritmus részletei nyitottak.

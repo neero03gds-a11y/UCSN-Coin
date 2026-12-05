@@ -1,0 +1,38 @@
+# Economic consensus register – 2026-12-05
+Status: accepted principles pending integration. This register records newer agreements without automatically amending docs/.
+Sources: available December 3–5 project conversation extracts, especially explicit December 5 approval; [ECO-R002](../../research/en/2026-12-05_economic_reform.md), [ECO-R003](../../research/en/2026-12-05_community_reference.md).
+
+| ID | Status | Recorded principle |
+|---|---|---|
+| G01 | ACCEPTED | Free ownership and exclusive owner control; no holding fee, wallet cap or cross-border surcharge. |
+| G02 | ACCEPTED | Standard total fee 0.50%, including maintenance. |
+| G03 | ACCEPTED | Verified legal entity discount: 0.25% community levy plus technical fee; sender chooses per transaction, no payment request or minimum amount. |
+| G04 | ACCEPTED | Discounted sender exclusion T=K*N/F days; outstanding exclusions accumulate; no clawback. |
+| G05 | ACCEPTED | Actual 1–365 days from first credit, then trailing 365 days; incoming turnover primary, outgoing including current spending as fallback; when both expire a new transaction restarts reference. |
+| G06 | ACCEPTED | Zero or below-minimum balance and owner inactivity together continuously for 30 days suspend eligibility; ownership intact; reactivation possible. |
+| G07 | ACCEPTED | Daily basic food in UCSN, voluntary equally weighted wallet input; 30-day median ±50% filtering and retained mean as accepted research baseline; no mandatory external FX feed. |
+| G08 | ACCEPTED | Equal, time-proportional, fee-free redistribution; buffer does not fund maintenance. |
+| G09 | ACCEPTED | Each wallet's own 30-day due dates start at creation, staggered to reduce load. Payment requires available value to be proportionally distributable among users eligible at that time. No separate arbitrary or food-value payout threshold. Supersedes earlier first-of-month timing. Undistributable remainder accumulates. |
+| G10 | PARTIAL | Finite supply and normal halving accepted; earlier accepted historical 30m = 21m + 4.5m + 4.5m model; later 21m+9m, 42m, 70/30 and 80/20 variants mean current exact cap and split are not closed. |
+| G11 | PARTIAL | Activity issuance increases inversely to normal issuance within finite cap; first cycle sets baseline; next cycle must exceed preceding levy total; failure shifts entire activity schedule, no double activation. Precise curve, cycle and ratio open. |
+| G12 | PARTIAL | Separate maintenance fee, sustainability after mining; validator transition a research direction, only if safety demonstrated. Exact fee and coverage open. |
+| G13–15 | REVIEW | Earlier donation, aid and state participation principles to be retrieved and reconciled with reform; absence of earlier consensus not asserted, no guessed approvals. |
+
+## G09 implementation boundary
+30-day due dates and proportional divisibility accepted. Separate accrual and settlement is a candidate, not final algorithm. Minimum denomination, remainder accounting, eligibility timing, simultaneous maturities and exact buffer allocation need research. Equal eligibility must not yield unequal shares merely because due dates differ.
+
+## Reconciliation with first study
+[01_PHILOSOPHY.md](../../docs/en/01_PHILOSOPHY.md)
+| Principle | Action |
+|---|---|
+| 11 economic freedom | Preserve; eligibility suspension is not confiscation. |
+| 12 levy | Amend: two fee options. |
+| 14 buffer | Preserve separation and remainder. |
+| 15 redistribution | Amend: individual 30-day due dates and natural divisibility. |
+| 16 equal shares | Extend time weighting and equality with staggered payments. |
+| 17 fee-free | Preserve. |
+| Collective issuance | Preserve and extend; inverse curve, cycle trigger and delay. |
+| Sustainability and autonomy | Preserve; separate fee coverage and community reference. |
+
+Integration: HU and EN documents 01–08 and related SIM-001/SIM-004 records. This supersedes prior G09 open status but does not finalize implementation.
+Sources are not a complete raw archive; uncertain historical decisions are not marked ACCEPTED. 70/30 and 80/20, technical fee and issuance curve are not new approvals.
