@@ -92,3 +92,6 @@ The exclusion duration is D=K/F*N days, where K is the discounted transfer amoun
 
 ## 2026-12-05 – M04: continuity of the community reference (ACCEPTED)
 If no new subsistence data arrives during a 30-day cycle, the last valid community reference remains in force unchanged until a new reference can be established. Filtering within ±50% of the median and arithmetic averaging of retained values remain unchanged. The initial reference and minimum sample size remain separate open questions. First study reconciliation: sections 16 equal shares and 29 autonomous, predictable operation; preserve and extend mathematically with continuity of the community reference. ACCEPTED, not INTEGRATED.
+
+## 2026-12-05 – M04/M05: startup without a community reference (ACCEPTED)
+Until the first valid community subsistence reference is established, the eligibility condition tied to the dynamic minimum balance does not apply. No artificial initial reference value is set. Other accepted eligibility rules remain unchanged; minimum sample size for the first valid reference and the exact timing of the M05 activation transition remain open. First study reconciliation: sections 11 free disposition, 16 equal shares, 29 autonomous operation; preserve and specify startup state. ACCEPTED, not INTEGRATED.

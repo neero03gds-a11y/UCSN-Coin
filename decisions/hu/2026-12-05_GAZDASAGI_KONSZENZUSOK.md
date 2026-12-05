@@ -92,3 +92,6 @@ A kizárás időtartama D=K/F*N nap, ahol K a kedvezményesen átutalt összeg, 
 
 ## 2026-12-05 – M04: közösségi referencia folytonossága (ACCEPTED)
 Ha egy 30 napos ciklusban nem érkezik új létfenntartási adat, az utolsó érvényes közösségi referenciaérték változatlanul érvényben marad, amíg új referenciaérték meg nem állapítható. A medián körüli ±50%-os szűrés és a fennmaradó értékek számtani átlaga változatlan. Az induló referencia és a minimális mintanagyság külön nyitott kérdés. Első tanulmány: 16. egyenlő részesedés és 29. autonóm, kiszámítható működés; megőrzés és a közösségi referencia folytonosságának matematikai kiegészítése. ACCEPTED, nem INTEGRATED.
+
+## 2026-12-05 – M04/M05: indulás közösségi referencia nélkül (ACCEPTED)
+Az első érvényes közösségi létfenntartási referencia megállapításáig a dinamikus minimális egyenleghez kötött jogosultsági feltétel nem alkalmazandó. Nincs mesterséges induló referenciaérték. Az egyéb elfogadott jogosultsági szabályok változatlanok; az első érvényes referencia megállapításának minimális mintanagysága és az M05 aktiválásának pontos időbeli átmenete még nyitott. Első tanulmány: 11. szabad rendelkezés, 16. egyenlő részesedés, 29. autonóm működés; megőrzés és az indulási állapot meghatározása. ACCEPTED, nem INTEGRATED.
