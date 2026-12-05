@@ -12,7 +12,7 @@ ALL-is segélyezési rendszerének és Hálózatának koncepciója
 
 2026. december 3.
 
-Aktualizálva: 2026. december 4.
+Aktualizálva: 2026. december 5.
 
 ## Tartalom
 Bevezetés
@@ -475,6 +475,18 @@ A civilizációs fejlődés ebben a megközelítésben nem felülről irányíto
 egyének, közösségek és nemzetek szabad döntéseiből kibontakozó folyamat.
 
 A hálózat fejlődésével a kezdeti erőforrás-alapú együttműködés gazdasági, majd ellenőrizhető közösségi bizalmon alapuló fenntartássá fejlődhet. A közösségi felhatalmazás szolgálatot, nem alárendeltséget jelent.
+
+### 36. Az önkéntes identitásvállalás és a közösségi bizalom fejlődése
+
+A közösségi bizalom kialakulásának egyik alapja, hogy a nyilvánosan segítséget kérő személyek és szervezetek vállalják identitásukat, és hitelesen megismerhetővé teszik, hogy kihez érkezik a támogatás. A segélykérői szerepkör hitelesíthetősége a támogatók önálló döntését szolgálja, nem az emberi érték vagy a segítségre való méltóság megítélését. Az identitás igazolása során az érintettek magánéletét és méltóságát tiszteletben kell tartani.
+
+A vállalatok és az államok számára az identitás önkéntes vállalása idővel a közösségi felelősség kifejeződésévé válhat. Azzal, hogy saját nevük alatt teszik megismerhetővé a közösségi jóléthez való hozzájárulásukat, nemcsak bizalmat építhetnek, hanem példát is mutathatnak más gazdasági szereplőknek. Az ilyen nyitottság nem biztosíthat külön gazdasági előnyt, irányítási jogot vagy nagyobb közösségi részesedést.
+
+A szervezetek és nemzetek példája később az egyéneket is ösztönözheti arra, hogy saját döntésük alapján vállalják identitásukat és gazdasági részvételüket. A közösségi tapasztalatok révén a pénzhez kapcsolódó titkolózás, félelem és társadalmi megítélés idővel átalakulhat. A gazdasági érték jelentősége nem csupán a birtokolt vagyonban, hanem az együttműködésben és a közösség jólétéhez való hozzájárulásban is felismerhetővé válhat.
+
+Az UCSN-Coin hosszú távú civilizációs törekvése, hogy lehetőséget teremtsen a pénzt tabuként kezelő társadalmi szemlélet meghaladására és egy tiszta, nyitott, kölcsönös bizalmon alapuló közösség kibontakozására. A nyitottság azonban nem lehet kikényszerített átláthatóság: a közösségi bizalom természetes következményeként, szabad döntésekből kell megszületnie. A magánélethez való jog és az általános gazdasági részvétel identitásnyilvánosságtól független szabadsága változatlanul megőrzendő.
+
+Ez a fejlődés nem technológiai követelmény vagy kötelező társadalmi magatartás, hanem az együttműködésből kibontakozó lehetséges civilizációs irány.
 
 ## VII. Az UCSN elnevezés filozófiai jelentősége
 Az UCSN-Coin elnevezése önmagában is kifejezi a rendszer által képviselt civilizációs szemléletet.

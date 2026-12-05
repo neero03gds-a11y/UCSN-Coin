@@ -462,6 +462,18 @@ process emerging from the free decisions of individuals, communities and nations
 
 As the network develops, initial resource-based cooperation may evolve into economic cooperation and subsequently maintenance based on verifiable community trust. Community authorization means service, not subordination.
 
+### 36. Voluntary Disclosure of Identity and the Development of Community Trust
+
+One foundation of community trust is that individuals and organizations publicly seeking aid acknowledge their identities and make it possible to establish credibly who receives the support. Verifiability of the aid-seeker role supports donors' independent decisions, rather than judging human worth or whether someone deserves help. Identity verification must respect the privacy and dignity of those concerned.
+
+For companies and states, voluntarily disclosing their identities may eventually become an expression of community responsibility. By making their contributions to community well-being visible under their own names, they may build trust and set an example for other economic participants. Such openness must not confer special economic advantages, governing rights or greater community distributions.
+
+The example of organizations and nations may in turn encourage individuals to disclose their identities and economic participation of their own choosing. Through shared community experiences, secrecy, fear and social judgment surrounding money may gradually change. The significance of economic value may come to be recognized not merely in accumulated wealth, but also in cooperation and contributions to community well-being.
+
+The long-term civilizational aspiration of UCSN-Coin is to create opportunities to move beyond the social paradigm of money as a taboo and allow an open, transparent community founded on mutual trust to emerge. Openness, however, must not mean enforced transparency: it must arise from free decisions as a natural consequence of community trust. The right to privacy and freedom of ordinary economic participation regardless of public identity disclosure must remain intact.
+
+This development is not a technological requirement or compulsory social behavior, but a possible civilizational direction emerging from cooperation.
+
 ## VII. Philosophical Significance of the UCSN Name
 The name UCSN-Coin itself expresses the civilizational vision embodied by the system.
 
