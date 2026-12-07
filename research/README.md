@@ -6,3 +6,5 @@ Státusz: PROPOSED, RESEARCHING, ACCEPTED, INTEGRATED, SUPERSEDED, REJECTED.
 - ECO-R003 [HU](hu/2026-12-05_kozossegi_referencia.md) | [EN](en/2026-12-05_community_reference.md)
 
 - ECO-R004 (PROPOSED) [HU](hu/2026-12-05_kozos_jutalek.md) | [EN](en/2026-12-05_joint_levy.md)
+
+- M01–M10 (v0.1, pre-simulation synthesis / szimuláció előtti szintézis; not INTEGRATED) [HU](hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) | [EN](en/2026-12-07_mathematical_economic_concept.md) | [Kalkulátorok / Calculators (offline HTML)](tools/2026-12-07_M01-M10_calculators.html)
