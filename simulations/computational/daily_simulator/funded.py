@@ -108,7 +108,7 @@ class Funded(Economy):
         closed = ledger.block_boundary(self.schedule) if (height + 1) % cfg.block_cycle == 0 else None
         return normal, activity_miner, activity_community, miner_fee, community_fee, paid, closed
 
-    def advance(self, day_index, day, volume, origin, reports=None, price=None, cost=None):
+    def advance(self, day_index, day, volume, origin, reports=None, price=None, cost=None, on_transfer=None):
         cfg, actors, ledger = self.config, self.actors, self.ledger
         start = day_index * DAY
         population = actors.population(day.wallets)
@@ -128,6 +128,7 @@ class Funded(Economy):
                                 "remint_community", "paid", "fulfilled", "unfulfilled",
                                 "fulfilled_atoms", "unfulfilled_atoms", "fees", "operations"), 0)
         closed_cycles = []
+        sequence = 0
 
         def block_at(timestamp, genesis=False):
             totals["paid"] += self.pay_due(timestamp)
@@ -161,6 +162,9 @@ class Funded(Economy):
                     totals["fees"] += result.commission
                     totals["operations"] += result.operations
                 self.verify()
+                if on_transfer is not None:
+                    on_transfer(sequence, result, event.historical_count_weight)
+                sequence += 1
                 next_request = next(demand, None)
             if block_index <= day.blocks:
                 block_at(end)

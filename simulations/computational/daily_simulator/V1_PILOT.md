@@ -9,7 +9,9 @@ A `funded_pilot.json` adja meg a gazdaságokat és a közös reprezentatív popu
 
 A prototípus átutalásonként ellenőrzi a fedezetet. Kizárás csak sikeres kedvezményes utalásnál van. Az egyenlő közösségi részesedés egész atomokban keletkezik. A nulla jogosult esetén és osztási maradéknál az összeg gyűjtőpufferben marad, majd a következő jogosult körben használható; ez kutatási változat. Az eltolt jóváírás elsődleges. A blokkonkénti jóváírás és a küldéskori igénybevétel választható. A megújuló bányászati jövedelem referenciaforgalmi besorolása konfigurálható. Az eltolt jóváírás a tárca létrehozásától számít 30 napot. Az eredeti jutalom a pilotban azonnal használható. Az élelmezési és fedezeti input hiányában az eredmény üres.
 
-A pilot napi CSV-t, végállapotot, ellenőrzőösszegeket és tesztnaplót készít. A hosszú futásokhoz még szükséges a tárcaszintű checkpoint, az eseménynapló tartós tárolása, az aktív BTC-címekkel kalibrált szereplőkiválasztás, a BTC virtuális főkönyv kalibrálása és a teljes V1 P00 kapu. Lásd a V0 jelentést a történelmi napbesorolás eltéréséhez.
+A pilot napi CSV-t, végállapotot, ellenőrzőösszegeket és tesztnaplót készít. A hosszú futásokhoz még szükséges az aktív BTC-címekkel kalibrált szereplőkiválasztás, a BTC virtuális főkönyv kalibrálása és a teljes V1 P00 kapu. Lásd a V0 jelentést a történelmi napbesorolás eltéréséhez.
+
+A tárcaszintű folytatás és az átutalási napló használata a [Cseti útmutatóban](CSETI.md) található.
 
 ## 2026-12-08 futtatási jelentés
 
