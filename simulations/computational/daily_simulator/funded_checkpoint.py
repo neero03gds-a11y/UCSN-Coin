@@ -20,7 +20,7 @@ def snapshot(model):
                                  origin=reference.origin)
         wallets.append(data)
     return dict(ledger=asdict(model.ledger), wallets=wallets, due=model.due,
-                unallocated=model.unallocated, food_reference=model.food_reference,
+                previous_participants=model.previous_participants, unallocated=model.unallocated, food_reference=model.food_reference,
                 food_count=model.food_count, food_retained=model.food_retained)
 
 
@@ -35,6 +35,7 @@ def restore_funded(config, actors, data):
         values["excluded_until"] = Fraction(values["excluded_until"])
         wallet = Wallet(**values, reference=Reference(**reference))
         model.wallets[wallet.identifier] = wallet
+    model.previous_participants = tuple(data.get("previous_participants", ()))
     model.due = list(map(tuple, data["due"]))
     model.unallocated = data["unallocated"]
     reference = data["food_reference"]

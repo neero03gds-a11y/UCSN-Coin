@@ -19,6 +19,7 @@ class Actors:
     discount_share_bps: int = 0
     operating_atoms: int = 0
     remint_is_income: bool = True
+    calibrate_activity: bool = False
 
     def __post_init__(self):
         if not (2 <= self.maximum_wallets <= 1024 and self.addresses_per_wallet > 0
@@ -41,12 +42,24 @@ class Funded(Economy):
         self.food_reference = None
         self.food_count = 0
         self.food_retained = 0
+        self.previous_participants = ()
 
     def ensure_wallets(self, count, timestamp):
         for identifier in range(len(self.wallets), count):
             self.wallets[identifier] = Wallet(identifier, timestamp)
             if self.actors.settlement == "offset":
                 heappush(self.due, (timestamp + PERIOD, identifier))
+
+    def participants(self, day_index, day, population, volume):
+        if not self.actors.calibrate_activity:
+            return tuple(range(population)), None
+        if not day.wallets or day.active is None:
+            target = 0
+        else:
+            target = min(population, (day.active * population + day.wallets // 2) // day.wallets)
+        count = max(2, target) if volume else target
+        offset = draw(self.actors.seed, day_index, 0, "activity-cohort", population)
+        return tuple((offset + index) % population for index in range(count)), target
 
     def verify(self):
         ledger = self.ledger
@@ -94,7 +107,9 @@ class Funded(Economy):
         miner.receive(timestamp, activity_miner, "activity")
         miner.receive(timestamp, miner_fee, "remint", self.actors.remint_is_income)
         self.unallocated += activity_community + community_fee
-        eligible = [wallet for wallet in self.wallets.values() if wallet.eligible(timestamp)]
+        eligible = [wallet for wallet in self.wallets.values() if wallet.eligible(timestamp)] if (
+            self.unallocated or self.actors.settlement == "block"
+        ) else []
         if eligible and self.unallocated:
             each, self.unallocated = divmod(self.unallocated, len(eligible))
             for wallet in eligible:
@@ -112,6 +127,7 @@ class Funded(Economy):
         cfg, actors, ledger = self.config, self.actors, self.ledger
         start = day_index * DAY
         population = actors.population(day.wallets)
+        existing = len(self.wallets)
         self.ensure_wallets(population, start)
         calendar_closed = None
         if day_index and day_index % 30 == 0:
@@ -121,7 +137,11 @@ class Funded(Economy):
             )
         if cfg.normalization == "stock_ratio":
             volume = volume * cfg.total_atoms // (21_000_000 * ATOMS)
-        demand = iter(requests(actors.seed, day_index, day.tx, volume, population,
+        participants, target = self.participants(day_index, day, population, volume)
+        previous = set(self.previous_participants)
+        active = set(participants)
+        self.previous_participants = participants
+        demand = iter(requests(actors.seed, day_index, day.tx, volume, max(2, len(participants)),
                                actors.max_requests, actors.distribution))
         next_request = next(demand, None)
         totals = dict.fromkeys(("normal", "activity_miner", "activity_community", "remint_miner",
@@ -150,7 +170,7 @@ class Funded(Economy):
                 if actors.settlement == "claim":
                     totals["paid"] += self.settle(self.wallets[event.sender], event.timestamp)
                 bps = 25 if event.fee_selector < actors.discount_share_bps else cfg.fee_bps
-                result = transfer(self.wallets, event.sender, event.recipient, 0,
+                result = transfer(self.wallets, participants[event.sender], participants[event.recipient], 0,
                                   event.timestamp, event.amount, bps, actors.operating_atoms)
                 key = "fulfilled" if result.fulfilled else "unfulfilled"
                 totals[key] += event.historical_count_weight
@@ -179,7 +199,14 @@ class Funded(Economy):
                     demand_atoms=volume, historical_tx=day.tx,
                     renewable=self.verify(), pending=ledger.pending, circulating=total,
                     normal_remaining=ledger.normal, activity_remaining=ledger.activity,
-                    wallets=wallet_count, modeled_participants=population,
+                    wallets=wallet_count, modeled_participants=len(participants),
+                    modeled_population=population, participant_target=target,
+                    btc_addresses_with_balance=day.wallets, btc_active_addresses=day.active,
+                    addresses_per_modeled_wallet=None if not day.wallets else str(Fraction(day.wallets, population)),
+                    new_wallets=wallet_count - existing, inactive_wallets=wallet_count - len(active),
+                    retained_participants=len(active & previous),
+                    returning_participants=sum(i < existing for i in active - previous),
+                    departed_participants=len(previous - active),
                     eligible=sum(w.eligible(start + DAY - 1) for w in self.wallets.values()),
                     gini=None if not total else str(Fraction(gini_numerator, wallet_count * total)),
                     velocity=None if not total else str(Fraction(totals["fulfilled_atoms"], total)),
