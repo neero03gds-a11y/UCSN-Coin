@@ -20,3 +20,15 @@ Previous local btc_download smoke job 70717be81acb4bd8a175f7f5ca0e1f3a succeeded
 
 ## Status
 Task specification only. No process has been started by this document. The cloud MCP is scoped file access without execution; local operator action is required.
+
+## Collector implementation – 2026-12-08
+Source: [t01_collect.py](t01_collect.py), v0.1.0, Git commit 77869ae. Local path: D:\UCSN\project\simulations\computational\t01_collect.py. SHA-256: 9bcaf4917873054fef5d6e644fa5b7ea3c2aec6f7a7020d153fb8ea291908232.
+
+The standalone standard-library Python collector implements sequential Esplora HTTPS acquisition, pinning, header and previous-hash checks, no-overwrite publication, per-block manifests, bounded retries, a disk budget, process locking, resume and status reports. It does NOT integrate the existing single-file btc_download job API because its invocation contract is not available through MCP. Codi must review and approve the local execution/network/raw-write mechanism; if standalone acquisition is not allowed, adapt it to the existing approved downloader rather than relaxing sandbox restrictions.
+
+Local operator commands (Python 3.10+):
+```powershell
+py -3 "D:\UCSN\project\simulations\computational\t01_collect.py" --self-test
+py -3 "D:\UCSN\project\simulations\computational\t01_collect.py" --root "D:\UCSN" --run
+```
+Run the second command only after successful self-test and local approval; use the installed approved Python executable if py is unavailable. The self-test uses synthetic temporary data, checks interruption/resume, completion, repeated invocation and corruption detection; it does not establish historical validity or live API access. Source copies were verified identical; actual self-test and Windows execution have not yet been observed. No production download has been started by this documentation change.
