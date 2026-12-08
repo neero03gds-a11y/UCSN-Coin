@@ -81,7 +81,7 @@ P0 = alap és referencia; P1 = teljes gazdasági funkcionalitás; P2 = hálózat
 
 **Fejlesztendő:** 1 UCSN = 10 atom; az induló 180 Mrd / 70–30% kutatási konfiguráció 1,8 billió atom (nem végleges kínálat). Paraméteres készlet- és cikluskonfiguráció; a díjkulcs racionális számláló/nevező. Kumulatív különbségképzés a kibocsátáshoz; díjmaradvány és közösségi követelés külön könyvelése. A belső tört követelés nem költhető atom. Vizsgáljuk az azonnali kerekítés, aggregált díjmaradvány és fedezett halasztott elszámolás következményeit; a kis utalások tiltása nem elfogadott. A maradvány tulajdonosa, fedezete, lezárása és túlcsordulási határa specifikációs kapu. Ne használjunk lebegőpontot vagy pénzügyi értéknél hallgatólagos saturating aritmetikát. Minden művelet ellenőrizze Smax = SB + SA + SF + SR + SP (esetleges külön díj útja explicit); foglalt SF, követelés és fedezete nem adódik hozzá kétszer.
 
-**Elvárt eredmény / elfogadási feltétel:** Arany tesztvektorok a határértékekre, 0,1 atomra, százalékos díjra, többmilliárdos összegre és teljes kibocsátási görbére; nulla atomi készleteltérés; pontosan dokumentált kerekítési döntés szükséges integráció előtt.
+**Elvárt eredmény / elfogadási feltétel:** Arany tesztvektorok a határértékekre, 0,1 UCSN-re (1 atomra), százalékos díjra, többmilliárdos összegre és teljes kibocsátási görbére; nulla atomi készleteltérés; pontosan dokumentált kerekítési döntés szükséges integráció előtt.
 
 **Függőség:** KT01.
 
@@ -320,24 +320,24 @@ Felhasználói döntés: Kaspa csak elméleti alternatíva, a kutatás különá
 
 A nyilvános forrásokból a v2.1.0 kiadási jegyzetet, a workspace leírását, a master coinbase konkrét függvényeit és több kapcsolódó algoritmus dokumentációját ellenőriztük. A teljes v2.1.0 hívási gráf, licencek és függőségek nem kerültek auditálásra; több upstream fájl/directory lekérés nem volt elérhető. Nem történt build, kódfuttatás, gazdasági szimuláció, benchmark vagy integráció. A Windows nem szükséges a GitHub-dokumentáláshoz. A tanulmány elég részletes az F0 és F1 kutatási munka megtervezéséhez, de a döntési kapuk miatt nem kész éles implementációs specifikáció.
 
-## Források / Sources
+## 9. Források és kutatási bizonyítékok
 
-Az upstream dokumentáció és nyilvános forráskód megtekintésének dátuma / upstream documentation and public source inspection: 2026-12-08. A konkrét külső könyvtárverziók és a teljes licencek lezárása a KT00 feladata / exact library versions and full license review belong to KT00.
+Megtekintés: 2026. december 8. A konkrét külső könyvtárverziók és a teljes licencek lezárása a KT00 feladata.
 
-- S1 — [Rusty Kaspa official repository, workspace and benchmarking documentation](https://github.com/kaspanet/rusty-kaspa) — ISC upstream; Simpa, testing, wallet, RPC, mining, P2P.
-- S2 — [Rusty Kaspa v2.1.0 release](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0) — release short commit 01b532e; P2P v11, chunked IBD, post-Toccata changes, arithmetic policy and ZK SDK.
-- S3 — [KIP-14: Crescendo](https://github.com/kaspanet/kips/blob/master/kip-0014.md) — BPS transition and consensus parameters.
-- S4 — [PHANTOM GHOSTDAG, AFT 2021](https://doi.org/10.1145/3479722.3480990) — ordering model; original consensus research, not a proof of modified UCSN.
-- S5 — [Rusty Kaspa coinbase implementation (master inspection)](https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/src/processes/coinbase.rs) — observed calc_block_subsidy, expected_coinbase_transaction, mergeset reward inputs. Exact pinned-release call graph remains to be reproduced.
-- S6 — [KIP-21 partitioned sequencing commitment](https://github.com/kaspanet/kips/blob/master/kip-0021.md) — active-lane SMT, ordered accepted transactions; not independent state execution/sharding.
-- S7 — [Block-STM paper, 2022/PPoPP 2023](https://arxiv.org/abs/2203.06871) — deterministic ordered optimistic execution; published engine benchmark is not UCSN network capacity.
-- S8 — [Calvin research, Thomson et al.](https://www.cs.umd.edu/~abadi/papers/calvin-sigmod12.pdf) — deterministic scheduling; conceptual comparison, not direct code integration.
-- S9 — [MIT DCI OpenCBDC transaction processor](https://github.com/mit-dci/opencbdc-tx) — transaction-processing research, not a permissionless consensus replacement.
-- S10 — [Rayon API and concurrency library](https://docs.rs/rayon/latest/rayon/) — CPU data-parallel primitives, not consensus ordering.
-- S11 — [RocksDB basic operations](https://github.com/facebook/rocksdb/wiki/Basic-Operations) — persistent KV store and atomic batch primitives; state authentication is separate.
-- S12 — [TigerBeetle two-phase transfers](https://docs.tigerbeetle.com/coding/two-phase-transfers/) — reserve/post/void/expiry semantics; no external TigerBeetle consensus in UCSN.
-- S13 — [W3C Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model/) — credential proof format; not identity truth or uniqueness.
-- S14 — [CometBFT](https://github.com/cometbft/cometbft) and [RFC 9381 VRF](https://www.rfc-editor.org/rfc/rfc9381) — optional future consensus research from prior UCSN compatibility plan, not selected or fully evaluated.
-- S15 — [Proptest documentation](https://proptest-rs.github.io/proptest/) — property testing; supplemental fuzzing and concurrency tools remain candidates.
+- S1 — [Rusty Kaspa hivatalos repó, workspace és mérési dokumentáció](https://github.com/kaspanet/rusty-kaspa) — ISC upstream; Simpa, tesztek, tárca, RPC, bányászat, P2P.
+- S2 — [Rusty Kaspa v2.1.0 kiadás](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0) — rövid release commit 01b532e; P2P v11, darabolt IBD, Toccata utáni változások, aritmetikai szabályozás és ZK SDK.
+- S3 — [KIP-14: Crescendo](https://github.com/kaspanet/kips/blob/master/kip-0014.md) — BPS-átmenet és konszenzusparaméterek.
+- S4 — [PHANTOM GHOSTDAG, AFT 2021](https://doi.org/10.1145/3479722.3480990) — sorrendezési modell; az eredeti konszenzuskutatás nem bizonyítja a módosított UCSN helyességét.
+- S5 — [Rusty Kaspa coinbase implementáció (master áttekintése)](https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/src/processes/coinbase.rs) — megfigyelt calc_block_subsidy, expected_coinbase_transaction és mergeset-jutalombemenetek. A kiválasztott tag teljes hívási gráfja még ellenőrizendő.
+- S6 — [KIP-21: partícionált sorrendi commitment](https://github.com/kaspanet/kips/blob/master/kip-0021.md) — aktív lane SMT, elfogadott tranzakciók sorrendje; nem független állapotvégrehajtás/sharding.
+- S7 — [Block-STM tanulmány, 2022/PPoPP 2023](https://arxiv.org/abs/2203.06871) — determinisztikus, optimista végrehajtás előre adott sorrendben; a publikált motorbenchmark nem UCSN hálózati kapacitás.
+- S8 — [Calvin kutatás, Thomson és mtsai](https://www.cs.umd.edu/~abadi/papers/calvin-sigmod12.pdf) — determinisztikus ütemezés; koncepcionális összevetés, nem közvetlen kódintegráció.
+- S9 — [MIT DCI OpenCBDC tranzakciós motor](https://github.com/mit-dci/opencbdc-tx) — tranzakciófeldolgozási kutatás, nem engedélymentes konszenzushelyettesítő.
+- S10 — [Rayon API és párhuzamos könyvtár](https://docs.rs/rayon/latest/rayon/) — CPU-adatpárhuzamosság, nem konszenzussorrend.
+- S11 — [RocksDB alapműveletek](https://github.com/facebook/rocksdb/wiki/Basic-Operations) — tartós kulcs-érték tárolás és atomi köteg; az állapothitelesítés külön feladat.
+- S12 — [TigerBeetle kétfázisú utalások](https://docs.tigerbeetle.com/coding/two-phase-transfers/) — foglalás/teljesítés/feloldás/lejárat; nincs külső TigerBeetle konszenzus.
+- S13 — [W3C Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model/) — igazolások adatformátuma, nem az állítás igazságának vagy az identitás egyediségének garanciája.
+- S14 — [CometBFT](https://github.com/cometbft/cometbft) és [RFC 9381 VRF](https://www.rfc-editor.org/rfc/rfc9381) — opcionális jövőbeli konszenzuskutatás a korábbi UCSN kompatibilitási tervből, nem kiválasztott vagy teljesen értékelt megoldás.
+- S15 — [Proptest dokumentáció](https://proptest-rs.github.io/proptest/) — tulajdonságtesztelés; a kiegészítő fuzz- és konkurenciatesztelő eszközök jelöltek.
 
-S1–S7, S9–S13 and S15 were inspected at documentation/source/abstract level; S8 and S14 are research references from the previous UCSN plan (not line-by-line audits). Several upstream subdirectory/tag and raw-file requests were unavailable, so no complete pinned code call graph or dependency verification is claimed. No code was cloned, built, changed or benchmarked for this study.
+Az S1–S7, S9–S13 és S15 forrásokat dokumentációs, forráskód- vagy absztraktszinten tekintettük át. Az S8 és S14 a korábbi UCSN tervből származó kutatási referencia, nem soronként auditált forrás. Több upstream almappa/tag és raw fájl lekérése nem volt elérhető, ezért nem állítjuk a teljes rögzített verzió hívási gráfjának és függőségeinek ellenőrzését. Nem történt kódklónozás, build, kódmódosítás vagy benchmark.
