@@ -1,0 +1,33 @@
+{
+  "matrix": {
+    "normal_percent": [
+      70,
+      80
+    ],
+    "miner_percent": [
+      50,
+      33
+    ],
+    "fee_bps": [
+      25,
+      50
+    ],
+    "gap_factors": {
+      "low": "1/2",
+      "base": "1",
+      "high": "2"
+    }
+  },
+  "parameters": {
+    "genesis": "clock_only",
+    "timing": "interior",
+    "normalization": "nominal",
+    "activity_ratio": "1.33",
+    "activity_steps": 8
+  },
+  "calibration": {
+    "window": 90,
+    "early_samples": 30,
+    "causal": false
+  }
+}
