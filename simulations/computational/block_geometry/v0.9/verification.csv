@@ -1,0 +1,7 @@
+test,profile,scenario,seed,policy,fields,all_equal
+v09_reproduction,shift,repeat,61,utility_full,67,True
+v09_reproduction,stress,repeat,61,utility_full,67,True
+v08_control,shift,repeat,61,forget,53,True
+v08_control,shift,repeat,61,recall_bias,53,True
+v08_control,stress,repeat,61,forget,53,True
+v08_control,stress,repeat,61,recall_bias,53,True
