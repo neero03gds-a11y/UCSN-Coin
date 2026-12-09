@@ -1,0 +1,5 @@
+model,profile,seed,matching_fields,result
+dag6,stress,81,87,PASS
+dag6,shift,81,87,PASS
+3D_multi2,shift,81,87,PASS
+3D_multi2,stress,81,87,PASS
