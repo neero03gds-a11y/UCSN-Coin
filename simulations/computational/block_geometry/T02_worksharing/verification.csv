@@ -1,0 +1,5 @@
+seed,model,profile,policy,fields,mismatches,differences
+301,fcc,hotspot_small,near,32,0,
+302,fcc,hotspot_large,remote,32,0,
+303,regional_free,hotspot_large,remote,32,0,
+303,free,balanced_small,near,32,0,
