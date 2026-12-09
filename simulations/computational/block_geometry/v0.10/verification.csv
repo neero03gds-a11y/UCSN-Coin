@@ -1,0 +1,9 @@
+profile,seed,routing,fields_checked,match
+shift,71,original,28,True
+shift,71,equal_load,28,True
+shift,71,equal_split,35,True
+shift,71,equal_split_shared,35,True
+stress,71,original,28,True
+stress,71,equal_load,28,True
+stress,71,equal_split,35,True
+stress,71,equal_split_shared,35,True
