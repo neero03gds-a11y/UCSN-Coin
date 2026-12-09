@@ -1,0 +1,7 @@
+check,model,profile,seed,matched,mismatches
+v0.15 control,3D_cross2,shift,101,107,0
+v0.15 control,3D_time1,shift,101,107,0
+v0.15 control,dag3,shift,101,107,0
+v0.15 control,dag6,shift,101,107,0
+v0.16 repeat,3D_mixed_coverage,stress,101,112,0
+v0.16 repeat,3D_time_coverage,stress,101,112,0
