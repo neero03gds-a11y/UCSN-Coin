@@ -1,0 +1,15 @@
+check,model,profile,seed,fields,match
+v0.12_original,3D,shift,81,84,True
+v0.12_original,3D,stress,81,84,True
+v0.12_original,3D,shift,82,84,True
+v0.12_original,3D,shift,83,84,True
+v0.12_original,3D,stress,82,84,True
+v0.12_original,3D,stress,83,84,True
+v0.12_original,dag6,shift,81,84,True
+v0.12_original,dag6,shift,82,84,True
+v0.12_original,dag6,shift,83,84,True
+v0.12_original,dag6,stress,81,84,True
+v0.12_original,dag6,stress,82,84,True
+v0.12_original,dag6,stress,83,84,True
+v0.13_repeat,3D_multi,shift,91,87,True
+v0.13_repeat,3D_multi2,stress,92,87,True
