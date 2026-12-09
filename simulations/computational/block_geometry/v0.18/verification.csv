@@ -1,0 +1,4 @@
+model,profile,seed,compared_fields,match,different_fields
+dag3_opt,stress,101,116,True,
+3D_relax2,stress,101,116,True,
+3D_time_coverage,stress,101,112,True,
