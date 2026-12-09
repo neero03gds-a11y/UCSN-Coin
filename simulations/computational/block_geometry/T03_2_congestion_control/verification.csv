@@ -1,0 +1,5 @@
+seed,model,profile,policy,matched_fields,ok
+401,fcc,hotspot,gated_links,48,True
+401,fcc,corridor,gated_links,48,True
+401,fcc,corridor,learn_links,42,True
+401,fcc,hotspot,learn_links,42,True

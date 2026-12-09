@@ -1,0 +1,16 @@
+from pathlib import Path
+s=Path('t03b_adaptive.py').read_text()
+def replace(a,b):
+    global s
+    assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+replace("import t03_state as old", "import t03_state as old\nfrom gate_controller import Gate")
+replace("POLICIES=('baseline','split_local','adaptive','learn','learn_links')", "POLICIES=('baseline','split_local','adaptive','learn','learn_links','gated_links')")
+replace("PROFILES=('local75','hotspot','corridor')", "PROFILES=('local75','hotspot','corridor','recovery')")
+replace("    if profile!='corridor':return old.workload(seed,profile)", "    if profile=='recovery':\n        initial,hot,rate=workload(seed,'corridor');_,local,_=old.workload(seed,'local75')\n        # Same first 900 ms as corridor, then 2700 ms balanced local arrivals.\n        _,later,_=old.workload(seed+1000,'local75')\n        return initial,hot[:TICKS//2*rate]+local[TICKS//2*rate:]+[(t+TICKS,*rest) for t,*rest in later],rate\n    if profile!='corridor':return old.workload(seed,profile)")
+replace("    learned=policy in ('learn','learn_links');rewire=policy=='learn_links';split=policy!='baseline';share=policy in ('adaptive','learn','learn_links')", "    learned=policy in ('learn','learn_links','gated_links');rewire=policy in ('learn_links','gated_links');split=policy!='baseline';share=policy in ('adaptive','learn','learn_links','gated_links');gate=Gate(mob) if policy=='gated_links' else None")
+replace("        dem.clear();flow.clear()\n        if pending or t>=TICKS-SETUP:return", "        if gate:\n            choice=gate.swap(g,mob,birth,t,dem_ema,flow_ema,dem,allow=not pending and t<TICKS-SETUP)\n            if choice:\n                    olde,newe=choice;g.remove_edge(*olde);mob.remove(olde);paths=routes(g);pending=olde,newe,None;topology_updates+=1;rewire_requests+=1\n                    min_edges=min(min_edges,g.number_of_edges());events.append((t,'retire',olde,newe));assert nx.is_connected(g)\n            gate.reset();dem.clear();flow.clear();return\n        dem.clear();flow.clear()\n        if pending or t>=TICKS-SETUP:return")
+replace("                edge_hist[e]=(1-ALPHA)*edge_hist[e]+ALPHA*(t-enqueued);nxt=h+1;transit.append((p[nxt] if nxt<len(p) else None,(j,phase,p,nxt)))", "                if gate:gate.observe(e,p,t-enqueued)\n                edge_hist[e]=(1-ALPHA)*edge_hist[e]+ALPHA*(t-enqueued);nxt=h+1;transit.append((p[nxt] if nxt<len(p) else None,(j,phase,p,nxt)))")
+replace("        if t<TICKS:\n            for n in range(N):port_tx[n]+=tx[n];port_rx[n]+=rx[n]", "        if t<TICKS:\n            if gate:gate.ports(tx,rx)\n            for n in range(N):port_tx[n]+=tx[n];port_rx[n]+=rx[n]")
+replace("    return dict(seed=seed,model=model,profile=profile,policy=policy,", "    extra=gate.metrics(mob) if gate else dict(gated_pair_epochs=0,gate_reasons='',return_requests=0,estimated_net_gain=0.,original_mobile_edges=0,gate_log='')\n    return dict(**extra,seed=seed,model=model,profile=profile,policy=policy,")
+a,b=s.index('def run('),s.index('def main():');part=s[a:b].replace('TICKS','horizon');part=part.replace('total=len(txs)','total=len(txs);horizon=total//rate');s=s[:a]+part+s[b:]
+Path('t03c_adaptive.py').write_text(s)
