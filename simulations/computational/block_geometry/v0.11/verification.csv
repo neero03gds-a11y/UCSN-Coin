@@ -1,0 +1,5 @@
+version,model,profile,seed,deterministic_fields,differences,result
+v0.5,3D,shift,11,52,0,PASS
+v0.5,dag6,stress,13,52,0,PASS
+v0.11,3D,shift,81,69,0,PASS
+v0.11,dag6,stress,83,69,0,PASS
