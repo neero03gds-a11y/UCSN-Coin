@@ -1,0 +1,17 @@
+kind,seed,model,profile,policy,fields,match
+repeat,401,fcc,corridor,learn,42,True
+repeat,401,fcc,hotspot,learn,42,True
+repeat,401,fcc,corridor,learn_links,42,True
+repeat,401,fcc,hotspot,learn_links,42,True
+archive,401,fcc,hotspot,baseline,28,True
+archive,402,fcc,hotspot,baseline,28,True
+archive,403,fcc,hotspot,baseline,28,True
+archive,401,regional_free,hotspot,baseline,28,True
+archive,402,regional_free,hotspot,baseline,28,True
+archive,403,regional_free,hotspot,baseline,28,True
+archive,401,free,hotspot,baseline,28,True
+archive,402,free,hotspot,baseline,28,True
+archive,403,free,hotspot,baseline,28,True
+archive,401,fcc,local75,baseline,28,True
+archive,402,fcc,local75,baseline,28,True
+archive,403,fcc,local75,baseline,28,True
