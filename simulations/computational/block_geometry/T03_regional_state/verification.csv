@@ -1,0 +1,8 @@
+seed,model,profile,policy,fields,exact
+401,fcc,low_local,full,37,True
+401,fcc,low_local,hash,37,True
+401,fcc,low_local,affinity,37,True
+401,fcc,local75,hash,37,True
+401,fcc,local75,affinity,37,True
+401,fcc,hotspot,hash,37,True
+401,fcc,hotspot,affinity,37,True
