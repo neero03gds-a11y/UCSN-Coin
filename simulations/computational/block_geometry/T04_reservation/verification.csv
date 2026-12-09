@@ -1,0 +1,10 @@
+seed,model,profile,policy,fields,match
+401,fcc,corridor,gated_links,48,True
+401,fcc,hotspot,gated_links,48,True
+401,fcc,local75,gated_links,48,True
+402,fcc,corridor,gated_links,48,True
+402,fcc,hotspot,gated_links,48,True
+402,fcc,local75,gated_links,48,True
+403,fcc,corridor,gated_links,48,True
+403,fcc,hotspot,gated_links,48,True
+403,fcc,local75,gated_links,48,True
