@@ -1,0 +1,6 @@
+seed,model,policy,profile,compared,mismatches,pass_check
+201,fcc,single,remote75,27,0,1
+201,fcc,ecmp,remote75,27,0,1
+201,fcc,adaptive,remote75,27,0,1
+201,regional_free,adaptive,remote75,27,0,1
+201,free,adaptive,remote75,27,0,1

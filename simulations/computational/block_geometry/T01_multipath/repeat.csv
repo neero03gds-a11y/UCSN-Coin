@@ -1,0 +1,3 @@
+seed,model,policy,profile,n,edges,base_fcc_edges,swaps,mean_degree,mean_shortest,offered,completed_by_cutoff,completion_by_cutoff,completed,completion,goodput_mbps,p95_ms,mean_ms,p95_injection_ms,drain_ms,peak_queue,hop_bytes,mean_chosen_hops,detour_fraction,max_node_tx,max_node_rx,max_edge_tx,runtime_s
+201,regional_free,adaptive,remote75,64,268,252,3252,8.375,2.3253968253968256,19200,19013,0.9902604166666666,19200,1.0,50.70133333333334,80,33.084895833333334,30,90,263,43156000,2.247708333333333,0.06484375,4,4,2,0.547391
+201,free,adaptive,remote75,64,268,252,5809,8.375,2.1478174603174605,19200,19066,0.9930208333333334,19200,1.0,50.842666666666666,50,26.848958333333336,20,40,202,41410000,2.1567708333333333,0.017135416666666667,4,4,2,0.543193
