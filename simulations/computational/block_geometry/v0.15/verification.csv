@@ -1,0 +1,7 @@
+test,model,profile,seed,fields,passed
+v0.14/v0.13 archived reference,3D_cross2,shift,81,91,1
+v0.14/v0.13 archived reference,dag6,shift,81,87,1
+v0.15 long rerun,3D_time_triangle,stress,101,107,1
+v0.15 long rerun,3D_time1,stress,101,107,1
+v0.15 long rerun,3D_time1,shift,101,107,1
+v0.15 long rerun,3D_time_triangle,shift,101,107,1
