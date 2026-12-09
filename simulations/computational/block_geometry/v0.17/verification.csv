@@ -1,0 +1,5 @@
+model,profile,seed,fields,mismatches,status
+dag2,stress,101,112,0,PASS
+3D_time_coverage,stress,101,112,0,PASS
+3D_center_t1,stress,101,122,0,PASS
+3D_center_t2,stress,101,122,0,PASS
