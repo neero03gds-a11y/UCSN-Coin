@@ -1,0 +1,26 @@
+name: UCSN T05 performance-ranked coordinator pilot
+on:
+  push:
+    branches:
+      - research/t05-integrated-scheduling
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/ranked_coordinator_pilot.py'
+      - '.github/workflows/ucsn-ranked-coordinator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/ranked_coordinator_pilot.py --out /tmp/ucsn-ranked-coordinator.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-ranked-coordinator
+          path: /tmp/ucsn-ranked-coordinator.jsonl
