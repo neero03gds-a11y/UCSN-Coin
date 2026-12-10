@@ -106,3 +106,8 @@ Minden korábbi hangolási és helyreállítási hiányosság megmarad. N-SN mun
 | NSN-NEXT | BLOCKER | Adaptív elődválasztás nem konszenzus; örökölt DAG2 validáció, T05/H3–H5, full node failure, gazdasági motor, valódi aláírás, modellvesztés és determinisztikus fallback. Lokális tanuló útválasztás/kapcsolatvezérlés/koordináció még hiányzik. / No complete independent protocol yet. | Háromirányú funkcionális paritás |
 
 [Filozófiai és nyílt technológiai koncepció v0.2](NEURAL_SELF_ORGANIZING_NETWORK.md). A 24 eset eredménye csak ellenőrzött futás után értékelhető. / Do not claim superiority before comparable evidence.
+
+
+### NSN első teljes mérés / Verified first neural comparison
+
+24/24 konfiguráció, 34560 ismételt kérelem, azonos párosított pénzügyi végállapot; 38337 SGD-frissítés, 2691 neural proposal. A NSN oksági elérhetősége 6/6 esetben felülmúlta a DAG2-t, 5/6 esetben a kikapcsolt tanulású NSN-t, 1/6 esetben az R2-P9-et. A nagyobb terhelésű négy esetben a mért neural selector CPU 0,801–0,921 ms/blokk, meghaladva a közös 0,5 ms virtuális díjat. TUNE: CPU-kalibráció azonos hardveren, frissítési minta- és jelöltkeret (83221 kihagyott minta), predikciós cél és konvergencia, tanulás kikapcsolt kontroll, hosszabb/többmagos mérés, tényleges tanuló overlay/koordináció. BLOCKER: változatlan közös T05/H3–H5, fizikai kiesés, tartós modell/fallback, determinisztikus konszenzus és teljes gazdasági motor. / All 24 completed, causal reach gains but cost-adjusted speed not established. See [verified v0.2 report](NEURAL_SELF_ORGANIZING_NETWORK.md#első-ellenőrzött-háromirányú-eredmények--first-verified-three-way-results).
