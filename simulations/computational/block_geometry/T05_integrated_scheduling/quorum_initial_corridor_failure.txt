@@ -1,0 +1,4 @@
+2026-12-10T21:05:30.0160688Z Traceback (most recent call last):
+2026-12-10T21:05:30.0172269Z   File "/tmp/tmp621dfm99/engine/integrated_sim.py", line 476, in run
+2026-12-10T21:05:30.0172636Z AssertionError: (401, 'fcc', 'multi', 'corridor', 2680, 3769, 4320)
+2026-12-10T21:05:30.3390541Z ##[error]Process completed with exit code 1.
