@@ -50,3 +50,27 @@ Compare static A, original replacement B, add-only C (+4) and D (+8), all on the
 Az összes létrejött új él használt. A corridor/402 D karban a régi időhatárnál 322 függő kérelem, B-ben 382, A-ban 433. Minden kar végül kiürült, de az eredeti határ elmulasztása megmarad. Egy-egy mag eredménye nem általánosítható. A 180 tickes beérkezési horizont és a 2×20 tick kapuzás mellett legfeljebb 7 új építés kezdeményezhető (40,60,...,160), tehát +8 itt felső, nem elérhető tényleges keret. Hosszabb terhelés kell a nagyobb növekedési keretek összevetéséhez. Az eredmények eddig nem igazolnak nagy javulást a T05 torlódási problémájában; a per-wallet/protokollfüggőségek további vizsgálata szükséges. Az új élek setup- és fenntartási költsége nincs teljesen modellezve.
 
 English: 8/36 full cases verified at first check, two paired groups; all original edges retained in growth arms and every added edge used. In corridor/402 D, +6 edges, 4,343 hop transmissions on them, 1.8% lower system P95 than replacement B; 322 vs 382 outstanding at the original drain checkpoint. All eventually completed. The short arrival horizon permits at most seven growth initiations, so the +8 cap cannot be reached in this run. No final policy selection; true setup/control and maintenance costs remain uncharged.
+
+
+## Teljes ellenőrzött mátrix / Complete verified matrix
+
+Mind a 36 fő konfiguráció és a 4 rövid konfiguráció pontos ismétlése, valamint mind a négy célzott egységteszt sikeresen lezárult az Actions 48649756085 futásban. A teljes fő mátrix 155 520 ismételt szintetikus kérelem, azonos párosított pénzügyi végállapotokkal. [Teljes napló](growth_full_summary.jsonl), [rövid napló](growth_smoke_summary.jsonl).
+
+| Profil | Kar | Rendszer P95 ms | Azonnali P95 ms | All-peer P95 ms | Hop kB/kérelem | Függő kérelem a régi határnál (3 futás összege) | Új él (3 futás összege) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| local75 | A | 7060 | 6053,33 | 11660 | 41,87 | 0 | 0 |
+| local75 | B | 7133,33 | 6120 | 11660 | 41,91 | 0 | 0 |
+| local75 | C | 7096,67 | 6106,67 | 11503,33 | 41,73 | 0 | 7 |
+| local75 | D | 7096,67 | 6106,67 | 11503,33 | 41,73 | 0 | 7 |
+| hotspot | A | 20826,67 | 19016,67 | 19886,67 | 43,73 | 0 | 0 |
+| hotspot | B | 20780 | 18920 | 19820 | 43,80 | 0 | 0 |
+| hotspot | C | 20803,33 | 18996,67 | 19876,67 | 43,73 | 0 | 12 |
+| hotspot | D | 20700 | 18920 | 19810 | 43,76 | 0 | 17 |
+| corridor | A | 29803,33 | 27970 | 28883,33 | 49,63 | 1748 | 0 |
+| corridor | B | 29093,33 | 27393,33 | 28256,67 | 49,22 | 1536 | 0 |
+| corridor | C | 28893,33 | 27053,33 | 27973,33 | 48,81 | 1441 | 12 |
+| corridor | D | 28083,33 | 26330 | 27200 | 48,34 | 1189 | 19 |
+
+P95 oszlopok a három futás P95 értékeinek számtani átlagai. C és D összesen 31 és 43 új élt aktivált a kilenc-kilenc fő futásban; mind a 74 létrehozott él legalább egy csomagtovábbításban részt vett, minden add-only futásban megmaradt mind a 268 eredeti él. A D kar régióközi profilban B-hez képest 3,47%-kal alacsonyabb rendszerfizetési P95-öt és 22,59%-kal kevesebb régi határidőnél függő kérelmet eredményezett; a javulás a többi profilon csekély. Az eredmények az add-only irány további integrált vizsgálatát indokolják, nem a +8 plafon véglegesítését. A T05 késleltetési problémája továbbra is fennáll. Az új élek létrehozási/fenntartási és topológiavezérlési költsége továbbra sincs teljesen beterhelve; a hosszabb terhelés és az új élek visszabontásának vizsgálata nyitott.
+
+English: all 36 full cases, four exact smoke repeats and four unit tests passed. All 74 additions across the two growth arms carried traffic, with all 268 original edges retained in every add-only case. Corridor D vs replacement B: system P95 -3.47%, outstanding requests at old drain cutoff -22.59%; small differences in other profiles. Keep add-only as a research candidate, not an accepted final cap or a fix for T05 latency. Full setup/control/maintenance cost and removal of newly added edges remain untested.
