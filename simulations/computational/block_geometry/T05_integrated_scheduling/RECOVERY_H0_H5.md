@@ -1,0 +1,28 @@
+# T05 H0–H5 — Helyreállítási kutatási sorozat / Recovery research sequence
+
+2026-12-10 · EXPERIMENTAL. A projektgazda jóváhagyta a H0–H5 szimulációs irányt. A teljes R2-P9 rendszer elsődleges; az eredeti kontrollok és a kötelező [hangolási nyilvántartás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/simulations/computational/block_geometry/TUNING_REGISTER.md) megmaradnak.
+
+| Modell | Funkció / Function | Állapot / Status |
+|---|---|---|
+| H0 | M1 + T05 Q1 + P1 tartós helyi állapot + add-only max 8 | Meglévő kontroll / existing |
+| H1 | Tulajdonosi protokoll-cache visszaépítése, tartós inbox/outbox, hitelesített szállítási nyugta | Kísérleti implementáció |
+| H2 | H1 + időzített fogadói protokoll-actor kiesés, kezdeti üzenet- és nyugtavesztés, tartós visszaküldés | Kísérleti implementáció |
+| H3 | Többségi vezetőváltás, korszak, replikált állapot és döntés, elavult koordinátor kizárása | Nyitott funkcionális kapu |
+| H4 | H3 + párhuzamos koordináció, azonos döntés/idempotens első érvényes bizonyíték | Nyitott |
+| H5 | H4 + hitelesített állapotmentés, naplótail, függő foglalások/outbox | Nyitott |
+
+## H1/H2 integráció
+
+A [tartós tulajdonosi pilot](DURABLE_OWNER.md) változatlan helyi atomi pénzügyi tranzakcióit a recovery_pilot.py bővíti: minden protokolladat-üzenet tartós transport rekordot kap a feladónál (tx/phase, payload, cél, nyugtázás, attempts, due), a fogadó idempotens inbox rekordot ír. A nyugta külön hitelesített protokollüzenet, az M1 felhasználói vagy rendszerfizetési forgalmi osztályban; ugyanaz a hálózati és 0,25 CPU-egység/kezelés elszámolás érvényes rá, mint a korábbi T05 üzenetekre. A nyugta nem kap külön nyugtát. Az újraküldések ugyanazt a tranzakció-/fázisazonosítót és payloadot hordozzák. A protokoll befejezéséhez minden tartós transport rekord nyugtázása szükséges.
+
+H1-ben 40, 100, 160, 300, 600 ticknél determinisztikusan kiválasztott actor adatbázis-kapcsolata újranyílik, és a tulajdonosi egyenleg/foglalás-projekció, fogadott szavazatok, kérelmek, bizonyíték, döntés, nyugtaállapot, saját transport-payload és timer-cache helyi tartós rekordokból újraépül. H1 veszteség nélküli, a nyugtázás többletköltsége a H0-hoz képest külön megfigyelhető. H2-ben ezeknél a kiválasztott actoroknál 12 tickig az érkező protokollkezelés nem működik; a továbbító és blokképítő hálózati réteg online marad. Determinisztikusan a távoli adatüzenetek első próbálkozásának kb. 1/97-e és a távoli transport nyugták első küldésének kb. 1/113-a elvész. A tartós outbox lejáratainak exponenciális újraküldése 200,400,800,1600,3200 tick; legfeljebb 4 retry/tick (globális kísérleti limit). A rekonstruált timerek a saját adatbázisból származnak. A konkrét küszöbök nem végleges protokollparaméterek.
+
+### Korlátok
+A kiesés actor-szintű, nem fizikai csomópont- vagy teljes folyamatkiesés. A közös T04.1 sorrendi ütemező és auth_at/terminális metaadat, az útban lévő csomagok és a többi actor állapota a memóriában marad. A fogadói inbox bejegyzése nem atomi a teljes üzenetkezelő eseménnyel; a hibákat csak eseményhatáron injektáljuk. A pénzügyi outbox és a transport sor közötti valódi crash-ablak, a teljes folyamatrestart, a replikált tulajdonosi állapot és vezetőváltás további BLOCKER. A beérkező kérés ütemezője és a forrás oldali begin működése nem áll le a fogadói actor-outage alatt. A tartós adatbázis tényleges I/O-, restart- és vezérlési költsége továbbra sem terhelt vissza a virtuális tickbe. Nincs nyilvános kulcsú vagy bizánci konszenzus. Nem nevezzük a H1/H2-t teljes csomópont-helyreállításnak.
+
+### Tesztek
+4 célzott teszt (szavazat-cache újraépítés, elveszett bizonyíték, fogadói actor kiesése/továbbköltés, duplikált adat), 3 rövid, 30 tickes hotspot konfiguráció pontos ismétléssel, 9 teljes konfiguráció egy maggal és három profillal. Minden kar 64 csomópont, R2-P9 egzakt audit, M1 8+1+1, az add-only topológiaváltozat max +8 és azonos port/él/CPU-keret. A 2500 tick kiürítési referencia külön mérve; 18000 tick diagnosztikai limit a helyreállítási vizsgálathoz, nem javított teljesítménymutató. Pénzügyi állapothash, úton lévő fedezet, foglalás, blokkterjesztés, nyugtázás és tartós egyenleg egyezése ellenőrzendő. Eredmények csak sikeresen ellenőrzött futásból kerülnek ide.
+
+## English
+
+Preserve H0–H5 as the approved research sequence. H0 is P1 + M1 + Q1 + add-only. H1 implements local actor-cache reconstruction from durable owner records, persistent transport/inbox and authenticated per-message transport receipts. H2 adds deterministic first-send and first-receipt loss, twelve-tick receive-handler outages, persistent exponential retry timers (200–3200 ticks, max four retries per tick). Every receipt/retry uses the shared M1 packet and CPU budget; completion requires all durable transport rows acknowledged. This is a fixed-owner actor fault, not a physical node outage or a full process restart; inherited scheduler state and in-flight packets survive, inbox processing is not atomic across the entire handler, and financial outbox-to-transport crash gap remains. H3 majority takeover/independent state, H4 parallel coordination, H5 certified checkpoint recovery remain open until separately implemented and verified. Four unit tests, three exact short cases, nine integrated full cases. Retain the old drain checkpoint; extended limit is diagnostic. Register tuning for retry delay, batch receipts, disk/CPU cost and recovery duration separately from correctness blockers. No new economic rule or finalized consensus.
