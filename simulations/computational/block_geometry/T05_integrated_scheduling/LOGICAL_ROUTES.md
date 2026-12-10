@@ -42,3 +42,26 @@ Actions: https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48626583940 (
 A/B/C esetén a rendszerútvonalat 37/51/43 alkalommal szerveztük át torlódási feltétel miatt; B/C esetén 91/271 dinamikus osztályváltás. Az egyetlen elérhető jelölt miatti szükségüzem 6/10/8 üzenet. Az érvénytelen jelölt miatti remap csak célzott tesztben jelent meg, nem ebben a hálózati futásban. C-ben 132/135 rendszerfizetés határidős, a többi karban 135/135. A kizárólagos szerep minden többjelöltes küldésnél ellenőrzött; a fizikai függetlenség nem garantált. A feltárt hiba/szűk keresztmetszet: minden párnál fenntartott jelölt korlátozza az útvonalakat rendszerforgalom nélkül is, a blokkterjesztésre kiterjedő tiltás pedig jelentős hop-többlettel járhat. Ez okhipotézis, nem izolált bizonyítás. A K1 a rövid mérésben jobb minden késleltetési és forgalmi mutató szerint. Nem választunk végleges útvonalpolitikát. A következő integrált motorban vizsgálandó a csak aktív rendszerforgalomnál foglalt, átszervezhető szerepkör és a blokk/hitelesítési vezérlőforgalom kiszorításának elkerülése. A teljes 45-es mérés az első ellenőrzéskor még futott.
 
 English: 4/4 unit tests, five short configurations and five exact repeats passed; equal financial state. Exclusive roles raised hop traffic and settlement latency compared with K1. B/C recorded 91/271 dynamic role changes. The potential cause is unnecessary exclusive routing on pairs without system traffic and its impact on block propagation; this is a hypothesis, not a proven causal attribution. Invalid-path remap was verified in unit tests only; full network outage not tested. No final selection. Preserve K1 as control and investigate active-demand reservation in the common engine.
+
+## Teljes mátrix / Full matrix — ellenőrzött / verified
+
+45/45 konfiguráció sikeres, három profil × három mag × öt kar, 4320 kérelem/futás (180 tick beérkezés + kiürítés), összesen 194 400 ismételt szintetikus kérelem; a pénzügyi végállapot egyezik az adott párosított kontrollal. A 45 sor [logical_full_summary.jsonl](logical_full_summary.jsonl), Actions 48626583940. A rövid ötös ismétlés külön mérés, nem része a 45-nek.
+
+| Profil | Kar | Rendszer P95 ms | Azonnali P95 ms | Minden peer P95 ms | Hop kB/kérelem |
+|---|---|---:|---:|---:|---:|
+| local75 | K1 | 5896,67 | 5776,67 | 8390 | 30,19 |
+| local75 | A | 8040 | 7953,33 | 10550 | 52,51 |
+| local75 | B | 8376,67 | 8280 | 10266,67 | 52,37 |
+| local75 | C | 8860 | 8233,33 | 10360 | 53,41 |
+| hotspot | K1 | 6430 | 6323,33 | 7616,67 | 29,20 |
+| hotspot | A | 8833,33 | 8573,33 | 9626,67 | 49,37 |
+| hotspot | B | 8980 | 8680 | 9693,33 | 50,06 |
+| hotspot | C | 8920 | 8550 | 9676,67 | 49,78 |
+| corridor | K1 | 7566,67 | 7273,33 | 8306,67 | 32,04 |
+| corridor | A | 9793,33 | 9613,33 | 10580 | 52,74 |
+| corridor | B | 9733,33 | 9596,67 | 10530 | 52,40 |
+| corridor | C | 9796,67 | 9660 | 10603,33 | 52,62 |
+
+A hárommagos átlagok megerősítik a regressziót: mindhárom profilon az A/B/C forgalma és késleltetése rosszabb K1-nél. K1 marad a közös integráció reprodukciós kiindulópontja; ez mérnöki kísérleti választás, nem a projektgazda útvonalirányának elvetése. A rendszerútvonal szerepköre megőrzendő további kutatásként, aktív igény szerinti aktiválással és vezérlő/blokkforgalom külön kezelésével. A teljes integrált hibafeltárás elsőbbséget élvez az újabb izolált optimalizálásokkal szemben. A B/C összesen 11 003/21 516 dinamikus osztályváltást mutatott a 9 futásban; a jelöltvesztés miatti remap a teljes mátrixban is bekövetkezett, de nem teljes fizikai csomópontkiesési teszt. Egyetlen jelölt esetén a kizárólagosság nem garantált. Korlát: idealizált állapotgép és szintetikus rendszerforrás, nem teljes gazdasági motor vagy valódi hitelesítés.
+
+English: 45/45 full configurations passed, 194,400 repeated synthetic requests. The full matrix confirms a latency/traffic regression for exclusive per-pair route roles across all three profiles; K1 remains the reproduction baseline for integrated defect discovery, not a final routing decision. Preserve the requested logical system lane as a research direction, investigate demand-triggered activation and separate block/control treatment in the integrated system. Invalid-candidate remaps occurred in full runs, not actual node-outage testing. Actual T05 and economic integration remain open.
