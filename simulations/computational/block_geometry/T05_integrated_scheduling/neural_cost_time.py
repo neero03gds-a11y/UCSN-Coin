@@ -25,7 +25,7 @@ class ContextPolicy:
     Deliberate exploration, conservative switching, no shared weights."""
     def __init__(self,actions,objective,learn=True):
         self.actions=tuple(actions);self.objective=objective;self.learn=learn
-        self.history={};self.n=Counter();self.changes=0;self.last={}
+        self.history={};self.n=Counter();self.chosen=Counter();self.changes=0;self.last={}
     def choose(self,ctx,estimates):
         opts=sorted(estimates)
         assert opts
@@ -38,9 +38,11 @@ class ContextPolicy:
             return self.objective.loss(*old)-bonus
         a=min(opts,key=lambda x:(score(x),x)) if self.learn else min(opts,key=lambda x:(self.objective.loss(*estimates[x]),x))
         previous=self.last.get(ctx)
-        if previous in opts and self.learn and score(previous)<=score(a)+.03:a=previous
+        exploratory=self.learn and (any(self.chosen[ctx,x]==0 for x in opts) or sum(self.chosen[ctx,x] for x in opts)%32==0)
+        if exploratory:a=min(opts,key=lambda x:(self.chosen[ctx,x],score(x),x))
+        elif previous in opts and self.learn and score(previous)<=score(a)+.03:a=previous
         self.changes+=previous is not None and previous!=a
-        self.last[ctx]=a
+        self.last[ctx]=a;self.chosen[ctx,a]+=1
         return a
     def update(self,ctx,a,cost,delay):
         if not self.learn:return
@@ -173,7 +175,7 @@ class CostGrowth(OpenGrowthGate):
     def __init__(self,mob,weight=.5):
         super().__init__(mob);self.objective=Tradeoff(weight)
         self.quiet_extra=Counter();self.created={};self.retired=0;self.retired_edges=[]
-        self.maintenance=0;self.setup_cost=0;self.use_epoch=Counter()
+        self.maintenance=0;self.setup_cost=0;self.use_epoch=Counter();self.edge_ticks=0
         self.growth_cost_stats=Counter()
     def observe_local(self,e,p,wait,c,h):
         super().observe_local(e,p,wait,c,h)
@@ -219,7 +221,7 @@ class CostGrowth(OpenGrowthGate):
     def activate(self,g,mob,new):
         super().activate(g,mob,new);self.setup_cost+=4
         self.created[new]=self.activated
-    def retire_ready(self,g,mob,reserved,queues):
+    def retire_ready(self,g,mob,reserved,queues,t):
         # No reserved in-flight/queued path can reference retired edge.
         e=next((e for e in sorted(self.added) if self.quiet_extra[e]>=3 and
             reserved[e]==reserved[e[::-1]]==0 and not queues[e] and not queues[e[::-1]]),None)
@@ -231,4 +233,4 @@ class CostGrowth(OpenGrowthGate):
     def growth_report(self):
         return dict(**super().growth_report(),growth_retired=self.retired,
                     growth_setup_cost=self.setup_cost,growth_maintenance_epochs=self.maintenance,
-                    growth_retired_edges=repr(self.retired_edges))
+                    growth_retired_edges=repr(self.retired_edges),growth_extra_edge_ticks=self.edge_ticks)
