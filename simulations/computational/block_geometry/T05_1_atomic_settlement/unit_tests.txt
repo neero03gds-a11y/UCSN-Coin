@@ -1,0 +1,11 @@
+test_abort_before_prepare (test_atomic.AtomicTests.test_abort_before_prepare) ... ok
+test_abort_cannot_be_reversed (test_atomic.AtomicTests.test_abort_cannot_be_reversed) ... ok
+test_commit_requires_prepare (test_atomic.AtomicTests.test_commit_requires_prepare) ... ok
+test_duplicate_commit (test_atomic.AtomicTests.test_duplicate_commit) ... ok
+test_durable_commit_survives_timeout (test_atomic.AtomicTests.test_durable_commit_survives_timeout) ... ok
+test_prepared_hold_survives_restart (test_atomic.AtomicTests.test_prepared_hold_survives_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.215s
+
+OK
