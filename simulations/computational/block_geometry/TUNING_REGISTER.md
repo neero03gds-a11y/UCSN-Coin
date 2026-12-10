@@ -157,3 +157,15 @@ Minden korábbi hangolási és helyreállítási hiányosság megmarad. N-SN mun
 | NSN-OPEN-COST | TUNE + BLOCKER | Minden arm mindhárom route class CPU-ját kalibrálva fizeti; helper/cache, fizikai kapcsolatfenntartás és telemetria még nem teljesen beárazott; H3–H5, full node failure, model recovery és deterministic fallback közös kapuk. | Funkcionális paritás és T10 |
 
 [NSN OPEN jelentés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/NEURAL_OPEN_MODES.md) · [Actions 48672619985](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48672619985). H0 ellenőrzéskor H2 még fut; nem állítunk végleges előnyt.
+
+
+## Lokális változó térszerkezet / Local adaptive geometry (2026-12-11)
+
+OWNER direction: az NSN három külön kommunikációs üzemmódja, rögzített útvonal-/kapcsolatszám nélkül, költségfigyeléssel. A projektgazda új hipotézise szerint a hálózat csak a szükséges csomópontok körül variálja a 2D/3D/4D logikai struktúrát, és szükség esetén távoli pontokat köt össze. [G0–G6 kutatási terv](NEURAL_ADAPTIVE_GEOMETRY.md) — PROPOSED, nincs még megvalósítás vagy mért előny. / Local mixed-dimensional topology and long-range links are research hypotheses, not a finalized protocol.
+
+| ID | Típus / Type | Nyitott feladat / Open item | Kapu / Gate |
+|---|---|---|---|
+| NSN-GEO-01 | PROPOSED + TUNE | Rögzített 2/3/4D vs lokálisan változó geometry vs free graph, külön embedding és adjacency ablation; eltérő lokális koordináták közös node ID-n keresztül, no loop/fallback. | N4–N5 |
+| NSN-GEO-02 | PROPOSED + TUNE | Költségnormalizált távoli élépítés és csak extra él drain/retirement; RTT, setup, keepalive, CPU, memória, telemetria, port contention, energia; két végpont jóváhagyása és kapacitása; helyi változtatás és hiszterézis. | Hosszú integrált terhelés |
+| NSN-GEO-03 | CONTROL + BLOCKER | Azonos szabadságfokú determinisztikus költségalapú kontroll vs tanulás; eredeti stabil élek, M1 három osztály, fizikai keret, gazdasági és konszenzus-szabályok változatlanok. Teljes lokális peer negotiation/fallback, H3–H5 és gazdasági paritás továbbra is nyitott. | Háromrendszeres paritás |
+
