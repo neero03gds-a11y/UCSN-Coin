@@ -33,3 +33,15 @@ Build the unified R2-P9 system first. Track every completed/new stage, observed 
 Források / Evidence: [fejlesztési sorrend](DEVELOPMENT_SEQUENCE.md), [I05.1](I05_1_capacity_and_batch/README.md), [DAG méretezés](DAG_ECONOMIC_SCALING.md), [M1](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/THREE_MODES.md), [T05 Q1/Q2](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/QUORUM_INTEGRATION.md), [growth](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/ADD_ONLY_GROWTH.md).
 
 Következő kötelező frissítés: minden új integrált kísérlet után add hozzá az új mérési bizonyítékot, nyitott hibát, hangolható paramétert, kezelés időzítését és a korábbi kontrollt. A teljes rendszer összeállításának sorrendje változatlan. / Update after every integration gate.
+
+
+## T05 tartós tulajdonosi állapot / T05 durable owner state (2026-12-10)
+
+| ID | Típus / Type | Eredmény, nyitott feladat / Evidence, open item | Kapu / Gate |
+|---|---|---|---|
+| T05-P1/P2 | VERIFIED PILOT | 3 rövid integrált konfiguráció és pontos újrafuttatás, 4 egységteszt; 1291 sikeres fizetés, 2582 helyi posting, P2-ben 138 rollback + 138 commit utáni replay, 276 DB-újranyitás. Azonos egyenleg, block/selection hash, forgalom és szimulált idő. / Atomic local persistence and idempotent replay verified in smoke. | Megőrzött kontroll |
+| T05-P1/P2 | TUNE | SQLite fsync és I/O, tartós foglalás/állapotprojekció, outbox sor és replay költsége: a jelenlegi hostmérésben van, virtuális CPU/IO/tickben nincs; valós kalibráció, íráskötegelés, tárolási igény, nyugtázási és blokkolási késleltetés. / Calibrate durable I/O, batching, replay and storage overhead. | Integrált T05–T09 után; erőforrás-korlát érvényességéhez T10 előtt |
+| T05-P2 | BLOCKER | A DB-kapcsolat újranyitása és azonos művelet replay nem teljes node restart: a memóriabeli quorumgyűjtés és üzenetsor megmarad. Tartós állapotból való rekonstrukció, outbox dispatcher, üzenetvesztés és időzített kiesés, koordinátorátvétel, replikált állapotellenőrzés továbbra is hiányzik. / Full node recovery, durable dispatcher, loss/outage, takeover and replicated validation still missing. | T05 funkcionális kapu |
+| T05-P0 | CONTROL | A korábbi Q1 + add-only max +8 összehasonlító változat; +8 nem végleges paraméter. / Prior Q1/growth baseline. | Minden további P-kísérlet |
+ 
+Forrás / evidence: [tartós állapot kísérlet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DURABLE_OWNER.md), [Actions 48652738984](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48652738984). A 9 hosszú eset eredménye az első rövid ellenőrzéskor még nem végleges. / Full matrix pending at initial smoke verification.
