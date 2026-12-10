@@ -142,3 +142,18 @@ Minden korábbi hangolási és helyreállítási hiányosság megmarad. N-SN mun
 ### Lokális neurális overlay első ellenőrzött eredményei / First verified local neural overlay results
 
 [30 H0 eset](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/neural_overlay_h0_verified.jsonl), négy célzott egységteszt sikeres, egyező bemeneti és pénzügyi hash. NSN_FULL seed402: 2763 route SGD-frissítés, 165/45682 (0,36%) eltérő útvonalválasztás. R2/DAG2/NSN_FULL rendszer P95 local75 2510/2540/2580 ms, hotspot 5320/5260/5240 ms, corridor 5870/5870/5750 ms. Mindhárom profilban 0 új lokális gyorsél: az exact endpoint-pair két epoch küszöböt nem érte el egy jelölt sem. Nem igazolt terhelt hálózati aktiválás; a pozitív egységteszt nem helyettesíti. NSN-GROWTH TUNE: hosszabb horizont, exact pár vs helyi célrégió-aggregáció, mintasűrűség és end-to-end feedback; eredeti élek és változatlan fizikai keret, külön kontroll. NSN-ROUTE TUNE: a 0,36%-os döntésmódosítás mellett a teljes CPU DAG2-höz képest +2,73–4,60%; a tanulás hasznát nem tekintjük bizonyítottnak. H2 overlay mérése még folyamatban az ellenőrzéskor. Korábbi paritási kapu 64/72 konfiguráció sikeres, mindhárom H2 csoport ellenőrzött; hotspot/H1 még fut. / H0 overlay cases passed, actual route learning and changes, no integrated growth activation; remaining H2 and one prior H1 group not yet verified. No final ranking.
+
+
+## N-SN OPEN: három mód, rögzített útvonal- és kapcsolatszám nélkül / Open three-mode alternative
+
+2026-12-10 · OWNER-REQUESTED experimental alternative. A három külön M1 forgalmi osztály és azonos fizikai CPU/port/él keret megmarad, R2/DAG2 és NSN_CLOSED változatlan kontroll. Nincs végleges új protokollparaméter.
+
+| ID | Típus / Type | Követelmény, nyitott feladat / Requirement, open item | Kapu / Gate |
+|---|---|---|---|
+| PARITY-01 | VERIFIED | 72/72 korábbi közös H0/H1/H2 eset, 103680 ismételt kérelem, azonos input/pénzügyi hash; teljes H2 közös alap, nem végleges konszenzus. | Minden közös lépcső |
+| NSN-OVERLAY-COST | VERIFIED + TUNE | 60/60 korábbi overlay eset, 86400 ismételt kérelem; 0 új lokális gyorsél mind a hat held-out NSN_FULL esetben. | N1–N5 |
+| NSN-OPEN-ROUTE | VERIFIED H0 + TUNE | Minden elérhető első hop, nincs max8/shortest+2; system dinamikus, block logikai fa fizikai detourral. H0 30/30, max13 jelölt minden osztályban, closed/open P95 2820/2920, 5690/5880, 6230/5620 ms; többlet CPU/forgalom, block detour, route cache és telemetria mérendő. | Közös H2 és későbbi T10 |
+| NSN-OPEN-GROWTH | UNIT VERIFIED + TUNE | Nincs +8 vagy +1/végpont cap, fizikai porttartalék és eredeti élek megmaradnak. 4 unit test: 15 jelölt, 3 mód, 10 új él ugyanazon végponton, telített port elutasítása. H0 held-out integrált 0 új él; 60 tick túl rövid a +8 cap terhelt vizsgálatához. Hosszabb horizon, exact-pair/régió aggregáció, setup/keepalive és memória, visszabontás. | N4–N5 |
+| NSN-OPEN-COST | TUNE + BLOCKER | Minden arm mindhárom route class CPU-ját kalibrálva fizeti; helper/cache, fizikai kapcsolatfenntartás és telemetria még nem teljesen beárazott; H3–H5, full node failure, model recovery és deterministic fallback közös kapuk. | Funkcionális paritás és T10 |
+
+[NSN OPEN jelentés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/NEURAL_OPEN_MODES.md) · [Actions 48672619985](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48672619985). H0 ellenőrzéskor H2 még fut; nem állítunk végleges előnyt.
