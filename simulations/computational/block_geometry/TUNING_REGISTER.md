@@ -45,3 +45,7 @@ Következő kötelező frissítés: minden új integrált kísérlet után add h
 | T05-P0 | CONTROL | A korábbi Q1 + add-only max +8 összehasonlító változat; +8 nem végleges paraméter. / Prior Q1/growth baseline. | Minden további P-kísérlet |
  
 Forrás / evidence: [tartós állapot kísérlet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DURABLE_OWNER.md), [Actions 48652738984](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48652738984). A 9 hosszú eset eredménye az első rövid ellenőrzéskor még nem végleges. / Full matrix pending at initial smoke verification.
+
+### T05-P teljes mérés / Full verified matrix
+
+9/9 teljes konfiguráció lezárult a kibővített diagnosztikai keretben; 38 880 kérelem, azonos párosított pénzügyi, blokk- és hálózati végállapotok. P2 három futás: 11 346 sikeres tranzakció, 22 692 tartós posting/outbox, 1064 rollback + 1064 postcommit replay, 2128 DB újranyitás. A corridor régi határán 289 függő kérelem, rendszer P95 27 690 ms, változatlan. A T05-P1/P2 funkcionális pilot sikeres; a teljes recovery BLOCKER és az I/O/idő kalibráció TUNE változatlan. / Nine full cases passed within the extended window. Durable local posting verified, full recovery still open, no simulated performance improvement. [Full report](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DURABLE_OWNER.md).
