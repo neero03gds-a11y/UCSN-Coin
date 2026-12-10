@@ -23,12 +23,12 @@ def build(work):
     rep("    baseline_cpu=Counter();class_served=Counter();class_borrowed=Counter()",
         """    baseline_cpu=Counter();class_served=Counter();class_borrowed=Counter()
     protocol=None;protocol_cpu=0;protocol_results={}
-    initial_total=sum(initial)
+    initial_total=sum(initial);legacy_snapshot=None;diagnostic_cut=horizon+2500
     assert not QUORUM_MODE or (multi and not fault and THREE_MODE==1)""")
     rep("        out.update(three_mode=THREE_MODE,**mode_router.report())",
         """        out.update(three_mode=THREE_MODE,**mode_router.report())
         out.update(quorum_mode=QUORUM_MODE,protocol_cpu_units=protocol_cpu/CPU_SCALE,
-                   **protocol_results)""")
+                   **protocol_results,**legacy_snapshot,final_tick=t)""")
     rep("        if phase>=PHASE_BASE:chain.receive(j,phase,t);return",
         """        if phase>=PHASE_BASE:chain.receive(j,phase,t);return
         if phase>=10:
@@ -79,10 +79,26 @@ def build(work):
     rep("                    if kind==5:ledger_ready.add(n)",
         """                    if kind==5:ledger_ready.add(n)
                     elif kind>=110:protocol.step(j,kind-100)""")
+    rep("    for t in range(horizon+MAX_DRAIN+1):","""    def diagnostic():
+        return dict(legacy_completed=completed,legacy_outstanding=total-completed,
+                    legacy_protocol_started=len(protocol.pending) if protocol else 0,
+                    legacy_source_quorums=protocol.stats['source_quorums'] if protocol else 0,
+                    legacy_destination_quorums=protocol.stats['destination_quorums'] if protocol else 0,
+                    legacy_acknowledged=protocol.stats['acknowledged'] if protocol else 0,
+                    legacy_inflight_units=protocol.inflight if protocol else 0,
+                    legacy_network_queue=sum(qout),legacy_cpu_tasks=sum(map(len,cpuq)),
+                    legacy_block_pending=sum(map(len,chain.pending)),
+                    legacy_blocks_unpropagated=len(chain.blocks)-chain.initial-len(chain.all_time))
+    for t in range(horizon+MAX_DRAIN+1):""")
     rep("        snapshots.append(({e:len(queues[e]) for e in active}",
         """        if protocol is not None:
             assert sum(bal)+fees+ops+protocol.inflight==initial_total
+        if t==diagnostic_cut:legacy_snapshot=diagnostic()
         snapshots.append(({e:len(queues[e]) for e in active}""")
+    rep("    assert completed==total and all(done)", """    if legacy_snapshot is None:legacy_snapshot=diagnostic()
+    if completed!=total or active or transit or any(cpuq):
+        print('DRAIN_DIAGNOSTIC',dict(t=t,**diagnostic()),flush=True)
+    assert completed==total and all(done)""")
     rep("cpu_used==16*total*CPU_SCALE+ledger_cpu and",
         "cpu_used==16*total*CPU_SCALE+ledger_cpu+protocol_cpu and")
     rep("    ledger_metrics=chain.metrics(horizon,t,success) if chain else dict(ledger=\"none\")",
@@ -113,18 +129,22 @@ def main():
     p.add_argument("--profiles",nargs="+",default=["local75","hotspot","corridor"])
     p.add_argument("--ticks",type=int,default=180)
     p.add_argument("--repeat",action="store_true")
+    p.add_argument("--max-drain",type=int,default=2500)
+    p.add_argument("--modes",type=int,nargs="+",default=[0,1,2])
     args=p.parse_args()
-    assert 0<args.ticks<=180
+    assert 0<args.ticks<=180 and args.max_drain>=2500
+    assert set(args.modes)<={0,1,2} and args.modes[0]==0
     args.out.parent.mkdir(parents=True,exist_ok=True)
     rows=[]
     with tempfile.TemporaryDirectory() as tmp:
         engine,sim,stage,base_cpu,scale=build(Path(tmp))
         sim.TICKS=sim.old.TICKS=args.ticks
+        sim.MAX_DRAIN=args.max_drain
         stage.FLUSH_TICKS=40
         charge=round(.50*base_cpu*scale/10)
         for seed,profile in itertools.product(args.seeds,args.profiles):
             reference=None
-            for mode in range(3):
+            for mode in args.modes:
                 sim.SYSTEM_SLOTS=1;sim.SYSTEM_PATHS=0;sim.THREE_MODE=1;sim.QUORUM_MODE=mode
                 result=engine(seed,"fcc",profile,"r2",charge,audit=True)
                 assert result["oracle_match"] and result["final_held_units"]==0
@@ -149,7 +169,7 @@ def main():
                 rows.append(result)
                 with args.out.open("w",newline="") as f:
                     writer=csv.DictWriter(f,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
-                fields=("seed","profile","quorum_mode","offered","success","system_p95_ms","immediate_p95_ms","ledger_p95_all_ms","system_on_time","system_requests","hop_kb_tx","network_messages","blocks","cpu_units","protocol_cpu_units","cpu_util_cut","protocol_messages","remote_protocol_messages","protocol_wire_bytes","durable_writes","durable_duplicates","source_quorums","destination_quorums","acknowledged","protocol_rejected","injected_duplicates","duplicate_proofs","peak_inflight_units","state_hash","repeat_verified")
+                fields=("seed","profile","quorum_mode","offered","success","system_p95_ms","immediate_p95_ms","ledger_p95_all_ms","system_on_time","system_requests","hop_kb_tx","network_messages","blocks","cpu_units","protocol_cpu_units","cpu_util_cut","protocol_messages","remote_protocol_messages","protocol_wire_bytes","durable_writes","durable_duplicates","source_quorums","destination_quorums","acknowledged","protocol_rejected","injected_duplicates","duplicate_proofs","peak_inflight_units","legacy_completed","legacy_outstanding","legacy_protocol_started","legacy_source_quorums","legacy_destination_quorums","legacy_acknowledged","legacy_inflight_units","legacy_network_queue","legacy_cpu_tasks","legacy_block_pending","legacy_blocks_unpropagated","final_tick","state_hash","repeat_verified")
                 print(json.dumps({k:result[k] for k in fields}),flush=True)
     print("PASS",len(rows),"integrated T05 quorum configurations",flush=True)
 if __name__=="__main__":main()
