@@ -1,0 +1,35 @@
+name: UCSN open N-SN three-mode comparison
+on:
+  push:
+    branches:
+      - research/t05-integrated-scheduling
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/neural_open_modes.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_open_neural_modes.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_neural_open_modes.py'
+      - '.github/workflows/ucsn-open-neural-modes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [local75, hotspot, corridor]
+        mode: [0, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_neural_open_modes.py -v
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_open_neural_modes.py --cal-seed 401 --seed 402 --profile ${{ matrix.profile }} --mode ${{ matrix.mode }} --ticks 60 --out /tmp/ucsn-open-neural.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-open-${{ matrix.profile }}-h${{ matrix.mode }}
+          path: /tmp/ucsn-open-neural.jsonl
