@@ -2,17 +2,17 @@
 
 ## Magyar
 
-Autonóm, decentralizált digitális fizetőeszköz és segélyezési hálózat kutatási projektje. Jelenleg kizárólag dokumentáció és koncepcióalkotás; működő hálózat vagy programkód még nincs.
+Autonóm, decentralizált digitális fizetőeszköz és segélyezési hálózat kutatási projektje. A projekt dokumentációt, kutatási kódot és kísérleti szimulációkat tartalmaz; éles fizetési hálózat még nem működik.
 
 [Magyar dokumentáció](docs/hu/README.md) · [Döntési napló](docs/hu/08_DONTESI_NAPLO.md)
 
 ## English
 
-Research project for an autonomous, decentralized digital currency and humanitarian aid network. Currently documentation and conceptual design only; no operational network or software implementation exists yet.
+Research project for an autonomous, decentralized digital currency and humanitarian aid network. Contains documentation, research code and experimental simulations; no production payment network is operational.
 
 [English documentation](docs/en/README.md) · [Decision log](docs/en/08_DECISION_LOG.md)
 
-Hungarian is the primary working language; English mirrors the approved Hungarian documentation. Proposals remain separate from approved decisions. No license is selected by this initialization.
+Hungarian is the primary working language; English mirrors the approved Hungarian documentation. Proposals remain separate from approved decisions. Project-owned code and associated documentation are licensed under MIT.
 
 ## Kutatási folyamat / Research workflow
 
@@ -25,3 +25,9 @@ Az első tanulmánnyal való összefésülés minden gondolatmenet kötelező r�
 M01–M10, v0.1 – 2026-12-07. Szimuláció előtti kutatási alap / Pre-simulation research baseline.
 
 [Magyar tanulmány](research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) · [English study](research/en/2026-12-07_mathematical_economic_concept.md) · [Interaktív kalkulátorok / Interactive calculators (offline HTML)](research/tools/2026-12-07_M01-M10_calculators.html)
+
+## Licenc / License
+
+[MIT](LICENSE) (SPDX: MIT). Az UCSN-Coin saját forráskódja és kapcsolódó dokumentációja, beleértve az R2-P9, DAG-2 és N-SN kutatási változatokat, szabadon használható, módosítható és továbbterjeszthető, kereskedelmi célra is, a licenc- és szerzői jogi értesítés megőrzésével. Külső komponensek saját licencfeltételei változatlanok; a licenc nem terjed ki a repón kívüli művekre vagy harmadik fél olyan anyagaira, amelyekre a projektnek nincs licencadási joga. A kutatási kód garancia nélkül érhető el, nem éles pénzügyi szolgáltatás. A külső függőségek pontos licenceit a verziórögzítésnél ellenőrizni kell.
+
+Project-owned source and associated documentation, including R2-P9, DAG-2 and N-SN, may be freely used, modified, redistributed and used commercially subject to the MIT notice requirements. Third-party components retain their own licenses; this does not license works outside the repository or third-party materials the project has no right to license. Research software is provided without warranty and is not a production financial service. Verify dependency licenses for pinned releases.
