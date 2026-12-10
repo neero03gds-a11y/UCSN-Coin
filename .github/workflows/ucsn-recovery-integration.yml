@@ -1,0 +1,49 @@
+name: UCSN R2 T05 H1-H2 recovery integration
+on:
+  push:
+    branches:
+      - research/t05-integrated-scheduling
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/recovery_pilot.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_recovery_integration.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_recovery_pilot.py'
+      - '.github/workflows/ucsn-recovery-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_recovery_pilot.py -v
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_recovery_integration.py --seeds 401 --profiles hotspot --ticks 30 --repeat --out /tmp/ucsn-recovery-smoke.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-recovery-smoke
+          path: /tmp/ucsn-recovery-smoke.csv
+  full:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [local75, hotspot, corridor]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_recovery_integration.py --seeds 401 --profiles ${{ matrix.profile }} --ticks 180 --out /tmp/ucsn-recovery-full.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-recovery-${{ matrix.profile }}
+          path: /tmp/ucsn-recovery-full.csv
