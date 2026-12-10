@@ -39,3 +39,12 @@ Evaluate emerging issues individually and decide when to address them. Fix corre
 - [I05.1 CPU és blokk-összevonás / CPU and batching](I05_1_capacity_and_batch/README.md)
 
 - [DAG kibocsátási méretezés és oszthatóság / DAG emission scaling and divisibility](DAG_ECONOMIC_SCALING.md) — PROPOSED research dependency: T07–T09 consensus clock and emission units; parameter comparison before economic integration; no change to T05–T06 order or existing accepted economic rules.
+
+
+## Integrált regressziós követelmény / Integrated regression requirement (2026-12-10)
+
+A projektgazda kérése szerint az új mechanizmus célzott ellenőrzése után minden további fejlesztési szakaszban kötelező az addig megvalósított teljes technológiai rendszer közös szimulációja. A T05–T10 sorrend változatlan. Az R2-P9 és DAG-2 azonos tranzakciókat, fizetési szándékokat és erőforráskereteket kap. A kommunikáció, adaptív útvonalvezérlés, regionális feldolgozás, fedezetfoglalás, hitelesítés, blokképítés és terjesztés közös CPU/port/élkapacitásból fogyaszt; csak az aktuálisan valóban implementált modulok számítanak integráltnak. A különálló pilotok egység- és hibakeresési tesztként megmaradnak, de nem igazolják a teljes rendszer teljesítményét. Az orákulumos elszámolás kontroll, nem végleges protokoll vagy hitelesített véglegesség. A rendszerfizetési kapacitás 0/1/2 egységes, megosztott és használaton kívül kölcsönözhető változatai, valamint az útvonal-diverzitás külön összehasonlítandók; ez nem végleges erőforrás-foglalási vagy gazdasági jogosultsági szabály.
+
+Following the project owner's request, each new mechanism must be tested both locally and within the accumulated implemented technology. Keep the T05–T10 sequence. R2-P9 and DAG-2 receive matched workloads and resource budgets; communication, adaptive routing, regional processing, holds, verification, block construction and dissemination share CPU/link/port capacity. Isolated pilots remain diagnostic tests, not whole-system evidence. Oracle settlement is a control, not finality. Compare borrowable 0/1/2-unit system-payment capacity reservations and route diversity, without changing economic entitlements or finalizing a resource policy.
+
+Kísérleti ág / experimental branch: [integrált ütemezés és regressziós kapuk / integrated scheduling and regression gates](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling). Az ág kísérleti, nincs a main-be egyesítve / not merged into main.
