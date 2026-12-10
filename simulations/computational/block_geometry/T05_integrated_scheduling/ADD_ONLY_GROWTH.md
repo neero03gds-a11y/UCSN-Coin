@@ -30,3 +30,23 @@ A T05 pilot változatlanul megbízhatónak feltételezett tulajdonost, tartós s
 ## English
 
 Compare static A, original replacement B, add-only C (+4) and D (+8), all on the same M1 + T05 Q1 + R2-P9 engine. Keep the 252 stable and 16 original shortcut links intact in A/C/D. Use prior T03.2 congestion and spare-port thresholds, estimated gain without donor removal, at most one new endpoint link per node and one setup in flight (three ticks). No additional CPU or port bandwidth; directional edge limits remain enforced. New edges retained for the whole run. Actual setup/telemetry/controller processing costs are not yet charged. Global simulator observations, not decentralized discovery. Four focused tests, four short repeated cases, 36 full cases across three profiles/seeds; original drain checkpoint retained, 6000 tick diagnostic limit. Measure preservation, new edge traffic, payment/propagation latency, hops and completion, and verify conservation, state equivalence, P9 and common resource budgets. No results claimed before the verified runs. This is an experimental topology policy, not production consensus or a change to economic rules.
+
+
+## Első ellenőrzött eredmények / First verified results
+
+[Actions futtatás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48649756085), head 55554e9faa30245aa94614ddab0701b2e9dde0c9. Az első ellenőrzéskor két teljes párosított csoport (local75/401 és corridor/402, 8/36 fő eset) sikeresen lezárult. [Nyolc ellenőrzött naplósor](growth_first_verified.jsonl). Minden csoportban egyező pénzügyi végállapot, P9 audit, minden elfogadott tranzakció és nyugta lezárva, fizikai keretek teljesülnek. A többi eset még nem értékelhető.
+
+| Profil/mag | Kar | Új él | Megőrzött eredeti él | Új éleken hop | Rendszer P95 ms | Azonnali P95 ms | All-peer P95 ms | Hop kB/kérelem |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| local75/401 | A | 0 | 268 | 0 | 7090 | 5920 | 11870 | 41,9412 |
+| local75/401 | B | csere | 267 | – | 7080 | 5920 | 11860 | 41,8458 |
+| local75/401 | C | 3 | 268 | 548 | 7070 | 5930 | 11720 | 41,7218 |
+| local75/401 | D | 3 | 268 | 548 | 7070 | 5930 | 11720 | 41,7218 |
+| corridor/402 | A | 0 | 268 | 0 | 27500 | 26630 | 27280 | 49,2012 |
+| corridor/402 | B | csere | 264 | – | 27230 | 26390 | 26980 | 48,2748 |
+| corridor/402 | C | 4 | 268 | 2646 | 27370 | 26500 | 27140 | 48,5942 |
+| corridor/402 | D | 6 | 268 | 4343 | 26740 | 25940 | 26480 | 47,7926 |
+
+Az összes létrejött új él használt. A corridor/402 D karban a régi időhatárnál 322 függő kérelem, B-ben 382, A-ban 433. Minden kar végül kiürült, de az eredeti határ elmulasztása megmarad. Egy-egy mag eredménye nem általánosítható. A 180 tickes beérkezési horizont és a 2×20 tick kapuzás mellett legfeljebb 7 új építés kezdeményezhető (40,60,...,160), tehát +8 itt felső, nem elérhető tényleges keret. Hosszabb terhelés kell a nagyobb növekedési keretek összevetéséhez. Az eredmények eddig nem igazolnak nagy javulást a T05 torlódási problémájában; a per-wallet/protokollfüggőségek további vizsgálata szükséges. Az új élek setup- és fenntartási költsége nincs teljesen modellezve.
+
+English: 8/36 full cases verified at first check, two paired groups; all original edges retained in growth arms and every added edge used. In corridor/402 D, +6 edges, 4,343 hop transmissions on them, 1.8% lower system P95 than replacement B; 322 vs 382 outstanding at the original drain checkpoint. All eventually completed. The short arrival horizon permits at most seven growth initiations, so the +8 cap cannot be reached in this run. No final policy selection; true setup/control and maintenance costs remain uncharged.
