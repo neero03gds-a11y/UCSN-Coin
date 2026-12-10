@@ -54,3 +54,16 @@ Common H2 parity gate for R2-P9, DAG2 and NSN, plus NSN_OFF ablation. Same 64 no
 | corridor | Mért CPU ms/blokk | 0,441 | 0,141 | 0,247 | 0,603 |
 
 A három H0 profilban NSN elérhetőség DAG2-nél magasabb, de NSN_OFF-nál csak corridor esetben; a tanulás önálló előnye így még nem igazolt. R2 átlagosan ~2,93–2,97 elődöt használ, DAG2 és NSN pontosan kettőt. A tényleges selector CPU és kalibrált díj aránya H0 esetekben kb. 0,83–1,20: az átlagkalibráció nem tökéletes. A teljes H1/H2 mátrix az első ellenőrzéskor még fut; nem állítunk végleges rangsort. / Three H0 groups completed with matched states; neural reach improves over DAG2 but learned-off wins two of three profiles. Do not rank final systems before remaining H1/H2 and full functional gates.
+
+
+## További ellenőrzött H1/H2 csoportok / Additional verified H1/H2 groups
+
+A 48668096380 futásból további öt teljes csoport igazolt (40 konfiguráció): local75/H1, local75/H2, hotspot/H2, corridor/H1, corridor/H2. [Nyers adatok](parity_h1_h2_first_verified.jsonl). H0-val együtt 64/72 konfiguráció sikeres a lekérdezéskor; hotspot/H1 még nem zárult le. Minden lezárt csoport egyező bemenetet és pénzügyi végállapotot adott. Seed402, független kalibrált kiértékelés:
+
+| H2 profil | R2-P9 / DAG2 / NSN_OFF / NSN rendszer P95 (ms) | Oksági elérhetőség (%) | Mért selector CPU (ms/blokk) |
+|---|---|---|---|
+| local75 | 5010 / 5010 / 5010 / 5010 | 57,15 / 36,97 / 51,02 / 53,30 | 0,654 / 0,273 / 0,396 / 0,882 |
+| hotspot | 9310 / 9720 / 9660 / 9310 | 81,46 / 54,94 / 69,10 / 71,47 | 0,688 / 0,278 / 0,430 / 0,910 |
+| corridor | 11830 / 11950 / 11520 / 11830 | 85,94 / 70,46 / 71,36 / 80,43 | 0,593 / 0,269 / 0,409 / 0,907 |
+
+Az NSN parent-only változat a H2 három profiljában jobb oksági elérhetőséget ért el a szabad DAG2-nél, de az R2-P9 lefedettsége magasabb, és a DAG2 selector olcsóbb. Az N-SN saját tanuló overlay új, külön mérést kap ([NEURAL_OVERLAY.md](NEURAL_OVERLAY.md)), nem írja felül a paritási kontrollt. Nincs végleges teljesítményrangsor. / The five additional groups passed; 64/72 cases verified, one H1 group outstanding at this check. All three H2 profiles matched financially; distinct neural overlay is a separate ablation.
