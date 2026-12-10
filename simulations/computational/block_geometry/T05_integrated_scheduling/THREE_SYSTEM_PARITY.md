@@ -67,3 +67,8 @@ A 48668096380 futásból további öt teljes csoport igazolt (40 konfiguráció)
 | corridor | 11830 / 11950 / 11520 / 11830 | 85,94 / 70,46 / 71,36 / 80,43 | 0,593 / 0,269 / 0,409 / 0,907 |
 
 Az NSN parent-only változat a H2 három profiljában jobb oksági elérhetőséget ért el a szabad DAG2-nél, de az R2-P9 lefedettsége magasabb, és a DAG2 selector olcsóbb. Az N-SN saját tanuló overlay új, külön mérést kap ([NEURAL_OVERLAY.md](NEURAL_OVERLAY.md)), nem írja felül a paritási kontrollt. Nincs végleges teljesítményrangsor. / The five additional groups passed; 64/72 cases verified, one H1 group outstanding at this check. All three H2 profiles matched financially; distinct neural overlay is a separate ablation.
+
+
+## Teljes paritási kapu / Completed parity gate
+
+[Actions 48668096380](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48668096380) mind a 9 jobja sikeres, 72/72 konfiguráció, 103680 ismételt szintetikus kérelem. A korábbi nyolc csoport után hotspot/H1 is lezárult ([8 nyers sor](parity_h1_hotspot_verified.jsonl)), azonos pénzügyi és input hash. Held-out hotspot/H1 R2/DAG2/NSN_OFF/NSN rendszer P95 6120/6010/6230/6120 ms, oksági elérhetőség 76,18/49,20/62,93/65,40%, selector CPU 0,527/0,211/0,339/0,709 ms. A teljes H2 funkcionális alap mindhárom jelöltnél igazolt, nem teljes T05–T10 vagy véglegességi paritás. / All 72 cases completed; common H2 baseline verified, full recovery/consensus/economics remain open.
