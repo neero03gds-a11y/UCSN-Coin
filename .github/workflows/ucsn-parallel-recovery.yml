@@ -1,0 +1,32 @@
+name: UCSN parallel ledger recovery regression
+on:
+  push:
+    branches:
+      - research/t05-integrated-scheduling
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_parallel_recovery.py'
+      - '.github/workflows/ucsn-parallel-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        ledger: [r2, dag2]
+        model: [fcc, free]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_parallel_recovery.py --seed 401 --profile hotspot --ticks 60 --ledger ${{ matrix.ledger }} --model ${{ matrix.model }} --out /tmp/ucsn-parallel.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-parallel-${{ matrix.ledger }}-${{ matrix.model }}
+          path: /tmp/ucsn-parallel.jsonl
