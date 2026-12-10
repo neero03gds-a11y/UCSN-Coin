@@ -1,0 +1,49 @@
+name: UCSN R2 three-mode integration
+on:
+  push:
+    branches:
+      - research/t05-integrated-scheduling
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/three_modes.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_three_modes.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_three_modes.py'
+      - '.github/workflows/ucsn-three-mode-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_three_modes.py -v
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_three_modes.py --seeds 401 --profiles hotspot --ticks 30 --repeat --out /tmp/ucsn-three-mode-smoke.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-three-mode-smoke
+          path: /tmp/ucsn-three-mode-smoke.csv
+  full:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [local75, hotspot, corridor]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_three_modes.py --seeds 401 402 403 --profiles ${{ matrix.profile }} --ticks 180 --out /tmp/ucsn-three-mode-full.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-three-mode-full-${{ matrix.profile }}
+          path: /tmp/ucsn-three-mode-full.csv
