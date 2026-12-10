@@ -181,17 +181,35 @@ class Trial:
                         # sees this global state or uses it to form decisions.
                         return sum(n.db.execute("SELECT accepted FROM slot WHERE s=?",(self.s,)).fetchone()==(b0,) for n in self.nodes)>=2 and self.s not in self.decisions
                     self.pump(self.t+18,majority_accepted)
-            if self.mode>=4 and len(pending)>1:
-                self.propose(1,self.command(pending[1],state[1]))
+            if self.scenario=="minority" and self.s%4==1:
+                # A single live acceptor cannot create a fresh certificate.
+                for n in (0,1):
+                    self.offline.add(n);self.nodes[n].close()
+                self.props.pop(b0,None)
                 self.propose(2,v)
+                self.pump(self.t+24)
+                assert self.s not in self.decisions
+                self.stats["minority_blocked"]+=1
+                self.restore_node(1)
+            competing=self.command(pending[1],state[1]) if len(pending)>1 else v
+            # Deliberately offer a conflicting-but-valid command to the
+            # successor after a majority accepted the original command.
+            # A correct prepare quorum must adopt the earlier accepted value.
+            successor=competing if crash and self.scenario=="postaccept" else v
+            if self.mode>=4 and len(pending)>1:
+                self.propose(1,v if self.s%2 else competing)
+                self.propose(2,competing if self.s%2 or crash else v)
                 self.stats["parallel_rounds"]+=1
             for attempt in range(20):
                 self.pump(self.t+24)
                 if self.s in self.decisions:break
-                leader=1+(attempt%2);self.propose(leader,v);self.stats["takeovers"]+=1
+                leader=1+(attempt%2);self.propose(leader,successor);self.stats["takeovers"]+=1
             else:raise AssertionError("unresolved slot")
             b,chosen,cert=self.decisions[self.s]
             assert chosen[0] in pending
+            if crash and self.scenario=="postaccept":
+                assert chosen==v
+                self.stats["prior_decision_preserved"]+=1
             self.certified.append((self.s,b,chosen,cert))
             self.restore_node(0)
             # Certified log catch-up for recovered replica (reliable focused
@@ -231,17 +249,20 @@ class Trial:
             state_hash=digest(end),balance_hash=digest(end[2]),**{k:self.stats[k] for k in (
                 "messages","bytes","lost","offline_drops","ballots","takeovers","coordinator_crashes",
                 "adopted_prior","stale_or_invalid","parallel_rounds","alternate_first","checkpoints",
-                "snapshot_bytes","disk_recoveries","snapshot_tail_entries")})
+                "snapshot_bytes","disk_recoveries","snapshot_tail_entries","minority_blocked","prior_decision_preserved")})
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args()
     rows=[]
     for seed in (401,402,403):
         for mode in (3,4,5):
-            for scenario in ("normal","predecision","postaccept","loss"):
+            for scenario in ("normal","predecision","postaccept","loss","minority"):
                 r=Trial(seed,mode,scenario).run()
                 assert r==Trial(seed,mode,scenario).run()
                 if mode==5:assert r["disk_recoveries"]>0
+                if scenario=="postaccept":assert r["prior_decision_preserved"]==6 and r["adopted_prior"]>0
+                if scenario=="minority":assert r["minority_blocked"]==6
+                if mode>=4 and scenario=="normal":assert r["alternate_first"]>0
                 rows.append(r);print(json.dumps(r),flush=True)
     assert len({r["balance_hash"] for r in rows if r["seed"]==401})==1
     a.out.write_text("\n".join(map(json.dumps,rows))+"\n")
