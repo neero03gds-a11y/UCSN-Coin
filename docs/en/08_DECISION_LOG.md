@@ -28,3 +28,9 @@ Identifier, date, decision, rationale, source and status.
 | DOC-005 | Update philosophy and related Hungarian/English documentation. | Approved |
 
 Source: project discussion and approval to update documentation, 4 December 2026. Exact supply allocations, consensus algorithm and fee rate are not finalized.
+
+## 2026-12-10 — Open source
+
+| ID | Decision | Status |
+|---|---|---|
+| DOC-006 | UCSN-Coin and all three research directions are open source and freely usable. The development assistant selected the permissive MIT license to implement the owner's explicit direction; it applies to project-owned code and associated documentation. Third-party licenses remain intact. | Recorded in root LICENSE |
