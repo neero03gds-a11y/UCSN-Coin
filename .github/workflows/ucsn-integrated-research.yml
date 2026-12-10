@@ -1,16 +1,16 @@
-name: UCSN integrated research smoke
+name: UCSN integrated research
 on:
   push:
     branches:
       - research/t05-integrated-scheduling
     paths:
-      - 'simulations/computational/block_geometry/T05_integrated_scheduling/**'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_integrated.py'
       - '.github/workflows/ucsn-integrated-research.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  smoke:
+  reproducibility:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -19,9 +19,28 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install networkx==3.4.2
-      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_integrated.py --seeds 401 --models fcc --profiles hotspot --ticks 30 --slots 0 1 2 --paths 0 2 --out /tmp/ucsn-integrated-smoke.csv
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_integrated.py --seeds 401 --models fcc --profiles hotspot --ticks 30 --slots 0 1 2 --paths 0 2 --repeat --out /tmp/ucsn-integrated-repeat.csv
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ucsn-integrated-smoke
-          path: /tmp/ucsn-integrated-smoke.csv
+          name: ucsn-integrated-repeat
+          path: /tmp/ucsn-integrated-repeat.csv
+  full-fcc:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [local75, hotspot, corridor]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_integrated.py --seeds 401 402 403 --models fcc --profiles ${{ matrix.profile }} --ticks 180 --slots 0 1 2 --paths 0 2 --out /tmp/ucsn-integrated-full.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-integrated-full-${{ matrix.profile }}
+          path: /tmp/ucsn-integrated-full.csv
