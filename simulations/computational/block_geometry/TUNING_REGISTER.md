@@ -93,3 +93,16 @@ A tanuló mechanizmusok kutatási javaslatok, nem elfogadott implementációs sz
 | NSN-3 | TUNE / CONTROL | MLP/GNN, shadow mode, tanítás/teszt szétválasztás, tanulás kikapcsolt ablation, CPU/IO/memória és telemetria bekerül a keretbe. | N3–N5/T10 |
 
 Minden korábbi hangolási és helyreállítási hiányosság megmarad. N-SN munkanév, v0.1 javaslat; eredmény és előny még nem igazolt. / Existing blockers remain; no measured neural advantage or implementation claimed.
+
+
+## N-SN v0.2 nyílt technológiai alap és első neurális prototípus / Open foundation and first neural prototype
+
+| ID | Típus / Type | Nyitott feladat / Evidence, open item | Kapu / Gate |
+|---|---|---|---|
+| NSN-PHIL | DEPENDENCY | A filozófiai tanulmány I–VI pontjainak leképezése műszaki invariánsokra; M01–M10 későbbi szintézis díj/visszaosztási alternatívái nem olvadnak össze; tulajdonosi aláírás, egyenlő díjmentes visszaosztás, véges készlet, privacy. / Explicit philosophy mapping; full economics not integrated. | M01–M10, T05–T10 |
+| NSN-OPEN | DEPENDENCY | Nyílt jelöltek: libp2p MIT, QUIC RFC9000, libsodium ISC, SQLite public domain core, CometBFT Apache2, NetworkX BSD3, PyTorch/ONNX. Konkrét release SBOM, függőségi licencek, verziók, NOTICE, reprodukció. Repo root LICENSE nem igazolt, nem választunk önállóan licencet. / Verify pinned license and dependencies. | Többgépes prototípus és terjesztés |
+| NSN-MLP | IMPLEMENTED EXPERIMENT + TUNE | 37 paraméter/node, lokális 4→6→1 MLP, max16 új minta és 16 jelölt/proposal, két előd; cél 200 ticknél vágott helyi delay; 0,08 SGD és súlykorlát. Mérendő proxy minősége, tanulási ráta, feature, reward/coverage, candidate budget, convergence, CPU/IO, tanulás nélküli kontroll. / Local model, not learned validity. | N1–N5 |
+| NSN-REG | DEPENDENCY | [24 konfigurációs első közös mérés](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48665165431): R2, DAG2, NSN_OFF, NSN × 3 profil × H0/H2, 60 tick, egy mag, FCC. Azonos 0,5 ms virtuális selection-charge; külön tényleges selector CPU, később kalibrált költség. / Results pending at initial registration. | N2 funkcionális regresszió |
+| NSN-NEXT | BLOCKER | Adaptív elődválasztás nem konszenzus; örökölt DAG2 validáció, T05/H3–H5, full node failure, gazdasági motor, valódi aláírás, modellvesztés és determinisztikus fallback. Lokális tanuló útválasztás/kapcsolatvezérlés/koordináció még hiányzik. / No complete independent protocol yet. | Háromirányú funkcionális paritás |
+
+[Filozófiai és nyílt technológiai koncepció v0.2](NEURAL_SELF_ORGANIZING_NETWORK.md). A 24 eset eredménye csak ellenőrzött futás után értékelhető. / Do not claim superiority before comparable evidence.
