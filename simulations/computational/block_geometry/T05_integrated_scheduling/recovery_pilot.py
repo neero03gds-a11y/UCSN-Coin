@@ -134,8 +134,16 @@ class RecoveryPilot(DurablePilot):
                 assert j in proofs
                 self.dest[j][self.members(n)[phase-DST_VOTE]]=wire
         for j in credits:assert j in proofs and len(self.dest[j])>=2
-        for j,phase,payload in db.execute("SELECT tx,phase,payload FROM transport"):
+        # Discard this actor's timer cache and reconstruct retry deadlines
+        # from persisted transport rows. Other actors and in-flight packets
+        # are unaffected. The test clock survives the modeled restart.
+        self.timer=[x for x in self.timer if x[1]!=n]
+        heapq.heapify(self.timer)
+        for j,phase,payload,acked,attempt,due in db.execute("SELECT tx,phase,payload,acked,attempt,due FROM transport"):
             self.wire.pop((j,phase),None);self.wire[j,phase]=payload
+            if self.mode==2 and not acked:
+                heapq.heappush(self.timer,(due,n,j,phase,attempt))
+                self.recovery["restored_timers"]+=1
         self.recovery["restored_requests"]+=len(requests)
         self.recovery["restored_proofs"]+=len(proofs)
         self.recovery["restored_wallets"]+=len(wallet)
@@ -164,6 +172,6 @@ class RecoveryPilot(DurablePilot):
     def report(self):
         assert self.ready_to_finish()
         for db in self.db.values():assert db.execute("SELECT count(*) FROM transport WHERE acked=0").fetchone()[0]==0
-        result={k:self.recovery[k] for k in ("transport_rows","transport_acked","receipt_messages","retry_messages","dropped_sends","dropped_receipts","offline_deliveries","duplicate_deliveries","actor_restarts","restored_requests","restored_proofs","restored_wallets","restored_holds")}
+        result={k:self.recovery[k] for k in ("transport_rows","transport_acked","receipt_messages","retry_messages","dropped_sends","dropped_receipts","offline_deliveries","duplicate_deliveries","actor_restarts","restored_requests","restored_proofs","restored_wallets","restored_holds","restored_timers")}
         result.update(super().report())
         return result
