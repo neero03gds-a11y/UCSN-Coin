@@ -111,3 +111,17 @@ Minden korábbi hangolási és helyreállítási hiányosság megmarad. N-SN mun
 ### NSN első teljes mérés / Verified first neural comparison
 
 24/24 konfiguráció, 34560 ismételt kérelem, azonos párosított pénzügyi végállapot; 38337 SGD-frissítés, 2691 neural proposal. A NSN oksági elérhetősége 6/6 esetben felülmúlta a DAG2-t, 5/6 esetben a kikapcsolt tanulású NSN-t, 1/6 esetben az R2-P9-et. A nagyobb terhelésű négy esetben a mért neural selector CPU 0,801–0,921 ms/blokk, meghaladva a közös 0,5 ms virtuális díjat. TUNE: CPU-kalibráció azonos hardveren, frissítési minta- és jelöltkeret (83221 kihagyott minta), predikciós cél és konvergencia, tanulás kikapcsolt kontroll, hosszabb/többmagos mérés, tényleges tanuló overlay/koordináció. BLOCKER: változatlan közös T05/H3–H5, fizikai kiesés, tartós modell/fallback, determinisztikus konszenzus és teljes gazdasági motor. / All 24 completed, causal reach gains but cost-adjusted speed not established. See [verified v0.2 report](NEURAL_SELF_ORGANIZING_NETWORK.md#első-ellenőrzött-háromirányú-eredmények--first-verified-three-way-results).
+
+
+## Háromrendszeres paritási kapu / Three-system functional parity gate
+
+2026-12-10 · OWNER-REQUESTED workflow. Az összehasonlítást mindig azonos ténylegesen integrált funkciók mellett végezzük; a jelenlegi közös cél H2 (T04.1 + Q1/P1 + M1 + growth + H1/H2). A H3–H5, T06–T09, teljes M01–M10 és éles finalitás mindhárom jelöltnél nyitott. Az N-SN v0.2 tanuló elődválasztás, nem teljesen önálló validáció és neurális overlay. A két főkönyvi kontroll és a tanulás nélküli NSN_OFF megmarad.
+
+| ID | Típus / Type | Követelmény, nyitott feladat / Requirement, open item | Kapu / Gate |
+|---|---|---|---|
+| PARITY-01 | IMPLEMENTED TEST GATE | Közös runner, azonos input hash, pénzügyi hash, teljes posting/foglalás/ACK és CPU/port/él elszámolás. 72 konfiguráció (9 profil/recovery csoport × 4 kalibráció + 4 független értékelés). Seed401 kalibráció, seed402 mérés, azonos runneren; selector saját mért CPU-költsége a közös sorba terhelve. / Matched feature and resource parity with held-out measured selector charges. | Minden integrációs lépcső |
+| PARITY-02 | TUNE | A kalibrált átlag nem worst-case; tényleges CPU/charge arány, P95/P99, hosszabb horizont és több mag, azonos és változó topológia, memória/I/O/telemetria/kapcsolatépítés/validáció költsége. / Real cost calibration beyond selector. | T05–T10 |
+| PARITY-03 | BLOCKER | H3–H5 replikált állapot és koordinátorátvétel közös integrációja; tényleges fizikai kiesés, T06–T09, gazdasági motor, közös véglegességi feltétel; NSN lokális tanuló overlay/koordináció és fallback. / Full consensus, recovery and economic parity not yet established. | Következő funkcionális kapuk |
+| NSN-OPEN | RESOLVED PROJECT LICENSE / TUNE | MIT gyökérlicenc a main és aktív kutatási ágon. Külső függőségek pontos release-licence/SBOM ellenőrzése továbbra is nyitott. / Project license resolved, pinned dependency review pending. | Többgépes prototípus |
+
+[Paritási szerződés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/THREE_SYSTEM_PARITY.md) · [72 konfigurációs futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48668096380). A futás kezdeti rögzítésekor az eredmény még nyitott. / Results pending at initial registration. A korábbi fix-charge eredmények megmaradnak, az új kalibráció nem írja felül azokat.
