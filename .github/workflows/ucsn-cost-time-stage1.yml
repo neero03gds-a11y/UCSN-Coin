@@ -1,0 +1,37 @@
+name: UCSN N-SN cost-time stage 1
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/cost_time_objective.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_cost_time_objective.py'
+      - '.github/workflows/ucsn-cost-time-stage1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_cost_time_objective.py -v
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: |
+          python - <<'PY'
+          import json
+          from cost_time_objective import from_integrated,pareto
+          rows=[]
+          for name in ('neural_open_h0_verified.jsonl','neural_open_h2_verified.jsonl'):
+              for line in open(name):
+                  r=json.loads(line)
+                  if r['phase']=='evaluation':
+                      x=from_integrated(r);rows.append(x);print(json.dumps(x))
+          for profile in ('local75','hotspot','corridor'):
+              for mode in (0,2):
+                  a=[dict(x,cost=x['partial_cost'],feasible=True) for x in rows if x['profile']==profile and x['mode']==mode]
+                  print('PARTIAL_PARETO',profile,mode,[x['candidate'] for x in pareto(a)])
+          assert len(rows)==30
+          PY
