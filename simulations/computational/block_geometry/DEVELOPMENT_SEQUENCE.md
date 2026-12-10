@@ -37,3 +37,5 @@ Evaluate emerging issues individually and decide when to address them. Fix corre
 - [T04.1 többes foglalás / multiple reservations](T04_1_multiple_reservations/README.md)
 - [I04.1 P9 optimalizálás / exact optimization](I04_1_exact_P9/README.md)
 - [I05.1 CPU és blokk-összevonás / CPU and batching](I05_1_capacity_and_batch/README.md)
+
+- [DAG kibocsátási méretezés és oszthatóság / DAG emission scaling and divisibility](DAG_ECONOMIC_SCALING.md) — PROPOSED research dependency: T07–T09 consensus clock and emission units; parameter comparison before economic integration; no change to T05–T06 order or existing accepted economic rules.
