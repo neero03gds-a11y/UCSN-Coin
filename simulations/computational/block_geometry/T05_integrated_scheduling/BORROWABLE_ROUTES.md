@@ -16,3 +16,18 @@ A korábbi I05 motor, R2-P9 egzakt audit, T04.1 foglalás, teljes blokkreplikác
 The three FCC initial topologies yield 12,096 directed pairs: mean 7.13806 candidates, mean 2.31473 minimum-hop candidates, mean 3.88029 actual shortest paths (max 121), at least three mutually edge-disjoint candidates on 86.1028% of pairs. These are initial graph statistics, not runtime usage. The 8 limit is algorithmic; different first hops do not guarantee equal length or independence.
 
 Compare K0, K1, B1 (K1 + one system preference + one dynamic route), B2 (+ two dynamic routes). Roles arise only after actual system traffic for a pair. General and block traffic can borrow routes; block routing is unchanged; active user traffic yields only for alternatives within 10% cost, system preference yields to baseline beyond 15%. Five-tick activity window, 20-tick role update, 20/60% demand thresholds and 1.5x/+2 remap thresholds are experimental. Same physical resource limits and existing port priority, no end-to-end guarantee. Runtime complete-path usage telemetry for B1/B2 only. I05/T04.1 oracle engine, R2-P9 exact audit and full block propagation; no actual T05.3 quorum, M06 engine, physical fault testing or separately charged control CPU. Four unit tests, four short cases with exact repeats, 36 full cases. Retain all prior results and integrated development order. Preserve sustainability, equality, fee-free redistribution, simplicity and autonomy (first study II/10,14–17,28–29).
+
+## Ellenőrzött rövid mérés / Verified smoke
+
+Actions run 48639924233, smoke job 149486367066: 4/4 célzott teszt, 4/4 integrált eset és pontos újrafuttatás sikeres. 720 kérelem/eset, 650 sikeres elszámolás, azonos állapothash. R2-P9, 401 mag, hotspot, 30 tick. [Nyers naplósorok](borrowable_smoke_summary.jsonl).
+
+| Kar | Rendszer P95 ms | Azonnali P95 ms | Minden peer P95 ms | Hop kB/kérelem |
+|---|---:|---:|---:|---:|
+| K0 | 630 | 330 | 1770 | 27,7722 |
+| K1 | 320 | 250 | 1750 | 26,8361 |
+| B1 | 350 | 270 | 1750 | 26,6847 |
+| B2 | 320 | 250 | 1780 | 26,6306 |
+
+B2: 1249 ténylegesen használt irányított pár, összesen 1480 különböző páronkénti teljes útvonal, átlag 1,185, max 5, több útvonalat használó pár 178. Rendszerforgalom: 362 pár, 381 különböző út, átlag 1,0525. 368 üres és 244 aktív kölcsönzés, 7 általános forgalmi kitérés, 803 szerepváltás (aktív dinamikus szerepek számának változásai), 2 torlódási remap, 0 érvénytelen remap. A 12915 blokküzenet útválasztása mind változatlan az adott pillanatnyi baseline szerint (nem a kontroll teljes futásának azonos üzenetsorozata). Nem igazolható általános javulás a K1-hez képest egyetlen rövid esetből. A 36 teljes eset az első ellenőrzéskor futott.
+
+English: 4/4 unit tests, 4/4 integrated smoke cases with exact repeats, matched financial state. B2 restores near-K1 performance and reduces prior exclusive 1+2 route overhead. 1.185 distinct used complete paths per communicating directed pair, max 5; system class 1.0525 per pair. All block messages retain the baseline route choice under their own current congestion state. No global performance claim until full matrix; 36 cases running at first check.
