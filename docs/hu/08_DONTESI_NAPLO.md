@@ -28,3 +28,9 @@ Azonosító, dátum, döntés, indoklás, forrás és állapot.
 | DOC-005 | A filozófia és a kapcsolódó magyar/angol dokumentáció aktualizálása. | Jóváhagyva |
 
 Forrás: 2026. december 4-i projekt-egyeztetés és a dokumentáció aktualizálásának jóváhagyása. A konkrét készletarányok, konszenzusalgoritmus és díjmérték nem véglegesítettek.
+
+## 2026-12-10 – Nyílt forráskód
+
+| ID | Döntés | Állapot |
+|---|---|---|
+| DOC-006 | Az UCSN-Coin és mindhárom kutatási iránya nyílt forráskódú, szabadon használható. A megengedő MIT licencet a fejlesztői asszisztens választotta a projektgazda kifejezett irányának megvalósítására; saját kódra és kapcsolódó dokumentációra vonatkozik. A harmadik fél licencei megmaradnak. | Rögzítve a gyökér LICENSE fájlban |
