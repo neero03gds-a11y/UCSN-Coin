@@ -78,3 +78,18 @@ Forrás / evidence: [tartós állapot kísérlet](https://github.com/neero03gds-
 | N-02 | TUNE / PROPOSED | GNN késleltetés/torlódás-előrejelzés, csak javasolt művelet; először shadow mode, tanítási és teszt workload/seed/topológia szétválasztva; inference/telemetria költség, fallback. / Predictive model, no consensus or financial authority. | Közös motor és mért baseline után |
 
 A tanuló mechanizmusok kutatási javaslatok, nem elfogadott implementációs szabályok. A konszenzus és gazdasági állapotátmenet determinisztikus marad. / Learning proposals are not finalized policies. Preserve deterministic consensus/economics.
+
+
+## Háromirányú integráció / Three competing integrated architectures
+
+2026-12-10 · OWNER-REQUESTED third direction. [N-SN v0.1 proposal](NEURAL_SELF_ORGANIZING_NETWORK.md). A neurális öntanuló/önszabályozó változat önálló jelölt, nem csak R2-P9 gyorsító. Funkcionális paritás után háromirányú integrációs kapu, addig a meglévő R2-P9/DAG-2 folyamatos kontroll. / Independent neural candidate; expand to three-way gates at functional parity.
+
+| ID | Típus / Type | Nyitott feladat / Evidence, open item | Kapu / Gate |
+|---|---|---|---|
+| GEO-01 | VERIFIED SMOKE + TUNE | [Actions 48660892308](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48660892308), 8/8 H0/H2 × R2/DAG-2 × FCC/free eset lezárult, 1440 kérelem/eset, 1291 siker és azonos pénzügyi hash. H2 rendszer P95 FCC mindkét főkönyvnél 9280 ms, free 13150 ms; azonos virtuális selector CPU-díj mellett. Valós selector CPU, hosszú és heterogén terhelés, teljes véglegességi feltétel továbbra is nyitott. / First matched smoke, not final superiority. | Közös T05–T10 |
+| NSN-0 | DEPENDENCY | Közös főkönyv/kommunikáció adapter, stabil fallback, azonos gazdasági és funkcionális paritás; neurális jelölt még nincs implementálva. | N0–N2 |
+| NSN-1 | TUNE / PROPOSED | Lokális jel és reward, kapcsolatsúly, learning rate, topology budget, hiszterézis, koordinátorjelölt rangsor, mért overhead. | N1–N4 |
+| NSN-2 | BLOCKER | Adaptív elődjavaslat explicit determinisztikus érvényességi szabály, közös T05–T09 állapotbizonyítás és véglegesség; AI nem dönthet pénzről. | N2–N5 |
+| NSN-3 | TUNE / CONTROL | MLP/GNN, shadow mode, tanítás/teszt szétválasztás, tanulás kikapcsolt ablation, CPU/IO/memória és telemetria bekerül a keretbe. | N3–N5/T10 |
+
+Minden korábbi hangolási és helyreállítási hiányosság megmarad. N-SN munkanév, v0.1 javaslat; eredmény és előny még nem igazolt. / Existing blockers remain; no measured neural advantage or implementation claimed.
