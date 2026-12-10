@@ -1,0 +1,26 @@
+name: UCSN T05 corridor drain diagnostic
+on:
+  push:
+    branches:
+      - research/t05-integrated-scheduling
+    paths:
+      - '.github/workflows/ucsn-quorum-drain-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_quorum_integration.py --seeds 401 --profiles corridor --ticks 180 --max-drain 6000 --out /tmp/ucsn-quorum-corridor-diagnostic.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-quorum-corridor-diagnostic
+          path: /tmp/ucsn-quorum-corridor-diagnostic.csv
