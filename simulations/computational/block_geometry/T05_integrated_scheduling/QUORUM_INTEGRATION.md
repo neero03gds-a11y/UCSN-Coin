@@ -30,3 +30,27 @@ A szavazók nem rendelkeznek még önálló, replikált egyenleg- és foglalás�
 Q0 = approved M1 oracle; Q1 = fixed-owner pilot with durable per-replica SQLite votes, 2-of-3 source certificate, separate source debit and receiver credit after 2-of-3 receiver votes, authenticated ACK; Q2 = Q1 plus deterministic duplicate protocol messages. Keep T04.1 holds and wallet ordering; record in-flight value and verify conservation each tick and a separate serial final-state reference. HMAC-bound serialized test messages are mapped to the inherited event transport, each fits a modeled 1000 B packet. Each protocol delivery (including local delivery and duplicates) is charged 0.25 abstract CPU units in the same FIFO as other node work; this is not measured crypto/disk latency. Shared M1 ports/edges, R2-P9 construction and exact audit remain. Four unit tests, three short repeated cases and nine full cases, one seed and three profiles.
 
 Important: source votes endorse the trusted owner's T04.1 authorization, not independent replicated balances. The SQLite journal is durable but balance/protocol state remains in memory; journal and wallet mutation are not atomic together. HMACs are experimental symmetric authentication, not public signatures; shared simulated wire registry is not actual multi-host transport. No fault recovery, election, partition, message loss, BFT, net settlement, full economic engine or production finality. Next gate: atomic persistent state/decision, replay and restart, loss/outage/takeover, then integrated regression. Preserve archived data and first-study principles (§§8–10,14–17,28–29).
+
+
+## Első ellenőrzött integrált mérések / First verified integrated measurements
+
+[Első Actions futás / Initial Actions run 48647123192](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48647123192), head 48d94219962b1591980be04e565cbdc9909cc7d1. 4/4 célzott teszt, 3/3 rövid konfiguráció és pontos újrafuttatás sikeres. 720 kérelem/konfiguráció; 650 sikeres elszámolás, 70 elutasítás. A rövid Q2-ben 495 injektált duplikált üzenet, 32 ismételt bizonyíték, 650 egyszeri jóváírás és ACK. Minden befejezett párosított futás állapothash-e azonos. [Rövid napló](quorum_smoke_summary.jsonl), [hosszú első napló](quorum_initial_full_summary.jsonl), [eredeti sikertelen corridor napló](quorum_initial_corridor_failure.txt).
+
+| Profil | Mód | Rendszer P95 ms | Azonnali P95 ms | Összes peer P95 ms | Hop kB/kérelem | Rendszer határidős |
+|---|---|---:|---:|---:|---:|---:|
+| hotspot, 30 tick | Q0 | 310 | 270 | 1800 | 24,26 | 135/135 |
+| hotspot, 30 tick | Q1 | 2520 | 1880 | 2520 | 43,64 | 56/135 |
+| hotspot, 30 tick | Q2 | 2520 | 1860 | 2570 | 44,29 | 55/135 |
+| local75, 180 tick | Q0 | 600 | 580 | 7300 | 22,54 | 874/874 |
+| local75, 180 tick | Q1 | 7080 | 5920 | 11860 | 41,85 | 73/874 |
+| local75, 180 tick | Q2 | 7380 | 6280 | 12060 | 43,03 | 75/874 |
+| hotspot, 180 tick | Q0 | 1850 | 1830 | 8170 | 23,31 | 220/874 |
+| hotspot, 180 tick | Q1 | 21880 | 20180 | 21050 | 43,59 | 23/874 |
+| hotspot, 180 tick | Q2 | 22240 | 20560 | 21430 | 44,90 | 22/874 |
+| corridor, 180 tick | Q0 | 3780 | 3630 | 9010 | 27,29 | 94/874 |
+
+Egy mag (401), nem hárommagos átlag. A hosszú eredeti mátrix 7/9 konfigurációja fejeződött be; Q1 corridor a 2680. ticknél (180+2500) 3769/4320 eldöntött kérelemmel a kiürítési korlátba ütközött. Q2 ugyanebben a jobban nem indult el, nem sikeres és nem sikertelen mérés. A hiba nem bizonyít pénzügyi eltérést vagy holtpontot; a teljes végállapot ellenőrzése e futásban nem történt meg. Az eredeti hiba és a részleges napló megőrzendő. A diagnosztikai változat az eredeti határnál külön rögzíti a kérelmek állapotát és a CPU-, hálózati és blokksorokat; a hosszabb kiürítési határ nem teljesítményjavítás vagy az eredeti sikertelenség felülírása.
+
+A hosszú Q1 local75/hotspot 56648/55600 logikai protokollüzenetet, 39676/38874 távoli protokollüzenetet és 44646/43860 tartós naplóírást eredményezett. A blokkdarabszám 320→1017 / 400→1288; a több késleltetett, kisebb blokk a teljes terjesztési terhelést is befolyásolja. Az okok elkülönítéséhez mérendő a per-wallet függőségi sor (különösen a szintetikus rendszerforrások), quorum szakaszonkénti várakozás, kötegelt bizonyíték és visszaigazolás, valamint a blokképítés időzítése. Ezek hipotézisek és további kutatási feladatok, nem igazolt megoldások. A T05 még nincs lezárva, és a Q1/Q2 nem választott éles protokoll.
+
+English: initial run passed four unit tests and three exact smoke repeats. Seven of nine full matrix configurations completed; corridor Q1 exhausted the inherited 2500-tick drain budget at 3769/4320 completed requests, so corridor Q2 was not reached. Completed local75 and hotspot cases conserve the same final state, but latency and traffic regress substantially. Preserve original failure. Extended diagnosis retains the original cutoff as a measured checkpoint; extending a timeout does not fix a performance defect. Separate wallet dependency, protocol stages, batching and block-flush effects in subsequent integrated experiments.
