@@ -1,0 +1,49 @@
+name: UCSN R2 logical route research
+on:
+  push:
+    branches:
+      - research/t05-integrated-scheduling
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/logical_routes.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_logical_routes.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_logical_routes.py'
+      - '.github/workflows/ucsn-logical-route-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_logical_routes.py -v
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_logical_routes.py --seeds 401 --profiles hotspot --ticks 30 --repeat --out /tmp/ucsn-logical-smoke.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-logical-smoke
+          path: /tmp/ucsn-logical-smoke.csv
+  full:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [local75, hotspot, corridor]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/run_logical_routes.py --seeds 401 402 403 --profiles ${{ matrix.profile }} --ticks 180 --out /tmp/ucsn-logical-full.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-logical-full-${{ matrix.profile }}
+          path: /tmp/ucsn-logical-full.csv
