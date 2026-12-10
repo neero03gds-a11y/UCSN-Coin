@@ -35,3 +35,22 @@ Azonos erőforráskeret nem jelenti azonos költséget: a jelöltek saját selec
 ## English
 
 Common H2 parity gate for R2-P9, DAG2 and NSN, plus NSN_OFF ablation. Same 64 nodes, 1024 wallets, FCC overlay and resource budgets, common M1, T04.1, Q1/P1 and H0/H1/H2. H3–H5, T06–T09 and M01–M10 remain missing for all; NSN currently uses the inherited DAG2 validator with a distinct learned parent policy, not a fully independent consensus or neural overlay. Calibration seed401 measures selector process CPU on the same runner, using the common nominal charge; held-out seed402 runs with each candidate's measured mean charged to the same CPU scheduler, fresh neural models. Input and financial state hashes, supply, fees, volume, holds, postings, ACKs, resource accounting and exact P9 audit checked. Nine groups, four calibration and four evaluation cases each, 72 configurations. Record real CPU/charge ratio, block bytes/parents, latency, throughput proxies and causal reach. No finality claims: controller/IO/telemetry/memory cost and complete recovery remain uncalibrated or missing. Preserve earlier controls and all raw data; repeat at every integration gate.
+
+
+## Első ellenőrzött H0 csoportok / First verified H0 groups
+
+[Actions 48668096380](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48668096380), [24 nyers sor](parity_h0_verified.jsonl). H0 mindhárom profil teljes (12 kalibráció, 12 független értékelés), minden csoportban azonos input és pénzügyi végállapot. Seed402, mért selector CPU-díjjal futtatott értékelés, 1440 kérelem/eset.
+
+| Profil | Mutató | R2-P9 | DAG2 | NSN_OFF | NSN |
+|---|---|---:|---:|---:|---:|
+| local75 | Rendszer P95 ms | 2510 | 2530 | 2530 | 2510 |
+| local75 | Oksági elérhetőség % | 29,07 | 23,14 | 30,86 | 28,00 |
+| local75 | Mért CPU ms/blokk | 0,420 | 0,113 | 0,206 | 0,520 |
+| hotspot | Rendszer P95 ms | 5230 | 5180 | 5230 | 5320 |
+| hotspot | Oksági elérhetőség % | 73,41 | 50,32 | 63,19 | 62,58 |
+| hotspot | Mért CPU ms/blokk | 0,675 | 0,189 | 0,333 | 0,872 |
+| corridor | Rendszer P95 ms | 5880 | 5670 | 5670 | 5880 |
+| corridor | Oksági elérhetőség % | 80,32 | 60,43 | 67,80 | 71,88 |
+| corridor | Mért CPU ms/blokk | 0,441 | 0,141 | 0,247 | 0,603 |
+
+A három H0 profilban NSN elérhetőség DAG2-nél magasabb, de NSN_OFF-nál csak corridor esetben; a tanulás önálló előnye így még nem igazolt. R2 átlagosan ~2,93–2,97 elődöt használ, DAG2 és NSN pontosan kettőt. A tényleges selector CPU és kalibrált díj aránya H0 esetekben kb. 0,83–1,20: az átlagkalibráció nem tökéletes. A teljes H1/H2 mátrix az első ellenőrzéskor még fut; nem állítunk végleges rangsort. / Three H0 groups completed with matched states; neural reach improves over DAG2 but learned-off wins two of three profiles. Do not rank final systems before remaining H1/H2 and full functional gates.
