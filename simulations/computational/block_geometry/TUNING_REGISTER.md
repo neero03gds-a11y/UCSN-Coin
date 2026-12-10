@@ -125,3 +125,15 @@ Minden korábbi hangolási és helyreállítási hiányosság megmarad. N-SN mun
 | NSN-OPEN | RESOLVED PROJECT LICENSE / TUNE | MIT gyökérlicenc a main és aktív kutatási ágon. Külső függőségek pontos release-licence/SBOM ellenőrzése továbbra is nyitott. / Project license resolved, pinned dependency review pending. | Többgépes prototípus |
 
 [Paritási szerződés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/THREE_SYSTEM_PARITY.md) · [72 konfigurációs futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48668096380). A futás kezdeti rögzítésekor az eredmény még nyitott. / Results pending at initial registration. A korábbi fix-charge eredmények megmaradnak, az új kalibráció nem írja felül azokat.
+
+
+## N-SN lokális útvonal- és kapcsolatvezérlés / Local learned overlay
+
+| ID | Típus / Type | Követelmény, nyitott feladat / Requirement, open item | Kapu / Gate |
+|---|---|---|---|
+| NSN-ROUTE | IMPLEMENTED EXPERIMENT + TUNE | Saját 37 paraméteres MLP/node, első-hop sorbanállási megfigyelés, 1/16 mintavétel, max8 érvényes jelölt, korlátozott neurális büntetés. User route, SGD közös CPU-sorban. Mérendő end-to-end reward, tanítási ráta, változtatási arány, mintakeret, tényleges/kalibrált CPU, tartós modell és fallback. / Local MLP routing, charge planning and training; tune target and overhead. | N1–N5 |
+| NSN-GROWTH | IMPLEMENTED EXPERIMENT + TUNE | Forrás–cél párok helyi első-hop tapasztalatának megerősítése, 2 epoch, eredeti 268 él megmarad, max8 új él, max1 új él/végpont; közös arbiter és portkeret. A setup aktiválása a CPU-job után. Paraméter, hosszabb horizont, fenntartás, visszabontás, endpoint negotiation, telemetria mérendő. / Local reinforced growth, not MLP, centralized simulator arbiter remains. | N4–N5 |
+| NSN-OVERLAY-COST | TUNE + CONTROL | 5 kar (R2/DAG2/NSN_PARENT/NSN_ROUTE/NSN_FULL), 60 konfiguráció; seed401 kalibráció, seed402 független mérés, három profil × H0/H2. Mindegyik kar user-route és growth-arbiter munkája, neurális karok SGD-je terhelt. System/block routing, telemetria, valós I/O és setup költsége továbbra sem teljesen beárazott. / Calibration, ablation and cost limits. | Háromrendszeres paritás |
+| NSN-SELFREG | BLOCKER | Neurális koordináció, tartós modell/fallback, elosztott helyi éljavaslat-egyeztetés, dinamikus extra él visszabontás; teljes H3–H5, fizikai kiesés, T06–T09 és M01–M10 mindhárom jelöltnél. / Complete self-regulation, recovery and economic parity not yet established. | Következő integrációs kapuk |
+
+[Neurális overlay dokumentáció](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/NEURAL_OVERLAY.md) · [Futtatás 48670664205](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48670664205). A teljes mérési eredmény kezdetben nyitott; az NSN_FULL az adott három mechanizmus kísérleti együttese, nem teljes N-SN. / Results initially pending; NSN_FULL denotes only the three experimental mechanisms.
