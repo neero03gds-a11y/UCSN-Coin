@@ -1,0 +1,39 @@
+# T05 integrated scheduling — közös erőforrású rendszerfizetési kutatás / integrated system-payment scheduling
+
+2026-12-10 · EXPLORATORY · külön kutatási ág / isolated research branch.
+
+## Magyar
+
+A projektgazda kérése: a további fejlesztéseknél a célzott teszt mellett az addig megvalósított teljes technológiai rendszer közös szimulációja is szükséges. A rendszer önfenntartásához és közösségi kifizetéseihez fenntartott kommunikációs kapacitás vizsgálandó, a felhasználói fizetési szándékok megőrzésével. Ez nem új pénzügyi jogosultság vagy végleges erőforrás-foglalási szabály.
+
+### Implementáció
+A run_integrated.py a korábbi I01 forrásait ideiglenes munkakönyvtárba másolja, az I05 CPU-patch-et, az I02 és I04.1 P9 egzakt szelektorait használja. Megőrzi a T03.2 útvonalvezérlést, T04.1 többes foglalást, az I01 blokkrögzítést és teljes blokkreplikációt. Az R2-P9 és DAG-2 azonos kommunikációs erőforrásokat és tranzakciókat kap. A szelektor költségének rögzített, szemléltető I05-alapú kalibrációja 0,50/0,30 ms/blokk (R2/DAG-2), nem új hardvermérés.
+
+A 64 csomópont, 8 régió, 268 kapcsolat, 1024 tárca, 4 portcsomag/tick, 2 csomag/irányított él/tick, 10 ms tick és 40 tx/blokk, 400 ms flush az előző motorból marad. A 0/1/2 fenntartott csomagnyi ingress/egress keret az eredeti portkeret része, nem többlet kapacitás. A rendszerfizetések elsőbbségi körben kerülnek sorra, majd az összes fennmaradó portkapacitás közösen használható. A második faktor 0 vagy 2 preferált útvonal: az utóbbi esetben a legjobb út és egy fizikailag élfüggetlen jelölt közül választ a rendszer, ha az alternatíva becsült ára legfeljebb 1,5-szeres; nincs duplikált küldés, és nem garantált az élfüggetlen út megléte. Ez logikai kapacitásprioritás, nem külön fizikai link, nem végponttól végpontig garantált szolgáltatás. CPU-sor prioritás még nincs.
+
+Vegyes, szintetikus fizetési szándék: azonnali 35%, időzített 20%, rendszer 20%, adaptív 25%, determinisztikus mintavétel; határidő az érkezéstől 250/600/1200/800 ms. A rendszerfizetések díjmentesek, nyolc előfinanszírozott szintetikus rendszer-tárcából; ez nem M06 kibocsátás vagy tényleges gazdasági jogosultságszámítás. Az időzített kérelem érkezése a kísérleti esedékesség; előzetes ütemezési protokoll nem része a mérésnek. A többi díj, összeg és M01 logika a korábbi kontrollból származik. A négytizedes atomi egység megmarad a reprodukciós motorban; lásd DAG_ECONOMIC_SCALING.md. A kísérleti paraméterek nem elfogadott gazdasági döntések.
+
+### Első tényleges integrált mérés
+GitHub Actions futás: https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48621087772 ; head 7072157f33df736c3b5333a3f487dbd5de689be8. 12 konfiguráció, seed 401, FCC hotspot, 30 tick (300 ms) beérkezés + kiürítés, 720 kérelem/futás, 8640 ismételt szintetikus kérelem. A smoke_summary.jsonl a futási naplóból származó mérőszámokat őrzi; teljes CSV: https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48621087772/artifacts/16441390744 . Minden futás PASS, az állapothash mind a tizenkét esetben azonos, pénzmegmaradás, lezárt foglalások, blokkbefogadás és P9 egzakt ellenőrzés teljesül. Az első futás még nem független reprodukció.
+
+| Fenntartott csomag/port | R2 rendszer P95 ms | R2 azonnali P95 ms | R2 összes peer P95 ms | Hop kB/kérelem |
+|---:|---:|---:|---:|---:|
+| 0 | 630 | 330 | 1770 | 27,7722 |
+| 1 | 320 | 250 | 1750 | 26,8361 |
+| 2 | 260 | 250 | 1820 | 26,8028 |
+
+A táblázat 0 preferált út faktor mellett értendő; a kétpreferáltút-változatok külön sorok a nyers naplóban. Mind a 135 rendszerfizetés határidőre elszámolva minden karban. A javulás nem általánosítható egyetlen magról és rövid horizontról. Késleltetés a sikeres orákulumos elszámolások között mért, nem elosztott véglegességi TPS. Nincs valódi T05.3 fedezeti bizonyíték, quorum, kiesés, tartós döntési napló vagy M06 gazdasági motor a most futtatott integrált kódban. A T05.3 forrása csak korábbi beszélgetési csomagban található; a következő integráció feladata az orákulum leváltása.
+
+### Következő integrációs kapuk
+1. Meglévő motor regressziója: azonos bemenet, CPU/port/élkeret, R2-P9 és DAG-2; normál, hotspot, corridor, szabad overlay, hosszú terhelés. A rövid pilot után azonos feltételű többmagos futások.
+2. T05.1/T05.2/T05.3: forrásoldali tartós foglalás és döntési replikáció, tényleges üzenetváltások, quorum-bizonyíték ellenőrzés, idempotens jóváírás és nyugta, visszafogott újraküldés, koordinátorátvétel. Minden üzenet a közös packet/CPU keretből fogyaszt, nem külön virtuális kapacitásból. Az atomi orákulum csak kontroll, nem végső teljesítési mechanizmus.
+3. T06: tényleges nettósított rendezés, eredeti díj/aktivitás események megőrzése; T07–T09 állapotbizonyítás, idő, replikáció és helyreállítás; M01–M10 integráció, T10 összehasonlítás. A DAG kibocsátási méretezése és oszthatóság kutatási függőség, a 30 napos gazdasági ciklus független a nyers blokkszámtól.
+4. Minden változatnál mérendő: forgalmi osztályonként határidő, visszafoglalás és elmaradás, CPU/port/él terhelés, blokképítés és terjesztés, állapothash, pontos pénzmegmaradás, duplikáció, elfogadás/jóváírás/könyvelés elkülönítése. A régi izolált tesztek megmaradnak egység- és hibakeresési eszközként.
+5. Források: Kaspa párhuzamos blokképítés és kanonikus tranzakciós sorrend: https://www.kaspa.org/lore és https://kips.dev/kip-15-transaction-ordering/ ; IOTA gyorsított sajátobjektum-tranzakciók és konszenzus/ellenőrzőpont: https://docs.iota.org/about-iota/iota-architecture/transaction-lifecycle . Technológiai inspiráció, nem protokollátvétel.
+
+Első tanulmány összefésülése: 10. önfenntartás – a kifizetési infrastruktúra védelmének vizsgálata; 14–17. egyenlő és díjmentes visszaosztás – megőrzés, a prioritás nem növeli a gazdasági jogosultságot; 28–29. egyszerűség, autonómia – a kihasználatlan kapacitás közös használata, determinisztikus és ellenőrizhető szabályok. A munkafolyamat követelménye nem módosítja a korábbi elfogadott gazdasági döntéseket.
+
+## English
+User-directed development requirement: after focused tests, run the accumulated implemented system with the new module. The exact I01/I05 engine and P9 audit are reused via temporary copies, with T03.2 adaptive communication, T04.1 multiple holds, block construction and full dissemination on shared resources. Compare zero, one and two reserved packets per existing ingress/egress port per tick (no new bandwidth); idle capacity remains available to other traffic. Optional second edge-disjoint candidate changes path selection, not duplicate delivery, with a 1.5x cost limit. These are exploratory treatments, not a production policy or end-to-end QoS guarantee.
+
+The first Actions run completed 12 paired configurations (8,640 repeated requests), FCC hotspot, one seed, 300 ms arrival plus drain. All state hashes match and the existing invariants and exact selector audit pass. With no separate path preference, system P95 is 630/320/260 ms, immediate P95 330/250/250 ms and R2 all-peer P95 1770/1750/1820 ms. All 135 system requests per case meet the experimental deadline. These are oracle-settlement, not consensus-finality metrics. Dedicated prefunded wallets model fee-free system payments, not actual M06 issuance or entitlement. No T05.3 quorum protocol or durable log is integrated; no full economic engine. Prior code and results are unchanged. The subsequent gates are exact regression, actual T05 proof/replication and takeover on shared resources, T06 netting, T07–T09 proof/time/storage, M01–M10 integration and T10 matched comparison. Existing focused tests are retained. The source and raw Actions logs/CSV are linked above. Preserve philosophical principles of sustainability (§10), equal fee-free distribution (§§14–17), simplicity and autonomy (§§28–29). No economic or consensus rule is finalized by this experiment.
