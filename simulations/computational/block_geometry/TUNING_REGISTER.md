@@ -63,3 +63,18 @@ Forrás / evidence: [tartós állapot kísérlet](https://github.com/neero03gds-
 | H5 | TUNE | Checkpoint gyakoriság, méret, delta/suffix, log kompaktálás és hitelesített adatátvitel. | T07–T09 után |
 
 [H0–H5 és rangsor kutatási jelentés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/RECOVERY_H0_H5.md). A rangsorolás kutatási követelmény, nem végleges protokollparaméter. / Performance ranking is a research requirement, not a finalized election parameter.
+
+
+## Párhuzamos integráció és térszerkezeti/tanuló kutatás / Parallel integration and geometry/learning research
+
+2026-12-10 · ACCEPTED workflow: R2-P9 és DAG-2 párhuzamos integrációja visszaállítva. A korábbi R2-first kezelési kapukat a kétadapteres közös kapu váltja fel; a régi mérési bizonyítékok változatlanok. / All earlier R2-first gate descriptions are superseded by matched two-ledger integration gates; archival evidence unchanged.
+
+| ID | Típus / Type | Eredmény, nyitott feladat / Evidence, open item | Kapu / Gate |
+|---|---|---|---|
+| H1/H2-full | VERIFIED + BLOCKER + TUNE | 9/9 teljes eset lezárult a kibővített keretben; H2 168528/168528 tartós üzenet nyugtázva, 2263 első adat/nyugtavesztés, 123 offline kézbesítés, 2395 retry. Corridor H0/H1/H2 P95 27690/29700/38840 ms, régi határnál 289/527/1201 függő kérelem. Nem teljes fizikai node restart. / Recovery cost and outstanding full-node recovery. | Mindkét adapter, T05 |
+| GEO-01 | DEPENDENCY + CONTROL | R2-P9/FCC, DAG-2/FCC, R2-P9/free, DAG-2/free faktoriális kontroll; azonos erőforrás és azonos funkció, külön kalibrált selector CPU-költség és skálázási mérés; döntés a geometria igazolt értékéről. / Factor ledger and overlay independently; no presumed superiority. | Minden integrációs kapu |
+| GEO-02 | TUNE / PROPOSED | Virtuális koordináták, kisvilág gyorskapcsolatok és hiperbolikus navigáció szabad gráf mellett; lokális információ, route stretch, elakadás, fallback, memória/CPU/telemetria. / Optional geometric routing, independent of ledger. | T05–T09 után, mindkét adapter |
+| N-01 | TUNE / PROPOSED | EWMA kontroll vs lokális Q-routing, kapcsolatsúly, strukturális plaszticitás csak a dinamikus gyorskapcsolatokra; stabil alap, hiszterézis, port- és CPU-korlát. / Learning limited to execution topology and routing. | Funkcionális kapuk után |
+| N-02 | TUNE / PROPOSED | GNN késleltetés/torlódás-előrejelzés, csak javasolt művelet; először shadow mode, tanítási és teszt workload/seed/topológia szétválasztva; inference/telemetria költség, fallback. / Predictive model, no consensus or financial authority. | Közös motor és mért baseline után |
+
+A tanuló mechanizmusok kutatási javaslatok, nem elfogadott implementációs szabályok. A konszenzus és gazdasági állapotátmenet determinisztikus marad. / Learning proposals are not finalized policies. Preserve deterministic consensus/economics.
