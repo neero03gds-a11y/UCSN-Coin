@@ -1,0 +1,35 @@
+# UCSN — Integrációs hangolási nyilvántartás / Integration tuning register
+
+2026-12-10 · OPEN / NYITOTT · a projektgazda kérése szerint minden lépcső után kötelezően frissítendő.
+
+## Szabály / Rule
+
+A teljes R2-P9 rendszer összeállítása elsőbbséget élvez. Minden korábbi és új kutatási lépcsőnél megjelöljük a mérendő/hangolandó elemeket, a megfigyelt problémát, a visszatérés feltételét és az állapotot. **BLOCKER:** működési helyességet, pénzmegmaradást, helyreállíthatóságot vagy a következő lépcső érvényességét veszélyeztető hiányosság; az érintett kapu előtt kezelendő. **TUNE:** teljesítmény/erőforrás hangolás, halasztható a működő integrált rendszerig. **DEPENDENCY:** megvalósítandó funkció vagy gazdasági kutatási döntés, nem hangolás. **CONTROL:** megőrzött kontroll/kutatási változat. A mérést nem írjuk felül; minden javítás új eredmény, azonos kontrollal. A táblázat kutatási nyilvántartás, nem új elfogadott protokollparaméter.
+
+Build the unified R2-P9 system first. Track every completed/new stage, observed issue, tuning variable, trigger and status. BLOCKER = correctness/recovery/dependency must be resolved at the relevant gate; TUNE = defer performance tuning until integrated system; DEPENDENCY = missing function or research decision; CONTROL = archived comparison. Preserve raw results; no new finalized parameters.
+
+| ID / Stage | Típus / Type | Később vizsgálandó / Tuning or missing function | Visszatérés / Gate |
+|---|---|---|---|
+| R2 / Térszerkezet | TUNE | Geometriai sugár, temporális ablak, koordináták és tényleges kommunikációs gráf különválasztása / geometric radius, temporal window, ledger vs overlay | T10 skálázás |
+| T01 | TUNE | 8 jelölt, max +2 hop, torlódási súly, útvonalfelhasználás és vezérlési forgalom / candidate count, detour and stale-cost weights, telemetry | T05–T09 után |
+| T02 | TUNE | Számítási feladatmegosztás, előfeldolgozás költsége, átvitel vs helyi CPU / offload cost, CPU fairness | Integrált terhelés |
+| T03 | TUNE | Regionális állapot-elhelyezés, forgalmi lokalitás, tulajdonosok terhelése / state placement and owner load | T07–T09 |
+| T03.1–T03.2 | TUNE | Tanuló EWMA, torlódási küszöb, epoch, dwell, setup, átrendezési gyakoriság, visszatérés; vezérlés költsége / adaptive gate and return, control cost | T10 és tartós terhelés |
+| T03 growth | TUNE | +4/+8 keret, végpontkorlát, porttartalék, új él fenntartása/visszabontása, hosszabb horizont; 36 eset: 74 használt új él, corridor régi határnál -22,59% függő kérelem D vs B / add-only growth and maintenance | T05 integrációs változatban megőrizni; T10 hangolás |
+| T04–T04.1 | TUNE + BLOCKER | Foglalásszám, párhuzamosság, TTL 400/1000 ms, per-wallet függőségek; tartós döntés után nincs önálló lejárat / holds, order, lease; never expire irrevocable decision | Tartós T05 és T06 előtt helyesség |
+| I01 | CONTROL + TUNE | Közös CPU/port/élkeret, azonos kontrollok, teljes blokkreplikáció költsége / matched budgets and replication | T10 |
+| I02–I04.1 | TUNE | P9 egzakt rangsorolás, bitmap memória, cache, lokális indexek; szabályazonosság regresszió / exact selection, memory and cache | Nagy hálózat, T10 |
+| I05–I05.1 | TUNE | CPU-kalibráció, 400/800/1600 ms blokkflush, blokk/tx, all-peer késés, CPU és I/O tényleges költsége / batching and actual costs | T05–T09 után |
+| Logikai utak | CONTROL | Kizárólagos útvonal regresszió, kölcsönözhető 1+1/1+2 nem általános előny / archived exclusive and borrowable variants | Csak új indokolt mérésnél |
+| M1 kommunikáció | TUNE | 8+1+1 elfogadott integrációs alap; 2/1/1 portkvóta, külön várakozási sor, átlépési küszöb, blokkeljutás hotspot/corridor alatt lassabb / quotas and dissemination contention | T05–T09 teljes integráció után |
+| M2/M3 térkép | CONTROL + TUNE | 73,75 B/blokk, 77,06% sikeres lokális útkeresés, 37,20 vs 20,47 µs; térkép hitelesítése, fallback, blokkbytes, CPU / optional map cost and utility | Nagy hálózat / optional |
+| T05.1 | CONTROL | Tartós 2PC, koordinátorfüggőség / standalone durable 2PC baseline | T05 recovery comparison |
+| T05 Q1/Q2 | BLOCKER + TUNE | Tulajdonos által engedélyezett szavazatok, nem replikált állapot; tartós wallet/hold/döntés, replay, átvétel, üzenetvesztés és kisebbség. Teljes corridor P95 30,22 s (Q1); 551 függő az eredeti határnál; szakaszfüggőség, kötegelt bizonyíték/ACK, blokkflush, CPU/IO, időköltség / durable owner state, independent validation, recovery; latency | Helyesség T05 előtt, gyorsítás később |
+| T06 | DEPENDENCY | Nettó rendezés, eredeti díj-, forgalmi- és aktivitási események megőrzése; bruttó/nettó egyezés / net settlement correctness | T05 után |
+| T07–T09 | DEPENDENCY | Hitelesített állapot, időszinkron, tárolás, replikáció, helyreállítás; skálázási mérőszámok / proofs, clock, storage | Integrált implementáció |
+| M01–M10 gazdasági motor | DEPENDENCY + TUNE | Elfogadott szabályok és nyitott kibocsátási, díj-, jogosultsági és elosztási kérdések külön; atomi egység, 30/365 nap, 21M/9M arány és skálázás; teljes gazdasági integráció / preserve accepted rules, research unresolved parameters | Gazdasági integráció, T10 |
+| T10 | DEPENDENCY | R2-P9 / DAG-2 egyező feltételek, tartós terhelés, kiesés, helyreállás, CPU/IO/energia / matched final comparison | Teljes R2 után |
+
+Források / Evidence: [fejlesztési sorrend](DEVELOPMENT_SEQUENCE.md), [I05.1](I05_1_capacity_and_batch/README.md), [DAG méretezés](DAG_ECONOMIC_SCALING.md), [M1](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/THREE_MODES.md), [T05 Q1/Q2](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/QUORUM_INTEGRATION.md), [growth](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/ADD_ONLY_GROWTH.md).
+
+Következő kötelező frissítés: minden új integrált kísérlet után add hozzá az új mérési bizonyítékot, nyitott hibát, hangolható paramétert, kezelés időzítését és a korábbi kontrollt. A teljes rendszer összeállításának sorrendje változatlan. / Update after every integration gate.
