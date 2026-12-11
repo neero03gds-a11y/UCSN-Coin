@@ -86,6 +86,13 @@ class WalletScheduler:
             return None
         return self._command(state,r,"hold" if enough else "reject",proof)
 
+    def _offers(self):
+        # The engine must observe the certified debit before a downstream
+        # credit callback can occur. The bridge can discover a local commit
+        # earlier than all commit ACKs; hold its offers until notification.
+        return [p for p in self.bridge.pending_offers()
+                if self.bridge.debit(p["proof"])["tx"] in self.debit_results]
+
     def poll(self):
         """Local pump: send messages only, never invoke another replica."""
         out=[]
@@ -94,7 +101,7 @@ class WalletScheduler:
             round_=self.e.load(slot,b)
             pending=self.e.pending(slot,b)
             if round_["phase"]!="done" or pending:
-                return pending+self.bridge.pending_offers()
+                return pending+self._offers()
             cert=self.r.certificate(slot)
             assert cert is not None and cert[1]==requested
             c=cert[1];j=c["tx"];kind=c["kind"]
@@ -118,7 +125,7 @@ class WalletScheduler:
             b=self.e.start(slot,c)
             self.active=(slot,b,c)
             out.extend(self.e.pending(slot,b))
-        out.extend(self.bridge.pending_offers())
+        out.extend(self._offers())
         return out
 
     def idle(self):
