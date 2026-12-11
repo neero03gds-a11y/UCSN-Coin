@@ -1,0 +1,15 @@
+# H3 kísérleti hangolási nyilvántartás / H3 experimental tuning register
+
+2026-12-11. Branch-local supplement to the [main tuning register](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/simulations/computational/block_geometry/TUNING_REGISTER.md). The root register does not exist on this research branch; the main file is not modified. Preserve prior archived controls. See [RECOVERY_H0_H5.md](RECOVERY_H0_H5.md) and [DEVELOPMENT_CHECKPOINT.md](DEVELOPMENT_CHECKPOINT.md) for precise evidence and sequence.
+
+| ID | Type | Evidence and remaining work | Treatment gate |
+|---|---|---|---|
+| H3-PROOF | FOCUSED VERIFIED / CONTROL | H3.2b 16/16, run 48817503411; 895 B max frame, 78 frames including wallet consensus; 3 frames max credit envelope. Integer conservation verified. Fixed fixture fee, static membership, test HMAC; no finalized economic rule. | Retain regression; real policy and identity dependencies before full economic/finality claims. |
+| H3-BRIDGE | FOCUSED VERIFIED / CONTROL | H3.2c 22/22, run 48823642946; 34 bridge fragments, 23062 serialized bytes in one crash/retry case, separate wallet consensus traffic excluded. Local commit replay, durable inbox/outbox, certified receipt; no duplicate credit. | Retain regression; paired engine tests next. |
+| H3-FRAME | TUNE | Experimental 1000 B frame, 600 B chunk, 32 frames/envelope, 128 incomplete envelopes, 100 ticks TTL; 2,457,600 B stored payload bound per assembly instance, Python and JSON overhead not measured. Partial buffers volatile, no global actor memory cap. | Shared transport functional validation first; later tune cap, TTL, retransmission, actual memory and proof bytes. |
+| H3-SCHEDULE | BLOCKER | All consensus and transfer fragments need shared M1 event scheduling and CPU/link/port accounting; current focused consensus uses complete-batch assembly, pending_offers materializes full backlog; no actual timeout/rank/backpressure. | H3.3 before integrated H3 claim. |
+| H3-AUTH | BLOCKER | Replace actual T04.1 reservation authorization with certified replicated decision; preserve request order, exact debit and destination credit proofs, conservation, and match both ledger policies without using oracle as authorizer. | H3.3, both R2-P9/DAG2 legacy/open controls. |
+| H3-RECOVERY | BLOCKER / DEPENDENCY | Hold release/abort, local commit log loss, actor recovery, competing coordinators; no atomicity claim spanning wallet and bridge DB. Delivery assumes local committed log survives; disk loss H5. | H3 correctness/abort, then H4 and H5 according to approved sequence. |
+| H3-COST | TUNE | Source/recipient duplicate retransmission, batching, persistent row pruning, SQLite I/O/CPU, proof size, key isolation, coordinator ranking/timeout/hysteresis. Host test durations not protocol latency. | After functional parity; no unrelated optimization now. |
+
+A tesztadatok célzott bizonyítékok, nem teljes rendszerbeli P95 vagy fizikai költség. Az integrált H3 még nincs lezárva, a H4 nem indulhat előtte. All findings are experimental and no production protocol parameter or financial rule is adopted.
