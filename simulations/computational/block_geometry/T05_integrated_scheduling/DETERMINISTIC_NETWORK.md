@@ -1,0 +1,30 @@
+# Deterministic network organizer for R2-P9 and DAG-2
+# Közös determinisztikus hálózatszervezés
+
+2026-12-11 · OWNER-APPROVED research integration · MIT.
+
+## Magyar
+
+A projektgazda az R2-P9 és az integrált DAG-2 elsődleges, párhuzamos fejlesztési irányát fenntartja. Az N-SN kutatás eredményeiből a determinisztikus hálózatszervezési technológiát hasznosítjuk. Az N-SN és valamennyi korábbi kontroll, mérés megmarad kutatási mellékágként. Nem változtatunk a pénzügyi motoron, a konszenzus-érvényességi feltételeken, az R2-P9 geometriai elődválasztásán vagy a DAG-2 kételődös szabályán.
+
+Átvett mechanizmusok:
+- CostGrowthGate: megfigyelt forrás–célrégió aktivitás, költség–idő becslés, porttartalék; nincs fix +8 extra él vagy egy extra él/végpont korlát, de közös fizikai port/CPU/él keret változatlan. Csak az új élek bonthatók vissza, nulla in-flight foglalás után.
+- Nyitott első-hop routing: minden elérhető első szomszédhoz egy hurokmentes suffix, nem az összes egyszerű út felsorolása. Három M1 kommunikációs osztály, közös fizikai erőforrás és az eredeti logikai blokkterjesztési fa megmarad. Költség–idő rangsor és egzakt alsókorlátos pruning. A route MLP kikapcsolt, nulla inference és SGD; a korábbi OFF observer és modellobjektumok még jelen vannak a közös kísérleti builderben, nem végeznek neurális előrejelzést. Ezek későbbi egyszerűsítése külön mérendő.
+- Közös eredeti helper policy, 2-path estimate. Az R2-P9 exact audit és a DAG2 eredeti validáló adapter változatlan.
+
+| Kar | Blokképítés | Hálózatszervezés |
+|---|---|---|
+| r2 | R2-P9 | Eredeti M1 + GrowthGate |
+| dag2 | DAG-2 | Eredeti M1 + GrowthGate |
+| r2_growth | R2-P9 | M1 + CostGrowthGate |
+| dag2_growth | DAG-2 | M1 + CostGrowthGate |
+| r2_open | R2-P9 | Nyitott determinisztikus routing + CostGrowthGate |
+| dag2_open | DAG-2 | Nyitott determinisztikus routing + CostGrowthGate |
+
+A külön runner a már ellenőrzött structural-factorial buildet használja, a kilenckaros korábbi kísérlet forrását nem írja felül. A jelöltregisztert csak saját folyamatában állítja át, ST parent policy nélkül. A validátor minden karban ellenőrzi a nulla route MLP inference/SGD-t, a P9 auditot, az eredeti 268 él és 16 gyorsél fennmaradását, a teljes korábbi pénzügyi/CPU/port/hop invariánst. Azonos input hash és determinisztikus végállapot csoportonként. Költségkalibráció azonos runneren, külön seed401 és held-out seed402. Mérendő: sikeres fizetési P95, system P95, all-peer P95, oksági elérhetőség (nem véglegesség), CPU, hop kB, élépítés/használat/retirement/élettartam és normalizált cost/request. Hat kar, 12 konfiguráció az első rövid corridor/H0 ellenőrzésben. [Első futás 48777839726](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48777839726). Csak ellenőrzött siker után következhet külön hosszabb mérés. Nem indítunk párhuzamos új N-SN kutatást.
+
+A korábbi 108/108 szerkezeti konfigurációból az ST+cost-growth+open OFF régióközi előnye ismétlődött, de nem bizonyította azonos nyitott routing hatását az eredeti R2 és DAG2 blokkpolitikákon. Ez az új, közös integráció ezt a konkrét hiányt zárhatja. Az első rövid smoke nem igazol teljes gyorsél-életciklust; hosszabb kohorsz kell. A költségszámítás szintetikus proxy; tényleges setup/keepalive forgalom, heap, telemetria, energia, IO és fizikai RTT még nyitott. H3–H5, T06–T09 és teljes M01–M10 mindkét fő architektúra közös függőségei. A kísérleti ág nem éles hálózat és nem végleges protokollparaméter.
+
+## English
+
+Owner-approved return to the two primary architectures. Reuse deterministic cost-aware regional link creation/retirement and open pruned routing from N-SN, without neural inference/training or changing the R2-P9 or DAG2 parent rules. Preserve earlier experiments and finance/validation. Six arms isolate legacy growth, cost-aware growth, and open deterministic routing on both original ledger policies. The runner reuses the structural factorial builder with a process-local candidate registry; the inherited OFF observer and model objects remain but execute no neural predictions or SGD. Shared physical resources, original edges and full H2 invariants stay unchanged. A single short smoke (12 configurations) precedes any longer comparison; no new parallel N-SN investigation. Real-world cost, full consensus/recovery and economic integration remain open. No result or production readiness claim before verification.
