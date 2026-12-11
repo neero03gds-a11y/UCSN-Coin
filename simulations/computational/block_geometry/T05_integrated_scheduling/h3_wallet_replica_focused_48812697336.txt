@@ -1,0 +1,8 @@
+2026-12-11T15:22:09.2989533Z test_durable_commit_and_wallet_domain (test_h3_wallet_replica.TestWalletReplica.test_durable_commit_and_wallet_domain) ... ok
+2026-12-11T15:22:09.3252311Z test_invalid_funding_and_replays (test_h3_wallet_replica.TestWalletReplica.test_invalid_funding_and_replays) ... ok
+2026-12-11T15:22:09.3492286Z test_majority_accepted_then_coordinator_crash (test_h3_wallet_replica.TestWalletReplica.test_majority_accepted_then_coordinator_crash) ... ok
+2026-12-11T15:22:09.3640136Z test_minority_and_tampered_proof (test_h3_wallet_replica.TestWalletReplica.test_minority_and_tampered_proof) ... ok
+2026-12-11T15:22:09.4434439Z test_multiple_holds_and_credit (test_h3_wallet_replica.TestWalletReplica.test_multiple_holds_and_credit) ... ok
+2026-12-11T15:22:09.4642268Z test_predecision_takeover_and_stale_ballot (test_h3_wallet_replica.TestWalletReplica.test_predecision_takeover_and_stale_ballot) ... ok
+2026-12-11T15:22:09.4646693Z Ran 6 tests in 0.204s
+2026-12-11T15:22:09.4647564Z OK
