@@ -28,3 +28,23 @@ A korábbi 108/108 szerkezeti konfigurációból az ST+cost-growth+open OFF rég
 ## English
 
 Owner-approved return to the two primary architectures. Reuse deterministic cost-aware regional link creation/retirement and open pruned routing from N-SN, without neural inference/training or changing the R2-P9 or DAG2 parent rules. Preserve earlier experiments and finance/validation. Six arms isolate legacy growth, cost-aware growth, and open deterministic routing on both original ledger policies. The runner reuses the structural factorial builder with a process-local candidate registry; the inherited OFF observer and model objects remain but execute no neural predictions or SGD. Shared physical resources, original edges and full H2 invariants stay unchanged. A single short smoke (12 configurations) precedes any longer comparison; no new parallel N-SN investigation. Real-world cost, full consensus/recovery and economic integration remain open. No result or production readiness claim before verification.
+
+
+## 2026-12-11 — Verified smoke / Ellenőrzött első mérés
+
+GitHub Actions 48777839726, job 149958232515: success, 12/12 calibration/evaluation rows archived in [deterministic_smoke_verified.jsonl](deterministic_smoke_verified.jsonl). Evaluation: 1,440 offered, 1,274 successful payments per arm, equal financial state hash a4b3ca87a96232a3044b3701e867a31c809e63ac9221de431e3d9513da2d653b, zero route inference. All assertions passed. Each cost-growth arm built and retired one extra edge; original stable edges preserved.
+
+| Arm | Successful payment P95 (ms) | Model cost/request |
+|---|---:|---:|
+| r2 | 5540 | 68.307019 |
+| r2_growth | 5760 | 68.876314 |
+| r2_open | 5200 | 69.879552 |
+| dag2 | 5630 | 68.471225 |
+| dag2_growth | 5560 | 68.286259 |
+| dag2_open | 5180 | 69.249086 |
+
+Short smoke establishes feasibility, not general superiority; R2 open latency -6.14%, cost +2.30%; DAG2 open latency -7.99%, cost +1.14%. Model costs are not actual energy or monetary costs.
+
+## Aktuális lépcső / Current gate
+
+Owner authorization 2026-12-11: proceed sequentially toward T10, record verified results; check running tests hourly, continue only after verifying the previous gate, stop at unexpected correctness/dependency blockers. No new parallel research direction. [Long corridor H0 comparison](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48801614285), 180 evaluation ticks, 60 calibration ticks, six arms, 12 rows, launched after successful smoke. Single comparison job. Status at launch: queued. Archive and evaluate actual logs before advancing. Preserve original controls; if open routing gives no universal advantage, retain as an optional research configuration rather than force it as baseline. Next functional gate after DNET validation: T05 H3, then H4, H5; thereafter T06, T07–T09, M01–M10, T10. No production deployment or irreversible financial operation authorized.
