@@ -1,0 +1,27 @@
+name: UCSN deterministic network integration
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_deterministic_network.py'
+      - '.github/workflows/ucsn-deterministic-network.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python run_deterministic_network.py --profile corridor --mode 0 --ticks 60 --cal-ticks 60 --weight .5 --out /tmp/ucsn-deterministic.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-deterministic-smoke
+          path: /tmp/ucsn-deterministic.jsonl
