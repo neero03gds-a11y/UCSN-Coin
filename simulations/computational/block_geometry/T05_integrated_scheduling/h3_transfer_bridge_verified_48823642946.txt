@@ -1,0 +1,27 @@
+2026-12-11T16:19:39.7763120Z test_durable_commit_and_wallet_domain (test_h3_wallet_replica.TestWalletReplica.test_durable_commit_and_wallet_domain) ... ok
+2026-12-11T16:19:39.8035059Z test_invalid_funding_and_replays (test_h3_wallet_replica.TestWalletReplica.test_invalid_funding_and_replays) ... ok
+2026-12-11T16:19:39.8257086Z test_majority_accepted_then_coordinator_crash (test_h3_wallet_replica.TestWalletReplica.test_majority_accepted_then_coordinator_crash) ... ok
+2026-12-11T16:19:39.8409682Z test_minority_and_tampered_proof (test_h3_wallet_replica.TestWalletReplica.test_minority_and_tampered_proof) ... ok
+2026-12-11T16:19:39.9136767Z test_multiple_holds_and_credit (test_h3_wallet_replica.TestWalletReplica.test_multiple_holds_and_credit) ... ok
+2026-12-11T16:19:39.9404180Z test_predecision_takeover_and_stale_ballot (test_h3_wallet_replica.TestWalletReplica.test_predecision_takeover_and_stale_ballot) ... ok
+2026-12-11T16:19:39.9944325Z test_catchup_before_next_slot (test_h3_message_adapter.TestEvents.test_catchup_before_next_slot) ... ok
+2026-12-11T16:19:40.0565452Z test_majority_accept_without_replies_preserved (test_h3_message_adapter.TestEvents.test_majority_accept_without_replies_preserved) ... ok
+2026-12-11T16:19:40.0856207Z test_minority_and_wrong_ballot_owner (test_h3_message_adapter.TestEvents.test_minority_and_wrong_ballot_owner) ... ok
+2026-12-11T16:19:40.1462300Z WIRE_MAX_BYTES 735 LARGE_FRAMES 9
+2026-12-11T16:19:40.1487481Z test_packet_fragment_budget (test_h3_message_adapter.TestEvents.test_packet_fragment_budget) ... ok
+2026-12-11T16:19:40.1936328Z test_persistent_outbox_and_idempotent_ack (test_h3_message_adapter.TestEvents.test_persistent_outbox_and_idempotent_ack) ... ok
+2026-12-11T16:19:40.2367241Z test_predecision_takeover_and_stale_owner (test_h3_message_adapter.TestEvents.test_predecision_takeover_and_stale_owner) ... ok
+2026-12-11T16:19:40.3749771Z test_destination_amount_and_source_cert_binding (test_h3_transfer_proofs.TestTransferProofs.test_destination_amount_and_source_cert_binding) ... ok
+2026-12-11T16:19:40.5367786Z TRANSFER_FRAME_MAX 895 FRAME_COUNT 78 CREDIT_ENVELOPE_MAX_FRAMES 3
+2026-12-11T16:19:40.5456823Z test_end_to_end_and_conservation (test_h3_transfer_proofs.TestTransferProofs.test_end_to_end_and_conservation) ... ok
+2026-12-11T16:19:40.6391791Z test_hold_is_not_debit_and_certificate_tamper (test_h3_transfer_proofs.TestTransferProofs.test_hold_is_not_debit_and_certificate_tamper) ... ok
+2026-12-11T16:19:40.7692917Z test_request_binding_and_fee_policy (test_h3_transfer_proofs.TestTransferProofs.test_request_binding_and_fee_policy) ... ok
+2026-12-11T16:19:40.7695521Z test_cap_expiry_and_duplicate_does_not_extend (test_h3_transfer_bridge.TestAssembly.test_cap_expiry_and_duplicate_does_not_extend) ... ok
+2026-12-11T16:19:40.7697198Z test_frame_limits_and_corruption (test_h3_transfer_bridge.TestAssembly.test_frame_limits_and_corruption) ... ok
+2026-12-11T16:19:40.7698781Z test_out_of_order_duplicate_and_missing (test_h3_transfer_bridge.TestAssembly.test_out_of_order_duplicate_and_missing) ... ok
+2026-12-11T16:19:41.0987988Z BRIDGE_FRAMES 34 BRIDGE_BYTES 23062
+2026-12-11T16:19:41.1095897Z test_crash_before_discovery_lost_receipt_and_exact_credit (test_h3_transfer_bridge.TestBridge.test_crash_before_discovery_lost_receipt_and_exact_credit) ... ok
+2026-12-11T16:19:41.5526135Z test_other_replica_can_recover_delivery_without_primary (test_h3_transfer_bridge.TestBridge.test_other_replica_can_recover_delivery_without_primary) ... ok
+2026-12-11T16:19:41.7449190Z test_wrong_destination_and_uncertified_receipt (test_h3_transfer_bridge.TestBridge.test_wrong_destination_and_uncertified_receipt) ... ok
+2026-12-11T16:19:41.7450121Z Ran 22 tests in 1.993s
+2026-12-11T16:19:41.7450408Z OK
