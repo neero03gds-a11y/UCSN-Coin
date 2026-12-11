@@ -166,3 +166,19 @@ HU: Ez az első sikeres eredeti tranzakcióállományos integrációs smoke, nem
 
 EN: Four successful original-workload H0 integrations, exact input/financial/replica parity and common resource budgets. No independent probe funds. Same 14.38 s P95, open saves modeled hop traffic but not payment latency in this small burst; costs are proxies. Original fixture fees are unchanged, not a fully implemented economic model. Full H3 not closed. Next larger H0 matched regression with the unchanged runner before H3.3c coordinator recovery; preserve all earlier controls. No parameter tuning or ranking claim.
 
+
+
+### H3.3b.2 — VERIFIED larger actual-workload H0 regression (2026-12-11)
+
+[Actions 48856539095](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48856539095), job 150235710323, all steps successful; PASS 4 actual H3.3b.2 workload configurations. Raw [archive](h3_shared_wallets_regression_verified_48856539095.jsonl), commit e6f51e4ee0764c0932cf6274bd97929c028ec3f1. Unchanged H3.3b.2 source and runner, independent seed403, corridor/H0, 30 arrival ticks. Input hash c630f95b977edfba1216d6d8974ca0cfa6c6ba752a21c1aa21c898377aaccb17, state hash ce26d7f480773174b1ee62715289be893b1971239bec1851a37b74884dbf0ba8 identical in all four arms.
+
+| Arm | Success / offered | Successful payment P95 (s) | Encoded H3 frames / bytes | H3 modeled CPU units | Hop-kB/request | Blocks / exact audit |
+|---|---:|---:|---:|---:|---:|---:|
+| r2 | 656/720 | 102.17 | 83381 / 50724423 | 23500.5 | 240.276389 | 508/508 |
+| dag2 | 656/720 | 102.17 | 83381 / 50724423 | 23500.5 | 240.276389 | 508/0 |
+| r2_open | 656/720 | 102.17 | 83225 / 50616247 | 23450.25 | 222.372222 | 497/497 |
+| dag2_open | 656/720 | 102.17 | 83225 / 50616247 | 23450.25 | 222.372222 | 497/0 |
+
+HU: Minden eredeti kérelem lezárult, 64 hitelesített elutasítás, 2032 certifikált slot, 1312 posting, 612 érintett tárca / 1836 egyeztetett replika. Pénzmegőrzés 1480310000 = 1479142875 + 653125 + 514000. Nulla függő foglalás, minden H3 fragment feldolgozva, max895 B, 268 eredeti él megőrizve, nulla inference/SGD, pontos P9 audit. Nyitott routing hop-terhelése 7.45%-kal kisebb, fizetési P95 változatlan. 30 tick × 10ms alatt beérkező terhelés után ~153.38 s szimulált drain; egyetlen kérelem sem zárult az érkezési ablakban. Nem üzemi throughput és nem finality. A kommunikáció jelentős, az ACK-all, 40 tick poll, statikus koordinátor és modellezett CPU költség továbbra is kísérleti. A H3-COMM-01 optimalizálás halasztva. Nem épült extra él ebben a kohorszban, így az élépítés előnyét nem igazolja. A H3.3b.2 no-fault integráció igazolt; következő H3.3c célzott koordinátorátvétel, majd páros integrált hibateszt. H4 még nem.
+
+EN: All four actual-workload no-fault configurations passed with matching inputs and financial outputs, exact replica reconciliation and drained holds/frames. Open routing reduced modeled hop traffic by 7.45%, not payment latency; no new edge activated. Severe simulated latency and backlog under burst input are real limitations of this experimental all-ACK/polling design, not calibrated physical throughput. Preserve raw controls, defer nonblocking performance tuning. Next targeted H3.3c takeover before integrated fault regression; no H4 until then.
