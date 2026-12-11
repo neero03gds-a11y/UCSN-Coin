@@ -239,3 +239,16 @@ OWNER direction: az adaptív régióközi kapcsolás és a szabadon választhat�
 | NSN-STRUCT-03 | TEST GATE | 9 kar × 2 fázis × 6 kohorsz, 108 tervezett konfiguráció. Corridor/H0 60 tick smoke, majd 180 tickes csoportok sorban (max-parallel 1); seed401 60 tick CPU kalibráció, seed402/403 held-out. [Actions 48757288101](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48757288101). Csak teljes egyező input/pénzügyi hash kohorsz értékelhető. |
 | NSN-STRUCT-04 | TUNE/BLOCKER | Fizikai RTT/telemetria/IO/energia/actual memory/setup-keepalive, rövid kalibráció vs hosszú tényleges CPU, valódi lokális overlay-geometria és konszenzusidő, H3–H5/T06–T09/M01–M10. Költség proxy, oksági elérhetőség nem finality; külön mért hatások nem statisztikai szignifikancia. |
 
+
+
+## Közös determinisztikus hálózatszervezés / Shared deterministic network organization (2026-12-11)
+
+OWNER-approved direction: R2-P9 és DAG-2 elsődleges párhuzamos fejlesztése, az N-SN kutatási mellékág. Az N-SN-ből a költség–idő alapú gyorskapcsolat-életciklus és a nyitott, alsókorlátos pruninggal egyszerűsített determinisztikus routing átvehető; a saját blokképítési szabályok és a pénzügyi motor nem változnak.
+
+| ID | Típus / Type | Követelmény, nyitott feladat / Requirement, open item |
+|---|---|---|
+| DNET-01 | IMPLEMENTED TEST GATE | Hat kar: R2/DAG2 eredeti, cost-growth, cost-growth+open OFF. Eredeti P9 és DAG2 selector, M1 három osztály, közös H2/fizikai kapacitás; nulla neurális inference/SGD, pénzügyi/input hash és teljes invariánsok. A kilenckaros korábbi builder változatlan, külön runner. |
+| DNET-02 | TUNE/CONTROL | Első corridor/H0 60 tick, 12 konfiguráció, [Actions 48777839726](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48777839726). Csak lezárt smoke után külön hosszabb futás. Az OFF observer és modellobjektumok még jelen vannak; ezek költségét mérni, később egyszerűsíteni. A helyi és hibainjektálásos teljesítmény, setup/keepalive/IO/energia/telemetria/valós heap továbbra is nyitott. |
+| DNET-03 | BLOCKER | H3–H5, T06–T09, teljes M01–M10 és éles véglegességi paritás mindkét fő architektúránál. Nem választunk protokollt egyetlen smoke alapján. |
+
+[Dokumentáció](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DETERMINISTIC_NETWORK.md). A korábbi N-SN adatok és a kontrollok megmaradnak; jelenleg egyetlen új integrációs ellenőrző futás.
