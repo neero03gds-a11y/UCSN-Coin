@@ -41,3 +41,8 @@ EN: retain the 270-fragment / 161,754-byte fixture as evidence, not network thro
 ### H3-COMM-01 — larger H0 baseline (2026-12-11)
 
 Run 48856539095, seed403 corridor/H0, 720 requests/656 successes per arm. Legacy 83,381 fragments / 50,724,423 encoded B, open 83,225 / 50,616,247 B; P95 102.17 s both; hop-kB/request 240.276389 vs 222.372222; modeled CPU 23500.5 vs 23450.25. Full drain 153.38 s, zero completions in 30 arrival ticks. Severe backlog is a performance limitation, not failed financial parity. No new fast edge activated. Retain the raw archive and compare only against matched workloads. H3.3c correctness first; no nonblocking tuning now.
+
+
+### H3.3c.2a — verified service-outage smoke (2026-12-11)
+
+H3-COMM-01 / TUNE: [run 48872538659](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48872538659), 8/8 matched rows. H0→fault drain 12.07→17.60 s, P95 unchanged 8.80 s; legacy H3 CPU 1653.75→1684.50, open 1653.50→1689.50 modeled units; 128 dropped fragments charged per fault arm. Open fault hop-kB/request 274.5417→241.6875 relative to legacy. Defer sync/retry/poll/CPU-charge optimization until functional gates; do not infer physical performance. H3 dependency: node-wide wallet-service outage, physical node loss, autonomous leadership and stale leader handling; no stale pump occurred in this smoke. Active leader delivery drained, dormant follower outboxes and durable client recovery remain open. Preserve [raw rows](h3_shared_takeover_verified_48872538659.jsonl) and prior H0 controls; no new final parameters.
