@@ -102,3 +102,10 @@ EN: actual workload reservation and settlement callbacks moved to the local cert
 
 
 Active run identified: [Actions 48846262623](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48846262623), job 150199371572. Actual status checked: setup, checkout, Python setup and dependency install successful; run_h3_shared_wallets.py measurement in progress, artifact upload pending. No result or pass claim yet. Next invocation check this run/job first; no additional code or measurement while active.
+
+
+### H3.3b.2 actual workload smoke closed — VERIFIED
+
+Run 48846262623, job 150199371572, all steps successful, 4/4 original-workload configurations. Archive h3_shared_wallets_smoke_verified_48846262623.jsonl commit 7f30c0e3b65808d73a4338d3eec1f163a188e131; RECOVERY_H0_H5.md report 4c06e9cf0e8c298d11bc83dca09fcb27289dc535. Seed402, corridor/H0, 96 offered/91 success/5 reject each arm. Matched input and financial hashes, 278 certified slots, 182 postings, 167 touched wallets/501 reconciled replicas, all holds and messages drained, original 268/16 edges preserved, 58/58 P9 audit in each R2 arm. 1,483,760,000=1,483,584,400+98,600+77,000 conserved. P95 14.38 s in all arms. Legacy 11466 frames/6975218 encoded B/3229.25 modeled CPU units; open 11445/6960275/3223; max frame 895 B; open hop kB/request 254.375→225.489583, no payment latency improvement. Inferences/SGD zero; inherited prediction counter is candidate scoring in OFF mode. No new fast edge during four arrival ticks. No active run from this smoke. 
+
+Next H3.3b.2 larger H0 regression: unchanged source/runner, 30 arrival ticks/720 original requests, independent seed403 corridor, four sequential legacy/open R2-P9/DAG2 arms. Same original financial/inference/resource invariants, no tuning. Chosen test size crosses the 20-tick adaptation epoch, unlike smoke, without asserting a performance benefit. First verify/archive this group, then H3.3c coordinator takeover under faults. No H4 yet. All-ACK, static leader, fixed proxy charges, volatile scheduler callback metadata, fixture fees and no injected faults remain limitations. H3-COMM-01 deferred.
