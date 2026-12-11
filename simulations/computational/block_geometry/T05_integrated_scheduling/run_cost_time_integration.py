@@ -22,7 +22,7 @@ COST_FIELDS=("cost_mode","time_weight","all_edge_ticks","extra_edge_ticks",
              "cost_growth_edge_ticks","cost_growth_setups","cost_growth_epochs",
              "user_evaluated","user_pruned","system_evaluated","system_pruned","block_evaluated","block_pruned",
              "interval_8","interval_16","interval_32","interval_64","fallback_routes",
-             "successful_payment_p95_ms","helper_cost_choices","helper_cost_ns")
+             "successful_payment_p95_ms","helper_cost_choices","helper_cost_ns","helper_charge","helper_jobs")
 
 def build(work):
     engine,sim,stage,base_cpu,scale=build_open(work)
@@ -31,7 +31,7 @@ def build(work):
     def rep(a,b):
         nonlocal source
         source=patch(source,a,b)
-    rep("OPEN_MODE=0","OPEN_MODE=0\nCOST_MODE=0\nTIME_WEIGHT=.5\nfrom cost_growth import CostGrowthGate\nfrom neural_regulation import RegulatedModes,helper_choice")
+    rep("OPEN_MODE=0","OPEN_MODE=0\nCOST_MODE=0\nTIME_WEIGHT=.5\nHELPER_CHARGE=20\nfrom cost_growth import CostGrowthGate\nfrom neural_regulation import RegulatedModes,helper_choice")
     rep("gate=OpenGrowthGate(mob) if OPEN_MODE==2 else LocalGrowthGate(mob,GROWTH_MODE) if OVERLAY_MODE==2 else GrowthGate(mob,GROWTH_MODE)",
         "gate=CostGrowthGate(mob,TIME_WEIGHT) if COST_MODE else OpenGrowthGate(mob) if OPEN_MODE==2 else LocalGrowthGate(mob,GROWTH_MODE) if OVERLAY_MODE==2 else GrowthGate(mob,GROWTH_MODE)")
     rep("mode_router=OpenModes(base,COORD,seed,queues,qout,edge_hist) if OPEN_MODE else NeuralModes(base,COORD,seed,queues,qout,edge_hist) if OVERLAY_MODE else Modes(base,COORD,map_engine)",
@@ -62,20 +62,28 @@ def build(work):
         if COST_MODE:gate.account_tick()
         plans.clear()
         if t<horizon:""")
+    rep("assert overlay_cpu==overlay_counts[90]*ROUTE_CHARGE+overlay_counts[91]*TRAIN_CHARGE+overlay_counts[92]*GROWTH_CHARGE+overlay_counts[93]*SYSTEM_CHARGE+overlay_counts[94]*BLOCK_CHARGE",
+        "assert overlay_cpu==overlay_counts[90]*ROUTE_CHARGE+overlay_counts[91]*TRAIN_CHARGE+overlay_counts[92]*GROWTH_CHARGE+overlay_counts[93]*SYSTEM_CHARGE+overlay_counts[94]*BLOCK_CHARGE+overlay_counts[95]*HELPER_CHARGE")
+    rep("if kind in (90,91,92,93,94):overlay_cpu+=used","if kind in (90,91,92,93,94,95):overlay_cpu+=used")
+    rep("elif kind in (90,93,94):send_now(*overlay_jobs.pop(j))",
+        """elif kind in (90,93,94):send_now(*overlay_jobs.pop(j))
+                    elif kind==95:send(*overlay_jobs.pop(j))""")
+    rep("cpu_pending[n]+=PRE;plans[o,n]+=PRE;send(o,n,j,2)",
+        "cpu_pending[n]+=PRE;plans[o,n]+=PRE;submit_overlay(o,95,HELPER_CHARGE,(o,n,j,2))")
     rep("    def choose_helper(j,o):\n        if not share:return o",
         """    def choose_helper(j,o):
         nonlocal helper_cost_choices,helper_cost_ns
+        started_ns=time.process_time_ns()
         if not share:return o""")
     rep("        return min(cand,key=lambda n:(load(n)+PRE/CPU+estimate(o,n)+max(estimate(n,so),estimate(n,ro)),n!=o,n))",
-        """        if COST_MODE:
-            started_ns=time.process_time_ns()
-            n=helper_choice(cand,o,so,ro,load,estimate,lambda a,b:0 if a==b else len(paths[a,b][0]),TIME_WEIGHT)
-            helper_cost_ns+=time.process_time_ns()-started_ns;helper_cost_choices+=1
-            return n
-        return min(cand,key=lambda n:(load(n)+PRE/CPU+estimate(o,n)+max(estimate(n,so),estimate(n,ro)),n!=o,n))""")
+        """        if COST_MODE:n=helper_choice(cand,o,so,ro,load,estimate,lambda a,b:0 if a==b else len(paths[a,b][0]),TIME_WEIGHT)
+        else:n=min(cand,key=lambda n:(load(n)+PRE/CPU+estimate(o,n)+max(estimate(n,so),estimate(n,ro)),n!=o,n))
+        helper_cost_ns+=time.process_time_ns()-started_ns;helper_cost_choices+=1
+        return n""")
     rep('        if OPEN_MODE:out.update(mode_router.open_report())',
         """        out.update(cost_mode=COST_MODE,time_weight=TIME_WEIGHT,all_edge_ticks=all_edge_ticks,
                    extra_edge_ticks=extra_edge_ticks,helper_cost_choices=helper_cost_choices,helper_cost_ns=helper_cost_ns,
+                   helper_charge=HELPER_CHARGE,helper_jobs=overlay_counts[95],
                    successful_payment_p95_ms=p95([(completion_ticks[j]-txs[j][0])*TICK_MS for j,ok in enumerate(outcomes) if ok]))
         if COST_MODE:
             out.update(gate.cost_report(),**mode_router.cost_route_report(),**mode_router.regulation_report())
@@ -101,6 +109,7 @@ def validate(r,candidate,mode):
     assert r["cost_growth_retired"]<=r["growth_activated"]
     proxy=dict(r,growth_final_edges=268+r["growth_activated"])
     validate_open(proxy,candidate,mode)
+    assert r["helper_jobs"]==r["helper_cost_choices"]==r["offered"]
     if r["cost_mode"]:
         assert r["cost_growth_setups"]==r["growth_activated"]
         assert r["cost_growth_edge_ticks"]==r["extra_edge_ticks"]
@@ -143,9 +152,9 @@ def main():
             g,_,_=sim.topology(seed,"fcc")
             return identity((initial,txs,intents,rate,sorted(sim.ue(*e) for e in g.edges)))
         def run_one(candidate,seed,charges):
-            parent,route,train,growth,system,block=charges
+            parent,route,train,growth,system,block,helper=charges
             sim.ROUTE_CHARGE=route;sim.TRAIN_CHARGE=train;sim.GROWTH_CHARGE=growth
-            sim.SYSTEM_CHARGE=system;sim.BLOCK_CHARGE=block
+            sim.SYSTEM_CHARGE=system;sim.BLOCK_CHARGE=block;sim.HELPER_CHARGE=helper
             neural=candidate.startswith("nsn")
             sim.OVERLAY_MODE=2 if neural else 0
             sim.OPEN_MODE=2 if neural else 0
@@ -170,7 +179,7 @@ def main():
                        charge_ms=parent/scale*10/base_cpu,time_window_ticks=a.window)
             if ranker is not None:row.update(ranker.report())
             row.update(model_cost_per_request=measured_cost(row),
-                       excluded_costs=["physical_energy","disk_io","setup_keepalive_packets","telemetry","actual_heap_memory","helper_selection_cpu"])
+                       excluded_costs=["physical_energy","disk_io","setup_keepalive_packets","telemetry","actual_heap_memory"])
             return row
         def matched(group):
             assert len(group)==len(CANDIDATES)
@@ -181,7 +190,7 @@ def main():
             a.out.write_text("\n".join(map(json.dumps,rows))+"\n")
         cal=[]
         for candidate in CANDIDATES:
-            r=run_one(candidate,a.cal_seed,(round(.5*base_cpu*scale/10),20,50,800,20,1))
+            r=run_one(candidate,a.cal_seed,(round(.5*base_cpu*scale/10),20,50,800,20,1,20))
             r.update(phase="calibration",cal_seed=a.cal_seed);cal.append(r);save(r)
         matched(cal)
         def charge_ms(ms):return max(1,math.ceil(ms*base_cpu*scale/10))
@@ -192,7 +201,8 @@ def main():
                 charge_ms(r["route_neural_train_ns"]/max(1,r["overlay_train_jobs"])/1e6),
                 charge_ms(r["overlay_growth_ns"]/max(1,r["overlay_growth_jobs"])/1e6),
                 charge_ms(r["system_route_cpu_ns"]/max(1,r["overlay_system_jobs"])/1e6),
-                charge_ms(r["block_route_cpu_ns"]/max(1,r["overlay_block_jobs"])/1e6))
+                charge_ms(r["block_route_cpu_ns"]/max(1,r["overlay_block_jobs"])/1e6),
+                charge_ms(r["helper_cost_ns"]/max(1,r["helper_jobs"])/1e6))
         test=[]
         for candidate in reversed(CANDIDATES):
             r=run_one(candidate,a.seed,costs[candidate])
