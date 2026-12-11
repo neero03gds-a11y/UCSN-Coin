@@ -212,3 +212,17 @@ A hat egységteszt-csomag és integráció elkülönített, az első öt célzot
 ### CT6 ellenőrzött integrált smoke / Verified integrated cost-time smoke
 
 [10 nyers sor](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/cost_time_smoke_verified.jsonl), 18/18 unit + 10/10 integrált konfiguráció sikeres, egyező input/pénzügyi hash; hotspot/H0 seed402 R2/DAG2/NSN_OPEN/NSN_COST_OFF/NSN_COST sikeres fizetés P95 4950/5010/5250/5150/5260 ms, normalizált költség/kérelem 62.117/62.283/65.548/64.692/64.791. NSN_COST 389 proposal: 161/148/64/16 (2D/3D/4D/free); 202574/489331 jelölt (41.40%) pruning, 1449 route SGD update. NSN_COST_OFF jobb mindkét tengelyen a tanuló változatnál ebben a mérésben; CT1/CT3/CT4/CT5 TUNE: objektív súly, proxy-k és keresési költség, mintavétel, neural benefit vs deterministic. CT2: 0 integrált új él/retirement a smoke-ban; hosszú mérések és változó célrégiók szükségesek, célzott teszt nem teljes hálózat. A költség az ismert modellezett hop/CPU/edge lifetime/setup/metadata alapján, nem teljes fizikai energia/I/O/telemetria/valós memória. A hosszabb 5 csoport (50 konfiguráció) csak a sikeres smoke után indult, legfeljebb 2 párhuzamos job. Utolsó ellenőrzéskor 2 fut, 3 sorban áll. / Smoke verified, longer groups running/queued; no final ranking or complete self-organizing system claim.
+
+
+## NSN szelektív aktiválás / Selective activation (2026-12-11)
+
+OWNER follow-up: az N-SN nyitott szerkezetét megőrizzük; ne legyen szükségtelen neurális munka a jól működő helyi útvonalakon. [Kísérleti terv](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/NSN_SELECTIVE_ACTIVATION.md).
+
+| ID | Típus / Type | Követelmény, nyitott feladat / Requirement, open item |
+|---|---|---|
+| CT6-LONG | VERIFIED/PARTIAL | 50/60 teljes kohorszban, további 8 részleges sor a megszakított corridor/H2 csoportból. A négy teljes hosszú értékelési NSN_COST kar 13 használt, majd biztonságosan visszabontott új élt épített. Az R2-hez képest corridor/H0/w.25: -4.64% modellezett cost, -19.58% sikeres P95; helyi/H2 drágább és lassabb. Nem igazolt általános neural benefit. |
+| NSN-SELECT-01 | IMPLEMENTED EXPERIMENT | ALWAYS/OFF/REMOTE/ADAPTIVE: kizárólag USER route MLP aktiválás eltérő; mind a négy kar azonos tanuló parent policy, nyitott overlay, cost growth/retirement, H2 pénzügyi motor. OFF nem a teljes CT6 ablation. |
+| NSN-SELECT-02 | TUNE/CONTROL | Forrás lokális region flag + queue pressure, megfigyelt csomag transit/hop és inference-work proxy EWMA, 3% loss margin, periódikus exploration; közös instrumentation, feedback CPU charge. Nem valódi delivery ACK és nem teljes payment time, a route CPU queue wait nincs a feedback célban. Kísérleti paraméter, causal inference korlátozott. |
+| NSN-SELECT-03 | TEST GATE | 3 unit + 40 integrált konfiguráció; 60 tick local75/H0 smoke, utána 120 tickes csoportok sorban (max-parallel 1); seed401 kalibráció, seed402 held-out, pénzügyi hash és erőforrás invariánsok. [Actions 48754483827](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48754483827). Eredmény csak ellenőrzés után. |
+| NSN-SELECT-04 | BLOCKER | Parent model selective activation, valódi lokális overlay-geometria, teljes model recovery, H3–H5, T06–T09 és teljes M01–M10. A hiányzó CT6 corridor/H2 külön lezárandó; a szelektív kísérlet nem helyettesíti. |
+
