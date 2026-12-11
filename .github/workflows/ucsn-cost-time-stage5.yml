@@ -1,0 +1,21 @@
+name: UCSN N-SN regulation stage 5
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/neural_regulation.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_neural_regulation.py'
+      - '.github/workflows/ucsn-cost-time-stage5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_neural_regulation.py -v
