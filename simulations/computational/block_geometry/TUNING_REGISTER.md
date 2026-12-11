@@ -189,3 +189,21 @@ OWNER direction: térbeli, azonos időablakú és kommunikációs döntéseket a
 | NSN-CT-05 | BLOCKER | H3–H5, physical node loss, T06–T09/M01–M10, aláírás/finalitás mindhárom jelöltnél; NSN koordinációs tanulás, valódi lokális overlay-geometria, model recovery/fallback és full peer negotiation. Nincs éles fizetési rendszer vagy igazolt általános fölény. | Következő közös kapuk |
 
 [Költség/idő kutatás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/NEURAL_COST_TIME.md) · [Javított futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48677712415). Az új eredmények az ellenőrzés után értékelhetők. A régi kontrollok és a filozófiai/gazdasági szabályok érintetlenek.
+
+
+## N-SN költség–teljesítési idő szerinti hat egymásra épülő kapu / Sequential cost-time gates (2026-12-11)
+
+OWNER direction: költség kontra teljesítési idő optimalizálás minden megengedett végrehajtási döntésben, pénzügyi motor determinisztikus. Kisebb egymást követő tesztelt lépcsők, előző kontrollok változatlanok. [Hatkapus dokumentáció](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/NSN_COST_TIME_SEQUENCE.md).
+
+| ID | Típus / Type | Eredmény, nyitott feladat / Evidence, open item | Kapu / Gate |
+|---|---|---|---|
+| NSN-OPEN | VERIFIED | 60/60 H0/H2 konfiguráció lezárult, azonos párosított állapot; H2 closed/open P95 local75 5330/6070, hotspot 9860/9730, corridor 11880/11600 ms. Új lokális gyorsél 0, költség még részleges. / Preserve archived controls. | N4–N5 |
+| CT1 | UNIT VERIFIED + TUNE | [4 teszt](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48677434832), költségkomponensek, súlyozás és Pareto. Az árkoefficiensek hipotézisek, normalizált költség nem UCSN vagy pénz; energia/I/O/telemetria/valós memória mérés nyitott. | Minden kapu |
+| CT2 | UNIT VERIFIED + TUNE | [4 teszt](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48677758348), helyi célrégió aggregáció, pozitív várható haszon, port guard, eredeti élek, in-flight drain-safe retirement. Kétoldali valós egyeztetés, hop-proxy, epoch/dwell, megtakarítás-vs-tényleges költség, link lifetime és setup. | Integrált N4 |
+| CT3 | UNIT VERIFIED + BLOCKER/TUNE | [3 teszt](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48677942718), 2D/3D/4D(azonos blokkidőablak)/free parent javaslat, 2 explicit elfogadott előd; producer logikai koordináta. Ablak, clock skew, késői blokkok, kauzalitás, coverage-proxy, candidate CPU; tényleges lokális overlay-geometria átszervezése és konszenzusidő nyitott. | T07–T09/N4 |
+| CT4 | UNIT VERIFIED + TUNE | [3 teszt](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48678171010), 300 összevetés egzakt kereséssel, bizonyítható alsókorlátos pruning, három osztály, nincs fix next-hop cap. Route cost proxy, cache, pruning arány, weight és valódi hálózat. | N4–N5 |
+| CT5 | UNIT VERIFIED + BLOCKER/TUNE | [4 teszt](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48678397786), 8/16/32/64 mintavétel, helyi route model snapshot/hash/fallback, jogosult koordinátorrangsor és pre-processing placement. Teljes tartós modell/metric counter replay, tényleges H3 quorum-választás, model/peer recovery nyitott. | N4/H3–H5 |
+| CT6 | IMPLEMENTED TEST GATE | [Integrált smoke → hosszabb teszt](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48678789531), R2/DAG2/NSN_OPEN/NSN_COST_OFF/NSN_COST, közös H2 és azonos input/fizikai keret, kalibrált selector/3 route/SGD/growth/helper CPU, edge lifetime + setup + memória proxy, sikeres fizetési P95 és Pareto. Eredmény csak ellenőrzés után. | Háromrendszeres paritás |
+| CT-FULL | BLOCKER | H3–H5, full node failure, T06–T09, teljes M01–M10, konszenzusidő, tényleges lokális overlay geometry, elosztott egyeztetés, modell helyreállítás; háromrendszeres funkcionális paritás és valódi költségkalibráció. / No production readiness claim. | T05–T10/N4–N5 |
+
+A hat egységteszt-csomag és integráció elkülönített, az első öt célzott kapu sikeres. Nincs végleges protokollparaméter vagy gazdasági szabály változtatva. / No economic rule changes or production protocol selection.
