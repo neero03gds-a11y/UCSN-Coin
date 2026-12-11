@@ -37,3 +37,20 @@ H3–H5 valódi replikált állapot és koordinátorátvétel, fizikai node-kies
 ## English
 
 Six separate gates: normalized cost/time objective, cost-aware regional shortcut creation/retirement, adaptive 2D/3D/3D+time-window/free causal parent proposals, exact lower-bound route pruning, pressure-aware neural learning and local model fallback/eligible coordinator ranking, and common H2 integration. All first five focused tests succeeded. Preserve stable topology, three communication classes, deterministic monetary rules, and earlier R2/DAG2/NSN_OPEN controls. The 4D axis is shared logical block-creation time, not extra space. The stage3 proposal uses producer overlay coordinates, not a fully adaptive physical geometry. Stage5 coordinator ranking is not actual quorum election; only pre-processing placement is integrated in H2. Model prices and memory per edge are hypotheses. Charge measured selector, class routing, training, growth and placement CPU to the shared budget; count edge lifetime/setup; actual physical energy, IO, maintenance packets, telemetry and heap remain open. No production finality, full financial engine or whole-node recovery claims. Long tests start only after short integrated smoke; publish verified data and tuning needs separately.
+
+
+## Ellenőrzött CT6 smoke / Verified integrated smoke
+
+[Actions 48678789531](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48678789531), head 9857c7d58300370ed5bcd58076ca2ea536e2c282. Mind az 18 célzott egységteszt és 10/10 rövid integrált konfiguráció sikeres (5 kalibráció, 5 független értékelés, hotspot/H0, 60 tick, w=0.5). [Nyers adatok](cost_time_smoke_verified.jsonl). Minden párosított eset input/financial hash egyezik; held-out 1440 kérelem, 1282 siker mind az öt karban. A hosszabb csoportok csak smoke után indultak, max 2 párhuzamos job.
+
+| Mutató | R2 | DAG2 | NSN_OPEN | NSN_COST_OFF | NSN_COST |
+|---|---:|---:|---:|---:|---:|
+| Sikeres fizetés P95 ms | 4950 | 5010 | 5250 | 5150 | 5260 |
+| Rendszer P95 ms | 5660 | 5740 | 5960 | 5870 | 5980 |
+| All-peer P95 ms | 5320 | 5350 | 5570 | 5490 | 5600 |
+| Hop kB/kérelem | 43.793 | 43.883 | 46.192 | 45.692 | 45.483 |
+| Modellezett CPU egység | 28441.585 | 28344.973 | 30464.707 | 29968.241 | 30535.508 |
+| Élettartam összes él-tick | 185456 | 187868 | 192692 | 188672 | 191084 |
+| Normalizált modellezett költség/kérelem | 62.117 | 62.283 | 65.548 | 64.692 | 64.791 |
+
+NSN_COST 389 proposal: 161 sík, 148 tér, 64 azonos időablakú távoli 4D, 16 free; 223 proposalnál legalább egy időablakos távoli jelölt elérhető. NSN_COST_OFF 389 proposal: 122/153/81/33. Neurális route SGD 1449, interval_8/16/32/64=11149/0/1183/2766. Pruning user 37940/125680, system 16584/33007, block 148050/330644; összesen 202574/489331 (41.40%) jelölt részletes kiértékelése elhagyva. 1440 helper placement job minden karban. NSN_COST az NSN_OPEN-hez képest kb. -1.15% modellezett költség, +0.19% sikeres P95; NSN_COST_OFF mindkét tengelyen jobb az NSN_COST-nál ebben a rövid mérésben; R2 az adott profil/árhipotézis Pareto-nyertese. Ez **nem** általános architektúrafölény. A rövid futásban 0 új gyorsél minden karban, 0 retirement; CT2 pozitív tesztet nem tekintjük integrált aktiválásnak. A valódi teljesítményköltség hiányzó részei és a hosszabb H2/eltérő súlyok vizsgálata változatlan. / All 18 focused tests and ten integrated smoke configurations passed; N-SN COST reduces normalized modeled cost relative to OPEN but remains slower/more costly than R2 and DAG2. Deterministic ablation also outperforms learned COST in this smoke. No new links activated. Long-run groups pending at this check.
