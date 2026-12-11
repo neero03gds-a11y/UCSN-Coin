@@ -1,0 +1,25 @@
+name: UCSN H3 wallet replica focused gate
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-wallet-replica.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/h3_wallet_replica.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_h3_wallet_replica.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-wallet-replica
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python -m unittest -v test_h3_wallet_replica
