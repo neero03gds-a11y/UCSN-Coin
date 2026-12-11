@@ -1,0 +1,30 @@
+name: UCSN H3 shared coordinator service smoke
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/h3_shared_takeover.py'
+      - '.github/workflows/ucsn-h3-shared-takeover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-shared-takeover
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python h3_shared_takeover.py --ticks 2 --out /tmp/ucsn-h3-shared-takeover.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-shared-takeover
+          path: /tmp/ucsn-h3-shared-takeover.jsonl
