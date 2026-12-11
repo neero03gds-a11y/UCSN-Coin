@@ -171,3 +171,10 @@ EN: Selected node loses every touched wallet service, not its physical networkin
 
 
 Active run identified: [Actions 48877922193](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48877922193), job 150311466173. Setup, checkout, Python setup and dependency install completed successfully; measurement h3_node_services.py in progress, artifact upload pending. No verified result yet. Check actual job first; no additional code or run while active.
+
+
+### H3.3c.2b closed — VERIFIED
+
+Run 48877922193, job 150311466173, every step successful, 8/8 raw rows independently checked. Archive h3_node_services_verified_48877922193.jsonl commit 2e789b05816265314be685a118f946aa4a594c9c; RECOVERY_H0_H5.md report fb900f50579f9d18615856313d14132f9e57677f. 48 offered/46 success/2 reject each, matched input/state hashes, 140 certified slots, 92 postings, 273 reconciled replicas, exact supply conservation, zero holds, original edges/CPU/route accounting and R2 audit. Node8 ten services down at tick80, six leaders transferred to node9, all six made progress, 17 callbacks during outage, 1234 dropped frames/653866 B charged, recovered tick1600; no stale pumps. P95 8.80 s all arms; drain 12.07→16.82 s. Fault legacy/open hop-kB/request 322.0208/289.1042 (-10.22%), H3 modeled CPU 2123/2124.5 vs H0 1735.5/1739.25. No physical outage or autonomous election claim. No active run from this gate.
+
+Next actionable gate H3.3c.2c: inspect actual shared engine routing, CPU queues, helper/owner/admission/receipt and block dissemination behavior; design genuine physical-node outage with deterministic trace and no service at the failed node, resource accounting and safe retry/recovery of original engine traffic. Do not equate delayed wallet deliveries with a disabled physical node. First establish targeted physical scheduling/failure correctness before integrating full H3 fault workload, with both ledger selectors and matched H0/legacy/open. Explicit autonomous election/timeouts and old-leader reactivation before H3 closure. No H4 yet, no tuning, main/economics unchanged.
