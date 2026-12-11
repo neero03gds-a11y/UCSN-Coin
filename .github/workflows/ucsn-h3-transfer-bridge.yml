@@ -1,0 +1,25 @@
+name: UCSN H3 durable transfer bridge
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/h3_transfer_bridge.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_h3_transfer_bridge.py'
+      - '.github/workflows/ucsn-h3-transfer-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-transfer-bridge
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python -m unittest -v test_h3_wallet_replica test_h3_message_adapter test_h3_transfer_proofs test_h3_transfer_bridge
