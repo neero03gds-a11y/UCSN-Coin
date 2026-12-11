@@ -226,3 +226,16 @@ OWNER follow-up: az N-SN nyitott szerkezetét megőrizzük; ne legyen szükségt
 | NSN-SELECT-03 | TEST GATE | 3 unit + 40 integrált konfiguráció; 60 tick local75/H0 smoke, utána 120 tickes csoportok sorban (max-parallel 1); seed401 kalibráció, seed402 held-out, pénzügyi hash és erőforrás invariánsok. [Actions 48754483827](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48754483827). Eredmény csak ellenőrzés után. |
 | NSN-SELECT-04 | BLOCKER | Parent model selective activation, valódi lokális overlay-geometria, teljes model recovery, H3–H5, T06–T09 és teljes M01–M10. A hiányzó CT6 corridor/H2 külön lezárandó; a szelektív kísérlet nem helyettesíti. |
 
+
+
+## Blokkpolitika × régióközi kapcsolatszervezés / Structural factorial (2026-12-11)
+
+OWNER direction: az adaptív régióközi kapcsolás és a szabadon választható blokképítés önálló és együttes előnyét kell elkülöníteni a teljes eddig integrált R2-P9/DAG2-höz képest; a puszta route-MLP aktiválás nem elegendő. [Faktoriális terv](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/STRUCTURAL_FACTORIAL.md).
+
+| ID | Típus / Type | Követelmény, nyitott feladat / Requirement, open item |
+|---|---|---|
+| NSN-STRUCT-01 | IMPLEMENTED TEST GATE | 3×2: R2/DAG2/ST választható blokk-előd, eredeti add-only vs adaptív cost-growth/retire. Mind a hat karban eredeti M1 és azonos helper policy; változatlan pénzügyi motor, fizikai keret, T04.1/Q1/P1/H0–H2. A cost-growth megfigyelésalapú determinisztikus, nem önálló MLP. |
+| NSN-STRUCT-02 | CONTROL | ST+cost-growth mellett nyitott routing USER MLP nélkül, majd régióközi MLP-vel; külön parent MLP-off. Külön growth, blokkpolitika, kölcsönhatás, nyitott routing, MLP hatások. A helper változatlan; nem pontos CT6 NSN_COST reprodukció. |
+| NSN-STRUCT-03 | TEST GATE | 9 kar × 2 fázis × 6 kohorsz, 108 tervezett konfiguráció. Corridor/H0 60 tick smoke, majd 180 tickes csoportok sorban (max-parallel 1); seed401 60 tick CPU kalibráció, seed402/403 held-out. [Actions 48757288101](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48757288101). Csak teljes egyező input/pénzügyi hash kohorsz értékelhető. |
+| NSN-STRUCT-04 | TUNE/BLOCKER | Fizikai RTT/telemetria/IO/energia/actual memory/setup-keepalive, rövid kalibráció vs hosszú tényleges CPU, valódi lokális overlay-geometria és konszenzusidő, H3–H5/T06–T09/M01–M10. Költség proxy, oksági elérhetőség nem finality; külön mért hatások nem statisztikai szignifikancia. |
+
