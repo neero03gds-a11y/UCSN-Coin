@@ -1,0 +1,22 @@
+name: UCSN N-SN cost-aware links stage 2
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/cost_growth.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_cost_growth.py'
+      - '.github/workflows/ucsn-cost-time-stage2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_cost_time_objective.py -v
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_cost_growth.py -v
