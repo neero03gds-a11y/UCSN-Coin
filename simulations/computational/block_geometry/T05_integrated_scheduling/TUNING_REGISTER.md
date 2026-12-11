@@ -36,3 +36,8 @@ Hangolási feladat: az eredeti kontroll megtartása mellett külön mérni a pre
 Treatment gate: H3.3b.2 actual financial integration, H3.3c coordinator recovery and H4–H5 correctness first; defer nonblocking cost optimization until the accumulated integrated system has been validated, with targeted optimization after T10 per DEVELOPMENT_SEQUENCE.md. If a correctness or capacity blocker arises during integration, handle that specific blocker at its gate. No new test, code change or research branch launched by this register entry.
 
 EN: retain the 270-fragment / 161,754-byte fixture as evidence, not network throughput. Measure message classes separately, compare quorum completion with all-replica acknowledgments while preserving durable catch-up, investigate proof encoding, batching, retries/polling and storage overhead. Matched workload/fault trace and resource budgets across both primary ledgers; no weakening of financial or quorum correctness. Defer nonblocking optimization; continue the approved functional sequence.
+
+
+### H3-COMM-01 — larger H0 baseline (2026-12-11)
+
+Run 48856539095, seed403 corridor/H0, 720 requests/656 successes per arm. Legacy 83,381 fragments / 50,724,423 encoded B, open 83,225 / 50,616,247 B; P95 102.17 s both; hop-kB/request 240.276389 vs 222.372222; modeled CPU 23500.5 vs 23450.25. Full drain 153.38 s, zero completions in 30 arrival ticks. Severe backlog is a performance limitation, not failed financial parity. No new fast edge activated. Retain the raw archive and compare only against matched workloads. H3.3c correctness first; no nonblocking tuning now.
