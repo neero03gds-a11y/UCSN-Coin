@@ -1,0 +1,60 @@
+name: UCSN N-SN sequential cost-time stage 6
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_cost_time_integration.py'
+      - '.github/workflows/ucsn-cost-time-stage6.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: |
+          python test_cost_time_objective.py -v
+          python test_cost_growth.py -v
+          python test_spacetime_parents.py -v
+          python test_cost_modes.py -v
+          python test_neural_regulation.py -v
+          python run_cost_time_integration.py --profile hotspot --mode 0 --ticks 60 --weight .5 --out /tmp/ucsn-cost-time.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-cost-time-smoke
+          path: /tmp/ucsn-cost-time.jsonl
+  long:
+    needs: smoke
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {profile: local75, mode: 2, weight: 0.5}
+          - {profile: hotspot, mode: 2, weight: 0.5}
+          - {profile: corridor, mode: 2, weight: 0.5}
+          - {profile: corridor, mode: 0, weight: 0.25}
+          - {profile: corridor, mode: 0, weight: 0.75}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python run_cost_time_integration.py --profile ${{ matrix.profile }} --mode ${{ matrix.mode }} --ticks 180 --weight ${{ matrix.weight }} --out /tmp/ucsn-cost-time.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-cost-time-${{ matrix.profile }}-h${{ matrix.mode }}-w${{ matrix.weight }}
+          path: /tmp/ucsn-cost-time.jsonl
