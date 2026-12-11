@@ -13,3 +13,15 @@
 | H3-COST | TUNE | Source/recipient duplicate retransmission, batching, persistent row pruning, SQLite I/O/CPU, proof size, key isolation, coordinator ranking/timeout/hysteresis. Host test durations not protocol latency. | After functional parity; no unrelated optimization now. |
 
 A tesztadatok célzott bizonyítékok, nem teljes rendszerbeli P95 vagy fizikai költség. Az integrált H3 még nincs lezárva, a H4 nem indulhat előtte. All findings are experimental and no production protocol parameter or financial rule is adopted.
+
+
+## H3.3a / H3.3b.1 update — 2026-12-11
+
+| ID | Type | Evidence and remaining work | Treatment gate |
+|---|---|---|---|
+| H3-M1-PROBE | INTEGRATED DIAGNOSTIC VERIFIED | Run 48833615538, 4/4 legacy/open R2/DAG2, actual shared M1 proof fragments and CPU tasks, separate test balances. 126 fragments, 76,890 encoded B, 46 modeled CPU units. Does not close actual workload authorization. Preserve archived raw rows. | H3.3b.2 actual workload transport. |
+| H3-SLOT | FOCUSED VERIFIED | Run 48834944117, 27/27 including five new scheduler cases. Two overlapping holds settle exactly; deferred reject; certified incoming funds; callback only after certificate. Two-hold fixture 270 fragments, 161,754 encoded B, no original M1 workload. | Actual T04.1 source/settlement callback integration next. |
+| H3-AUTH | BLOCKER REMAINS | Scheduler now available; engine source role still not switched from owner projection. Preserve causal admission, predecessor order and deterministic fee validation; all accepted/rejected original requests need actual certificates, matched financial hashes and shared physical accounting. | H3.3b.2 both adapters. |
+| H3-ACK/PUMP | DEPENDENCY / TUNE | H0 scheduler waits all commit ACKs before callback; static leader and volatile admission/callback records. No failover under missing third member; explicit takeover, recovery of callback state and abort needed. Avoid premature credit projection. CPU charge/poll/TTL and real storage costs remain experimental. | H3.3c correctness first, H5 durable recovery; later tuning. |
+
+HU: Az új célzott teszt nem zárja le a teljes H3-at. A következő kapu a meglévő közös motor tényleges pénzügyi döntési határának cseréje, nem újabb külön próbaátutalás. EN: no new economic or final protocol parameter adopted.
