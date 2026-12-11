@@ -37,15 +37,13 @@ def build(work):
         if OPEN_MODE:out.update(mode_router.open_report())""")
     rep("    overlay_cpu=0;overlay_jobs={};overlay_seq=0;overlay_counts=Counter();overlay_growth_ns=0",
         "    overlay_cpu=0;overlay_jobs={};overlay_seq=0;overlay_counts=Counter();overlay_growth_ns=0\n    extra_edge_ticks=0")
-    rep("            if t==0 or t%EPOCH or t>horizon:return",
-        """            if t==0 or t%EPOCH or t>horizon:return""") if False else None
-    rep("            gate.reset();dem.clear();flow.clear();return",
+    rep("            gate.reset();dem.clear();flow.clear();return\n        if pending:",
         """            if COST_MODE and growth_pending is None:
                 retired=gate.retire_ready(g,mob,reserved,queues,t)
                 if retired is not None:
                     paths=routes(g);topology_updates+=1;min_edges=min(min_edges,g.number_of_edges())
                     growth_events.append((t,'retire',retired))
-            gate.reset();dem.clear();flow.clear();return""")
+            gate.reset();dem.clear();flow.clear();return\n        if pending:""")
     rep("            if e is None:delivered+=1;receive(pkt[0],pkt[1])",
         """            if e is None:
                 if COST_MODE:mode_router.delivered(pkt,t)
