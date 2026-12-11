@@ -22,10 +22,11 @@ def build(work):
     rep("QUORUM_MODE=0","""QUORUM_MODE=0
 from h3_shared_probe import SharedProbe,PHASE as H3_PHASE,PUMP as H3_PUMP,RECEIVE as H3_RECEIVE
 H3_CHARGE=250
-old_packet_class=packet_class
-def packet_class(pkt,intents,phase_base):
-    return 1 if pkt[1]==H3_PHASE else old_packet_class(pkt,intents,phase_base)
 """)
+    rep("from three_modes import Modes, ClassQueue, serve_classes, packet_class, LocalMaps, NAMES",
+        """from three_modes import Modes, ClassQueue, serve_classes, packet_class as old_packet_class, LocalMaps, NAMES
+def packet_class(pkt,intents,phase_base):
+    return 1 if pkt[1]==H3_PHASE else old_packet_class(pkt,intents,phase_base)""")
     rep("    protocol=None;protocol_cpu=0;protocol_results={}",
         "    protocol=None;protocol_cpu=0;protocol_results={}\n    h3_cpu=0")
     rep("        if phase>=PHASE_BASE:chain.receive(j,phase,t);return",
