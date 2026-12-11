@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""H3.3c.2b: shared M1 outage of all touched wallet services on one node.
+
+Matched H0 and fault cohorts use the takeover scheduler for every wallet
+whose replica set contains the selected node. The physical node remains
+online for normal M1 CPU, links, ports and block roles. This is not a
+physical-node failure, autonomous election, or H5 storage recovery.
+"""
+import argparse, importlib, json, tempfile
+from pathlib import Path
+from collections import Counter
+from h3_shared_wallets import SharedWallets, PHASE, PUMP, RECEIVE
+from h3_takeover_scheduler import ClientJournal, TakeoverScheduler
+from h3_wallet_replica import decode
+from run_h3_shared_wallets import build as build_h0
+from run_three_modes import patch
+from run_three_system_parity import identity, PARITY
+
+FAULT=False
+DOWN,UP=80,1600
+
+class NodeServices(SharedWallets):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        # Exogenous reproducible selection from immutable placement only:
+        # largest number of primary wallet services, lowest node on ties.
+        count=Counter(ns[0] for ns in self.members.values())
+        self.node=min(count,key=lambda n:(-count[n],n))
+        self.affected=tuple(w for w,ns in self.members.items() if self.node in ns)
+        self.switches={w:next(n for n in self.members[w] if n!=self.node)
+                       for w in self.affected if self.members[w][0]==self.node}
+        assert len(self.switches)>=2
+        self.journal={w:ClientJournal() for w in self.affected}
+        self.controllers={}
+        for w in self.affected:
+            for n in self.members[w]:
+                self.controllers[w,n]=TakeoverScheduler(self.e[w,n],self.b[w,n],
+                    lambda kind,j,proof,w=w:self.notify(w,kind,j,proof),self.journal[w])
+            self.s[w]=self.controllers[w,self.members[w][0]]
+            self.s[w].activate()
+        self.observed={w:-1 for w in self.affected}
+        self.fault=FAULT
+        self.offline=False
+        self.switched=False
+        self.recovered=False
+        self.pump_leaders={}
+        self.dropped=0
+        self.dropped_bytes=0
+        self.dropped_wallets=Counter()
+        self.stale_pumps=0
+        self.during=Counter()
+        self.switch_floors={}
+        self.fault_trace=[]
+
+    def emit(self,p):
+        w=p.get("wallet")
+        if w in self.observed and p.get("kind") in ("prepare","accept","commit"):
+            self.observed[w]=max(self.observed[w],p["ballot"])
+        super().emit(p)
+
+    def notify(self,w,kind,j,proof):
+        if w not in self.journal:
+            return super().notify(w,kind,j,proof)
+        s=self.s[w]
+        assert s.enabled and (not self.offline or s.r.node!=self.node)
+        c=self.v.certified(proof,kind)
+        assert c is not None and self.v(c) and c["wallet"]==w and c["tx"]==j
+        assert s.r.certificate(decode(proof)["slot"])[1]==c
+        self.events[kind,j]+=1
+        assert self.events[kind,j]==1
+        if self.offline:self.during[w]+=1
+        _,src,dst,a,f,u,_=self.txs[j]
+        if kind in ("hold","reject"):
+            assert w==src and j not in self.decisions
+            ok=kind=="hold"
+            self.decisions[j]=(ok,proof)
+            self.stats["source_quorums"]+=1
+            if not ok:self.stats["rejected"]+=1
+            self.authorize(j,ok)
+        elif kind=="debit":
+            assert w==src and self.pending[j] and self.events["hold",j]==1
+            self.inflight+=a
+            self.peak=max(self.peak,self.inflight)
+            self.debit(j)
+        else:
+            assert kind=="credit" and w==dst and self.pending[j] and self.events["debit",j]==1
+            self.inflight-=a
+            assert self.inflight>=0
+            self.stats["destination_quorums"]+=1
+            self.finish(j,True)
+
+    def receive(self,j,t):
+        k,f,key=self.frames.pop(j)
+        self.flight.remove(key)
+        self.received+=1
+        # Every wallet service at this node is unavailable, including
+        # follower services. Network transit and receiver CPU already charged.
+        if self.offline and k[1]==self.node:
+            assert k[0] in self.journal
+            self.dropped+=1
+            self.dropped_bytes+=len(f)
+            self.dropped_wallets[k[0]]+=1
+            return
+        p=self.a[k].feed(f,t)
+        if p is None:return
+        if "source_wallet" in p:
+            out=self.b[k].receive(p)
+        elif k[0] in self.journal:
+            out=self.controllers[k].receive(p)
+        else:
+            out=self.e[k].receive(p)
+        if k[1]==self.s[k[0]].r.node:self.active.add(k[0])
+        for q in out:self.emit(q)
+
+    def tick(self,t,charge):
+        if self.fault and t>=DOWN and not self.switched:
+            self.offline=True
+            for w,new in sorted(self.switches.items()):
+                self.s[w].deactivate()
+                self.switch_floors[w]=self.observed[w]
+                self.s[w]=self.controllers[w,new]
+                self.s[w].activate(self.switch_floors[w])
+            self.active.update(self.affected)
+            self.switched=True
+            self.fault_trace.append([t,"wallet_services_down",self.node,
+                                     [[w,n] for w,n in sorted(self.switches.items())]])
+        if self.fault and t>=UP and not self.recovered:
+            self.offline=False
+            self.recovered=True
+            self.active.update(self.affected)
+            self.fault_trace.append([t,"wallet_services_up",self.node])
+        if t%40:return
+        for w in sorted(self.active-self.scheduled):
+            self.scheduled.add(w)
+            n=self.s[w].r.node
+            assert not self.offline or n!=self.node
+            self.pump_leaders[w]=n
+            self.submit(n,w,PUMP,charge)
+
+    def pump(self,w,t):
+        self.scheduled.remove(w)
+        self.pumps+=1
+        n=self.pump_leaders.pop(w)
+        s=self.s[w]
+        if n!=s.r.node or (self.offline and n==self.node):
+            self.stale_pumps+=1
+            return
+        for j in list(s.auth):
+            if self.may_reject(j):s.enable_reject(j)
+        for p in s.poll():self.emit(p)
+        if s.idle():self.active.discard(w)
+
+    def ready_to_finish(self):
+        return (not self.fault or self.recovered) and super().ready_to_finish()
+
+    def report(self):
+        assert not self.pump_leaders
+        # Report-only ordering, after all work drains. Membership used by
+        # verifiers/replicas remains unchanged. Active bridge is audited
+        # once per wallet, not a sum of redundant follower receipts.
+        actual=self.members
+        self.members=dict(actual)
+        for w in self.affected:
+            s=self.s[w];leader=s.r.node
+            assert s.idle() and len(self.journal[w].notified)==self.journal[w].cursor
+            self.members[w]=(leader,)+tuple(n for n in actual[w] if n!=leader)
+            assert leader==(self.switches[w] if self.fault and w in self.switches else actual[w][0])
+        progressed=sum(self.during[w]>0 for w in self.switches)
+        if self.fault:
+            assert self.switched and self.recovered and not self.offline
+            assert self.dropped>0 and progressed>=2
+            assert all(w in self.affected for w in self.dropped_wallets)
+        else:
+            assert not self.dropped and not self.during
+        result=super().report()
+        result.update(h3_service_fault=self.fault,h3_fault_trace=self.fault_trace,
+            h3_fault_node=self.node,h3_affected_wallets=list(self.affected),
+            h3_expected_switches=len(self.switches),h3_switched_wallets=len(self.switch_floors),
+            h3_switch_floors=self.switch_floors,
+            h3_service_dropped_frames=self.dropped,h3_service_dropped_bytes=self.dropped_bytes,
+            h3_dropped_by_wallet=dict(self.dropped_wallets),
+            h3_delivered_frames=self.received-self.dropped,h3_stale_pumps=self.stale_pumps,
+            h3_callbacks_during_outage=sum(self.during.values()),
+            h3_callbacks_by_wallet=dict(self.during),
+            h3_progress_switched_wallets=progressed,
+            h3_target_slots=sum(j.cursor for j in self.journal.values()))
+        return result
+
+def build(work):
+    engine,sim,stage,base_cpu,scale=build_h0(work)
+    file=work/"engine/integrated_sim.py"
+    source=patch(file.read_text(),
+        "from h3_shared_wallets import SharedWallets,PHASE as H3_PHASE,PUMP as H3_PUMP,RECEIVE as H3_RECEIVE",
+        "from h3_node_services import NodeServices as SharedWallets,PHASE as H3_PHASE,PUMP as H3_PUMP,RECEIVE as H3_RECEIVE")
+    compile(source,str(file),"exec")
+    file.write_text(source)
+    importlib.invalidate_caches()
+    sim=importlib.reload(sim)
+    import run_budget
+    run_budget.run=sim.run
+    return engine,sim,stage,base_cpu,scale
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--ticks",type=int,default=2)
+    p.add_argument("--seed",type=int,default=402)
+    a=p.parse_args()
+    assert 2<=a.ticks<=4
+    rows=[]
+    with tempfile.TemporaryDirectory() as tmp:
+        engine,sim,stage,base_cpu,scale=build(Path(tmp))
+        import h3_node_services as adapter
+        sim.TICKS=sim.old.TICKS=a.ticks
+        sim.MAX_DRAIN=36000;stage.FLUSH_TICKS=40
+        sim.SYSTEM_SLOTS=1;sim.SYSTEM_PATHS=0;sim.THREE_MODE=1;sim.QUORUM_MODE=1
+        sim.GROWTH_MODE=8;sim.PERSIST_MODE=1;sim.RECOVERY_MODE=0;sim.TIME_WEIGHT=.5
+        sim.SCOPE_MODE="off"
+        sim.ROUTE_CHARGE=20;sim.TRAIN_CHARGE=50;sim.GROWTH_CHARGE=800
+        sim.SYSTEM_CHARGE=20;sim.BLOCK_CHARGE=1;sim.HELPER_CHARGE=20
+        initial,txs,rate=sim.workload(a.seed,"corridor")
+        initial,txs,intents=sim.mixed_workload(a.seed,initial,txs)
+        g,_,_=sim.topology(a.seed,"fcc")
+        ih=identity((initial,txs,intents,rate,sorted(sim.ue(*e) for e in g.edges)))
+        expected=sim.digest(*sim.reference(initial,txs))
+        for fault in (False,True):
+            adapter.FAULT=fault
+            group=[]
+            for ledger,opened in (("r2",False),("dag2",False),("r2",True),("dag2",True)):
+                sim.OVERLAY_MODE=2 if opened else 0
+                sim.OPEN_MODE=2 if opened else 0
+                sim.COST_MODE=1 if opened else 0
+                r=engine(a.seed,"fcc","corridor",ledger,round(.5*base_cpu*scale/10),audit=ledger=="r2")
+                assert r["oracle_match"] and r["durable_balance_match"] and r["final_held_units"]==0
+                assert r["state_hash"]==expected and r["offered"]==len(txs)==r["completed"]
+                assert r["source_quorums"]==r["offered"]
+                assert r["destination_quorums"]==r["acknowledged"]==r["success"]
+                assert r["protocol_rejected"]==r["rejected"]
+                assert r["h3_certified_slots"]==r["offered"]+2*r["success"]
+                assert r["h3_certified_postings"]==2*r["success"]
+                assert r["protocol_cpu_units"]==(r["protocol_messages"]+r["h3_pumps"])*.25
+                assert r["original_edges_preserved"]==268
+                assert r["growth_final_edges"]==268+r["growth_activated"]-r["cost_growth_retired"]
+                assert r["exact_audit_count"]==(r["blocks"] if ledger=="r2" else 0)
+                assert r["h3_max_frame"]<=1000 and r["h3_received"]==r["protocol_messages"]
+                assert r["h3_delivered_frames"]+r["h3_service_dropped_frames"]==r["protocol_messages"]
+                assert r["h3_remote_bytes"]+r["h3_local_bytes"]==r["protocol_wire_bytes"]
+                assert r["route_neural_updates"]==r["inferences"]==0
+                assert sum(r[c+"_route_messages"] for c in ("user","system","block"))==r["network_messages"]
+                assert sum(r[c+"_served_hops"] for c in ("user","system","block"))==round(r["hop_kb_tx"]*r["offered"])
+                assert r["overlay_route_jobs"]==r["user_route_messages"]
+                assert r["overlay_system_jobs"]==r["system_route_messages"]
+                assert r["overlay_block_jobs"]==r["block_route_messages"]
+                assert r["h3_service_fault"]==fault
+                if fault:
+                    assert r["h3_switched_wallets"]==r["h3_expected_switches"] and r["h3_switched_wallets"]>=2
+                    assert r["h3_progress_switched_wallets"]>=2
+                    assert r["h3_service_dropped_frames"]>0 and r["h3_callbacks_during_outage"]>0
+                else:
+                    assert not r["h3_fault_trace"] and not r["h3_service_dropped_frames"]
+                r.update(candidate=ledger+("_open" if opened else ""),input_hash=ih,ticks=a.ticks)
+                group.append(r);rows.append(r)
+                print(json.dumps(r),flush=True)
+                a.out.write_text("\n".join(map(json.dumps,rows))+"\n")
+            assert len({tuple(r[k] for k in PARITY) for r in group})==1
+            assert all(r["h3_fault_trace"]==group[0]["h3_fault_trace"] for r in group)
+        assert len(rows)==8 and len({r["input_hash"] for r in rows})==1
+        assert len({r["state_hash"] for r in rows})==1
+    print("PASS",len(rows),"H3 node-wide wallet-service smoke configurations",flush=True)
+
+if __name__=="__main__":main()
