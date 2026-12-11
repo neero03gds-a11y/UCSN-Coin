@@ -1,0 +1,29 @@
+name: UCSN H3 actual workload larger H0 regression
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-shared-wallets-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-shared-wallets-regression
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python run_h3_shared_wallets.py --ticks 30 --seed 403 --out /tmp/ucsn-h3-shared-wallets-regression.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-shared-wallets-regression
+          path: /tmp/ucsn-h3-shared-wallets-regression.jsonl
