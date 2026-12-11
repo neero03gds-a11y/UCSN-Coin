@@ -33,3 +33,12 @@ EN: Durable local proposer state/outbox, authenticated ballot ownership, quorum 
 ### H3.2a closed — VERIFIED
 
 Run 48816808830, job 150094600125, 12/12 passed, including six prior regressions. Archive h3_message_adapter_verified_48816808830.txt commit 6750a149b03cc2db2dbd66d7ab6f12b8205ce370; RECOVERY_H0_H5.md report commit 17418a519c78ccc51d02e5546934b5f48bb6b1c4. Largest normal fixture frame 735 B; 5000-character synthetic payload 9 frames <=1000 B. No active run from this gate. Next H3.2b proof binding as above. No integrated H3 claim. 
+
+
+## Latest checkpoint — H3.2b certified transfer proof, 2026-12-11
+
+ACTIVE GATE: [Actions 48817503411](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48817503411), in progress at launch; 16 tests (12 earlier regressions + 4 proof cases). Source h3_transfer_proofs.py commit 698acb925fbee9849a9e89d4989d30abde05e9df, test_h3_transfer_proofs.py commit fc35205e67bda9d717a9411154bc181e68de4bf2, workflow 5ff9a41ade4dc4eb5787dd491b1a54b1cdf5bb59. This supersedes H3.2a closed/no active run. Check actual job status before any new work. Archive actual test log and report in RECOVERY_H0_H5.md, update checkpoint after verification; inspect and repair actual failure if any, do not advance blindly.
+
+HU: A kérelem hitelesített forrás/cél/azonosító/összeg/jutalék/üzemeltetési összeg kötést kap. A terheléshez az előző, quorum-hitelesített foglalás szükséges, a jóváíráshoz a hitelesített forrásoldali debit és pontos cél/összeg/azonosító. A verifier nem olvas távoli állapotot. Három elkülönített tárca külön replika-készlettel, forrás és cél eseményvezérelt átadása célzott tesztben. A teszt díjpolicy rögzített 1+1 egység, nem végleges gazdasági szabály. Teszt-HMAC kulcsok és statikus membership, szimulátor globálisan egyedi egész tx-azonosítója feltétel; produkciós identitás/kulcskezelés, globális azonosító, tagságváltás, abort és összeomláskor függő debit tartós kézbesítése még nyitott. A nested proof méretét ténylegesen fragmentáljuk, közös M1 kapacitásban még nem. Nem éles konszenzus és nem teljes H3.
+
+Next after H3.2b verified: implement bounded incremental fragment reassembly and durable cross-wallet proof delivery/retry in a focused transport bridge, then connect it to shared M1 queues/CPU and actual reservation/settlement boundary. Preserve ordering, supply, original ledger policies, matched controls. Do not mark H3 integrated until paired engine regression and fault tests verify it. No H4 yet.
