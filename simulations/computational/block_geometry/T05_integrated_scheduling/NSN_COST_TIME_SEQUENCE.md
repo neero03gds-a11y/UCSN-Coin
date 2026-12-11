@@ -54,3 +54,21 @@ Six separate gates: normalized cost/time objective, cost-aware regional shortcut
 | Normalizált modellezett költség/kérelem | 62.117 | 62.283 | 65.548 | 64.692 | 64.791 |
 
 NSN_COST 389 proposal: 161 sík, 148 tér, 64 azonos időablakú távoli 4D, 16 free; 223 proposalnál legalább egy időablakos távoli jelölt elérhető. NSN_COST_OFF 389 proposal: 122/153/81/33. Neurális route SGD 1449, interval_8/16/32/64=11149/0/1183/2766. Pruning user 37940/125680, system 16584/33007, block 148050/330644; összesen 202574/489331 (41.40%) jelölt részletes kiértékelése elhagyva. 1440 helper placement job minden karban. NSN_COST az NSN_OPEN-hez képest kb. -1.15% modellezett költség, +0.19% sikeres P95; NSN_COST_OFF mindkét tengelyen jobb az NSN_COST-nál ebben a rövid mérésben; R2 az adott profil/árhipotézis Pareto-nyertese. Ez **nem** általános architektúrafölény. A rövid futásban 0 új gyorsél minden karban, 0 retirement; CT2 pozitív tesztet nem tekintjük integrált aktiválásnak. A valódi teljesítményköltség hiányzó részei és a hosszabb H2/eltérő súlyok vizsgálata változatlan. / All 18 focused tests and ten integrated smoke configurations passed; N-SN COST reduces normalized modeled cost relative to OPEN but remains slower/more costly than R2 and DAG2. Deterministic ablation also outperforms learned COST in this smoke. No new links activated. Long-run groups pending at this check.
+
+
+## CT6 hosszabb mérések / Long-run status (2026-12-11)
+
+[Actions 48678789531](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48678789531): smoke + négy hosszú csoport sikeres, 50/60 konfiguráció teljes csoportban ellenőrzött; a corridor/H2/w0.5 job cancelled, log: "The operation was canceled." Pontos kiváltó ok nincs igazolva; nem állítjuk, hogy timeout vagy correctness-hiba. [40 teljes hosszú sor](cost_time_long_verified.jsonl), [8 részleges sor](cost_time_corridor_h2_partial.jsonl) elkülönítve. A megszakított csoportban öt calibration és három evaluation sor van; az utolsó két held-out DAG2/R2 kontroll és végső group assertion hiányzik. Nincs teljes rangsor e csoportból. A négy teljes hosszú csoport 172800 ismételt szintetikus kérelem, azonos input/financial hash mindegyik párosított csoportban.
+
+| Held-out profil | Mutató | R2 | DAG2 | NSN_OPEN | NSN_COST_OFF | NSN_COST |
+|---|---|---:|---:|---:|---:|---:|
+| local75/H2/w.5 | Sikeres P95 ms | 12080 | 12490 | 11660 | 13360 | 12260 |
+| local75/H2/w.5 | Cost/request | 77.336 | 77.974 | 82.115 | 81.342 | 82.881 |
+| hotspot/H2/w.5 | Sikeres P95 ms | 27970 | 28270 | 27770 | 27800 | 27500 |
+| hotspot/H2/w.5 | Cost/request | 83.847 | 84.053 | 85.861 | 84.868 | 84.785 |
+| corridor/H0/w.25 | Sikeres P95 ms | 27940 | 28380 | 23180 | 22480 | 22470 |
+| corridor/H0/w.25 | Cost/request | 72.088 | 72.468 | 70.523 | 68.555 | 68.743 |
+| corridor/H0/w.75 | Sikeres P95 ms | 27880 | 28570 | 23090 | 22660 | 22760 |
+| corridor/H0/w.75 | Cost/request | 72.285 | 72.317 | 70.918 | 69.936 | 70.455 |
+
+NSN_COST a négy teljes held-out esetben 13 extra gyorsélt épített, mind a 13-at használta, majd visszabontotta; 22580 route SGD update. Parent mode 3290/1491/430/100 (2D/3D/4D/free). Az integrált gyorsél-építés/retirement most ténylegesen megtörtént, nem pusztán célzott teszt. A corridor/H0/w.25 NSN_COST az R2-höz képest -4.64% modellezett cost és -19.58% sikeres P95, w.75 -2.53% és -18.36%. Local75/H2 +7.17% cost, +1.49% P95; hotspot/H2 +1.12% cost, -1.68% P95. Pareto: local75/H2 NSN_OPEN/R2, hotspot/H2 NSN_COST/R2, corridor/H0/w.25 NSN_COST/NSN_COST_OFF, corridor/H0/w.75 NSN_COST_OFF. A súlyok külön kalibrált futások, közös seed, nem független replikációk. A tanulás nélküli kontroll a corridor/H0/w.75-ben mindkét tengelyen jobb; neurális hozzájárulás nem általános. A gyorsél-szabály, parent választás, route és helper eltérő együttes mechanizmus; nem tulajdonítjuk a teljes javulást egyetlen modulnak. A teljes költség proxy, fizikai energia/I/O/telemetria/valós heap/keepalive hiányzik. Következő: a hiányzó corridor/H2 csoport külön ellenőrzése és reprodukció, csak utána további közös H3–H5 integráció. / Four long cohorts passed, one cancelled with eight partial rows retained. Actual integrated link creation/use/retirement observed. Corridor H0 gains over R2 are promising but not general superiority or a proof of neural learning benefit. No production finality or full-cost claim.
