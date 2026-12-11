@@ -48,3 +48,21 @@ Short smoke establishes feasibility, not general superiority; R2 open latency -6
 ## Aktuális lépcső / Current gate
 
 Owner authorization 2026-12-11: proceed sequentially toward T10, record verified results; check running tests hourly, continue only after verifying the previous gate, stop at unexpected correctness/dependency blockers. No new parallel research direction. [Long corridor H0 comparison](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48801614285), 180 evaluation ticks, 60 calibration ticks, six arms, 12 rows, launched after successful smoke. Single comparison job. Status at launch: queued. Archive and evaluate actual logs before advancing. Preserve original controls; if open routing gives no universal advantage, retain as an optional research configuration rather than force it as baseline. Next functional gate after DNET validation: T05 H3, then H4, H5; thereafter T06, T07–T09, M01–M10, T10. No production deployment or irreversible financial operation authorized.
+
+
+## 2026-12-11 16:19 CET — VERIFIED long corridor/H0 / Ellenőrzött hosszú mérés
+
+[Actions 48801614285](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48801614285), job 150040835374, all steps successful; PASS 12, 6 arms × 2 phases. Raw archive [deterministic_long_corridor_h0_48801614285.jsonl](deterministic_long_corridor_h0_48801614285.jsonl), commit 504bf6a89a223104b4e8ae806cb89a1482294548. Independent calibration seed401/60 ticks; evaluation seed402/180 ticks. Each phase has equal input and financial state hashes across all arms; evaluation 4320 offered, 3761 success, 559 rejected, 7522 atomic postings, durable_balance_match true. All runner assertions passed; zero neural inference/updates, 268 original edges preserved, final edge count reconciled with activations and retirements, R2 exact audit count equals blocks. Evaluation state hash 921f7b4721d1425d8fbdb514875c6eed2e975547305e5dbe741e5dbfb98d5378.
+
+| Arm | Payment P95 ms | Model cost/request | System P95 ms | All-peer P95 ms | Extra edges created/retired |
+|---|---:|---:|---:|---:|---:|
+| r2 | 27930 | 72.515224 | 28590 | 28320 | 7/0 |
+| r2_growth | 27990 | 72.371164 | 28640 | 28380 | 7/7 |
+| r2_open | 22990 | 69.785274 | 23560 | 23350 | 5/5 |
+| dag2 | 27860 | 72.010944 | 28500 | 28260 | 6/0 |
+| dag2_growth | 28000 | 72.314604 | 28640 | 28430 | 7/7 |
+| dag2_open | 22770 | 69.748686 | 23360 | 23100 | 7/7 |
+
+HU: Az eredeti R2-P9-hez képest a nyitott determinisztikus változat P95-e 17.69%-kal, a modellezett költsége 3.76%-kal csökkent; DAG-2-nél 18.27% és 3.14% a csökkenés. A puszta cost-growth nem gyorsított ebben a mérésben; a nyitott útválasztás hozzáadása mindkét blokkpolitikán egyértelműen kedvező az adott kohorszban. A runner Pareto-halmaza: dag2_open. A rövid smoke eltérő költségirányt adott, ezért nem általános fölény és nem végleges protokollválasztás. A költség proxy, helyi és H2/hosszabb hibás forgalom, setup/keepalive/energia/IO/heap továbbra is nyitott hangolási feladat. A nulla neural inference nem jelenti a modellobjektumok teljes eltávolítását. DNET corridor/H0 kapu sikeres; a nyitott determinisztikus konfiguráció mindkét adapteren megtartandó kutatási változatként, legacy kontrollal. Következő: T05 H3 közös funkcionális integráció; a további DNET teljesítményhangolást a későbbi integrált vizsgálatokra halasztjuk.
+
+EN: Open deterministic routing plus adaptive link lifecycle improved P95 by 17.69% / 18.27% and model cost by 3.76% / 3.14% on R2 / DAG2 relative to their original arms in this single longer cohort. Growth alone did not improve latency. Successful financial state parity, actual extra-link use and retirement, no route inference. This is a corridor H0 result, not a proof of universal benefit or real-world cost. Keep matched legacy controls and open configuration, proceed to H3 functional integration before further generic tuning.
