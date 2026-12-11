@@ -35,3 +35,22 @@ Csak akkor bővítjük a szelektív aktiválást a blokk-elődválasztásra vagy
 ## English
 
 Preserve the open N-SN architecture and all common H2 controls. Isolate activation of the USER routing MLP only: always, off, inter-region only, or contextual selective activation. Every arm retains the learned space-time parent policy and identical cost-aware shortcut lifecycle. Local sender context (cross-region flag and queue pressure), observed delivery ticks and hop/inference-work proxy update per-action EWMA; cold-start and periodic exploration, 3% preference margin. Feedback excludes pre-route CPU queue waiting and is a simulation observer, not actual network acknowledgement telemetry or payment finality. Charge measured average feedback CPU within USER route-job calibration. Three unit tests, short local smoke, then four sequential matched cohorts; no results claimed before verification. Do not equate this OFF with complete neural ablation, or treat a regional effect as causal without controls. Full costs, production finality, actual local topology reshaping and shared H3–H5/economic functionality remain open.
+
+
+## Ellenőrzött első smoke / Verified first smoke
+
+[Actions 48754483827](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48754483827), [8 nyers sor](selective_smoke_verified.jsonl), commit 459a07a5a4216d50cfd8abf4ed36d90a2d3f17b3. 3/3 unit, 8/8 kalibrációs/értékelési konfiguráció, local75/H0, 60 tick, w=.5. Held-out 1440 kérelem, 1282 siker minden karban, azonos input és pénzügyi hash.
+
+| Held-out mutató | ALWAYS | OFF | REMOTE | ADAPTIVE |
+|---|---:|---:|---:|---:|
+| Sikeres fizetés P95 ms | 2200 | 2240 | 2230 | 2200 |
+| Rendszer P95 ms | 2830 | 2910 | 2820 | 2870 |
+| Modellezett cost/request | 61.559657 | 61.740550 | 60.959226 | 61.708198 |
+| USER útvonal CPU ms (mért átlag, feedback nélkül) | .088410 | .038118 | .048433 | .058489 |
+| USER feedback CPU ms | .003719 | .003310 | .003615 | .003325 |
+| Neurális inference | 98154 | 0 | 8948 | 43895 |
+| Route SGD | 1299 | 0 | 80 | 554 |
+| Local ON/OFF | 13464/0 | 0/13472 | 0/13457 | 5870/7588 |
+| Remote ON/OFF | 1224/0 | 0/1225 | 1230/0 | 614/615 |
+
+A REMOTE 90.88%-kal, ADAPTIVE 55.28%-kal kevesebb inference, mint ALWAYS. A REMOTE költség/request kb. 0.98%-kal kisebb, sikeres P95 +1.36%; ADAPTIVE azonos P95, költség/request kb. +0.24%. Pareto: REMOTE és ALWAYS. ADAPTIVE még nem múlja felül a fix régióközi aktiválás költségét; a feedback/kapcsolgatás is CPU-t igényel. Minden karban 0 új él és retirement; ebből nincs új topológiai hatásra bizonyíték. Egy mag, rövid H0 smoke, lokális dominanciájú workload; nem végleges választás. A négy további hosszú csoport egymás után fut. / First matched local H0 smoke passed. REMOTE reduces neural work substantially; ADAPTIVE maintains ALWAYS P95 but has slightly higher modeled cost. No general superiority established; remaining cohorts and missing shared functional gates open.
