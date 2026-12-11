@@ -234,8 +234,8 @@ def build(work):
             else:enqueue(e,pkt)""",
         """        for e,pkt in old_transit:
             pause.arrive(e,pkt,deliver_transit)""")
-    rep("protocol.ready_to_finish())):break",
-        "protocol.ready_to_finish()) and pause.drained()):break")
+    rep("protocol.ready_to_finish()):break",
+        "protocol.ready_to_finish() and pause.drained()):break")
     rep("            n=(k+t)%N;budget=CPU",
         """            n=(k+t)%N;budget=pause.cpu_budget(n,CPU)
             if not pause.available(n):
