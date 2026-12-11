@@ -1,0 +1,21 @@
+name: UCSN N-SN space-time stage 3
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/spacetime_parents.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/test_spacetime_parents.py'
+      - '.github/workflows/ucsn-cost-time-stage3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spacetime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_cost_time_objective.py -v
+      - run: python simulations/computational/block_geometry/T05_integrated_scheduling/test_spacetime_parents.py -v
