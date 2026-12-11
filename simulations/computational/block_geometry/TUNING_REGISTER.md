@@ -173,3 +173,19 @@ OWNER direction: az NSN három külön kommunikációs üzemmódja, rögzített 
 ### 4D fogalmi pontosítás / 4D definition clarification (2026-12-11)
 
 OWNER CLARIFICATION: 4D = három térbeli koordináta + azonos blokk-létrehozási időablak (x,y,z,k), nem extra térbeli vagy forgalmi tengely. Az előző geometriai leírás ilyen értelmezése felülírva. Azonos k időréteg, nem kötelező kauzális él vagy véglegesség. A korábbi R2 gördülő 30 s-os távoli előd kontroll külön marad; diszkrét közös ablak, konszenzusidő, clock skew, késői blokkok, index/összefoglaló és költség vizsgálata T07–T09/N4–N5. Az időréteg-alapú távoli előd és overlay gyorskapcsolat külön ablation; csak érvényes korábbi előd, nem visszaírás/ciklus, fizikai költség megmarad. / 4D is spatial 3D plus a shared block-creation time window, not a fourth spatial/traffic coordinate. Window membership is not causality or finality. Time semantics and window size unresolved; no implementation or performance claim. [Updated research plan](NEURAL_ADAPTIVE_GEOMETRY.md).
+
+
+## N-SN költség–teljesítési idő optimalizálás / Cost–completion-time objective (2026-12-11)
+
+OWNER direction: térbeli, azonos időablakú és kommunikációs döntéseket a működési költség és teljesítési idő kompromisszuma szerint tanuljuk, determinisztikus pénzügyi motor mellett.
+
+| ID | Típus / Type | Követelmény, nyitott feladat / Requirement, open item | Kapu / Gate |
+|---|---|---|---|
+| NSN-OPEN-ROUTE | VERIFIED | 60/60 open-mode konfiguráció sikeres, 86400 ismételt kérelem, azonos pénzügyi végállapot. H2 closed/open P95 local75 5330/6070, hotspot 9860/9730, corridor 11880/11600 ms. NSN_OPEN új lokális gyorsél 0; a több útvonal előnye nem általános. | Kontroll |
+| NSN-CT-01 | IMPLEMENTED EXPERIMENT + TUNE | Két cél C/T; J=(1-w)C+wT, w .2/.5/.8. Két determinisztikusan érvényes explicit előd, 2D/3D/4D/free lokális proposal-policy, közös szimulátor tick 40 tickes ablak, coverage/lag proxy; nem fizikai geometry rebuild vagy consensus clock. | N4–N5/T07–T09 |
+| NSN-CT-02 | IMPLEMENTED EXPERIMENT + TUNE | Mindhárom kommunikációs osztály egyszerű vs kereső út, lokális contextual feedback a valódi modellezett packet completion és hop költség alapján; user MLP, hysteresis/exploration; observer CPU átlagkalibráció. Cél: valódi payment completion feedback, cache/telemetria/IO költség. | N4–N5 |
+| NSN-CT-03 | IMPLEMENTED EXPERIMENT + TUNE | Forrás–régió aktivitás, konkrét távoli cél megtakarítása, setup és edge-tick maintenance proxy, no fixed edge cap, extra él 3 üres epoch és reservation/queue drain után visszabontható. Eredeti élek megmaradnak. Valódi peer negotiation, kétoldali költség, fizikai RTT, setup/keepalive csomagok és mért negatív nettóhaszon még nyitott. | N4–N5 |
+| NSN-CT-04 | TEST GATE | 7 kar × 3 profil × H0/H2 × 2 fázis = 84 eset, 60 tick kalibráció, 120 tick held-out. Normalizált proxy packet-hop+CPU+setup+edge-tick; P95 és költség külön, azonos pénzügyi/input hash. Öt unit test sikeres; első integráció duplicate patch anchor hibán megállt, javított futás elindult. | Közös H2 |
+| NSN-CT-05 | BLOCKER | H3–H5, physical node loss, T06–T09/M01–M10, aláírás/finalitás mindhárom jelöltnél; NSN koordinációs tanulás, valódi lokális overlay-geometria, model recovery/fallback és full peer negotiation. Nincs éles fizetési rendszer vagy igazolt általános fölény. | Következő közös kapuk |
+
+[Költség/idő kutatás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/NEURAL_COST_TIME.md) · [Javított futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48677712415). Az új eredmények az ellenőrzés után értékelhetők. A régi kontrollok és a filozófiai/gazdasági szabályok érintetlenek.
