@@ -1,0 +1,30 @@
+name: UCSN H3 L2 batch agreement
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-l2-batch-agreement.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/h3_l2_batch_agreement.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_batch_agreement.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-l2-batch-agreement
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python run_h3_l2_batch_agreement.py --out /tmp/ucsn-h3-l2-batch-agreement.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-l2-batch-agreement
+          path: /tmp/ucsn-h3-l2-batch-agreement.jsonl
