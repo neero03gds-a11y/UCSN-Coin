@@ -1,0 +1,30 @@
+name: UCSN H3 L2 ID transport
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-l2-id-transport.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_id_transport.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-l2-id-transport
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python run_h3_l2_id_transport.py --out /tmp/ucsn-h3-l2-id-transport.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-l2-id-transport
+          path: /tmp/ucsn-h3-l2-id-transport.jsonl
