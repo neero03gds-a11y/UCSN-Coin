@@ -505,3 +505,28 @@ All modes 307335168 hop bytes each; 89216 normal and 44176 premium-cap requests 
 HU: C jelölt, nem elfogadott alapértelmezés. A normál P95 a vizsgált 72 párosított kohorsz egyikében sem romlott, de nem általános garancia. A prémium kerettel rendelkező csoport nem azonos a fizetős gyorsutat ténylegesen használókkal (pl. 2 egységes keret nem fedez gyorsutat); a késleltetés aggregált csoportszintű, nem a fizető subset eredménye. C 19393/44176=43.9% gyorsút, 53.5% keret felhasználás. Gyorsút torlódásnál a prémium P95 18.39 vs8.44; további helyi nyomásvezérelt befogadás, menet közbeni költségkeretes visszaút és mért foglalás/leállítás, kiegyensúlyozott szolgáltatás szükséges, ha tovább vizsgáljuk. B nem Bitcoin tényleges mempool/fee-rate modellje, csupán elsőbbségi hálózati sor kontroll. D merev prioritása nem választandó. 
 
 EN: Ex ante additional corridors, synthetic fixed hop tariff, no real capital/energy/settlement calibration or fee distribution. Premium cannot change financial order. No real L2 consensus, financial execution, loss/retry, midflight rerouting or M1 evidence. Performance is tuning, not correctness blocker. Preserve results and optional candidate in reuse register; return to main L2 certified-batch driven canonical financial execution, then recovery/dissemination and matched M1, unless owner requests further premium modeling. Main/economics untouched, no H4, hourly task remains paused. No further run during status check.
+
+
+### H3-PREMIUM.2 — funding and lifecycle feedback VERIFIED within scope (2026-12-12)
+
+Run [49007768353](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49007768353), job150739302506 completed/success; 180 trajectories, 1440 drained epochs, 1785555 exact-once deliveries, 36 matched groups each five arms with identical input/delivery hashes. All budget and funding ledger checks passed; no negative cash. Source aa630f3f24cb04395348f50e27aa25b8a3f37add, workflow e201db70ae92e4cf1a1e3617ca01b0c9ba675dc3, artifact16631500609. Exact raw log and rows archived as h3_premium_funding_verified_49007768353_raw_01..06.txt and _rows_01..06.jsonl; concatenate in numeric order (whole-line boundaries). Raw commits 5e3356ccd9f8298212dbed230e1934ea7e89faff,0dec0ddae9a49a9d5edd5bf1abb144606a3e6dc9,472b90b2b4862499d614ba5eaeb365e72406ab97,dae1b5a53e2ac76e827d7a7a76af32a2402f4e4e,8f8845acaa314133fd2eeb7dc10755cb27cf3de8,262321cf03d2686834cf3f9c74e1012f38923fc5; row commits 11f0c76b1e5ec0470d48b8b1666ec5153a3cf0bb,64108c54675a69f8ad28a89dd42e98b3d2bbb31b,05281cac3777397972c3f4d2b9da27275c3a4b20,3d737827592d77f6eb72fb70746aef05d51af3c9,e5da80fb324a0ed1fd567dac5e914728bf7b29a8,6c1ac7e5737aa2da387bb90d20d3210fc55fed23.
+
+All raw financial integers are quarter-model units; divide by four for model units. Mean closing cash (initial1200 per financed trajectory):
+
+| Cost | Fixed | Adaptive | Guarded | Fixed / adaptive / guarded cases recovering initial cash |
+|---|---:|---:|---:|---|
+| Low |6335.75|5777.92|4321.17|12/12, 12/12, 12/12|
+| Base |3823.83|3379.50|2406.58|12/12, 12/12, 12/12|
+| High |1336.00|717.08|473.42|8/12, 0/12, 0/12|
+
+| Mode | Mean normal P95 | Mean premium-cap P95 | Paid requests | Mean paid latency / same IDs neutral | Paid slower | Builds / retirements |
+|---|---:|---:|---:|---|---:|---|
+| Neutral |10.5|10.9167|0|n/a|0|0/0|
+| Fixed |8.9167|8.1667|46360|217086/46360 vs403438/46360|405|60/0|
+| Adaptive |8.9722|8.1944|43442|201486/43442 vs378868/43442|341|80/23|
+| Guarded |8.9722|8.6111|25012|103423/25012 vs220155/25012|187|79/22|
+| Zero seed |10.5|10.9167|0|n/a|0|0/0|
+
+HU: A guarded fizetős subset átlagos késleltetése 4.135 vs 8.802 tick (~53.0% javulás), 187/25012 (~0.75%) lassabb. Mindhárom fizetős kar minden 36 futásában a fizetős subset P95 jobb az azonos ID-k normál kontrolljához képest. Normál P95 fixed 36/0/0, adaptive és guarded 34/2/0 jobb/azonos/rosszabb. Guarded 5630 helyi nyomás miatti kizárás, 79 aktiválás,22 visszabontás; kisebb bevétel és rosszabb pénzügyi eredmény a fixednél. Magas költségnél a fixed csak az első gyorskapcsolatot tudta kezdetben megfinanszírozni (12 aktiválás/12 futás), ezért nem két aktív gyorsút kontroll. A visszabontási és újraépítési politika költséges, különösen keresleti sokknál (adaptive 32 aktiválás/18 visszabontás a 12 shock futásban); ez nem önmagában bizonyított kauzális magyarázat minden veszteségre. Nulla indulótőkével nincs aktiválás, nincs bevétel, nincs önindulás a vizsgált szabály szerint. A cash recovery nem eszközértékelés vagy hosszú távú megtérülési garancia. 
+
+EN: The candidate remains optional; low/base assumptions support self-financing after seed funding in this bounded model, high-cost adaptive policy does not recover initial cash. Suggested next research only if authorized: cost-normalized activation using causal projected net margin and amortization horizon; longer hold-down, dormant links vs costly rebuild, realistic reserve and startup funding alternatives (existing provider-funded corridor or explicit separately approved contribution), paid-service performance floor and local fallback. No real money, decentralised treasury, capex calibration, M1, dynamic hardware, continuous in-flight retirement, loss/retry or financial consensus evidence. Epochs drain and observations reset. Previous L2/H3 blockers remain. Main/economics untouched, no H4, no further run launched. Hourly task paused.
