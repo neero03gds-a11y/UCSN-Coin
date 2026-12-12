@@ -1,0 +1,29 @@
+name: UCSN H3 premium funding
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-premium-funding.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_premium_funding.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-premium-funding
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python run_h3_premium_funding.py --out /tmp/ucsn-h3-premium-funding.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-premium-funding
+          path: /tmp/ucsn-h3-premium-funding.jsonl
