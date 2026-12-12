@@ -130,7 +130,7 @@ class RelayWire:
                 if self.scenario in ("fragment_loss","multi_slot_heal") and self.rng.random()<.01:
                     self.stats["lost_frames"]+=1;continue
                 self.flight_serial+=1
-                heapq.heappush(self.flight,(t+1,self.flight_serial,p,a,b))
+                heapq.heappush(self.flight,(t+self.rng.randint(1,3),self.flight_serial,p,a,b))
             assert used<=cap
             if self.mode=="neighbor":self.mon[a].service(b,t,queued,used)
         assert all(x<=PORT for x in incoming.values()) and all(x<=PORT for x in outgoing.values())
