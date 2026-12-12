@@ -1,0 +1,210 @@
+﻿2026-12-12T19:07:08.4523222Z Current runner version: '2.338.2'
+2026-12-12T19:07:08.4541597Z ##[group]Runner Image Provisioner
+2026-12-12T19:07:08.4542235Z Hosted Compute Agent
+2026-12-12T19:07:08.4542680Z Version: 20261111.635
+2026-12-12T19:07:08.4543137Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T19:07:08.4543715Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T19:07:08.4544268Z Worker ID: {1d49d97b-08c1-4537-af76-d6833a6f7777}
+2026-12-12T19:07:08.4544778Z Region: us-west-2
+2026-12-12T19:07:08.4545174Z Cloud: AWS
+2026-12-12T19:07:08.4545566Z ##[endgroup]
+2026-12-12T19:07:08.4546467Z ##[group]Operating System
+2026-12-12T19:07:08.4546910Z Ubuntu
+2026-12-12T19:07:08.4547280Z 26.04.1
+2026-12-12T19:07:08.4547637Z LTS
+2026-12-12T19:07:08.4548362Z ##[endgroup]
+2026-12-12T19:07:08.4548768Z ##[group]Runner Image
+2026-12-12T19:07:08.4549265Z Image: ubuntu-26.04
+2026-12-12T19:07:08.4549685Z Version: 20261129.15.1
+2026-12-12T19:07:08.4550604Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T19:07:08.4551703Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T19:07:08.4552412Z ##[endgroup]
+2026-12-12T19:07:08.4553180Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T19:07:08.4555167Z Contents: read
+2026-12-12T19:07:08.4555590Z Metadata: read
+2026-12-12T19:07:08.4555972Z ##[endgroup]
+2026-12-12T19:07:08.4557597Z Secret source: Actions
+2026-12-12T19:07:08.4558459Z Cache mode: write
+2026-12-12T19:07:08.4558986Z Prepare workflow directory
+2026-12-12T19:07:08.4783148Z Prepare all required actions
+2026-12-12T19:07:08.4833672Z Getting action download info
+2026-12-12T19:07:08.9455962Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T19:07:10.4379098Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-12T19:07:10.6143516Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T19:07:10.9310262Z Complete job name: compare
+2026-12-12T19:07:10.9868577Z ##[group]Run actions/checkout@v4
+2026-12-12T19:07:10.9869149Z with:
+2026-12-12T19:07:10.9869588Z   repository: neero03gds-a11y/UCSN-Coin
+2026-12-12T19:07:10.9871609Z   token: ***
+2026-12-12T19:07:10.9871878Z   ssh-strict: true
+2026-12-12T19:07:10.9872150Z   ssh-user: git
+2026-12-12T19:07:10.9872441Z   persist-credentials: true
+2026-12-12T19:07:10.9872739Z   clean: true
+2026-12-12T19:07:10.9873048Z   sparse-checkout-cone-mode: true
+2026-12-12T19:07:10.9873357Z   fetch-depth: 1
+2026-12-12T19:07:10.9873631Z   fetch-tags: false
+2026-12-12T19:07:10.9873921Z   show-progress: true
+2026-12-12T19:07:10.9874212Z   lfs: false
+2026-12-12T19:07:10.9874466Z   submodules: false
+2026-12-12T19:07:10.9874727Z   set-safe-directory: true
+2026-12-12T19:07:10.9875056Z   allow-unsafe-pr-checkout: false
+2026-12-12T19:07:10.9875480Z ##[endgroup]
+2026-12-12T19:07:13.9829813Z Syncing repository: neero03gds-a11y/UCSN-Coin
+2026-12-12T19:07:13.9831737Z ##[group]Getting Git version info
+2026-12-12T19:07:13.9832442Z Working directory is '/home/runner/work/UCSN-Coin/UCSN-Coin'
+2026-12-12T19:07:13.9833245Z [command]/usr/bin/git version
+2026-12-12T19:07:13.9851268Z git version 2.56.1
+2026-12-12T19:07:13.9863359Z ##[endgroup]
+2026-12-12T19:07:13.9874295Z Temporarily overriding HOME='/home/runner/work/_temp/5e2bbe31-5082-4c36-bea0-79eace7f47e1' before making global git config changes
+2026-12-12T19:07:13.9877454Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T19:07:13.9878506Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-12T19:07:14.0395545Z Deleting the contents of '/home/runner/work/UCSN-Coin/UCSN-Coin'
+2026-12-12T19:07:14.0396755Z ##[group]Initializing the repository
+2026-12-12T19:07:14.0397471Z [command]/usr/bin/git init /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-12T19:07:14.0935799Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T19:07:14.0936754Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T19:07:14.0937346Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T19:07:14.0937994Z hint: call:
+2026-12-12T19:07:14.0938302Z hint:
+2026-12-12T19:07:14.0938679Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T19:07:14.0939003Z hint:
+2026-12-12T19:07:14.0939323Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T19:07:14.0939820Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T19:07:14.0940232Z hint:
+2026-12-12T19:07:14.0940531Z hint: 	git branch -m <name>
+2026-12-12T19:07:14.0940859Z hint:
+2026-12-12T19:07:14.0941204Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T19:07:14.0970743Z Initialized empty Git repository in /home/runner/work/UCSN-Coin/UCSN-Coin/.git/
+2026-12-12T19:07:14.0978469Z [command]/usr/bin/git remote add origin https://github.com/neero03gds-a11y/UCSN-Coin
+2026-12-12T19:07:14.1049888Z ##[endgroup]
+2026-12-12T19:07:14.1050397Z ##[group]Disabling automatic garbage collection
+2026-12-12T19:07:14.1052954Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T19:07:14.1074296Z ##[endgroup]
+2026-12-12T19:07:14.1074895Z ##[group]Setting up auth
+2026-12-12T19:07:14.1079047Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T19:07:14.1101967Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T19:07:14.4772618Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T19:07:14.4803736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T19:07:14.4966051Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T19:07:14.4987362Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T19:07:14.5156588Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T19:07:14.5179392Z ##[endgroup]
+2026-12-12T19:07:14.5179813Z ##[group]Fetching the repository
+2026-12-12T19:07:14.5185109Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6de32ac6fe55d851d309db8bf224075cde870da2:refs/remotes/origin/research/t05-integrated-scheduling
+2026-12-12T19:07:15.6063426Z From https://github.com/neero03gds-a11y/UCSN-Coin
+2026-12-12T19:07:15.6063989Z  * [new ref]         6de32ac6fe55d851d309db8bf224075cde870da2 -> origin/research/t05-integrated-scheduling
+2026-12-12T19:07:15.6075305Z ##[endgroup]
+2026-12-12T19:07:15.6075905Z ##[group]Determining the checkout info
+2026-12-12T19:07:15.6076438Z ##[endgroup]
+2026-12-12T19:07:15.6079038Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T19:07:15.6158765Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T19:07:15.6159796Z ##[group]Checking out the ref
+2026-12-12T19:07:15.6165901Z [command]/usr/bin/git checkout --progress --force -B research/t05-integrated-scheduling refs/remotes/origin/research/t05-integrated-scheduling
+2026-12-12T19:07:15.6782352Z Switched to a new branch 'research/t05-integrated-scheduling'
+2026-12-12T19:07:15.6794489Z branch 'research/t05-integrated-scheduling' set up to track 'origin/research/t05-integrated-scheduling'.
+2026-12-12T19:07:15.6800865Z ##[endgroup]
+2026-12-12T19:07:15.6844154Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T19:07:15.6860190Z 6de32ac6fe55d851d309db8bf224075cde870da2
+2026-12-12T19:07:15.7066470Z ##[group]Run actions/setup-python@v5
+2026-12-12T19:07:15.7066860Z with:
+2026-12-12T19:07:15.7067079Z   python-version: 3.11
+2026-12-12T19:07:15.7067327Z   check-latest: false
+2026-12-12T19:07:15.7069467Z   token: ***
+2026-12-12T19:07:15.7069732Z   update-environment: true
+2026-12-12T19:07:15.7070070Z   allow-prereleases: false
+2026-12-12T19:07:15.7070337Z   freethreaded: false
+2026-12-12T19:07:15.7070603Z ##[endgroup]
+2026-12-12T19:07:15.8053880Z ##[group]Installed versions
+2026-12-12T19:07:16.1024008Z (node:2385) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T19:07:16.1024832Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T19:07:16.1025391Z Successfully set up CPython (3.11.18)
+2026-12-12T19:07:16.1026016Z ##[endgroup]
+2026-12-12T19:07:16.1129045Z ##[group]Run python run_h3_l2_integrated_i1.py --out /tmp/ucsn-h3-l2-integrated-i1.jsonl
+2026-12-12T19:07:16.1129872Z [36;1mpython run_h3_l2_integrated_i1.py --out /tmp/ucsn-h3-l2-integrated-i1.jsonl[0m
+2026-12-12T19:07:16.1513191Z shell: /usr/bin/bash -e {0}
+2026-12-12T19:07:16.1513505Z env:
+2026-12-12T19:07:16.1513793Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:07:16.1514194Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T19:07:16.1514593Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:07:16.1514943Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:07:16.1515292Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:07:16.1515688Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T19:07:16.1515990Z ##[endgroup]
+2026-12-12T19:07:21.7760232Z I1_ROW {"announced": 42, "batch_bytes": 218458, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 239, "cert_replay": 67, "events": 822, "final_reopens": 3, "finance_ticks": 214, "fragment_bytes": 576816, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 576, "network_catchup": 17, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "normal", "seed": 0, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:25.4390554Z I1_ROW {"announced": 42, "batch_bytes": 219370, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 240, "cert_replay": 69, "events": 834, "final_reopens": 3, "finance_ticks": 216, "fragment_bytes": 583000, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 584, "network_catchup": 15, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "normal", "seed": 1, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:29.3577882Z I1_ROW {"announced": 42, "batch_bytes": 219370, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 240, "cert_replay": 75, "events": 828, "final_reopens": 3, "finance_ticks": 226, "fragment_bytes": 579940, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 580, "network_catchup": 9, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "normal", "seed": 2, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:33.0598520Z I1_ROW {"announced": 42, "batch_bytes": 219370, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 243, "cert_replay": 69, "events": 828, "final_reopens": 3, "finance_ticks": 226, "fragment_bytes": 579924, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 580, "network_catchup": 15, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "normal", "seed": 3, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:35.7385945Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 243, "cert_replay": 22, "dropped_dead": 111, "events": 471, "final_reopens": 2, "finance_ticks": 252, "fragment_bytes": 323711, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 305, "network_catchup": 6, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash0", "seed": 0, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:38.5159819Z I1_ROW {"announced": 28, "batch_bytes": 121608, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 249, "cert_replay": 19, "dropped_dead": 111, "events": 471, "final_reopens": 2, "finance_ticks": 263, "fragment_bytes": 323711, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 305, "network_catchup": 9, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash0", "seed": 1, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:41.3105327Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 240, "cert_replay": 22, "dropped_dead": 111, "events": 471, "final_reopens": 2, "finance_ticks": 270, "fragment_bytes": 323699, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 305, "network_catchup": 6, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash0", "seed": 2, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:44.2433098Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 249, "cert_replay": 22, "dropped_dead": 109, "events": 461, "final_reopens": 2, "finance_ticks": 273, "fragment_bytes": 319089, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 299, "network_catchup": 6, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash0", "seed": 3, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:46.9005790Z I1_ROW {"announced": 28, "batch_bytes": 120936, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 239, "cert_replay": 20, "dropped_dead": 112, "events": 476, "final_reopens": 2, "finance_ticks": 257, "fragment_bytes": 326028, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 308, "network_catchup": 8, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash1", "seed": 0, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:49.6933432Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 251, "cert_replay": 19, "dropped_dead": 111, "events": 471, "final_reopens": 2, "finance_ticks": 259, "fragment_bytes": 323723, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 305, "network_catchup": 9, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash1", "seed": 1, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:52.3146513Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 240, "cert_replay": 20, "dropped_dead": 111, "events": 471, "final_reopens": 2, "finance_ticks": 254, "fragment_bytes": 323711, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 305, "network_catchup": 8, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash1", "seed": 2, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:55.1507542Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 246, "cert_replay": 20, "dropped_dead": 112, "events": 476, "final_reopens": 2, "finance_ticks": 266, "fragment_bytes": 326028, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 308, "network_catchup": 8, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash1", "seed": 3, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:07:57.9169708Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 239, "cert_replay": 22, "dropped_dead": 112, "events": 476, "final_reopens": 2, "finance_ticks": 262, "fragment_bytes": 326028, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 308, "network_catchup": 6, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash2", "seed": 0, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:00.7895827Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 248, "cert_replay": 22, "dropped_dead": 112, "events": 476, "final_reopens": 2, "finance_ticks": 267, "fragment_bytes": 326028, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 308, "network_catchup": 6, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash2", "seed": 1, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:03.4427099Z I1_ROW {"announced": 28, "batch_bytes": 120936, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 236, "cert_replay": 21, "dropped_dead": 111, "events": 471, "final_reopens": 2, "finance_ticks": 249, "fragment_bytes": 323711, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 305, "network_catchup": 7, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash2", "seed": 2, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:06.2670123Z I1_ROW {"announced": 28, "batch_bytes": 124630, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 244, "cert_replay": 22, "dropped_dead": 112, "events": 476, "final_reopens": 2, "finance_ticks": 266, "fragment_bytes": 326028, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 2, "messages": 308, "network_catchup": 6, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 56, "reject": 2, "scenario": "crash2", "seed": 3, "slots": 14, "starts": 28, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:10.0561569Z I1_ROW {"announced": 42, "batch_bytes": 234350, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 241, "cert_replay": 73, "events": 840, "final_reopens": 3, "finance_ticks": 295, "fragment_bytes": 586092, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 588, "network_catchup": 11, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "isolated", "seed": 0, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:13.8356074Z I1_ROW {"announced": 42, "batch_bytes": 247236, "batch_root": "fabd9347be99460d3213a5c70721d6e31eac23142052d33c5be1099fb5542d0d", "batch_ticks": 240, "cert_replay": 69, "events": 834, "final_reopens": 3, "finance_ticks": 297, "fragment_bytes": 583016, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 584, "network_catchup": 15, "order": [0, 1, 3, 4, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "isolated", "seed": 1, "slots": 14, "starts": 42, "state_hash": "35f6058d5ae7bf921a2f9e7b06faacdf14482fe4bd16f26644890a4b35873ca9", "success": 4}
+2026-12-12T19:08:17.4985284Z I1_ROW {"announced": 42, "batch_bytes": 220666, "batch_root": "8b7507b9993ac33ec95e1f9a5efde490643434b78365a7b6f835bfbef3ada191", "batch_ticks": 241, "cert_replay": 67, "events": 798, "final_reopens": 3, "finance_ticks": 287, "fragment_bytes": 564448, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 560, "network_catchup": 17, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "isolated", "seed": 2, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:21.2827926Z I1_ROW {"announced": 42, "batch_bytes": 218346, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 243, "cert_replay": 72, "events": 834, "final_reopens": 3, "finance_ticks": 306, "fragment_bytes": 582984, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 584, "network_catchup": 12, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "isolated", "seed": 3, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:34.6708569Z I1_ROW {"announced": 42, "batch_bytes": 287601, "batch_root": "0711bbf99b47d6da4b30a9acb42c2f8fe0a0c786089658fd449fd09324373685", "batch_ticks": 332, "cert_replay": 78, "events": 963, "final_reopens": 3, "finance_ticks": 924, "fragment_bytes": 713791, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 721, "network_catchup": 22, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 100, "reject": 2, "scenario": "reorder", "seed": 0, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:47.6999693Z I1_ROW {"announced": 42, "batch_bytes": 288187, "batch_root": "0711bbf99b47d6da4b30a9acb42c2f8fe0a0c786089658fd449fd09324373685", "batch_ticks": 404, "cert_replay": 77, "events": 944, "final_reopens": 3, "finance_ticks": 963, "fragment_bytes": 692874, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 704, "network_catchup": 18, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 95, "reject": 2, "scenario": "reorder", "seed": 1, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:08:59.9447948Z I1_ROW {"announced": 42, "batch_bytes": 269090, "batch_root": "0711bbf99b47d6da4b30a9acb42c2f8fe0a0c786089658fd449fd09324373685", "batch_ticks": 374, "cert_replay": 77, "events": 929, "final_reopens": 3, "finance_ticks": 865, "fragment_bytes": 692031, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 699, "network_catchup": 20, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 97, "reject": 2, "scenario": "reorder", "seed": 2, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:09:13.3947221Z I1_ROW {"announced": 42, "batch_bytes": 267368, "batch_root": "0711bbf99b47d6da4b30a9acb42c2f8fe0a0c786089658fd449fd09324373685", "batch_ticks": 411, "cert_replay": 81, "events": 973, "final_reopens": 3, "finance_ticks": 952, "fragment_bytes": 719775, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 733, "network_catchup": 17, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 98, "reject": 2, "scenario": "reorder", "seed": 3, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:09:16.9431409Z I1_ROW {"announced": 42, "batch_bytes": 218458, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 239, "cert_replay": 67, "events": 822, "final_reopens": 3, "finance_ticks": 214, "fragment_bytes": 576816, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 576, "network_catchup": 17, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "restart", "seed": 0, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:09:20.5627310Z I1_ROW {"announced": 42, "batch_bytes": 219370, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 240, "cert_replay": 69, "events": 834, "final_reopens": 3, "finance_ticks": 216, "fragment_bytes": 583000, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 584, "network_catchup": 15, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "restart", "seed": 1, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:09:24.5446701Z I1_ROW {"announced": 42, "batch_bytes": 219370, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 240, "cert_replay": 75, "events": 828, "final_reopens": 3, "finance_ticks": 226, "fragment_bytes": 579940, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 580, "network_catchup": 9, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "restart", "seed": 2, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:09:28.2969683Z I1_ROW {"announced": 42, "batch_bytes": 219370, "batch_root": "6504bf7d8012c87efb20408e8853ed76f2dee4e68ac44751e27001a74b851f76", "batch_ticks": 243, "cert_replay": 69, "events": 828, "final_reopens": 3, "finance_ticks": 226, "fragment_bytes": 579924, "input_hash": "fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3", "live": 3, "messages": 580, "network_catchup": 15, "order": [0, 1, 4, 3, 2, 5], "proof_messages": 84, "reject": 2, "scenario": "restart", "seed": 3, "slots": 14, "starts": 42, "state_hash": "bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc", "success": 4}
+2026-12-12T19:09:28.2974442Z I1_PASS 28 cases 392 certified wallet slots 168 terminal requests
+2026-12-12T19:09:28.3093059Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T19:09:28.3093344Z with:
+2026-12-12T19:09:28.3093563Z   name: h3-l2-integrated-i1
+2026-12-12T19:09:28.3093831Z   path: /tmp/ucsn-h3-l2-integrated-i1.jsonl
+2026-12-12T19:09:28.3094159Z   if-no-files-found: warn
+2026-12-12T19:09:28.3094413Z   compression-level: 6
+2026-12-12T19:09:28.3094643Z   overwrite: false
+2026-12-12T19:09:28.3094883Z   include-hidden-files: false
+2026-12-12T19:09:28.3095133Z env:
+2026-12-12T19:09:28.3095426Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:09:28.3095866Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T19:09:28.3096351Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:09:28.3096764Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:09:28.3097139Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T19:09:28.3097622Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T19:09:28.3098196Z ##[endgroup]
+2026-12-12T19:09:28.4289292Z (node:2496) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T19:09:28.4289918Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T19:09:28.4320271Z With the provided path, there will be 1 file uploaded
+2026-12-12T19:09:28.4341763Z Artifact name is valid!
+2026-12-12T19:09:28.4368351Z Root directory input is valid!
+2026-12-12T19:09:28.9452428Z Beginning upload of artifact content to blob storage
+2026-12-12T19:09:28.9970799Z (node:2496) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T19:09:29.3293898Z Uploaded bytes 1497
+2026-12-12T19:09:29.4210447Z Finished uploading artifact content to blob storage!
+2026-12-12T19:09:29.4211441Z SHA256 digest of uploaded artifact zip is d1686ee1c217c8cf8b9d989c9d48f8ae4c0b0ba631d2140bc4a231ec2d90b342
+2026-12-12T19:09:29.4212122Z Finalizing artifact upload
+2026-12-12T19:09:29.7958412Z Artifact h3-l2-integrated-i1.zip successfully finalized. Artifact ID 16633404431
+2026-12-12T19:09:29.7959203Z Artifact h3-l2-integrated-i1 has been successfully uploaded! Final size is 1497 bytes. Artifact ID is 16633404431
+2026-12-12T19:09:29.7963356Z Artifact download URL: https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49014110145/artifacts/16633404431
+2026-12-12T19:09:29.8098200Z Post job cleanup.
+2026-12-12T19:09:29.8985006Z (node:2510) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T19:09:29.8985976Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T19:09:29.9100371Z Post job cleanup.
+2026-12-12T19:09:29.9778752Z [command]/usr/bin/git version
+2026-12-12T19:09:29.9822705Z git version 2.56.1
+2026-12-12T19:09:29.9848890Z Temporarily overriding HOME='/home/runner/work/_temp/034d4445-8b16-46ab-a771-e6c06a989a50' before making global git config changes
+2026-12-12T19:09:29.9850013Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T19:09:29.9852428Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-12T19:09:29.9881666Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T19:09:29.9906686Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T19:09:30.0120990Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T19:09:30.0153235Z http.https://github.com/.extraheader
+2026-12-12T19:09:30.0159604Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T19:09:30.0203772Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T19:09:30.0463089Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T19:09:30.0493263Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T19:09:30.0794681Z Cleaning up orphan processes
+2026-12-12T19:09:30.1043429Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
