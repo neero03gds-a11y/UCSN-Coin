@@ -1,0 +1,246 @@
+﻿2026-12-12T06:19:05.5775251Z Current runner version: '2.338.2'
+2026-12-12T06:19:05.5795084Z ##[group]Runner Image Provisioner
+2026-12-12T06:19:05.5795741Z Hosted Compute Agent
+2026-12-12T06:19:05.5796216Z Version: 20261111.635
+2026-12-12T06:19:05.5796663Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T06:19:05.5797199Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T06:19:05.5797694Z Worker ID: {b8b6edb3-5bcf-414d-95c4-1f3ee6d1471b}
+2026-12-12T06:19:05.5798198Z Region: us-west-2
+2026-12-12T06:19:05.5798617Z Cloud: AWS
+2026-12-12T06:19:05.5799012Z ##[endgroup]
+2026-12-12T06:19:05.5799904Z ##[group]Operating System
+2026-12-12T06:19:05.5800334Z Ubuntu
+2026-12-12T06:19:05.5800957Z 26.04.1
+2026-12-12T06:19:05.5801340Z LTS
+2026-12-12T06:19:05.5801708Z ##[endgroup]
+2026-12-12T06:19:05.5802103Z ##[group]Runner Image
+2026-12-12T06:19:05.5802552Z Image: ubuntu-26.04
+2026-12-12T06:19:05.5802950Z Version: 20261129.15.1
+2026-12-12T06:19:05.5803873Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T06:19:05.5804947Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T06:19:05.5805687Z ##[endgroup]
+2026-12-12T06:19:05.5806467Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T06:19:05.5808152Z Contents: read
+2026-12-12T06:19:05.5808751Z Metadata: read
+2026-12-12T06:19:05.5809154Z ##[endgroup]
+2026-12-12T06:19:05.5810979Z Secret source: Actions
+2026-12-12T06:19:05.5811672Z Cache mode: write
+2026-12-12T06:19:05.5812176Z Prepare workflow directory
+2026-12-12T06:19:05.6044453Z Prepare all required actions
+2026-12-12T06:19:05.6096344Z Getting action download info
+2026-12-12T06:19:06.0474518Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T06:19:07.7531462Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-12T06:19:08.0895187Z Complete job name: focused
+2026-12-12T06:19:08.1625713Z ##[group]Run actions/checkout@v4
+2026-12-12T06:19:08.1626899Z with:
+2026-12-12T06:19:08.1627680Z   repository: neero03gds-a11y/UCSN-Coin
+2026-12-12T06:19:08.1634419Z   token: ***
+2026-12-12T06:19:08.1635175Z   ssh-strict: true
+2026-12-12T06:19:08.1635936Z   ssh-user: git
+2026-12-12T06:19:08.1636718Z   persist-credentials: true
+2026-12-12T06:19:08.1637612Z   clean: true
+2026-12-12T06:19:08.1638403Z   sparse-checkout-cone-mode: true
+2026-12-12T06:19:08.1639314Z   fetch-depth: 1
+2026-12-12T06:19:08.1640062Z   fetch-tags: false
+2026-12-12T06:19:08.1641024Z   show-progress: true
+2026-12-12T06:19:08.1641807Z   lfs: false
+2026-12-12T06:19:08.1642570Z   submodules: false
+2026-12-12T06:19:08.1643344Z   set-safe-directory: true
+2026-12-12T06:19:08.1644365Z   allow-unsafe-pr-checkout: false
+2026-12-12T06:19:08.1645469Z ##[endgroup]
+2026-12-12T06:19:12.0792892Z Syncing repository: neero03gds-a11y/UCSN-Coin
+2026-12-12T06:19:12.0795283Z ##[group]Getting Git version info
+2026-12-12T06:19:12.0796190Z Working directory is '/home/runner/work/UCSN-Coin/UCSN-Coin'
+2026-12-12T06:19:12.0797125Z [command]/usr/bin/git version
+2026-12-12T06:19:12.0797536Z git version 2.56.1
+2026-12-12T06:19:12.0798677Z ##[endgroup]
+2026-12-12T06:19:12.0803038Z Temporarily overriding HOME='/home/runner/work/_temp/468323ac-92a4-4fdb-b720-6df51eb65947' before making global git config changes
+2026-12-12T06:19:12.0803823Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T06:19:12.0804564Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-12T06:19:12.1204026Z Deleting the contents of '/home/runner/work/UCSN-Coin/UCSN-Coin'
+2026-12-12T06:19:12.1205634Z ##[group]Initializing the repository
+2026-12-12T06:19:12.1206369Z [command]/usr/bin/git init /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-12T06:19:12.1915909Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T06:19:12.1916792Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T06:19:12.1917778Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T06:19:12.1918203Z hint: call:
+2026-12-12T06:19:12.1918475Z hint:
+2026-12-12T06:19:12.1918927Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T06:19:12.1919261Z hint:
+2026-12-12T06:19:12.1919598Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T06:19:12.1920070Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T06:19:12.1920702Z hint:
+2026-12-12T06:19:12.1921014Z hint: 	git branch -m <name>
+2026-12-12T06:19:12.1921293Z hint:
+2026-12-12T06:19:12.1921643Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T06:19:12.1937080Z Initialized empty Git repository in /home/runner/work/UCSN-Coin/UCSN-Coin/.git/
+2026-12-12T06:19:12.1947500Z [command]/usr/bin/git remote add origin https://github.com/neero03gds-a11y/UCSN-Coin
+2026-12-12T06:19:12.2017500Z ##[endgroup]
+2026-12-12T06:19:12.2018276Z ##[group]Disabling automatic garbage collection
+2026-12-12T06:19:12.2020707Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T06:19:12.2044027Z ##[endgroup]
+2026-12-12T06:19:12.2044625Z ##[group]Setting up auth
+2026-12-12T06:19:12.2049189Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T06:19:12.2072255Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T06:19:12.5034931Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T06:19:12.5058520Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T06:19:12.5248208Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T06:19:12.5270131Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T06:19:12.5453803Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T06:19:12.5481568Z ##[endgroup]
+2026-12-12T06:19:12.5482075Z ##[group]Fetching the repository
+2026-12-12T06:19:12.5487431Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +602267e12407ad6b0411af336d42d1f10a20cba0:refs/remotes/origin/research/t05-integrated-scheduling
+2026-12-12T06:19:13.4165713Z From https://github.com/neero03gds-a11y/UCSN-Coin
+2026-12-12T06:19:13.4166425Z  * [new ref]         602267e12407ad6b0411af336d42d1f10a20cba0 -> origin/research/t05-integrated-scheduling
+2026-12-12T06:19:13.4169224Z ##[endgroup]
+2026-12-12T06:19:13.4169980Z ##[group]Determining the checkout info
+2026-12-12T06:19:13.4171573Z ##[endgroup]
+2026-12-12T06:19:13.4176572Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T06:19:13.4229559Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T06:19:13.4251996Z ##[group]Checking out the ref
+2026-12-12T06:19:13.4255112Z [command]/usr/bin/git checkout --progress --force -B research/t05-integrated-scheduling refs/remotes/origin/research/t05-integrated-scheduling
+2026-12-12T06:19:13.4740183Z Switched to a new branch 'research/t05-integrated-scheduling'
+2026-12-12T06:19:13.4749245Z branch 'research/t05-integrated-scheduling' set up to track 'origin/research/t05-integrated-scheduling'.
+2026-12-12T06:19:13.4758038Z ##[endgroup]
+2026-12-12T06:19:13.4804045Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T06:19:13.4823346Z 602267e12407ad6b0411af336d42d1f10a20cba0
+2026-12-12T06:19:13.5033671Z ##[group]Run actions/setup-python@v5
+2026-12-12T06:19:13.5033991Z with:
+2026-12-12T06:19:13.5034282Z   python-version: 3.11
+2026-12-12T06:19:13.5034518Z   check-latest: false
+2026-12-12T06:19:13.5036404Z   token: ***
+2026-12-12T06:19:13.5036621Z   update-environment: true
+2026-12-12T06:19:13.5036874Z   allow-prereleases: false
+2026-12-12T06:19:13.5037200Z   freethreaded: false
+2026-12-12T06:19:13.5037438Z ##[endgroup]
+2026-12-12T06:19:13.6062790Z ##[group]Installed versions
+2026-12-12T06:19:14.0092411Z (node:2367) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T06:19:14.0093330Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T06:19:14.0093837Z Successfully set up CPython (3.11.18)
+2026-12-12T06:19:14.0094542Z ##[endgroup]
+2026-12-12T06:19:14.0221679Z ##[group]Run python -m pip install networkx==3.4.2
+2026-12-12T06:19:14.0222125Z [36;1mpython -m pip install networkx==3.4.2[0m
+2026-12-12T06:19:14.0258266Z shell: /usr/bin/bash -e {0}
+2026-12-12T06:19:14.0258545Z env:
+2026-12-12T06:19:14.0258896Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:14.0259290Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T06:19:14.0259646Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:14.0260009Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:14.0260338Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:14.0261252Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T06:19:14.0261568Z ##[endgroup]
+2026-12-12T06:19:18.5733417Z Collecting networkx==3.4.2
+2026-12-12T06:19:18.6080932Z   Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+2026-12-12T06:19:18.6215094Z Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+2026-12-12T06:19:18.6913115Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 71.5 MB/s  0:00:00
+2026-12-12T06:19:19.0799212Z Installing collected packages: networkx
+2026-12-12T06:19:19.7159084Z Successfully installed networkx-3.4.2
+2026-12-12T06:19:19.7163911Z 
+2026-12-12T06:19:19.7164652Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-12T06:19:19.7165251Z [notice] To update, run: pip install --upgrade pip
+2026-12-12T06:19:19.7689222Z ##[group]Run python -m unittest -v test_h3_wallet_replica test_h3_message_adapter test_h3_transfer_proofs test_h3_transfer_bridge test_h3_wallet_scheduler test_h3_takeover_scheduler test_physical_pause h3_role_routes test_h3_local_neighbor_policy test_h3_relay_queue
+2026-12-12T06:19:19.7691135Z [36;1mpython -m unittest -v test_h3_wallet_replica test_h3_message_adapter test_h3_transfer_proofs test_h3_transfer_bridge test_h3_wallet_scheduler test_h3_takeover_scheduler test_physical_pause h3_role_routes test_h3_local_neighbor_policy test_h3_relay_queue[0m
+2026-12-12T06:19:19.7709324Z shell: /usr/bin/bash -e {0}
+2026-12-12T06:19:19.7709666Z env:
+2026-12-12T06:19:19.7709950Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:19.7710352Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T06:19:19.7710889Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:19.7711349Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:19.7711689Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T06:19:19.7712042Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T06:19:19.7712377Z ##[endgroup]
+2026-12-12T06:19:20.3464459Z test_durable_commit_and_wallet_domain (test_h3_wallet_replica.TestWalletReplica.test_durable_commit_and_wallet_domain) ... ok
+2026-12-12T06:19:20.3604822Z test_invalid_funding_and_replays (test_h3_wallet_replica.TestWalletReplica.test_invalid_funding_and_replays) ... ok
+2026-12-12T06:19:20.3723838Z test_majority_accepted_then_coordinator_crash (test_h3_wallet_replica.TestWalletReplica.test_majority_accepted_then_coordinator_crash) ... ok
+2026-12-12T06:19:20.3801364Z test_minority_and_tampered_proof (test_h3_wallet_replica.TestWalletReplica.test_minority_and_tampered_proof) ... ok
+2026-12-12T06:19:20.4042213Z test_multiple_holds_and_credit (test_h3_wallet_replica.TestWalletReplica.test_multiple_holds_and_credit) ... ok
+2026-12-12T06:19:20.4149142Z test_predecision_takeover_and_stale_ballot (test_h3_wallet_replica.TestWalletReplica.test_predecision_takeover_and_stale_ballot) ... ok
+2026-12-12T06:19:20.4447103Z test_catchup_before_next_slot (test_h3_message_adapter.TestEvents.test_catchup_before_next_slot) ... ok
+2026-12-12T06:19:20.4708471Z test_majority_accept_without_replies_preserved (test_h3_message_adapter.TestEvents.test_majority_accept_without_replies_preserved) ... ok
+2026-12-12T06:19:20.4859786Z test_minority_and_wrong_ballot_owner (test_h3_message_adapter.TestEvents.test_minority_and_wrong_ballot_owner) ... ok
+2026-12-12T06:19:20.5081156Z WIRE_MAX_BYTES 735 LARGE_FRAMES 9
+2026-12-12T06:19:20.5083780Z test_packet_fragment_budget (test_h3_message_adapter.TestEvents.test_packet_fragment_budget) ... ok
+2026-12-12T06:19:20.5325193Z test_persistent_outbox_and_idempotent_ack (test_h3_message_adapter.TestEvents.test_persistent_outbox_and_idempotent_ack) ... ok
+2026-12-12T06:19:20.5548304Z test_predecision_takeover_and_stale_owner (test_h3_message_adapter.TestEvents.test_predecision_takeover_and_stale_owner) ... ok
+2026-12-12T06:19:20.6119953Z test_destination_amount_and_source_cert_binding (test_h3_transfer_proofs.TestTransferProofs.test_destination_amount_and_source_cert_binding) ... ok
+2026-12-12T06:19:20.6772480Z TRANSFER_FRAME_MAX 895 FRAME_COUNT 78 CREDIT_ENVELOPE_MAX_FRAMES 3
+2026-12-12T06:19:20.6788683Z test_end_to_end_and_conservation (test_h3_transfer_proofs.TestTransferProofs.test_end_to_end_and_conservation) ... ok
+2026-12-12T06:19:20.7239774Z test_hold_is_not_debit_and_certificate_tamper (test_h3_transfer_proofs.TestTransferProofs.test_hold_is_not_debit_and_certificate_tamper) ... ok
+2026-12-12T06:19:20.7606654Z test_request_binding_and_fee_policy (test_h3_transfer_proofs.TestTransferProofs.test_request_binding_and_fee_policy) ... ok
+2026-12-12T06:19:20.7607955Z test_cap_expiry_and_duplicate_does_not_extend (test_h3_transfer_bridge.TestAssembly.test_cap_expiry_and_duplicate_does_not_extend) ... ok
+2026-12-12T06:19:20.7609665Z test_frame_limits_and_corruption (test_h3_transfer_bridge.TestAssembly.test_frame_limits_and_corruption) ... ok
+2026-12-12T06:19:20.7610550Z test_out_of_order_duplicate_and_missing (test_h3_transfer_bridge.TestAssembly.test_out_of_order_duplicate_and_missing) ... ok
+2026-12-12T06:19:20.8582068Z BRIDGE_FRAMES 34 BRIDGE_BYTES 23062
+2026-12-12T06:19:20.8592562Z test_crash_before_discovery_lost_receipt_and_exact_credit (test_h3_transfer_bridge.TestBridge.test_crash_before_discovery_lost_receipt_and_exact_credit) ... ok
+2026-12-12T06:19:20.9488547Z test_other_replica_can_recover_delivery_without_primary (test_h3_transfer_bridge.TestBridge.test_other_replica_can_recover_delivery_without_primary) ... ok
+2026-12-12T06:19:21.0269729Z test_wrong_destination_and_uncertified_receipt (test_h3_transfer_bridge.TestBridge.test_wrong_destination_and_uncertified_receipt) ... ok
+2026-12-12T06:19:21.0966757Z test_duplicate_requests_and_wrong_settlement_proof (test_h3_wallet_scheduler.TestWalletScheduler.test_duplicate_requests_and_wrong_settlement_proof) ... ok
+2026-12-12T06:19:21.2040610Z test_incoming_funds_available_only_after_certified_credit (test_h3_wallet_scheduler.TestWalletScheduler.test_incoming_funds_available_only_after_certified_credit) ... ok
+2026-12-12T06:19:21.2818890Z test_insufficient_defers_then_certified_reject (test_h3_wallet_scheduler.TestWalletScheduler.test_insufficient_defers_then_certified_reject) ... ok
+2026-12-12T06:19:21.3915779Z SCHEDULER_MULTI 270 161754
+2026-12-12T06:19:21.3924968Z test_multiple_holds_and_exact_settlement (test_h3_wallet_scheduler.TestWalletScheduler.test_multiple_holds_and_exact_settlement) ... ok
+2026-12-12T06:19:21.4324473Z test_no_authorization_without_certificate (test_h3_wallet_scheduler.TestWalletScheduler.test_no_authorization_without_certificate) ... ok
+2026-12-12T06:19:21.5156739Z test_before_majority_and_stale_prepare (test_h3_takeover_scheduler.TestTakeover.test_before_majority_and_stale_prepare) ... ok
+2026-12-12T06:19:21.5888579Z test_committed_peer_before_callback_sync (test_h3_takeover_scheduler.TestTakeover.test_committed_peer_before_callback_sync) ... ok
+2026-12-12T06:19:21.6670141Z TAKEOVER_DEBIT 247 135085 12
+2026-12-12T06:19:21.6677347Z test_debit_notified_before_offer_delivery (test_h3_takeover_scheduler.TestTakeover.test_debit_notified_before_offer_delivery) ... ok
+2026-12-12T06:19:21.7413758Z test_majority_accept_lost_votes (test_h3_takeover_scheduler.TestTakeover.test_majority_accept_lost_votes) ... ok
+2026-12-12T06:19:21.8170723Z test_minority_cannot_authorize (test_h3_takeover_scheduler.TestTakeover.test_minority_cannot_authorize) ... ok
+2026-12-12T06:19:21.8172751Z test_disabled_control_exact_original_scheduler (test_physical_pause.PhysicalPauseTests.test_disabled_control_exact_original_scheduler) ... ok
+2026-12-12T06:19:21.8173858Z test_exact_trace_and_cpu_ledger_budgets (test_physical_pause.PhysicalPauseTests.test_exact_trace_and_cpu_ledger_budgets) ... ok
+2026-12-12T06:19:21.8175054Z test_inflight_final_and_forwarded_arrivals_once (test_physical_pause.PhysicalPauseTests.test_inflight_final_and_forwarded_arrivals_once) ... ok
+2026-12-12T06:19:21.8176231Z test_invalid_trace_and_skipped_boundary (test_physical_pause.PhysicalPauseTests.test_invalid_trace_and_skipped_boundary) ... ok
+2026-12-12T06:19:21.8177279Z test_local_and_remote_sends_wait_only_for_source (test_physical_pause.PhysicalPauseTests.test_local_and_remote_sends_wait_only_for_source) ... ok
+2026-12-12T06:19:21.8178489Z test_real_class_scheduler_keeps_all_offline_queues (test_physical_pause.PhysicalPauseTests.test_real_class_scheduler_keeps_all_offline_queues) ... ok
+2026-12-12T06:19:21.8179632Z test_bound_route_is_not_silently_retargeted_or_dispatched_twice (h3_role_routes.TestRolePlans.test_bound_route_is_not_silently_retargeted_or_dispatched_twice) ... ok
+2026-12-12T06:19:21.8180920Z test_destination_switch (h3_role_routes.TestRolePlans.test_destination_switch) ... ok
+2026-12-12T06:19:21.8182182Z test_distinct_roles_remain_distinct_at_same_replacement (h3_role_routes.TestRolePlans.test_distinct_roles_remain_distinct_at_same_replacement) ... ok
+2026-12-12T06:19:21.8183118Z test_h0_original_order (h3_role_routes.TestRolePlans.test_h0_original_order) ... ok
+2026-12-12T06:19:21.8183870Z test_original_coalesced_group (h3_role_routes.TestRolePlans.test_original_coalesced_group) ... ok
+2026-12-12T06:19:21.8184586Z test_source_switch (h3_role_routes.TestRolePlans.test_source_switch) ... ok
+2026-12-12T06:19:21.8185557Z test_lost_old_delivery_new_generation_admitted_once (test_h3_local_neighbor_policy.TestGenerations.test_lost_old_delivery_new_generation_admitted_once) ... ok
+2026-12-12T06:19:21.8186904Z test_neighbor_redirect_requires_verified_new_binding (test_h3_local_neighbor_policy.TestGenerations.test_neighbor_redirect_requires_verified_new_binding) ... ok
+2026-12-12T06:19:21.8188099Z test_old_pump_after_new_completion_still_stale (test_h3_local_neighbor_policy.TestGenerations.test_old_pump_after_new_completion_still_stale) ... ok
+2026-12-12T06:19:21.8189106Z test_old_pump_cannot_block_or_clear_replacement (test_h3_local_neighbor_policy.TestGenerations.test_old_pump_cannot_block_or_clear_replacement) ... ok
+2026-12-12T06:19:21.8190282Z test_relay_can_continue_from_last_hop_after_switch (test_h3_local_neighbor_policy.TestGenerations.test_relay_can_continue_from_last_hop_after_switch) ... ok
+2026-12-12T06:19:21.8191663Z test_stale_delivery_and_new_generation_duplicate (test_h3_local_neighbor_policy.TestGenerations.test_stale_delivery_and_new_generation_duplicate) ... ok
+2026-12-12T06:19:21.8192924Z test_detour_when_total_estimated_cost_lower (test_h3_local_neighbor_policy.TestLocalNeighbors.test_detour_when_total_estimated_cost_lower) ... ok
+2026-12-12T06:19:21.8194080Z test_expired_neighbor_avoided_then_hold (test_h3_local_neighbor_policy.TestLocalNeighbors.test_expired_neighbor_avoided_then_hold) ... ok
+2026-12-12T06:19:21.8195224Z test_helper_only_if_cheaper_and_has_capacity (test_h3_local_neighbor_policy.TestLocalNeighbors.test_helper_only_if_cheaper_and_has_capacity) ... ok
+2026-12-12T06:19:21.8196553Z test_hysteresis_keeps_near_equal_preferred (test_h3_local_neighbor_policy.TestLocalNeighbors.test_hysteresis_keeps_near_equal_preferred) ... ok
+2026-12-12T06:19:21.8197614Z test_only_direct_authenticated_observation (test_h3_local_neighbor_policy.TestLocalNeighbors.test_only_direct_authenticated_observation) ... ok
+2026-12-12T06:19:21.8199078Z test_tie_break_deterministic (test_h3_local_neighbor_policy.TestLocalNeighbors.test_tie_break_deterministic) ... ok
+2026-12-12T06:19:21.8200859Z test_timeout_and_replay_cannot_refresh (test_h3_local_neighbor_policy.TestLocalNeighbors.test_timeout_and_replay_cannot_refresh) ... ok
+2026-12-12T06:19:21.8202539Z test_visited_wrong_target_and_hop_budget (test_h3_local_neighbor_policy.TestLocalNeighbors.test_visited_wrong_target_and_hop_budget) ... ok
+2026-12-12T06:19:21.8204161Z test_hop_budget_and_hold_are_not_reset_by_retarget (test_h3_relay_queue.RelayTests.test_hop_budget_and_hold_are_not_reset_by_retarget) ... ok
+2026-12-12T06:19:21.8206020Z test_keep_other_queued_messages_and_shared_reservations (test_h3_relay_queue.RelayTests.test_keep_other_queued_messages_and_shared_reservations) ... ok
+2026-12-12T06:19:21.8207930Z test_last_hop_retarget_preserves_prefix_and_drains_real_scheduler (test_h3_relay_queue.RelayTests.test_last_hop_retarget_preserves_prefix_and_drains_real_scheduler) ... ok
+2026-12-12T06:19:21.8209833Z test_new_binding_may_retarget_even_before_timeout (test_h3_relay_queue.RelayTests.test_new_binding_may_retarget_even_before_timeout) ... ok
+2026-12-12T06:19:21.8211462Z test_no_change_without_suspicion_or_new_binding (test_h3_relay_queue.RelayTests.test_no_change_without_suspicion_or_new_binding) ... ok
+2026-12-12T06:19:21.8213253Z test_no_loop_or_unknown_direct_peer (test_h3_relay_queue.RelayTests.test_no_loop_or_unknown_direct_peer) ... ok
+2026-12-12T06:19:21.8214938Z test_no_verified_address_no_delivery_to_new_leader (test_h3_relay_queue.RelayTests.test_no_verified_address_no_delivery_to_new_leader) ... ok
+2026-12-12T06:19:21.8216970Z test_route_around_suspected_next_hop_without_changing_service (test_h3_relay_queue.RelayTests.test_route_around_suspected_next_hop_without_changing_service) ... ok
+2026-12-12T06:19:21.8218034Z 
+2026-12-12T06:19:21.8218326Z ----------------------------------------------------------------------
+2026-12-12T06:19:21.8218779Z Ran 66 tests in 1.492s
+2026-12-12T06:19:21.8218963Z 
+2026-12-12T06:19:21.8219049Z OK
+2026-12-12T06:19:21.8542047Z Post job cleanup.
+2026-12-12T06:19:21.9483571Z (node:2400) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T06:19:21.9484145Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T06:19:21.9622286Z Post job cleanup.
+2026-12-12T06:19:22.0286527Z [command]/usr/bin/git version
+2026-12-12T06:19:22.0319665Z git version 2.56.1
+2026-12-12T06:19:22.0347042Z Temporarily overriding HOME='/home/runner/work/_temp/be1d53c5-a10a-4bc4-82a7-20aabbdd442e' before making global git config changes
+2026-12-12T06:19:22.0348118Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T06:19:22.0351964Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-12T06:19:22.0384376Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T06:19:22.0412044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T06:19:22.0620166Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T06:19:22.0636540Z http.https://github.com/.extraheader
+2026-12-12T06:19:22.0646710Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T06:19:22.0676983Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T06:19:22.0871268Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T06:19:22.0891960Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T06:19:22.1204715Z Cleaning up orphan processes
+2026-12-12T06:19:22.1462133Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
