@@ -14,10 +14,12 @@
 | Financial transition, fee/ops/proof rules, cross-wallet hold/debit/credit, integer conservation | Existing H3 plus L2.1 48991686759 scoped 88 cases | Unchanged monetary rules; no delegated monetary decision. Full M01–M10 still required. |
 | L2 leaderless R/A/B, durable per-replica state, signed scoped certificates | 48991686759 352 slots; 31 full hashes across schedules, autonomous progression open | Preserve independent replicas, proof validation, persistence. Resolve canonical identity/order, multi-slot outages, dissemination and retry before M1 advance. |
 | Content-addressed envelope, signed sender/recipient/sequence, dedup and demand proof cache | 48993733208 18 completed rows; inventory loss blocked | Keep distinct signers/messages, first valid delivery once, coalesce fetches, bounded retry; not yet live consensus-vote transport. |
-| Multipath + local neighbor pressure | L2.2b new focused fixture, pending verification | Default single route; small inventory hedge on pressure, hard stall avoid, locally dephase retries, count every byte/CPU. Reuse earlier observations; common M1 integration still required. |
+| Multipath + local neighbor pressure | L2.2b 48995066595: 5/5, 240/240 admissions, 78 switches, 23 hedges; scoped verification | Default single route; small inventory hedge on pressure, hard stall avoid, locally dephase retries, count every byte/CPU. Reuse earlier observations; common M1 integration still required. |
 | Stateless helper offload, congestion preprocessing | Existing policy research only; actual helper execution not proved | Retain candidate policy, integrate only validated stateless tasks with charged traffic/CPU; no monetary delegation. |
 | H3 loss/late/720, H4 competing decisions, H5 durable recovery; T06–T10 and M01–M10 | Mandatory open gates per checkpoint | No skipping or relabeling. Record performance tuning tasks and revisit comprehensively after T10, with owner. |
 
 ## Operating rule / Működési szabály
 
 Before each new gate, identify reusable mechanisms and original control tests; keep evidence links, exact source and run identity, scope, known limitations, and planned integration. Update this register when a mechanism is verified, replaced by an equivalent, blocked, or deliberately deferred. No main modifications under the current research authorization. No final production selection. 
+
+2026-12-12: Community GPS/traffic observation model authorized as focused research. Reuse local queue/neighbor sensing, deterministic cost-time routing, regional summaries, feedback from actual deliveries; compare local vs shared vs causal historical forecast with metadata costs. No live consensus or M1 evidence yet.
