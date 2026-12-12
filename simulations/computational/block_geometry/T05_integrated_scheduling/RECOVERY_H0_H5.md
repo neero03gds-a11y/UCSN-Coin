@@ -333,3 +333,23 @@ Az első kieséses kar a h3_relay_integrated.py report 153. sorának kötelező 
 EN: Fixed-recipient rerouting cannot deliver to an unavailable final recipient. The existing early fault fixture contains sampled frames queued on their final edge to node8; those are explicitly excluded from the fixed-destination repair path. Zero scheduled relay jobs and zero repaired arrivals in the first fault diagnostic; this is a coverage/dependency blocker, not evidence of working detours or a demonstrated financial error. Full eligibility distribution is unknown. All four H0 rows match the prior passive control on the reported metrics, but no integrated fault row or active relay overhead is verified. Do not waive assertions, rerun with a favorable failure time, or claim H3 closure.
 
 NEXT, requiring explicit owner authorization after the one permitted repair is exhausted: preserve the old early trace as a separate regression and design a predeclared matched fixed-destination transit-node outage fixture with actual queued certification frames addressed to a healthy endpoint, common resource accounting, explicit eligibility/rejection counters and at least one repaired arrival during the outage. Keep the final-recipient outage as the separate generation-aware verified binding and logical role redelivery gate. Preserve late/720-request and old-pump overlap dependencies. No further source change or run this turn; no H4, no main/economic changes.
+
+
+### H3.3c.2c.3c.2c — targeted transit fixture VERIFIED / igazolt (2026-12-12)
+
+Run [48984542367](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48984542367), job 150664876457, completed/success, all steps successful. 23 named tests OK (22 preceding + 1 new matched fixture), unittest 0.012s. Two exact fixture rows, raw log h3_relay_transit_fixture_verified_48984542367.txt commit 3ae2bbba478ca608113ca20f91b4af6c025f86be. Source 4ce448e2734f915255da383eb972e71774747389, workflow 1df54a1d6a5bfff5e53cf031a90f46bc6abd6dfa.
+
+| Metric / Mutató | H0 | Transit fault |
+|---|---:|---:|
+| Frame 1 healthy final recipient arrival tick | 12 | 163 |
+| Frame 2 final recipient arrival tick | 11 | 301 |
+| Frame 3 ordinary reverse arrival tick | 121 | 121 |
+| Total served hops | 5 | 5 |
+| Modeled monitor + relay CPU milliunits | 80 | 260 |
+| Relay CPU milliunits (subset) | 0 | 20 |
+| Extra monitor frames | 0 | 0 |
+| Blocked edge ticks | 0 | 290 |
+
+HU: Node2 fizikai szünete tick10–300, egy tényleges átirányítás tick161, az eredeti 0–1 prefix megmaradt, az 1–2–4 suffix az 1–3–4 útvonalra változott, tényleges kézbesítés tick163 (137 tickkel a visszatérés előtt). A végcímzett-kieséses keret csak tick301-ben érkezett meg, címzettváltás nélkül. Eligibility számlálók: 2 eligible_transit, 5 final_recipient (ismételt vizsgálatok, nem egyedi keretek), 1 candidate path, 1 ütemezett/befejezett relay, 151 tick korábbi sorban töltött idő, nulla hop delta. A három keret pontosan egyszer érkezett meg, a sorok/rezervációk kiürültek, a port/él/CPU korlát-ellenőrzések sikeresek. A fault többlet monitor+relay CPU 180 milliunit, ebből 20 relay. Nincs külön ping.
+
+EN: Targeted synthetic-frame fixture exercises actual DetourServices, PhysicalPause and M1 ClassQueue/serve_classes, modeled monitor/relay CPU FIFO. No complete wallet engine, input/state hash, financial decision proof, ledger comparison or P95 evidence. No matched fault-without-relay arm, so do not claim a measured 137-tick speedup over such an arm; 137 ticks is time before recovery. No general performance or production security claim. Old blocked full M1 run remains blocked on its original coverage assertion, not overwritten. Next design a predeclared matched full M1 transit-node fixture with actual certification frames addressed to healthy recipients, preserving prior early regression and common R2-P9/DAG2 resource and financial invariants. Generation-aware in-flight redelivery and old-pump/late/720-request gates remain open.
