@@ -152,6 +152,12 @@ class PhysicalNodeServices(SharedWallets):
     def report(self):
         assert not self.pump_leaders
         physical=self.pause.report()
+        if self.fault:
+            # Print before any validation can stop the arm; not a result row.
+            print("PHYSICAL_CPU_DIAGNOSTIC",json.dumps(dict(node=self.node,
+                  trace=self.pause.trace,physical=physical,
+                  progressed=sum(self.during[w]>0 for w in self.switches),
+                  during=dict(self.during)),sort_keys=True),flush=True)
         assert self.dropped==self.dropped_bytes==0
         # Report-only ordering, after all work drains. Membership used by
         # verifiers/replicas remains unchanged. Active bridge is audited
@@ -238,6 +244,17 @@ def build(work):
         "protocol.ready_to_finish() and pause.drained()):break")
     rep("            n=(k+t)%N;budget=CPU",
         """            n=(k+t)%N;budget=pause.cpu_budget(n,CPU)
+            if pause.enabled and n==pause.node:
+                qlen=len(cpuq[n])
+                period='pre' if t<pause.down else 'offline' if pause.offline else 'post'
+                pause.stats['diag_cpu_visits_'+period]+=1
+                pause.stats['diag_cpu_queue_nonempty_'+period]+=bool(qlen)
+                pause.stats['diag_cpu_queue_max_'+period]=max(pause.stats['diag_cpu_queue_max_'+period],qlen)
+                if t in (pause.down-1,pause.down,pause.up-1,pause.up):
+                    pause.stats['diag_cpu_queue_at_'+str(t)]=qlen
+                if pause.offline:
+                    pause.stats['diag_nominal_cpu_unavailable']+=CPU
+                    pause.stats['diag_cpu_budget_offline']+=budget
             if not pause.available(n):
                 assert budget==0
                 pause.stats['blocked_cpu_task_ticks']+=bool(cpuq[n])
@@ -257,6 +274,9 @@ def build(work):
         """            used_here=pause.cpu_budget(n,CPU)-spare[n]
             assert 0<=used_here<=CPU
             if not pause.available(n):assert used_here==0
+            if pause.enabled and n==pause.node:
+                period='pre' if t<pause.down else 'offline' if pause.offline else 'post'
+                pause.stats['diag_actual_cpu_used_'+period]+=used_here
             cpu_hist[n]=(1-ALPHA)*cpu_hist[n]+ALPHA*used_here/CPU
             if t<horizon:cpu_busy[n]+=used_here""")
     rep("tx,rx,ec,served,borrowed=serve_classes(queues,order,NODE_CAP,EDGE_CAP,t,dispatch_hop)",
