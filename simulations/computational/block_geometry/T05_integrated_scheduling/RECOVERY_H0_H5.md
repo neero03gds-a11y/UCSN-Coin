@@ -480,3 +480,28 @@ EN: Witness-independent canonical command/reference identity verified in the tar
 Run [49001106964](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964), job150717812077 completed/success. 56/56 cases, 280 certified batches, 336 distinct request admissions, 1680 negative certificate checks, 720 replay checks, 144 final reopens. Raw log b30d36d511bb38609219106349e5040783eb6536, JSONL80cb5e0d047556618d2d7e65951717607aaed9c9, artifact16627413770. 11533 messages, 10470025 fragment bytes, 1244 drops to persistently unavailable replicas, 395 duplicate wire copies. Normal/crash0/crash1/crash2/isolated/reorder/restart first batch P95 35/40/41/39/104/91/35 ticks; drain P95 243/252/251/248/243/434/243. Five distinct final roots and two flattened orders across all runs; live replicas agree exactly within each run. Late requests admitted in subsequent batches, no coordinator, three persistent crash arms passed. 
 
 HU: A közös sorrend autonóm kialakítása a célzott batch modellben sikeres, de különböző hálózati menetrendekből különböző batch-határok/sorrend keletkezhetnek. A teljes pénzügyi motor és a két fő blokkarchitektúra közös sorrendje még nincs integrálva. A díjfüggetlen hash sorrend kísérleti, nem gazdasági prioritási szabály. Nincs valódi pénzügyi végrehajtás, M1, újraküldéses recovery vagy tartós outbox. Következő: a tulajdonos kérésére külön díjkeretes útvonal-szolgáltatás modell, majd visszatérés az autonóm batchből vezérelt pénzügyi motorhoz. Main/economics untouched, no H4.
+
+
+### H3-PREMIUM.1 — optional route-budget model VERIFIED within scope (2026-12-12)
+
+Run [49003984775](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49003984775), job150727097304 completed/success. 288 rows, 533568 exact-once deliveries, 72 matched groups input/delivery parity, all modeled physical resource limits and individual budget/reserve/spend/unused assertions passed. Raw log511a8e928666edade7d38d6dc4e8c87b4e28ea71, exact JSONLc836168db97997bfc0076706da50395c33f6549b, artifact16628568826. Source5ea6eddb6765f40fb384465914d635606b6b937a workflow4d73c668f0c9bee1267fa9a473d80a7372ad8083.
+
+| Mode | Normal P95 | Premium-cap P95 | Normal mean | Premium-cap mean | CPU | Fast requests | Spent / offered cap |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Neutral |11.2778|11.1528|9.2973|9.2425|800352|0|0/204312|
+| Queue priority |19|8.6389|12.0574|8.4488|800352|0|0/204312|
+| Budget shared |8.9028|11.0139|8.5564|7.0043|844528|19393|109308/204312|
+| Budget protected |8.4444|19.7639|8.4394|8.1556|844528|19783|110832/204312|
+
+All modes 307335168 hop bytes each; 89216 normal and 44176 premium-cap requests per mode. C fast hop bytes44681472, D45580032; no additional hops, four per request. C unused cap95004, D93480. Mode C normal P95 better/equal/worse in47/25/0 of72 paired groups; premium-cap P95 better/equal/worse44/17/11, worst paired increase91 ticks. D normal57/15/0, premium24/12/36, worst increase90. B normal0/18/54, worst increase53. C normal P95 -21.06%, premium-cap mean -24.22%, premium P95 only -1.25%, CPU +5.52% vs A. D strict normal priority may delay premium even when fast corridor is available.
+
+| Scenario | Neutral normal / premium P95 | Priority | Budget shared | Budget protected |
+|---|---|---|---|---|
+| Steady |8.61/8.44|9.22/8|8.17/8|8/9|
+| Normal congestion |13.06/13.11|30.17/8.44|9.5/8.89|8.94/21.83|
+| Normal pause |14.83/14.61|27.39/10.11|9.5/8.78|8.83/24.5|
+| Fast congestion |8.61/8.44|9.22/8|8.44/18.39|8/23.72|
+
+HU: C jelölt, nem elfogadott alapértelmezés. A normál P95 a vizsgált 72 párosított kohorsz egyikében sem romlott, de nem általános garancia. A prémium kerettel rendelkező csoport nem azonos a fizetős gyorsutat ténylegesen használókkal (pl. 2 egységes keret nem fedez gyorsutat); a késleltetés aggregált csoportszintű, nem a fizető subset eredménye. C 19393/44176=43.9% gyorsút, 53.5% keret felhasználás. Gyorsút torlódásnál a prémium P95 18.39 vs8.44; további helyi nyomásvezérelt befogadás, menet közbeni költségkeretes visszaút és mért foglalás/leállítás, kiegyensúlyozott szolgáltatás szükséges, ha tovább vizsgáljuk. B nem Bitcoin tényleges mempool/fee-rate modellje, csupán elsőbbségi hálózati sor kontroll. D merev prioritása nem választandó. 
+
+EN: Ex ante additional corridors, synthetic fixed hop tariff, no real capital/energy/settlement calibration or fee distribution. Premium cannot change financial order. No real L2 consensus, financial execution, loss/retry, midflight rerouting or M1 evidence. Performance is tuning, not correctness blocker. Preserve results and optional candidate in reuse register; return to main L2 certified-batch driven canonical financial execution, then recovery/dissemination and matched M1, unless owner requests further premium modeling. Main/economics untouched, no H4, hourly task remains paused. No further run during status check.
