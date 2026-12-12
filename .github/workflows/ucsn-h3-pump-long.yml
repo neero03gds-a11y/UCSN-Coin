@@ -1,0 +1,32 @@
+name: UCSN H3 long generation ticket regression
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_pump_long.py'
+      - '.github/workflows/ucsn-h3-pump-long.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-pump-long
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python -m unittest -v test_h3_local_neighbor_policy.TestGenerations
+      - working-directory: simulations/computational/block_geometry/T05_integrated_scheduling
+        run: python run_h3_pump_long.py --ticks 30 --seed 402 --out /tmp/ucsn-h3-pump-long.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-pump-long
+          path: /tmp/ucsn-h3-pump-long.jsonl
