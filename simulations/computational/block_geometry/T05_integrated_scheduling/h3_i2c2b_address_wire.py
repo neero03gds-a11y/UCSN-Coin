@@ -179,9 +179,10 @@ def address_controls():
     # Valid certificate with changed address or duplicate signer is invalid.
     assert not w.install(20,encode([1,31,decode(b.proof)]))
     assert not w.install(20,encode([1,NEW,[decode(b.proof)[0]]*2]))
-    w.submit(1,SERVICE,b"x"*500,12)
     out=[]
-    for t in range(100):out+=w.tick(t)
+    for t in range(100):
+        if t==12:w.submit(1,SERVICE,b"x"*500,t)
+        out+=w.tick(t)
     assert out==[(1,SERVICE,b"x"*500)]
     assert st["address_suffix_repairs"]==1 and st["hop_bytes"]==1500
     assert st["new_address_delivered"]==1 and st["binding_updates"]==4
@@ -189,4 +190,20 @@ def address_controls():
     assert st["control_hop_bytes"]==st["control_bytes"]
     assert not w.install(20,encode([0,SERVICE,decode(binding(0).proof)]))
     assert st["binding_rejected"]==4
-    print("I2C2B_ADDRESS_CONTROL",dict(st),flush=True)
+    # Independently delayed branch authorization: old endpoint already has
+    # the new binding while the branch still uses generation zero. An actual
+    # signed frame must be dropped, then the identical frame can be retried.
+    from h3_message_adapter import fragment
+    from run_h3_l2_integrated_i2c1 import Frames
+    st2=Counter();v=AddressWire("neighbor","normal",1,st2)
+    assert v.install(SERVICE,encode([1,NEW,decode(b.proof)]))
+    m=signed(old.KEYS,1,dict(src=1,dst=SERVICE,kind="address_control",payload="x"))
+    z,=fragment(m);v.submit(1,SERVICE,z,0)
+    out=[]
+    for t in range(120):
+        if t==90:v.submit(1,SERVICE,z,t)
+        out+=v.tick(t)
+    assert st2["stale_address_drops"]==1 and st2["new_address_delivered"]==1
+    assert out==[(1,SERVICE,z)] and Frames(st2).receive(1,SERVICE,z,120)==m
+    assert st2["hop_bytes"]==6*len(z)
+    print("I2C2B_ADDRESS_CONTROL",dict(st),dict(st2),flush=True)
