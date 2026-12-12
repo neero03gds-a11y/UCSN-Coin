@@ -110,6 +110,7 @@ def run(path,scenario,seed,mode):
         if mode=="neighbor" and scenario=="branch_pause":assert stats["suffix_repairs"]>0
         stats.update(cpu.report())
         assert stats['cpu_completed_poll']>0 and stats['cpu_completed_receive']>0
+        assert stats['frame_events']==stats['cpu_completed_receive']+stats['cpu_canceled_receive']+stats['paused_drops']
         assert stats['cpu_native_ticks']==(t+1)*SUBTICKS
         assert stats['m1_served_frames']==stats['hops']+stats['control_frames']
         assert stats['m1_served_bytes']==stats['hop_bytes']+stats['control_bytes']
@@ -140,5 +141,6 @@ def main():
     assert sum(r.get("rollbacks",0) for r in rows)==4
     assert sum(r.get("slots_while_paused",0) for r in rows)>=12
     assert sum(r.get("address_suffix_repairs",0) for r in rows)>0
+    assert sum(r.get("cpu_backlog_node_slots",0) for r in rows)>0
     print("I3A2A_PASS",len(rows),"cases",sum(r["slots"] for r in rows),"certified slots",flush=True)
 if __name__=="__main__":main()
