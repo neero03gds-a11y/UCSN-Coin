@@ -23,3 +23,5 @@
 Before each new gate, identify reusable mechanisms and original control tests; keep evidence links, exact source and run identity, scope, known limitations, and planned integration. Update this register when a mechanism is verified, replaced by an equivalent, blocked, or deliberately deferred. No main modifications under the current research authorization. No final production selection. 
 
 2026-12-12: Community GPS/traffic observation model authorized as focused research. Reuse local queue/neighbor sensing, deterministic cost-time routing, regional summaries, feedback from actual deliveries; compare local vs shared vs causal historical forecast with metadata costs. No live consensus or M1 evidence yet.
+
+2026-12-12: H3-GPS.1 run 48996432893 verified 160 configurations / 595580 deliveries. Local-only mean P95 32.325 vs static62.125, shared99.6, history86.175. Retain local feedback baseline; current community/history policy not selected. Candidate tuning: event-limited reports, bounded local-first correction, hysteresis/diversity, isolate metadata CPU and bytes, causal history. Keep raw results and existing L2 correctness dependencies. No full M1 evidence.
