@@ -13,8 +13,8 @@ from h3_neighbor_passive import TTL, SAMPLE
 
 # Research values in this fixture's ticks, not finalized protocol parameters.
 STALL=12
-QUEUE=24
-HEDGE=40
+QUEUE=2
+SOFT_STALL=2
 COOLDOWN=40
 
 class BranchMonitor:
@@ -36,7 +36,7 @@ class BranchMonitor:
         # Unknown is not failed. Actual queue/service evidence determines
         # pressure; silence alone does not trigger a retry.
         stale=heard is None or t-heard.heard>=TTL
-        return (self.stall[peer]>=STALL,depth>=QUEUE,
+        return (self.stall[peer]>=STALL,depth>=QUEUE or self.stall[peer]>=SOFT_STALL,
                 self.stall[peer],depth,int(stale))
 
 class Observed(old.Sim):
@@ -53,6 +53,7 @@ class Observed(old.Sim):
         self.audit=collections.Counter()
         self.last_pressure={}
         self.switch_until={}
+        self.branch_preferred={}
         self.sent_routes=collections.defaultdict(set)
         self.monitor_cpu=0
         self.last_snapshot={}
@@ -79,23 +80,22 @@ class Observed(old.Sim):
         # Use local pressure only; if the preferred path is not pressured
         # keep it. A retry already starts with a different trial preference.
         pressure=lambda i:scores[i][0] or scores[i][1]
+        original=r
+        previous=self.branch_preferred.get((n,d),r)
+        if self.t<self.switch_until.get((n,d),-1) and not pressure(previous) and not pressure(r):
+            r=previous;self.stats["hysteresis_uses"]+=1
         best=min((0,1),key=lambda i:(scores[i],i!=r,i))
         if not pressure(r):best=r
         if pressure(r) and best!=r:
             self.stats["local_switches"]+=1
             self.switch_until[n,d]=self.t+COOLDOWN
-        elif self.t<self.switch_until.get((n,d),-1) and not pressure(best):
-            self.stats["hysteresis_uses"]+=1
-        # Only small inventory announcements hedge on observed pressure.
-        # Full proof, ACK and GET use a single path (retry may change it).
+            self.branch_preferred[n,d]=best
+        # Hedge only small INV on soft local pressure, and only if a
+        # less pressured alternative exists. Hard stall means avoid.
         routes=[best]
-        if p["kind"]=="INV" and pressure(r) and not pressure(1-best):
-            routes.append(1-best);self.stats["local_hedges"]+=1
-        elif p["kind"]=="INV" and pressure(r) and best!=r:
-            # Keep original pressured route as a bounded hedge only if it
-            # has recent physical service, not a fully stalled link.
-            if not scores[r][0]:
-                routes.append(r);self.stats["local_hedges"]+=1
+        if p["kind"]=="INV" and pressure(r) and best!=r and not scores[r][0] and not pressure(best):
+            routes.append(r);self.stats["local_hedges"]+=1
+        if best!=original:self.stats["changed_route"]+=1
         out=[]
         for i in dict.fromkeys(routes):
             new=old.path(p["src"],d,i)
@@ -188,8 +188,9 @@ class Observed(old.Sim):
                         if (e and old.mid(e)==self.failed_id) or p.get("id")==self.failed_id or p.get("pid")==self.failed_pid:
                             self.audit["lost_"+p["kind"]]+=1
                     else:self.next.append(data)
-            # Observe only the local egress queue and actual bytes served.
-            # No availability query is passed to the monitor.
+            # Raw local port counters (hardware-counter proxy); policy
+            # reads them only during a charged branch decision. No remote
+            # availability query is passed to the monitor.
             if self.mode=="neighbor":self.mon[a].service(b,self.t,queued,spent)
         assert all(v<=old.PORT for v in port_in.values()) and all(v<=old.PORT for v in port_out.values())
     def run(self):
