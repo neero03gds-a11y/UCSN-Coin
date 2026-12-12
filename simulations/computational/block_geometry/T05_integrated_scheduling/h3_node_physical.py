@@ -52,6 +52,8 @@ class PhysicalNodeServices(SharedWallets):
         self.during=Counter()
         self.switch_floors={}
         self.fault_trace=[]
+        self.cpu_start_ticks=[]
+        self.cpu_queue_at_down=None
 
     def emit(self,p):
         w=p.get("wallet")
@@ -174,13 +176,17 @@ class PhysicalNodeServices(SharedWallets):
             assert self.switched and self.recovered and not self.offline
             assert self.pause.trace==[[DOWN,'physical_down',self.node],[UP,'physical_up',self.node]]
             assert physical['offline_ticks']==UP-DOWN
+            assert self.cpu_queue_at_down is not None and self.cpu_queue_at_down>0
+            assert physical['diag_cpu_budget_offline']==physical['diag_actual_cpu_used_offline']==0
             assert physical['blocked_edge_ticks']>0
             assert physical.get('blocked_cpu_task_ticks',0)>0
             assert progressed>=1
         else:
             assert not self.dropped and not self.during
         result=super().report()
-        result.update(h3_physical=physical,h3_physical_fault=self.fault)
+        result.update(h3_physical=physical,h3_physical_fault=self.fault,
+                      h3_cpu_start_ticks=self.cpu_start_ticks,
+                      h3_cpu_queue_at_down=self.cpu_queue_at_down)
         result.update(h3_service_fault=self.fault,h3_fault_trace=self.fault_trace,
             h3_fault_node=self.node,h3_affected_wallets=list(self.affected),
             h3_expected_switches=len(self.switches),h3_switched_wallets=len(self.switch_floors),
@@ -228,6 +234,14 @@ def build(work):
             delivered+=1;receive(pkt[0],pkt[1])
         else:enqueue(e,pkt)
     for t in range(horizon+MAX_DRAIN+1):
+        # Observe real pending work at the tick boundary, before any fault,
+        # transit, new task, or CPU action. H0 uses no artificial work.
+        if not pause.enabled and t>=horizon and cpuq[pause.node]:
+            protocol.cpu_start_ticks.append(t)
+        if pause.enabled and t==pause.down:
+            protocol.cpu_queue_at_down=len(cpuq[pause.node])
+            print('PHYSICAL_START_QUEUE',t,pause.node,protocol.cpu_queue_at_down,flush=True)
+            assert protocol.cpu_queue_at_down>0, 'matched fault fixture did not exercise queued work'
         pause.advance(t)
         protocol.tick(t,QUORUM_CHARGE)
         assert pause.offline==protocol.offline
@@ -311,7 +325,17 @@ def main():
         g,_,_=sim.topology(a.seed,"fcc")
         ih=identity((initial,txs,intents,rate,sorted(sim.ue(*e) for e in g.edges)))
         expected=sim.digest(*sim.reference(initial,txs))
+        duration=UP-DOWN
         for fault in (False,True):
+            if fault:
+                # Freeze a single exogenous trace from common H0 coverage,
+                # not from a fault-arm result or performance score.
+                common=set.intersection(*(set(r['h3_cpu_start_ticks']) for r in rows))
+                print('PHYSICAL_COMMON_CPU_BOUNDARIES',json.dumps(sorted(common)),flush=True)
+                assert common, 'BLOCKED: no shared H0 tick-start queued CPU work; no fault run'
+                adapter.DOWN=min(common)
+                adapter.UP=adapter.DOWN+duration
+                print('PHYSICAL_FIXED_TRACE',adapter.DOWN,adapter.UP,flush=True)
             adapter.FAULT=fault
             group=[]
             for ledger,opened in (("r2",False),("dag2",False),("r2",True),("dag2",True)):
@@ -344,7 +368,9 @@ def main():
                     assert r["h3_switched_wallets"]==r["h3_expected_switches"] and r["h3_switched_wallets"]>=2
                     assert r["h3_progress_switched_wallets"]>=1
                     assert r["h3_service_dropped_frames"]==0 and r["h3_callbacks_during_outage"]>0
-                    assert r["h3_physical"]["offline_ticks"]==UP-DOWN
+                    assert r["h3_physical"]["offline_ticks"]==duration
+                    assert r['h3_cpu_queue_at_down']>0
+                    assert r['h3_physical']['diag_cpu_budget_offline']==r['h3_physical']['diag_actual_cpu_used_offline']==0
                     assert r["h3_physical"]["blocked_edge_ticks"]>0
                     assert r["h3_physical"]["blocked_cpu_task_ticks"]>0
                 else:
