@@ -438,3 +438,24 @@ Run [48996432893](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/4899
 HU: A helyi ACK/sor alapú változat minden forgatókönyv P95 átlagában jobb, mint a jelenlegi közösségi és historikus policy; átlagos P95 47.97% csökkenés statikushoz képest. Shared/history P95 a local 3.08x/2.67x, CPU 2.14x/2.15x, hop byte +7.15%/+7.18%. 52847/54139 másik útra vonatkozó elfogadott jelentés, nincs külön ping/jelentési csomag. Történelmi előrejelzés javít a shared változaton, de nem a local kontrollon. Ez az adott modell és konkrét policy eredménye, nem a közösségi információ elvi alkalmatlansága. Lehetséges okok: túl erős közös score, szinkronizált forgalomátterelés, késleltetett megfigyelés, feldolgozási költség; ezek hipotézisek, izolált ablation szükséges. A normál eset mean delay local 6.24 vs static 5.49, P95 előny nem általános mean előny.
 
 EN: Performance tuning item, not correctness blocker. Keep local-only as verified focused baseline. If further traffic research authorized, isolate telemetry-only overhead, event/delta-limited reports, local score as primary with bounded community correction, route diversity/hysteresis, fresh sample confidence, prior-cycle-only prediction. Matched capacity and inputs, charge bytes/CPU, compare without changing financial semantics. Synthetic two-hop retained-queue model, no real GPS, loss/retry, L2 votes, M1, calibrated physical CPU or canonical state-root/conflict-order evidence. No M1/H4 advance; prior correctness gates remain, main/economics untouched. No new run during this status check.
+
+
+### H3-GPS.2 — sparse local-first feedback ablation VERIFIED within scope (2026-12-12)
+
+Run [48997293835](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48997293835), job 150705429156 completed/success, all steps successful. 280/280 rows, 1042265 exact-once deliveries, common input/delivery hashes within all 40 matched groups, exact 40 local baseline replays and report-byte/sample accounting assertions passed. Source 075555c1aeddceb8c3e750642338266bcd39a165, workflow e542ff1bb797b28507871c3532aacabeea2a0498. Raw log commit 1968ff133c88f1ead06f0babcbbcd5ffc6f01923, exact JSONL commit 7840a34940ee9cbadc9dbd47fc30b2d36934e5d0, artifact16626995896.
+
+| Scenario | Local | Dense only | Sparse only | Bounded | Diverse local | Diverse shared | Forecast |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Steady |17.75|31|19.625|19.625|17.375|18.375|19.25|
+| Surprise |23.5|48.125|24.75|27|24.125|22.875|23.375|
+| Periodic |38.625|60|42.125|44|37|46.875|46.375|
+| Moving |45.625|70.75|49.25|45.625|38.25|41.25|45.25|
+| Pause |36.125|60.625|38.625|39.125|32.5|38.375|35.875|
+| Mean P95 |32.325|54.1|34.875|35.075|29.85|33.55|34.025|
+| Total modeled CPU |893370|1927179|997994|1147533|1042265|1150142|1179051|
+| Total hop bytes |343054080|367865496|344597136|344606688|343054080|344645232|344642616|
+| Report hop bytes |0|24811416|1543056|1552608|0|1591152|1588536|
+
+HU: A dense-only kontroll a korábbi local döntést használja, mégis 54.1 P95 a 32.325 helyett, tehát a régi jelentéskezelés önmagában is jelentős költség. Az új sparse-only jelentési byte 93.78%-kal kevesebb a dense-only karhoz képest; a mintavétel időpontja és a terjesztési policy is változott, nem pusztán byte-ablation. Diverse-local P95 -7.66%, mean delay 9.13175 vs 9.59663, CPU +16.67%, azonos byte. A közösségi adaptív kar váratlan torlódásnál 22.875 vs local23.5 / diverse-local24.125, de összesített P95 és CPU rosszabb. Forecast nem javítja az aggregált diverse-shared eredményt. Közösségi korrekció 9908 eltérő local döntés a bounded karban, diverse-local 22216 divergence, forecast137537 történelmi jelölt. Megtartandó kutatási jelölt: local diverzifikáció, local eredeti kontroll; közösségi jelzés csak opcionális eseményvezérelt kiegészítőként további célzott vizsgálatra, nem kiválasztott alapértelmezés. A későbbi M1 költség/idő hangolás során értékelendő.
+
+EN: Synthetic two-hop transport with retained queues, no loss/retry, live consensus, authenticated telemetry or canonical ledger state. No explicit switch hold-down in GPS.2 (only decaying local choice-frequency penalty and bounded score window). No universal or production performance claim. Preserve prior source and results; do not extend GPS tuning indefinitely at expense of H3 correctness. Next main correctness gate remains canonical logical command identity/state commitment and deterministic common conflict ordering, then autonomous admission/retry/dissemination and matched M1 integration. GPS variants remain reusable performance research. Main/economics untouched; hourly task paused, no H4, no further measurement launched in this turn.
