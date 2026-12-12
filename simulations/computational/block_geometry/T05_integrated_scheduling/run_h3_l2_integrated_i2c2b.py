@@ -109,5 +109,5 @@ def main():
     assert len(rows)==20
     assert sum(r.get('address_suffix_repairs',0) for r in rows)>0
     assert all(r["input_hash"]=="fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3" and r["state_hash"]=="bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc" for r in rows)
-    print("I2C2A_PASS",len(rows),"cases",sum(r["slots"] for r in rows),"certified slots",flush=True)
+    print("I2C2B_PASS",len(rows),"cases",sum(r["slots"] for r in rows),"certified slots",flush=True)
 if __name__=="__main__":main()
