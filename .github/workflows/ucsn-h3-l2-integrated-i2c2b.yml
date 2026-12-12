@@ -1,0 +1,37 @@
+name: UCSN H3 L2 integrated I2c2b
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-l2-integrated-i2c2b.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/h3_i2c2b_address_wire.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i2c2b.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-l2-integrated-i2c2b
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: simulations/computational/block_geometry/T05_integrated_scheduling/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python -m unittest -v test_h3_local_neighbor_policy test_h3_relay_queue test_h3_relay_transit_fixture
+      - run: python run_h3_l2_integrated_i2c2b.py --out /tmp/ucsn-h3-l2-integrated-i2c2b.jsonl
+      - run: python run_h3_l2_neighbor_transport.py --out /tmp/ucsn-i2c2b-neighbor-regression.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-l2-integrated-i2c2b
+          path: |
+            /tmp/ucsn-h3-l2-integrated-i2c2b.jsonl
+            /tmp/ucsn-i2c2b-neighbor-regression.jsonl
