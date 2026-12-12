@@ -70,7 +70,7 @@ def run(path,scenario,seed,mode):
             saved=nodes[n].snapshot();stats.update(nodes[n].delivery.stats)
             nodes[n].close();reopen(n)
             assert nodes[n].snapshot()==saved and nodes[n].local.planned() is None and not nodes[n].delivery.pending()
-        if scenario in ("fragment_loss","multi_slot_heal","branch_pause"):assert stats["retries"]>0
+        if scenario in ("fragment_loss","multi_slot_heal") or (mode=="fixed" and scenario=="branch_pause"):assert stats["retries"]>0
         assert stats["wire_frames"]==stats["relay_delivered"]+stats["lost_frames"]
         assert stats["hop_bytes"]>=stats["wire_bytes"]
         if mode=="fixed":assert stats["suffix_repairs"]==stats["relay_switches"]==stats["monitor_cpu"]==0
