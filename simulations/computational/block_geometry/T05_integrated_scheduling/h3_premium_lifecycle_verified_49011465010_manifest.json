@@ -1,0 +1,81 @@
+{
+  "run": 49011465010,
+  "job": 150751526136,
+  "artifact": 16632970250,
+  "rows": 216,
+  "epochs": 1728,
+  "deliveries": 2142666,
+  "concatenate": "within each kind by numeric suffix; whole-line boundaries",
+  "files": [
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_raw_01.txt",
+      "characters": 169987,
+      "commit": "bd41b429cfb1dbc0db97082d998775a33d812548"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_raw_02.txt",
+      "characters": 172288,
+      "commit": "47b58c20718f2f75b07f9fe1b4e975c444c65272"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_raw_03.txt",
+      "characters": 173308,
+      "commit": "c9f8c67272dfeafc7fe9e483027c6d752a46ac14"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_raw_04.txt",
+      "characters": 174119,
+      "commit": "c69320eaafe2989d10e67ec21d99506d7c7fcd6f"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_raw_05.txt",
+      "characters": 173908,
+      "commit": "cc760741b75ceccfe06b55614c4459149c0b7901"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_raw_06.txt",
+      "characters": 173561,
+      "commit": "80838dd78270ecf14a69f7bd6071ecbe50af5f98"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_raw_07.txt",
+      "characters": 54222,
+      "commit": "e65a1a96a92c511d6306e38024e1569cb8fe4a4b"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_rows_01.jsonl",
+      "characters": 172930,
+      "commit": "8ef4bb91422acee34499686ade4d24e8700c761c"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_rows_02.jsonl",
+      "characters": 172136,
+      "commit": "a92725a9ec9da6561b1b35aeda8bba94bf2e5d49"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_rows_03.jsonl",
+      "characters": 173090,
+      "commit": "1cc5f62f56dca1c7d3ac6f1310fb822264728add"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_rows_04.jsonl",
+      "characters": 171687,
+      "commit": "a6203577f092a90962b04c4a464a1fadf96a7f13"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_rows_05.jsonl",
+      "characters": 171292,
+      "commit": "b58de20e8cf60cfde87a3c03594e51703c0d8375"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_rows_06.jsonl",
+      "characters": 170856,
+      "commit": "43aea9565abbab4c9d470d17b639286fec494a44"
+    },
+    {
+      "path": "simulations/computational/block_geometry/T05_integrated_scheduling/h3_premium_lifecycle_verified_49011465010_rows_07.jsonl",
+      "characters": 29267,
+      "commit": "767f3a933e139db74efe9bd052639211feb31ed2"
+    }
+  ]
+}
