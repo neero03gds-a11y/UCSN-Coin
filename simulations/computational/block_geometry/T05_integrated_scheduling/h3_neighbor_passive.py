@@ -10,6 +10,7 @@ link-layer telemetry. No route changes, leader election or monetary action.
 import importlib
 from collections import Counter
 import h3_node_physical as physical
+from h3_node_physical import PHASE,PUMP,RECEIVE
 import h3_pump_integrated as ticket
 from h3_local_neighbor_policy import Neighbors
 from run_three_modes import patch
