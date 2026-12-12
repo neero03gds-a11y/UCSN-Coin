@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""I2c2a: paired actual-frame queued relay with I2c1 financial state.
+No M1 claim. Static replica identities stay unchanged; service-generation
+controls execute separately. Research link endpoint provenance only.
+"""
+import argparse,collections,json,tempfile
+from pathlib import Path
+from run_h3_l2_integrated_i2c1 import Node,Frames,frame_controls,i1,old,DOMAIN
+from h3_wallet_replica import digest
+from h3_message_adapter import fragment
+from h3_i2c2_relay_wire import RelayWire,controls
+
+def run(path,scenario,seed,mode):
+    b=i1.batch.Fixture(path,seed,"normal")
+    try:
+        br=b.run();local_batch={n:b.nodes[n].load() for n in old.MEMBERS if b.active(n)}
+    finally:b.close()
+    stats=collections.Counter()
+    nodes={n:Node(n,path,x,stats) for n,x in local_batch.items()}
+    f=Frames(stats);wire=RelayWire(mode,scenario,seed,stats);t=0
+    paused=None;paused_once=False;pause_height=0
+    def send(msgs):
+        for m in msgs:
+            src,dst=m["src"],m["dst"]
+            if src!=dst:
+                stats["wire_messages"]+=1
+                if m.get("kind")=="data" and m["body"].get("protocol")==DOMAIN:
+                    stats["wire_"+m["body"]["kind"]]+=1
+            for z in fragment(m):wire.submit(src,dst,z,t)
+    def reopen(n):
+        nodes[n]=Node(n,path,local_batch[n],stats);stats["reopens"]+=1
+    def height(n):
+        return sum(x["height"] for x in nodes[n].local.states().values())
+    try:
+        for t in range(12000):
+            f.expire(t)
+            if scenario=="multi_slot_heal" and t==20:
+                paused=old.MEMBERS[0];paused_once=True;pause_height=height(paused)
+                stats.update(nodes[paused].delivery.stats);nodes[paused].close()
+                del nodes[paused];f.clear_node(paused)
+            if paused is not None and t>=200 and min(height(n) for n in nodes)>=pause_height+3:
+                stats["slots_while_paused"]=min(height(n) for n in nodes)-pause_height
+                reopen(paused);paused=None
+            for n,node in list(nodes.items()):
+                send(node.event(lambda:node.work(t)))
+            for s,d,z in wire.tick(t):
+                stats["frame_events"]+=1;assert stats["frame_events"]<1000000
+                if d==paused:stats["paused_drops"]+=1;continue
+                m=f.receive(s,d,z,t)
+                if m is None:continue
+                node=nodes[d]
+                send(node.event(lambda:node.delivery.receive(m)))
+            if paused is None and all(x.local.planned() is None for x in nodes.values()) and not wire.pending() and not f.buffers and not any(x.delivery.pending() for x in nodes.values()):break
+        else:raise AssertionError(("I2c1 timeout",scenario,seed,dict(stats)))
+        assert stats["frame_invalid"]==stats["proof_invalid"]==0
+        assert stats["get_processed"]>0 and stats["object_verified"]>0 and stats["inv_resolved"]>0
+        if scenario in ("fragment_loss","multi_slot_heal"):assert stats["lost_frames"]>0
+        if scenario=="multi_slot_heal":assert paused_once and stats["slots_while_paused"]>=3 and stats["paused_drops"]>0
+        states=[x.local.states() for x in nodes.values()];assert all(x==states[0] for x in states)
+        s=states[0];order=br["order"];bal,fee,ops,ok,reject=i1.oracle(order)
+        for w,x in s.items():
+            assert x["balance"]==bal[w] and x["fee"]==fee[w] and x["ops"]==ops[w] and not x["holds"]
+            assert x["terminal"]=={str(j):("debit" if j in ok else "reject") for j in order if i1.batch.REQUESTS[j]["source"]==w}
+            assert x["credits"]=={str(j):i1.batch.REQUESTS[j]["amount"] for j in ok if i1.batch.REQUESTS[j]["destination"]==w}
+        assert sum(x["balance"]+x["fee"]+x["ops"] for x in s.values())==sum(old.INITIAL.values())
+        slots=sum(x["height"] for x in s.values());assert slots==3*len(ok)+len(reject)
+        counts=[sum(v) for v in zip(*(x.counts() for x in nodes.values()))]
+        assert len(set(counts))==1,counts
+        for n in list(nodes):
+            saved=nodes[n].snapshot();stats.update(nodes[n].delivery.stats)
+            nodes[n].close();reopen(n)
+            assert nodes[n].snapshot()==saved and nodes[n].local.planned() is None and not nodes[n].delivery.pending()
+        if scenario in ("fragment_loss","multi_slot_heal","branch_pause"):assert stats["retries"]>0
+        assert stats["wire_frames"]==stats["relay_delivered"]+stats["lost_frames"]
+        assert stats["hop_bytes"]>=stats["wire_bytes"]
+        if mode=="fixed":assert stats["suffix_repairs"]==stats["relay_switches"]==stats["monitor_cpu"]==0
+        if mode=="neighbor" and scenario=="branch_pause":assert stats["suffix_repairs"]>0
+        return dict(mode=mode,scenario=scenario,seed=seed,order=order,input_hash=br["input_hash"],state_hash=digest(s),slots=slots,success=len(ok),reject=len(reject),finance_ticks=t,unique_messages=counts[0],**stats)
+    finally:
+        for node in nodes.values():node.close()
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    frame_controls();controls();rows=[]
+    for scenario in ("normal","branch_pause","fragment_loss","multi_slot_heal"):
+        for seed in range(2):
+            for mode in ("fixed","neighbor"):
+                with tempfile.TemporaryDirectory() as tmp:r=run(Path(tmp),scenario,seed,mode)
+                rows.append(r);print("I2C2A_ROW",json.dumps(r,sort_keys=True),flush=True)
+                a.out.write_text("\n".join(map(json.dumps,rows))+"\n")
+    assert len(rows)==16
+    assert all(r["input_hash"]=="fd049f0558c3fb1d414e7ce20ddf4a92f5525361ef720a02609e7973220dedd3" and r["state_hash"]=="bcc3b0b084206c1eb1a675a2493e9521dbd8b00b66f513e70f026af76e4a9afc" for r in rows)
+    print("I2C2A_PASS",len(rows),"cases",sum(r["slots"] for r in rows),"certified slots",flush=True)
+if __name__=="__main__":main()
