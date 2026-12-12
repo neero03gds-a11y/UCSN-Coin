@@ -11,6 +11,7 @@ from collections import Counter
 from h3_shared_wallets import SharedWallets, PHASE, PUMP, RECEIVE
 from h3_takeover_scheduler import ClientJournal, TakeoverScheduler
 from h3_wallet_replica import decode
+from h3_role_routes import RolePlans, verify as verify_role_routes
 from physical_pause import PhysicalPause
 from run_h3_shared_wallets import build as build_h0
 from run_three_modes import patch
@@ -59,6 +60,24 @@ class PhysicalNodeServices(SharedWallets):
         self.diag_boundaries=[]
         self.diag_frames={}
         self.diag_clock=-1
+        self.role_plans=RolePlans()
+        self.role_redirects=Counter()
+
+    def plan_inputs(self,j,original):
+        wallets=self.txs[j][1:3]
+        targets,routes=self.role_plans.bind(j,original,wallets,lambda w:self.s[w].r.node)
+        for k,w in enumerate(wallets):
+            if targets[k]!=original[k]:
+                assert w in self.switches and targets[k]==self.switches[w]
+                self.role_redirects[w]+=1
+                self.diag(w,'role_dispatch_redirected')
+        return routes
+
+    def role_targets(self,j,original):
+        return self.role_plans.get(j,original)
+
+    def source_leader(self,j):
+        return self.s[self.txs[j][1]].r.node
 
     def diag(self,w,event):
         if self.fault and self.offline and w in self.diag_wallets:
@@ -104,7 +123,7 @@ class PhysicalNodeServices(SharedWallets):
                 if w not in row[1:3]:continue
                 pred=prev[j][0]
                 tx.append(dict(tx=j,source=row[1],destination=row[2],
-                    origin=row[6],role_nodes=dests[j],role_started=role_started[j],
+                    origin=row[6],role_nodes=dests[j],physical_role_nodes=self.role_targets(j,dests[j]),role_started=role_started[j],
                     role_done=role_done[j],authorized=auth[j],completed=bool(done[j]),
                     predecessor=pred,predecessor_done=pred<0 or bool(done[pred]),
                     admitted=j in s.requests,hold_result=j in s.results,
@@ -267,6 +286,7 @@ class PhysicalNodeServices(SharedWallets):
 
     def report(self):
         assert not self.pump_leaders
+        assert set(self.role_plans.targets)==set(range(len(self.txs)))
         physical=self.pause.report()
         if self.fault:
             # Print before any validation can stop the arm; not a result row.
@@ -275,7 +295,7 @@ class PhysicalNodeServices(SharedWallets):
             print("PHYSICAL_CPU_DIAGNOSTIC",json.dumps(dict(node=self.node,
                   trace=self.pause.trace,physical=physical,
                   progressed=sum(self.during[w]>0 for w in self.switches),
-                  during=dict(self.during)),sort_keys=True),flush=True)
+                  during=dict(self.during),role_redirects=dict(self.role_redirects)),sort_keys=True),flush=True)
         assert self.dropped==self.dropped_bytes==0
         # Report-only ordering, after all work drains. Membership used by
         # verifiers/replicas remains unchanged. Active bridge is audited
@@ -297,12 +317,15 @@ class PhysicalNodeServices(SharedWallets):
             assert physical['blocked_edge_ticks']>0
             assert physical.get('blocked_cpu_task_ticks',0)>0
             assert progressed>=1
+            assert self.role_redirects
         else:
-            assert not self.dropped and not self.during
+            assert not self.dropped and not self.during and not self.role_redirects
         result=super().report()
         result.update(h3_physical=physical,h3_physical_fault=self.fault,
                       h3_cpu_start_ticks=self.cpu_start_ticks,
-                      h3_cpu_queue_at_down=self.cpu_queue_at_down)
+                      h3_cpu_queue_at_down=self.cpu_queue_at_down,
+                      h3_role_redirects=dict(self.role_redirects),
+                      h3_role_redirected_count=sum(self.role_redirects.values()))
         result.update(h3_service_fault=self.fault,h3_fault_trace=self.fault_trace,
             h3_fault_node=self.node,h3_affected_wallets=list(self.affected),
             h3_expected_switches=len(self.switches),h3_switched_wallets=len(self.switch_floors),
@@ -325,6 +348,17 @@ def build(work):
         source=patch(source,a,b)
     rep("from h3_shared_wallets import SharedWallets,PHASE as H3_PHASE,PUMP as H3_PUMP,RECEIVE as H3_RECEIVE",
         "from h3_node_physical import PhysicalNodeServices as SharedWallets,PHASE as H3_PHASE,PUMP as H3_PUMP,RECEIVE as H3_RECEIVE")
+    # Keep logical role grouping, receipt/input counts and dependency masks
+    # unchanged. Bind a physical address only at first actual dispatch.
+    # This repair does not migrate packets already sent before the outage.
+    rep("            so,ro=dests[j]\n            for k,n in enumerate((so,ro)):",
+        "            so,ro=protocol.role_targets(j,dests[j])\n            for k,n in enumerate((so,ro)):")
+    rep("            so,ro=dests[j]\n            for d in sorted(set(dests[j])):send(n,d,j,3 if d==so else 4)",
+        "            for d,phase in protocol.plan_inputs(j,dests[j]):send(n,d,j,phase)")
+    # Certified authorization response originates at the actual coordinator
+    # that applied the certificate, never the paused original owner.
+    rep("        finish_role(dests[j][0],j,3)",
+        "        finish_role(protocol.source_leader(j),j,3)")
     # All actual send initiation (including local delivery) is gated.
     # A logical callback can request a send for an offline owner; the
     # external buffer retains it until the source can actually dispatch.
@@ -421,6 +455,7 @@ def build(work):
     return engine,sim,stage,base_cpu,scale
 
 def main():
+    verify_role_routes()
     p=argparse.ArgumentParser()
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--ticks",type=int,default=2)
@@ -488,6 +523,7 @@ def main():
                 if fault:
                     assert r["h3_switched_wallets"]==r["h3_expected_switches"] and r["h3_switched_wallets"]>=2
                     assert r["h3_progress_switched_wallets"]>=1
+                    assert r['h3_role_redirected_count']>0
                     assert r["h3_service_dropped_frames"]==0 and r["h3_callbacks_during_outage"]>0
                     assert r["h3_physical"]["offline_ticks"]==duration
                     assert r['h3_cpu_queue_at_down']>0
@@ -497,6 +533,7 @@ def main():
                 else:
                     assert not r["h3_fault_trace"] and not r["h3_service_dropped_frames"]
                     assert not r["h3_physical"]["physical_trace"]
+                    assert r['h3_role_redirected_count']==0
                 r.update(candidate=ledger+("_open" if opened else ""),input_hash=ih,ticks=a.ticks)
                 group.append(r);rows.append(r)
                 print(json.dumps(r),flush=True)
