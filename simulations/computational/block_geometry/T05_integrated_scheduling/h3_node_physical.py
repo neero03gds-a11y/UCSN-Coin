@@ -54,12 +54,108 @@ class PhysicalNodeServices(SharedWallets):
         self.fault_trace=[]
         self.cpu_start_ticks=[]
         self.cpu_queue_at_down=None
+        # Observational diagnostics only. Never feed these into a decision.
+        self.diag_wallets={w:Counter() for w in self.switches}
+        self.diag_boundaries=[]
+        self.diag_frames={}
+        self.diag_clock=-1
+
+    def diag(self,w,event):
+        if self.fault and self.offline and w in self.diag_wallets:
+            self.diag_wallets[w][event]+=1
+
+    def admit(self,j):
+        self.diag(self.txs[j][1],"admit")
+        return super().admit(j)
+
+    def begin(self,j,ok):
+        self.diag(self.txs[j][1],"begin_ok" if ok else "begin_reject")
+        return super().begin(j,ok)
+
+    def trace_boundary(self,t,role_started,role_done,dests,auth,done,prev,cpuq,queues):
+        # Read-only snapshots at the two external fault boundaries.
+        # Pending H3 frames retain their genuine endpoint and wire identity.
+        # No probe transactions or synthetic CPU work are introduced.
+        wallets={}
+        related={j for j,row in enumerate(self.txs)
+                 if row[1] in self.switches or row[2] in self.switches}
+        def packet_meta(pkt):
+            j,phase,path,h=pkt
+            if phase==PHASE:
+                f=self.diag_frames.get(j)
+                if f is None:return None
+                return dict(id=j,phase=phase,wire=f,path=path,hop=h)
+            if j in related and phase<PHASE:
+                return dict(id=j,phase=phase,path=path,hop=h)
+            return None
+        for w in sorted(self.switches):
+            s=self.s[w]
+            round_info=None
+            if s.active is not None:
+                slot,b,_=s.active
+                state=s.e.load(slot,b)
+                if state is not None:
+                    round_info=dict(slot=slot,ballot=b,phase=state["phase"],
+                         promises=len(state["promises"]),votes=len(state["votes"]),
+                         acks=len(state["acks"]))
+            tx=[]
+            for j in sorted(related):
+                row=self.txs[j]
+                if w not in row[1:3]:continue
+                pred=prev[j][0]
+                tx.append(dict(tx=j,source=row[1],destination=row[2],
+                    origin=row[6],role_nodes=dests[j],role_started=role_started[j],
+                    role_done=role_done[j],authorized=auth[j],completed=bool(done[j]),
+                    predecessor=pred,predecessor_done=pred<0 or bool(done[pred]),
+                    admitted=j in s.requests,hold_result=j in s.results,
+                    debit_result=j in s.debit_results))
+            wallets[str(w)]=dict(leader=s.r.node,enabled=s.enabled,
+                active_wallet=w in self.active,pump_scheduled=w in self.scheduled,
+                scheduled_leader=self.pump_leaders.get(w),
+                pending_admission=list(s.auth),pending_settlement=list(s.debits),
+                cursor=self.journal[w].cursor,local_height=s.r.state()["height"],
+                round=round_info,transactions=tx,
+                during_counts=dict(self.diag_wallets[w]))
+        blocked=[]
+        for edge,q in queues.items():
+            if self.node not in edge:continue
+            for lane in q.q:
+                for item in lane:
+                    meta=packet_meta(item[0])
+                    if meta is not None:blocked.append(dict(edge=edge,packet=meta))
+        deferred_transit=[]
+        for edge,pkt in self.pause.transit:
+            meta=packet_meta(pkt)
+            if meta is not None:deferred_transit.append(dict(edge=edge,packet=meta))
+        deferred_sends=[list(x) for x in self.pause.sends
+                        if (x[3]==PHASE and x[2] in self.diag_frames) or
+                           (x[3]<PHASE and x[2] in related)]
+        # Keep a bounded sample plus exact counts; these are debug data only.
+        event=dict(tick=t,node=self.node,wallets=wallets,
+                   offline_cpu_queue_count=len(cpuq[self.node]),
+                   offline_cpu_queue_sample=[repr(x)[:300] for x in list(cpuq[self.node])[:10]],
+                   blocked_relevant_frames=len(blocked),blocked_sample=blocked[:30],
+                   deferred_relevant_transit=len(deferred_transit),transit_sample=deferred_transit[:20],
+                   deferred_relevant_sends=len(deferred_sends),send_sample=deferred_sends[:20])
+        self.diag_boundaries.append(event)
+        print("PHYSICAL_LIVENESS_BOUNDARY",json.dumps(event,sort_keys=True),flush=True)
 
     def emit(self,p):
         w=p.get("wallet")
         if w in self.observed and p.get("kind") in ("prepare","accept","commit"):
             self.observed[w]=max(self.observed[w],p["ballot"])
+        before=self.seq
         super().emit(p)
+        target=p.get("destination_wallet",p.get("wallet"))
+        related=set(x for x in (target,p.get("source_wallet")) if x in self.diag_wallets)
+        if self.fault and related:
+            for w in related:
+                self.diag(w,"emit_"+p["kind"])
+                self.diag(w,"emitted_frames_"+p["kind"]) if self.seq>before else None
+                if self.offline:self.diag_wallets[w]["wire_frames"]+=self.seq-before
+            for j in range(before,self.seq):
+                self.diag_frames[j]=dict(source=p["src"],destination=p["dst"],
+                    wallet=target,source_wallet=p.get("source_wallet"),kind=p["kind"])
 
     def notify(self,w,kind,j,proof):
         if w not in self.journal:
@@ -94,6 +190,8 @@ class PhysicalNodeServices(SharedWallets):
 
     def receive(self,j,t):
         k,f,key=self.frames.pop(j)
+        self.diag_frames.pop(j,None)
+        self.diag(k[0],"receive_frame")
         self.flight.remove(key)
         self.received+=1
         # Every wallet service at this node is unavailable, including
@@ -101,6 +199,7 @@ class PhysicalNodeServices(SharedWallets):
         assert self.pause.available(k[1]), 'offline replica receive'
         p=self.a[k].feed(f,t)
         if p is None:return
+        self.diag(k[0],"receive_"+p["kind"])
         if "source_wallet" in p:
             out=self.b[k].receive(p)
         elif k[0] in self.journal:
@@ -111,6 +210,7 @@ class PhysicalNodeServices(SharedWallets):
         for q in out:self.emit(q)
 
     def tick(self,t,charge):
+        self.diag_clock=t
         if self.fault and t>=DOWN and not self.switched:
             self.offline=True
             for w,new in sorted(self.switches.items()):
@@ -128,11 +228,20 @@ class PhysicalNodeServices(SharedWallets):
             self.active.update(self.affected)
             self.fault_trace.append([t,"wallet_services_up",self.node])
         if t%40:return
+        if self.offline:
+            for w in self.switches:
+                if w in self.active:
+                    self.diag(w,"active_poll_boundary")
+                    if w in self.scheduled:
+                        self.diag(w,"scheduled_skip")
+                        if self.pump_leaders[w]!=self.s[w].r.node:
+                            self.diag(w,"stale_leader_scheduled_skip")
         for w in sorted(self.active-self.scheduled):
             self.scheduled.add(w)
             n=self.s[w].r.node
             assert not self.offline or n!=self.node
             self.pump_leaders[w]=n
+            self.diag(w,"pump_scheduled")
             self.submit(n,w,PUMP,charge)
 
     def pump(self,w,t):
@@ -140,9 +249,14 @@ class PhysicalNodeServices(SharedWallets):
         self.pumps+=1
         n=self.pump_leaders.pop(w)
         s=self.s[w]
+        self.diag(w,"pump_executed")
         if n!=s.r.node or (self.offline and n==self.node):
             self.stale_pumps+=1
+            self.diag(w,"stale_pump_executed")
             return
+        if s.auth:self.diag(w,"pump_with_admission")
+        if s.debits:self.diag(w,"pump_with_settlement")
+        if s.active is not None:self.diag(w,"pump_with_round")
         for j in list(s.auth):
             if self.may_reject(j):s.enable_reject(j)
         for p in s.poll():self.emit(p)
@@ -156,6 +270,8 @@ class PhysicalNodeServices(SharedWallets):
         physical=self.pause.report()
         if self.fault:
             # Print before any validation can stop the arm; not a result row.
+            print("PHYSICAL_LIVENESS_COUNTS",json.dumps(
+                  {str(w):dict(c) for w,c in self.diag_wallets.items()},sort_keys=True),flush=True)
             print("PHYSICAL_CPU_DIAGNOSTIC",json.dumps(dict(node=self.node,
                   trace=self.pause.trace,physical=physical,
                   progressed=sum(self.during[w]>0 for w in self.switches),
@@ -242,6 +358,8 @@ def build(work):
             protocol.cpu_queue_at_down=len(cpuq[pause.node])
             print('PHYSICAL_START_QUEUE',t,pause.node,protocol.cpu_queue_at_down,flush=True)
             assert protocol.cpu_queue_at_down>0, 'matched fault fixture did not exercise queued work'
+        if pause.enabled and t in (pause.down,pause.up):
+            protocol.trace_boundary(t,role_started,role_done,dests,auth,done,prev,cpuq,queues)
         pause.advance(t)
         protocol.tick(t,QUORUM_CHARGE)
         assert pause.offline==protocol.offline
@@ -333,8 +451,11 @@ def main():
                 common=set.intersection(*(set(r['h3_cpu_start_ticks']) for r in rows))
                 print('PHYSICAL_COMMON_CPU_BOUNDARIES',json.dumps(sorted(common)),flush=True)
                 assert common, 'BLOCKED: no shared H0 tick-start queued CPU work; no fault run'
-                adapter.DOWN=min(common)
-                adapter.UP=adapter.DOWN+duration
+                # Freeze exactly the earlier failing trace; no search for a pass.
+                assert 2 in common, 'previous failing boundary no longer reproduced'
+                adapter.DOWN=2
+                adapter.UP=1522
+                assert adapter.UP-adapter.DOWN==duration
                 print('PHYSICAL_FIXED_TRACE',adapter.DOWN,adapter.UP,flush=True)
             adapter.FAULT=fault
             group=[]
