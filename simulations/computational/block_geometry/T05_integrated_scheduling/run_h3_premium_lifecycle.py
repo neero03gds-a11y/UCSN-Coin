@@ -24,7 +24,7 @@ class Lifecycle:
         self.provider_initial=old.SEED if mode=="provider" else 0
         self.cash=self.initial+self.provider_initial
         self.network_cash=0 if mode=="provider" else None
-        self.active=set();self.dormant={};self.age={};self.weak=collections.Counter()
+        self.active=set();self.dormant={};self.age={};self.removed={};self.weak=collections.Counter()
         self.tot=collections.Counter();self.history=[]
     def sleep_cost(self,g):return math.ceil(self.maint[g]/10)
     def wake_cost(self,g):return math.ceil(self.build[g]/10)
@@ -58,7 +58,9 @@ class Lifecycle:
         cost=self.wake_cost(g) if wake else self.build[g]
         next_maintenance=self.running_cost()+self.maint[g]-(self.sleep_cost(g) if wake else 0)
         if not pilot:
-            margin=self.forecast(g)-self.maint[g]
+            forecast=self.forecast(g)
+            if self.mode=="provider":forecast=forecast*(100-SHARE)//100
+            margin=forecast-self.maint[g]
             if margin<=0 or margin*HORIZON<cost:
                 self.tot["payback_reject"]+=1;return False
         if self.cash<cost+2*next_maintenance:
@@ -69,7 +71,7 @@ class Lifecycle:
         else:self.tot["capex"]+=cost;self.tot["builds"]+=1
         self.active.add(g);self.age[g]=e;self.weak[g]=0;return True
     def remove(self,g,e):
-        self.active.remove(g)
+        self.active.remove(g);self.removed[g]=e
         if self.mode!="payback_retire":
             self.dormant[g]=e;self.tot["sleeps"]+=1
         else:self.tot["retirements"]+=1
@@ -86,9 +88,9 @@ class Lifecycle:
                     del self.dormant[g];self.tot["retirements"]+=1
             if 9 not in self.active and prev["affordable"]>=35:
                 # Do not wake immediately in the same epoch it slept.
-                if self.dormant.get(9,-1)<e:self.add(9,e)
+                if self.removed.get(9,-1)<e:self.add(9,e)
             if 9 in self.active and 10 not in self.active and prev["high_cap"]>=35 and prev["unserved_affordable"]>=35:
-                if self.dormant.get(10,-1)<e:self.add(10,e)
+                if self.removed.get(10,-1)<e:self.add(10,e)
         # No debt, no uncharged maintenance. All epochs fully drain first.
         while self.running_cost()>self.cash:
             if self.dormant:
@@ -164,7 +166,7 @@ def main():
         for line in path.read_text().splitlines():
             r=json.loads(line);prior[r["mode"],r["level"],r["pattern"],r["seed"]]=r
     assert len(prior)==180
-    rows=[]
+    rows=[];a.out.write_text("")
     for pattern in old.PATTERNS:
         for level in old.COSTS:
             for seed in old.SEEDS:
