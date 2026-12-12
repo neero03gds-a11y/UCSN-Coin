@@ -190,5 +190,9 @@ def build(work):
     return engine,sim,stage,base_cpu,scale
 
 if __name__=="__main__":
-    physical.build=build
+    # Import the canonical module BEFORE the builder rebinds the passive
+    # adapter. Otherwise the generated engine imports this file again and
+    # the second DetourServices class inherits the first DetourServices.
+    import h3_relay_integrated as adapter
+    physical.build=adapter.build
     physical.main()
