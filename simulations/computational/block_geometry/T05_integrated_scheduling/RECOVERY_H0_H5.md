@@ -417,3 +417,24 @@ Run [48995066595](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/4899
 HU: Az eredeti inventory/loss diagnosztika 42/48 befogadásnál elakadt, 18 elveszett INV, 18 GET, 23 OBJECT a vizsgált azonosító/proof körében; a 24 elküldött OBJECT közül csak egy érkezett meg. Új helyi policy 48/48 loss, 67 message retry, 10 fetch retry, 49 lost hop; loss P95 412 tick, a korábbi teljes egyutas 405, kétutas 122. A loss hop-byte viszont 983139 a kétutas 6497136-hoz képest. 78 helyi útváltás és 23 kis INV hedge összesen, nulla ping. H0 normál nyomásnál is 4 hedge, nem állítjuk hogy mindig egy út. CPU nő a puszta inventoryhoz képest, hangolási feladat. Az eltérő forgalom miatt a tick-alapú hibák nem azonos csomagokat érintenek. Korábbi blokkolt futás megmarad.
 
 EN: Scoped transport ingress evidence only, not actual consensus votes, financial execution, canonical state-root parity, general intermediate dedup, or shared M1 integration. Observation accounting uses the existing fixture proxy. User now authorizes an additional GPS/community-traffic-inspired focused model: compare local-only, bounded disseminated observations, and causal history with explicit metadata cost, preserving existing gate and controls. No H4. Main/economics untouched.
+
+
+### H3-GPS.1 — community traffic focused model VERIFIED; current shared policy unfavorable (2026-12-12)
+
+Run [48996432893](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48996432893), job 150702627490 completed/success, 160/160 configurations, 595580 deliveries, all offered delivered exactly once and all 40 matched groups common input/delivery hashes. Raw log commit 3d41043e26dcfdd569d1842fdaa18f7907099704, exact JSONL commit 0ca8c4981b0835d5865e8e7a3c4ddac91561fb67, artifact16626310622. Source dd93197ae38077d87f8f03808e8071276d346d3f, workflow a4b08e96e6922434b9a665540f49f11094e1a55a.
+
+| Scenario | Static | Local | Shared | History |
+|---|---:|---:|---:|---:|
+| Steady |18.5|17.75|70.875|58|
+| Surprise |55.875|23.5|88.875|77.25|
+| Periodic |86.375|38.625|110.125|86.625|
+| Moving |77.75|45.625|120.375|110|
+| Pause |72.125|36.125|107.75|99|
+| Mean of 40 P95 values |62.125|32.325|99.6|86.175|
+| Total modeled CPU |744475|893370|1915047|1919701|
+| Total hop bytes |343054080|343054080|367574328|367686024|
+| Report hop bytes |0|0|24520248|24631944|
+
+HU: A helyi ACK/sor alapú változat minden forgatókönyv P95 átlagában jobb, mint a jelenlegi közösségi és historikus policy; átlagos P95 47.97% csökkenés statikushoz képest. Shared/history P95 a local 3.08x/2.67x, CPU 2.14x/2.15x, hop byte +7.15%/+7.18%. 52847/54139 másik útra vonatkozó elfogadott jelentés, nincs külön ping/jelentési csomag. Történelmi előrejelzés javít a shared változaton, de nem a local kontrollon. Ez az adott modell és konkrét policy eredménye, nem a közösségi információ elvi alkalmatlansága. Lehetséges okok: túl erős közös score, szinkronizált forgalomátterelés, késleltetett megfigyelés, feldolgozási költség; ezek hipotézisek, izolált ablation szükséges. A normál eset mean delay local 6.24 vs static 5.49, P95 előny nem általános mean előny.
+
+EN: Performance tuning item, not correctness blocker. Keep local-only as verified focused baseline. If further traffic research authorized, isolate telemetry-only overhead, event/delta-limited reports, local score as primary with bounded community correction, route diversity/hysteresis, fresh sample confidence, prior-cycle-only prediction. Matched capacity and inputs, charge bytes/CPU, compare without changing financial semantics. Synthetic two-hop retained-queue model, no real GPS, loss/retry, L2 votes, M1, calibrated physical CPU or canonical state-root/conflict-order evidence. No M1/H4 advance; prior correctness gates remain, main/economics untouched. No new run during this status check.
