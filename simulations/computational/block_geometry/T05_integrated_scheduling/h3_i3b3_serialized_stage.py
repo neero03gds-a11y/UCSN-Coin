@@ -60,7 +60,17 @@ class SerializedLedger(CertifiedLedger):
         assert peer.accept(envelope(wrong)) is False
         wrong=decode(encode(body));wrong["proofs"][0]["credit"]["responses"][0]["sig"]="0"*64
         assert peer.accept(envelope(wrong)) is False
+        # Missing local parent must defer even though the simulator's
+        # global ledger knows it. Roll back the isolated control deletion.
+        peer.db.execute("SAVEPOINT missing_parent_control")
+        try:
+            peer.db.execute("DELETE FROM blocks WHERE k=?",(parents[0],))
+            assert peer.check(raw) is None
+        finally:
+            peer.db.execute("ROLLBACK TO missing_parent_control")
+            peer.db.execute("RELEASE missing_parent_control")
         assert peer.snapshot()==before
+        self.stats["serialized_missing_parent_control"]+=1
         self.stats["serialized_negative_reject"]+=3
         assert peer.accept(raw)=="accepted"
         assert peer.accept(raw)=="duplicate"
@@ -165,6 +175,7 @@ class SerializedStage(BlockStage):
         assert self.wire.stats["serialized_duplicate_reject"]==len(c.payloads)
         assert self.wire.stats["serialized_durable_reopen"]==N
         assert self.wire.stats["serialized_fragment_receive"]==c.block_messages
-        m.update(serialized_wire_origin_bytes=c.actual_bytes,serialized_payload_bytes=sum(map(len,c.payloads.values())),serialized_local_accept=self.wire.stats["serialized_local_accept"],serialized_negative_reject=self.wire.stats["serialized_negative_reject"],serialized_duplicate_reject=self.wire.stats["serialized_duplicate_reject"],serialized_durable_reopen=self.wire.stats["serialized_durable_reopen"],serialized_fragment_receive=self.wire.stats["serialized_fragment_receive"])
+        assert self.wire.stats["serialized_missing_parent_control"]==len(c.payloads)
+        m.update(serialized_wire_origin_bytes=c.actual_bytes,serialized_payload_bytes=sum(map(len,c.payloads.values())))
         return m
     def close(self):self.ledger.close()
