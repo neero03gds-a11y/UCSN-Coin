@@ -43,6 +43,9 @@ class PhysicalWire(M1Wire):
         elif b==10+p.src:
             branch=self.select(p,b,t)
             self.queues[b,branch].append(replace(p,branch=branch))
+            # Ingress can create and drain a relay queue within this tick.
+            # Admit its local repair scan now, on the same physical FIFO.
+            if self.mode=="neighbor":self.schedule_repair(b)
         else:
             assert b==p.branch and p.visited==(p.src,10+p.src,b)
             p=self.update_target(p,b)
@@ -59,6 +62,9 @@ class PhysicalWire(M1Wire):
                 self.stats["address_suffix_repairs"]+=1
             else:keep.append(p)
         self.queues[n,SERVICE]=keep
+    def schedule_repair(self,n):
+        if not self.cpu.has(n,"repair"):
+            self.cpu.add(n,"repair",MAINTENANCE,lambda n=n:self.repair_node(n))
     def repair_node(self,n):
         # Original I2c2a per-source rule; no fault oracle.
         for b in BRANCHES:
@@ -91,8 +97,7 @@ class PhysicalWire(M1Wire):
         if self.mode=="neighbor":
             for s in MEMBERS:
                 n=10+s
-                if any(self.queues[n,b] for b in BRANCHES) and not self.cpu.has(n,"repair"):
-                    self.cpu.add(n,"repair",MAINTENANCE,lambda n=n:self.repair_node(n))
+                if any(self.queues[n,b] for b in BRANCHES):self.schedule_repair(n)
         self.cpu.tick(t)
         active=[];queued={};used=Counter()
         for a,b in sorted(self.edges):
@@ -159,3 +164,15 @@ def controls():
     assert s["cpu_completed_wire_ingress"]==3 and s["cpu_completed_binding"]==15 and s["cpu_completed_announce"]==5
     assert s["cpu_completed_repair"]>0 and s["cpu_completed_observe"]>0
     print("I3A2B_WIRE_CONTROL",dict(st),s,flush=True)
+    # No-stall control: a newly populated queue may drain the same tick.
+    # A paid local scan is still executed; no unnecessary route change.
+    normal=Counter();ncpu=PhysicalCPU();nw=PhysicalWire("neighbor","normal",0,normal,ncpu)
+    nw.submit(0,1,b"x"*500,0)
+    out=[]
+    for t in range(220):out+=nw.tick(t)
+    assert out==[(0,1,b"x"*500,1)]
+    ns=ncpu.report()
+    assert ns["cpu_completed_repair"]>0 and ns["cpu_completed_observe"]>0
+    assert ns["cpu_used_repair_msu"]==ns["cpu_completed_repair"]*MAINTENANCE
+    assert normal["suffix_repairs"]==0 and normal["hops"]==3 and normal["hop_bytes"]==1500
+    print("I3A2B_NORMAL_INGRESS_CONTROL",dict(normal),ns,flush=True)
