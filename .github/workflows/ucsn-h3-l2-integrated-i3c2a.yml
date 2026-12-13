@@ -1,0 +1,48 @@
+name: UCSN H3 L2 integrated I3c2a stateless helper
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-l2-integrated-i3c2a.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/h3_i3c2a_stateless_helper.py'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i3c2a.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ucsn-h3-l2-integrated-i3c2a
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: simulations/computational/block_geometry/T05_integrated_scheduling/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install networkx==3.4.2
+      - run: python -m py_compile h3_i3c2a_stateless_helper.py run_h3_l2_integrated_i3c2a.py
+      - run: python -m unittest -v test_h3_local_neighbor_policy test_h3_relay_queue test_h3_relay_transit_fixture test_three_modes
+      - run: python run_h3_l2_integrated_i3c2a.py --out /tmp/ucsn-i3c2a-target.jsonl
+      - run: python run_h3_l2_integrated_i3c1.py --out /tmp/ucsn-i3c2a-i3c1.jsonl
+      - run: python run_h3_l2_integrated_i3b3.py --out /tmp/ucsn-i3c2a-i3b3.jsonl
+      - run: python run_h3_l2_integrated_i3b2.py --out /tmp/ucsn-i3c2a-i3b2.jsonl
+      - run: python run_h3_l2_integrated_i3b1.py --out /tmp/ucsn-i3c2a-i3b1.jsonl
+      - run: python run_h3_l2_integrated_i3a2b_causal.py --out /tmp/ucsn-i3c2a-i3a2b.jsonl
+      - run: python run_h3_l2_neighbor_transport.py --out /tmp/ucsn-i3c2a-neighbor.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-l2-integrated-i3c2a
+          path: |
+            /tmp/ucsn-i3c2a-target.jsonl
+            /tmp/ucsn-i3c2a-i3c1.jsonl
+            /tmp/ucsn-i3c2a-i3b3.jsonl
+            /tmp/ucsn-i3c2a-i3b2.jsonl
+            /tmp/ucsn-i3c2a-i3b1.jsonl
+            /tmp/ucsn-i3c2a-i3a2b.jsonl
+            /tmp/ucsn-i3c2a-neighbor.jsonl
