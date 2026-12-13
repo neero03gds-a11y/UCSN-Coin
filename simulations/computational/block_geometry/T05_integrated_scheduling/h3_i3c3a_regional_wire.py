@@ -37,6 +37,19 @@ class RegionalWire(AdaptiveHelperWire):
         self.last_use={}
         self.regional_original_hops=0
         self.regional_original_bytes=0
+        # Matched post-burst train: setup callbacks may finish only after
+        # the initial burst has left the owner FIFO. Exercise actual use
+        # with later offers, without selecting on future arrival knowledge.
+        plan=list(self.user_due)
+        first=[x[2] for x in plan if x[0]==0]
+        serial=max(x[1] for x in plan)
+        for t in (190,200,210,410,420,430):
+            for _ in range(6):
+                for q in first:
+                    serial+=1
+                    plan.append((t,serial,replace(q,serial=serial)))
+        self.user_due=deque(sorted(plan,key=lambda x:(x[0],x[1])))
+        self.user_expected=len(plan)
 
     def submit_block(self,s,d,raw):
         assert (s,d) in self.original_block_edges
