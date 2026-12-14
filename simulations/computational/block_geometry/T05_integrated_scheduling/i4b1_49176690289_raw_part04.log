@@ -1,0 +1,69 @@
+2026-12-14T00:47:52.9582418Z L2_NEIGHBOR_ROW {"ACK_packets": 54, "GET_packets": 8, "INV_packets": 48, "OBJECT_packets": 8, "admitted": 48, "cache_hits": 27, "changed_route": 14, "coalesced_fetch": 13, "cpu_units": 1654, "delivery_hash": "8fa94d58b410a7a0850445b460368330ba65e49ce859dc1b784fab174d0496ec", "drain_tick": 130, "duplicate_arrivals": 6, "hedge_origin_bytes": 3114, "hop_bytes": 778092, "hops": 372, "hysteresis_uses": 25, "input_hash": "82d15d46407f5c77f2b5914477fe84fb5084d1d58561642cf6a4a494f190c079", "local_hedges": 6, "local_switches": 14, "mode": "neighbor", "monitor_cpu": 490, "observations": 372, "origin_bytes": 256250, "p95": 123, "packets": 118, "scenario": "primary_pause"}
+2026-12-14T00:47:52.9829319Z L2_NEIGHBOR_ROW {"ACK_packets": 48, "GET_packets": 8, "INV_packets": 48, "OBJECT_packets": 8, "admitted": 48, "changed_route": 46, "coalesced_fetch": 45, "cpu_units": 1573, "delivery_hash": "8fa94d58b410a7a0850445b460368330ba65e49ce859dc1b784fab174d0496ec", "drain_tick": 119, "duplicate_inventory": 5, "hedge_origin_bytes": 2595, "hop_bytes": 770577, "hops": 351, "hysteresis_uses": 5, "input_hash": "82d15d46407f5c77f2b5914477fe84fb5084d1d58561642cf6a4a494f190c079", "local_hedges": 5, "local_switches": 44, "mode": "neighbor", "monitor_cpu": 463, "observations": 351, "origin_bytes": 254264, "p95": 88, "packets": 112, "scenario": "both_pause"}
+2026-12-14T00:47:53.0106977Z L2_NEIGHBOR_ROW {"ACK_packets": 54, "GET_packets": 8, "INV_packets": 48, "OBJECT_packets": 8, "admitted": 48, "cache_hits": 19, "changed_route": 16, "coalesced_fetch": 22, "cpu_units": 1663, "delivery_hash": "8fa94d58b410a7a0850445b460368330ba65e49ce859dc1b784fab174d0496ec", "drain_tick": 185, "duplicate_arrivals": 6, "duplicate_inventory": 1, "hedge_origin_bytes": 3633, "hop_bytes": 779649, "hops": 375, "hysteresis_uses": 5, "input_hash": "82d15d46407f5c77f2b5914477fe84fb5084d1d58561642cf6a4a494f190c079", "local_hedges": 7, "local_switches": 14, "mode": "neighbor", "monitor_cpu": 493, "observations": 375, "origin_bytes": 256250, "p95": 151, "packets": 118, "scenario": "congestion"}
+2026-12-14T00:47:53.0109798Z L2_NEIGHBOR_PASS 5 configurations 240 unique admissions
+2026-12-14T00:47:53.0438813Z ##[group]Run actions/upload-artifact@v4
+2026-12-14T00:47:53.0439056Z with:
+2026-12-14T00:47:53.0439243Z   name: h3-l2-integrated-i4b1-port-safe
+2026-12-14T00:47:53.0440481Z   path: /tmp/ucsn-i4b1-target.jsonl
+/tmp/ucsn-i4a-target.jsonl
+/tmp/ucsn-i3c3c2-target.jsonl
+/tmp/ucsn-i3c3c1-target.jsonl
+/tmp/ucsn-i3c3b-target.jsonl
+/tmp/ucsn-i3c3a-target.jsonl
+/tmp/ucsn-i3c2b-target.jsonl
+/tmp/ucsn-i3c2a-safe-target.jsonl
+/tmp/ucsn-i3c2a-safe-i3c1.jsonl
+/tmp/ucsn-i3c2a-safe-i3b3.jsonl
+/tmp/ucsn-i3c2a-safe-i3b2.jsonl
+/tmp/ucsn-i3c2a-safe-i3b1.jsonl
+/tmp/ucsn-i3c2a-safe-i3a2b.jsonl
+/tmp/ucsn-i3c2a-safe-neighbor.jsonl
+
+2026-12-14T00:47:53.0441724Z   if-no-files-found: warn
+2026-12-14T00:47:53.0441924Z   compression-level: 6
+2026-12-14T00:47:53.0442111Z   overwrite: false
+2026-12-14T00:47:53.0442294Z   include-hidden-files: false
+2026-12-14T00:47:53.0442485Z env:
+2026-12-14T00:47:53.0442692Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T00:47:53.0443057Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T00:47:53.0443391Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T00:47:53.0443693Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T00:47:53.0443992Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T00:47:53.0444445Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T00:47:53.0444701Z ##[endgroup]
+2026-12-14T00:47:53.1868784Z (node:4153) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T00:47:53.1869368Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T00:47:53.2001963Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-14T00:47:53.2009578Z The least common ancestor is /tmp. This will be the root directory of the artifact
+2026-12-14T00:47:53.2010274Z With the provided path, there will be 14 files uploaded
+2026-12-14T00:47:53.2012036Z Artifact name is valid!
+﻿2026-12-14T00:47:53.2015198Z Root directory input is valid!
+2026-12-14T00:47:53.3970668Z Beginning upload of artifact content to blob storage
+2026-12-14T00:47:53.4654140Z (node:4153) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T00:47:53.5144237Z Uploaded bytes 133169
+2026-12-14T00:47:53.5270372Z Finished uploading artifact content to blob storage!
+2026-12-14T00:47:53.5271046Z SHA256 digest of uploaded artifact zip is e8a8ba3f8f3cdc76bb6f7268bde1afd131bc4e80a5421bd783b7ff11d69e7f15
+2026-12-14T00:47:53.5272486Z Finalizing artifact upload
+2026-12-14T00:47:53.8305268Z Artifact h3-l2-integrated-i4b1-port-safe.zip successfully finalized. Artifact ID 16706802381
+2026-12-14T00:47:53.8306320Z Artifact h3-l2-integrated-i4b1-port-safe has been successfully uploaded! Final size is 133169 bytes. Artifact ID is 16706802381
+2026-12-14T00:47:53.8310738Z Artifact download URL: https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49176690289/artifacts/16706802381
+2026-12-14T00:47:53.8503503Z Post job cleanup.
+2026-12-14T00:47:53.9492366Z (node:4165) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T00:47:53.9492985Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T00:47:53.9639708Z Post job cleanup.
+2026-12-14T00:47:54.0485964Z [command]/usr/bin/git version
+2026-12-14T00:47:54.0505608Z git version 2.56.1
+2026-12-14T00:47:54.0527752Z Temporarily overriding HOME='/home/runner/work/_temp/391bf30e-2831-457f-8692-bc938d336a92' before making global git config changes
+2026-12-14T00:47:54.0528474Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T00:47:54.0529108Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-14T00:47:54.0568480Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:47:54.0602469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:47:54.0996546Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:47:54.1039561Z http.https://github.com/.extraheader
+2026-12-14T00:47:54.1047614Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T00:47:54.1084718Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:47:54.1369487Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:47:54.1408616Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:47:54.1803505Z Cleaning up orphan processes
+2026-12-14T00:47:54.2160826Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
