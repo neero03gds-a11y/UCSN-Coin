@@ -305,3 +305,15 @@ HU: A projektgazda döntése: a két hálózati változatot a további I4–I6/T
 EN: Owner directs both transport alternatives to continue together with original DAG-2: A, explicitly accounted separate L2 relay/control and FCC transaction/block paths (preserve I4b2b3c1); B, shared physical FCC with distinct logical paths (preserve FCC-A/B). R2-P9 sources, results and regression controls remain intact as reference, not a third newly developed primary arm. Same authenticated workload/order, monetary rules, fault obligations and comparable total resources; explicitly distinguish legacy extra-link budget from matched-budget trials. Same-edge mixed traffic obligation applies to B; A must prove its actual per-plane queues and shared resource constraints without requiring structurally impossible cross-plane edge overlap. Retain all other validity and coverage obligations. Sequential measurement policy remains: one active/queued run, matched arms serially; no I7 start before the verified I6/T10 baseline and owner authorization. No production or economic changes.
 
 Current gate: FCC-B run 49339838566, tested SHA23e4237aa4165219a2dcef309e02fea9dfd835f3, actual GitHub job success and emitted target PASS 2/4320/4036 and regression PASS 16/224 observed. Full independent witness/artifact audit, exact archival and gate acceptance still pending; complete those before starting any next measurement. This owner note changes future development direction, not the tested run or its acceptance criteria.
+
+
+### OWNER — hálózati verziók egységes nevezéktana / Transport variant naming (2026-12-14)
+
+A projektgazda által meghatározott állandó nevezéktan:
+
+| Blokkpolitika | v1 — közös hálózati logika | v2 — külön hálózati logika |
+|---|---|---|
+| R2-P9 | R2-P9 v1 | R2-P9 v2 |
+| DAG-2 | DAG-2 v1 | DAG-2 v2 |
+
+v1 = a közös FCC fizikai erőforrásokon működő, összehangolt kommunikáció (FCC-A/FCC-B; a jelenlegi implementáció még külön logikai relay-útvonalakat őriz). v2 = az elkülönített L2 konszenzus/vezérlési relay és FCC tranzakció/blokk kapcsolatrendszer (I4b2b3c1; a korábbi 20 külön irányított él explicit elszámolásával). A megnevezés a két mért hálózati változatot különbözteti meg, nem változtatja a blokképítés eredeti szabályait, és nem jelenti azt, hogy v1 már az I7-ben vizsgálandó teljesen egységes routing implementáció lenne. Korábbi A=v2, B=v1. A négy konfiguráció kódját és eredményeit meg kell őrizni; a jelenleg jóváhagyott elsődleges integrációs páros DAG-2 v1/v2, R2-P9 v1/v2 megmarad referenciaként. A jelenlegi FCC-B kapu teljes auditja még kötelező. Nincs új mérés, gazdasági változás vagy I7-indítás ebből a nevezéktani bejegyzésből.
