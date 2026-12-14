@@ -1,0 +1,403 @@
+﻿2026-12-14T12:24:57.7405588Z Current runner version: '2.338.2'
+2026-12-14T12:24:57.7438472Z ##[group]Runner Image Provisioner
+2026-12-14T12:24:57.7439920Z Hosted Compute Agent
+2026-12-14T12:24:57.7440928Z Version: 20261111.635
+2026-12-14T12:24:57.7442056Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T12:24:57.7443532Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T12:24:57.7444639Z Worker ID: {1782fe41-9497-46f6-9484-b41f93506ec2}
+2026-12-14T12:24:57.7445875Z Region: eastus2
+2026-12-14T12:24:57.7446751Z Cloud: Azure
+2026-12-14T12:24:57.7447588Z ##[endgroup]
+2026-12-14T12:24:57.7449865Z ##[group]Operating System
+2026-12-14T12:24:57.7450874Z Ubuntu
+2026-12-14T12:24:57.7451781Z 26.04.1
+2026-12-14T12:24:57.7452550Z LTS
+2026-12-14T12:24:57.7453077Z ##[endgroup]
+2026-12-14T12:24:57.7455063Z ##[group]Runner Image
+2026-12-14T12:24:57.7456078Z Image: ubuntu-26.04
+2026-12-14T12:24:57.7457081Z Version: 20261129.15.1
+2026-12-14T12:24:57.7459142Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T12:24:57.7462010Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T12:24:57.7463820Z ##[endgroup]
+2026-12-14T12:24:57.7465793Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T12:24:57.7468628Z Actions: read
+2026-12-14T12:24:57.7469583Z Contents: read
+2026-12-14T12:24:57.7470151Z Metadata: read
+2026-12-14T12:24:57.7470685Z ##[endgroup]
+2026-12-14T12:24:57.7473597Z Secret source: Actions
+2026-12-14T12:24:57.7474624Z Cache mode: write
+2026-12-14T12:24:57.7475719Z Prepare workflow directory
+2026-12-14T12:24:57.7987420Z Prepare all required actions
+2026-12-14T12:24:57.8074840Z Getting action download info
+2026-12-14T12:24:58.1244328Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T12:24:58.2365043Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-14T12:24:58.3045044Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-14T12:24:58.4987650Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T12:24:58.6891242Z Complete job name: compare
+2026-12-14T12:24:58.7857428Z ##[group]Run actions/checkout@v4
+2026-12-14T12:24:58.7858541Z with:
+2026-12-14T12:24:58.7859057Z   repository: neero03gds-a11y/UCSN-Coin
+2026-12-14T12:24:58.7863875Z   token: ***
+2026-12-14T12:24:58.7864372Z   ssh-strict: true
+2026-12-14T12:24:58.7864879Z   ssh-user: git
+2026-12-14T12:24:58.7865378Z   persist-credentials: true
+2026-12-14T12:24:58.7865952Z   clean: true
+2026-12-14T12:24:58.7866465Z   sparse-checkout-cone-mode: true
+2026-12-14T12:24:58.7867065Z   fetch-depth: 1
+2026-12-14T12:24:58.7867558Z   fetch-tags: false
+2026-12-14T12:24:58.7868058Z   show-progress: true
+2026-12-14T12:24:58.7868554Z   lfs: false
+2026-12-14T12:24:58.7869013Z   submodules: false
+2026-12-14T12:24:58.7869522Z   set-safe-directory: true
+2026-12-14T12:24:58.7870111Z   allow-unsafe-pr-checkout: false
+2026-12-14T12:24:58.7870982Z ##[endgroup]
+2026-12-14T12:24:59.0677964Z Syncing repository: neero03gds-a11y/UCSN-Coin
+2026-12-14T12:24:59.0680633Z ##[group]Getting Git version info
+2026-12-14T12:24:59.0682356Z Working directory is '/home/runner/work/UCSN-Coin/UCSN-Coin'
+2026-12-14T12:24:59.0684285Z [command]/usr/bin/git version
+2026-12-14T12:24:59.0700547Z git version 2.56.1
+2026-12-14T12:24:59.0725824Z ##[endgroup]
+2026-12-14T12:24:59.0744970Z Temporarily overriding HOME='/home/runner/work/_temp/e6e08841-a306-4cc6-9abe-457cb35d1a1b' before making global git config changes
+2026-12-14T12:24:59.0749461Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T12:24:59.0753673Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-14T12:24:59.0820962Z Deleting the contents of '/home/runner/work/UCSN-Coin/UCSN-Coin'
+2026-12-14T12:24:59.0827863Z ##[group]Initializing the repository
+2026-12-14T12:24:59.0832451Z [command]/usr/bin/git init /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-14T12:24:59.0930270Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T12:24:59.0932802Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T12:24:59.0935483Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T12:24:59.0937356Z hint: call:
+2026-12-14T12:24:59.0938444Z hint:
+2026-12-14T12:24:59.0940088Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T12:24:59.0942313Z hint:
+2026-12-14T12:24:59.0944717Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T12:24:59.0948578Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T12:24:59.0951675Z hint:
+2026-12-14T12:24:59.0953651Z hint: 	git branch -m <name>
+2026-12-14T12:24:59.0955675Z hint:
+2026-12-14T12:24:59.0958308Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T12:24:59.0962419Z Initialized empty Git repository in /home/runner/work/UCSN-Coin/UCSN-Coin/.git/
+2026-12-14T12:24:59.0969101Z [command]/usr/bin/git remote add origin https://github.com/neero03gds-a11y/UCSN-Coin
+2026-12-14T12:24:59.1025033Z ##[endgroup]
+2026-12-14T12:24:59.1028308Z ##[group]Disabling automatic garbage collection
+2026-12-14T12:24:59.1030880Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T12:24:59.1083380Z ##[endgroup]
+2026-12-14T12:24:59.1086220Z ##[group]Setting up auth
+2026-12-14T12:24:59.1089698Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T12:24:59.1137160Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T12:24:59.1636124Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T12:24:59.1685446Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T12:24:59.1974699Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T12:24:59.2015857Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T12:24:59.2284570Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T12:24:59.2325204Z ##[endgroup]
+2026-12-14T12:24:59.2327211Z ##[group]Fetching the repository
+2026-12-14T12:24:59.2336551Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +08e6754a51abc69b9d3529a3def8dfcef26fa817:refs/remotes/origin/research/t05-integrated-scheduling
+2026-12-14T12:25:01.2502796Z From https://github.com/neero03gds-a11y/UCSN-Coin
+2026-12-14T12:25:01.2504370Z  * [new ref]         08e6754a51abc69b9d3529a3def8dfcef26fa817 -> origin/research/t05-integrated-scheduling
+2026-12-14T12:25:01.2508009Z ##[endgroup]
+2026-12-14T12:25:01.2508792Z ##[group]Determining the checkout info
+2026-12-14T12:25:01.2510727Z ##[endgroup]
+2026-12-14T12:25:01.2517169Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T12:25:01.2569459Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T12:25:01.2599401Z ##[group]Checking out the ref
+2026-12-14T12:25:01.2606309Z [command]/usr/bin/git checkout --progress --force -B research/t05-integrated-scheduling refs/remotes/origin/research/t05-integrated-scheduling
+2026-12-14T12:25:01.3914622Z Switched to a new branch 'research/t05-integrated-scheduling'
+2026-12-14T12:25:01.3918502Z branch 'research/t05-integrated-scheduling' set up to track 'origin/research/t05-integrated-scheduling'.
+2026-12-14T12:25:01.3940212Z ##[endgroup]
+2026-12-14T12:25:01.4084850Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T12:25:01.4089873Z 08e6754a51abc69b9d3529a3def8dfcef26fa817
+2026-12-14T12:25:01.4324624Z ##[group]Run actions/setup-python@v5
+2026-12-14T12:25:01.4325021Z with:
+2026-12-14T12:25:01.4325279Z   python-version: 3.11
+2026-12-14T12:25:01.4325563Z   check-latest: false
+2026-12-14T12:25:01.4328211Z   token: ***
+2026-12-14T12:25:01.4328489Z   update-environment: true
+2026-12-14T12:25:01.4328800Z   allow-prereleases: false
+2026-12-14T12:25:01.4329102Z   freethreaded: false
+2026-12-14T12:25:01.4329372Z ##[endgroup]
+2026-12-14T12:25:01.5734652Z ##[group]Installed versions
+2026-12-14T12:25:01.5848794Z (node:2429) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T12:25:01.5850163Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T12:25:01.5851421Z Successfully set up CPython (3.11.18)
+2026-12-14T12:25:01.5852347Z ##[endgroup]
+2026-12-14T12:25:01.6064726Z ##[group]Run actions/download-artifact@v4
+2026-12-14T12:25:01.6065128Z with:
+2026-12-14T12:25:01.6065417Z   name: h3-l2-integrated-i4b2b1
+2026-12-14T12:25:01.6065681Z   run-id: 49214905056
+2026-12-14T12:25:01.6068311Z   github-token: ***
+2026-12-14T12:25:01.6068575Z   path: /tmp/ucsn-i4b2b1-prior
+2026-12-14T12:25:01.6068846Z   merge-multiple: false
+2026-12-14T12:25:01.6069106Z   repository: neero03gds-a11y/UCSN-Coin
+2026-12-14T12:25:01.6069394Z env:
+2026-12-14T12:25:01.6069668Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:01.6070157Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T12:25:01.6070611Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:01.6071012Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:01.6071411Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:01.6071852Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T12:25:01.6072199Z ##[endgroup]
+2026-12-14T12:25:01.7665577Z Downloading single artifact
+2026-12-14T12:25:01.7760352Z (node:2437) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T12:25:01.7761756Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T12:25:01.7994983Z (node:2437) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T12:25:02.0122339Z Preparing to download the following artifacts:
+2026-12-14T12:25:02.0123978Z - h3-l2-integrated-i4b2b1 (ID: 16720175141, Size: 225781, Expected Digest: sha256:48f4a12d0f85cdfd92c1b9ca0936e2a14b26e44cb847dde2deef817a2eaca4aa)
+2026-12-14T12:25:02.0166192Z Downloading artifact '16720175141' from 'neero03gds-a11y/UCSN-Coin'
+2026-12-14T12:25:02.3104293Z Redirecting to blob download url: https://productionresultssa15.blob.core.windows.net/actions-results/52673fb7-b295-8c4f-a00a-640bed077054/workflow-job-run-6c59dedd-b3a3-5526-b9e9-06bb7dc0c411/artifacts/66108733c5854ac2cc5fa1e83525d4e15768ef5fd4ec0ed0499a10ded556b2e1.zip
+2026-12-14T12:25:02.3106720Z Starting download of artifact to: /tmp/ucsn-i4b2b1-prior
+2026-12-14T12:25:02.3878711Z (node:2437) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-14T12:25:02.4077881Z SHA256 digest of downloaded artifact is 48f4a12d0f85cdfd92c1b9ca0936e2a14b26e44cb847dde2deef817a2eaca4aa
+2026-12-14T12:25:02.4079081Z Artifact download completed successfully.
+2026-12-14T12:25:02.4079881Z Total of 1 artifact(s) downloaded
+2026-12-14T12:25:02.4085911Z Download artifact has finished successfully
+2026-12-14T12:25:02.4239826Z ##[group]Run python -m pip install networkx==3.4.2
+2026-12-14T12:25:02.4240289Z [36;1mpython -m pip install networkx==3.4.2[0m
+2026-12-14T12:25:02.4296875Z shell: /usr/bin/bash -e {0}
+2026-12-14T12:25:02.4297377Z env:
+2026-12-14T12:25:02.4297672Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:02.4298178Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T12:25:02.4298656Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:02.4299086Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:02.4299511Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:02.4299936Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T12:25:02.4300290Z ##[endgroup]
+2026-12-14T12:25:03.1670259Z Collecting networkx==3.4.2
+2026-12-14T12:25:03.2032616Z   Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+2026-12-14T12:25:03.2176452Z Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+2026-12-14T12:25:03.2558562Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 82.3 MB/s  0:00:00
+2026-12-14T12:25:03.3526256Z Installing collected packages: networkx
+2026-12-14T12:25:04.3774168Z Successfully installed networkx-3.4.2
+2026-12-14T12:25:04.3782835Z 
+2026-12-14T12:25:04.3783459Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-14T12:25:04.3802204Z [notice] To update, run: pip install --upgrade pip
+2026-12-14T12:25:04.4258516Z ##[group]Run python -m py_compile run_h3_l2_integrated_i4b2b3c2.py
+2026-12-14T12:25:04.4259072Z [36;1mpython -m py_compile run_h3_l2_integrated_i4b2b3c2.py[0m
+2026-12-14T12:25:04.4292316Z shell: /usr/bin/bash -e {0}
+2026-12-14T12:25:04.4292572Z env:
+2026-12-14T12:25:04.4292846Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4293546Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T12:25:04.4294002Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4294400Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4294820Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4295234Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T12:25:04.4295564Z ##[endgroup]
+2026-12-14T12:25:04.4720172Z ##[group]Run python -m unittest -v test_h3_local_neighbor_policy test_h3_relay_queue test_h3_relay_transit_fixture test_three_modes
+2026-12-14T12:25:04.4721129Z [36;1mpython -m unittest -v test_h3_local_neighbor_policy test_h3_relay_queue test_h3_relay_transit_fixture test_three_modes[0m
+2026-12-14T12:25:04.4754761Z shell: /usr/bin/bash -e {0}
+2026-12-14T12:25:04.4755021Z env:
+2026-12-14T12:25:04.4755300Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4755774Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T12:25:04.4756237Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4756633Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4757033Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.4757459Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T12:25:04.4757794Z ##[endgroup]
+2026-12-14T12:25:04.8911814Z test_lost_old_delivery_new_generation_admitted_once (test_h3_local_neighbor_policy.TestGenerations.test_lost_old_delivery_new_generation_admitted_once) ... ok
+2026-12-14T12:25:04.8914217Z test_neighbor_redirect_requires_verified_new_binding (test_h3_local_neighbor_policy.TestGenerations.test_neighbor_redirect_requires_verified_new_binding) ... ok
+2026-12-14T12:25:04.8916343Z test_old_pump_after_new_completion_still_stale (test_h3_local_neighbor_policy.TestGenerations.test_old_pump_after_new_completion_still_stale) ... ok
+2026-12-14T12:25:04.8924847Z test_old_pump_cannot_block_or_clear_replacement (test_h3_local_neighbor_policy.TestGenerations.test_old_pump_cannot_block_or_clear_replacement) ... ok
+2026-12-14T12:25:04.8926930Z test_relay_can_continue_from_last_hop_after_switch (test_h3_local_neighbor_policy.TestGenerations.test_relay_can_continue_from_last_hop_after_switch) ... ok
+2026-12-14T12:25:04.8929312Z test_stale_delivery_and_new_generation_duplicate (test_h3_local_neighbor_policy.TestGenerations.test_stale_delivery_and_new_generation_duplicate) ... ok
+2026-12-14T12:25:04.8931311Z test_detour_when_total_estimated_cost_lower (test_h3_local_neighbor_policy.TestLocalNeighbors.test_detour_when_total_estimated_cost_lower) ... ok
+2026-12-14T12:25:04.8933378Z test_expired_neighbor_avoided_then_hold (test_h3_local_neighbor_policy.TestLocalNeighbors.test_expired_neighbor_avoided_then_hold) ... ok
+2026-12-14T12:25:04.8935302Z test_helper_only_if_cheaper_and_has_capacity (test_h3_local_neighbor_policy.TestLocalNeighbors.test_helper_only_if_cheaper_and_has_capacity) ... ok
+2026-12-14T12:25:04.8937037Z test_hysteresis_keeps_near_equal_preferred (test_h3_local_neighbor_policy.TestLocalNeighbors.test_hysteresis_keeps_near_equal_preferred) ... ok
+2026-12-14T12:25:04.8938298Z test_only_direct_authenticated_observation (test_h3_local_neighbor_policy.TestLocalNeighbors.test_only_direct_authenticated_observation) ... ok
+2026-12-14T12:25:04.8939459Z test_tie_break_deterministic (test_h3_local_neighbor_policy.TestLocalNeighbors.test_tie_break_deterministic) ... ok
+2026-12-14T12:25:04.8940500Z test_timeout_and_replay_cannot_refresh (test_h3_local_neighbor_policy.TestLocalNeighbors.test_timeout_and_replay_cannot_refresh) ... ok
+2026-12-14T12:25:04.8941494Z test_visited_wrong_target_and_hop_budget (test_h3_local_neighbor_policy.TestLocalNeighbors.test_visited_wrong_target_and_hop_budget) ... ok
+2026-12-14T12:25:04.8942463Z test_hop_budget_and_hold_are_not_reset_by_retarget (test_h3_relay_queue.RelayTests.test_hop_budget_and_hold_are_not_reset_by_retarget) ... ok
+2026-12-14T12:25:04.8943836Z test_keep_other_queued_messages_and_shared_reservations (test_h3_relay_queue.RelayTests.test_keep_other_queued_messages_and_shared_reservations) ... ok
+2026-12-14T12:25:04.8945821Z test_last_hop_retarget_preserves_prefix_and_drains_real_scheduler (test_h3_relay_queue.RelayTests.test_last_hop_retarget_preserves_prefix_and_drains_real_scheduler) ... ok
+2026-12-14T12:25:04.8947903Z test_new_binding_may_retarget_even_before_timeout (test_h3_relay_queue.RelayTests.test_new_binding_may_retarget_even_before_timeout) ... ok
+2026-12-14T12:25:04.8948847Z test_no_change_without_suspicion_or_new_binding (test_h3_relay_queue.RelayTests.test_no_change_without_suspicion_or_new_binding) ... ok
+2026-12-14T12:25:04.8949676Z test_no_loop_or_unknown_direct_peer (test_h3_relay_queue.RelayTests.test_no_loop_or_unknown_direct_peer) ... ok
+2026-12-14T12:25:04.8950507Z test_no_verified_address_no_delivery_to_new_leader (test_h3_relay_queue.RelayTests.test_no_verified_address_no_delivery_to_new_leader) ... ok
+2026-12-14T12:25:04.8951522Z test_route_around_suspected_next_hop_without_changing_service (test_h3_relay_queue.RelayTests.test_route_around_suspected_next_hop_without_changing_service) ... ok
+2026-12-14T12:25:04.9010216Z TRANSIT_FIXTURE {"arrivals": {"1": 12, "2": 11, "3": 121}, "cpu_milliunits": 80, "eligibility": {}, "extra_monitor_frames": 0, "fault": false, "hop_count": 5, "physical": {"blocked_edge_ticks": 0, "physical_trace": []}, "relay_cpu_milliunits": 0, "relay_events": [], "relay_stats": {}}
+2026-12-14T12:25:04.9063817Z test_matched_transit_and_final_recipient (test_h3_relay_transit_fixture.TransitFixtureTests.test_matched_transit_and_final_recipient) ... ok
+2026-12-14T12:25:04.9067917Z TRANSIT_FIXTURE {"arrivals": {"1": 163, "2": 301, "3": 121}, "cpu_milliunits": 260, "eligibility": {"eligible_transit": 2, "final_recipient": 5}, "extra_monitor_frames": 0, "fault": true, "hop_count": 5, "physical": {"blocked_edge_ticks": 290, "physical_trace": [[10, "physical_down", 2], [300, "physical_up", 2]]}, "relay_cpu_milliunits": 20, "relay_events": [[161, 1, 1, 2, 4, 1, [[0, 1], [1, 2], [2, 4]], [[0, 1], [1, 3], [3, 4]]]], "relay_stats": {"candidate_paths": 1, "completed": 1, "discarded_queue_wait_ticks": 151, "hop_delta": 0, "redirected": 1, "scheduled": 1}}
+2026-12-14T12:25:04.9070707Z test_map_learn_and_incomplete_fallback (test_three_modes.ThreeModeTest.test_map_learn_and_incomplete_fallback) ... ok
+2026-12-14T12:25:04.9072721Z test_native_queues_and_borrowing (test_three_modes.ThreeModeTest.test_native_queues_and_borrowing) ... ok
+2026-12-14T12:25:04.9074685Z test_separate_modes_do_not_need_general_candidates (test_three_modes.ThreeModeTest.test_separate_modes_do_not_need_general_candidates) ... ok
+2026-12-14T12:25:04.9076340Z test_shared_edge_limit (test_three_modes.ThreeModeTest.test_shared_edge_limit) ... ok
+2026-12-14T12:25:04.9077841Z test_system_crossover_only_under_congestion (test_three_modes.ThreeModeTest.test_system_crossover_only_under_congestion) ... ok
+2026-12-14T12:25:04.9078916Z 
+2026-12-14T12:25:04.9079423Z ----------------------------------------------------------------------
+2026-12-14T12:25:04.9080067Z Ran 28 tests in 0.016s
+2026-12-14T12:25:04.9080330Z 
+2026-12-14T12:25:04.9080470Z OK
+2026-12-14T12:25:04.9407954Z ##[group]Run python run_h3_l2_integrated_i4b2b3c2.py --prior /tmp/ucsn-i4b2b1-prior --out /tmp/ucsn-i4b2b3c2.jsonl --witness-dir /tmp/ucsn-i4b2b3c2-witnesses
+2026-12-14T12:25:04.9409992Z [36;1mpython run_h3_l2_integrated_i4b2b3c2.py --prior /tmp/ucsn-i4b2b1-prior --out /tmp/ucsn-i4b2b3c2.jsonl --witness-dir /tmp/ucsn-i4b2b3c2-witnesses[0m
+2026-12-14T12:25:04.9457635Z shell: /usr/bin/bash -e {0}
+2026-12-14T12:25:04.9458066Z env:
+2026-12-14T12:25:04.9458524Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.9459337Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T12:25:04.9460158Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.9460891Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.9461594Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T12:25:04.9462327Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T12:25:04.9462966Z ##[endgroup]
+2026-12-14T12:25:05.4380734Z I4B2B3C1_NATIVE_FIFO_CONTROL_PASS
+2026-12-14T12:25:05.4382136Z I4B2B3C2_UNIFIED_SYSTEM_FIFO_CONTROL_PASS
+2026-12-14T12:25:12.3074813Z I4B2B3B_PROGRESS r2 0 [0, 0, 0] 3
+2026-12-14T12:25:24.2368901Z I4B2B3B_PROGRESS r2 1000 [6, 6, 6] 2172
+2026-12-14T12:25:34.4479087Z I4B2B3B_PROGRESS r2 2000 [14, 14, 14] 2172
+2026-12-14T12:25:45.1708718Z I4B2B3B_PROGRESS r2 3000 [21, 21, 21] 2172
+2026-12-14T12:25:55.9151535Z I4B2B3B_PROGRESS r2 4000 [28, 28, 28] 2172
+2026-12-14T12:26:06.5898076Z I4B2B3B_PROGRESS r2 5000 [36, 36, 36] 2172
+2026-12-14T12:26:16.6370759Z I4B2B3B_PROGRESS r2 6000 [44, 44, 44] 2172
+2026-12-14T12:26:27.0130402Z I4B2B3B_PROGRESS r2 7000 [51, 51, 51] 2172
+2026-12-14T12:26:37.5897925Z I4B2B3B_PROGRESS r2 8000 [59, 59, 59] 2172
+2026-12-14T12:26:48.7034968Z I4B2B3B_PROGRESS r2 9000 [66, 66, 66] 2172
+2026-12-14T12:27:00.1039432Z I4B2B3B_PROGRESS r2 10000 [74, 74, 74] 2172
+2026-12-14T12:27:11.7117118Z I4B2B3B_PROGRESS r2 11000 [82, 82, 82] 2172
+2026-12-14T12:27:22.6299253Z I4B2B3B_PROGRESS r2 12000 [89, 89, 89] 2172
+2026-12-14T12:27:33.0927855Z I4B2B3B_PROGRESS r2 13000 [96, 97, 97] 2172
+2026-12-14T12:27:47.8735369Z I4B2B3B_PROGRESS r2 14000 [104, 104, 104] 2172
+2026-12-14T12:28:02.2569319Z I4B2B3B_PROGRESS r2 15000 [112, 112, 112] 2172
+2026-12-14T12:28:14.5107210Z I4B2B3B_PROGRESS r2 16000 [119, 120, 120] 2172
+2026-12-14T12:28:25.9366511Z I4B2B3B_PROGRESS r2 17000 [128, 128, 128] 2172
+2026-12-14T12:28:46.4285000Z I4B2B3B_PROGRESS r2 18000 [137, 137, 137] 2172
+2026-12-14T12:29:02.2391116Z I4B2B3B_PROGRESS r2 19000 [144, 144, 144] 2172
+2026-12-14T12:29:14.5225279Z I4B2B3B_PROGRESS r2 20000 [152, 152, 152] 2172
+2026-12-14T12:29:26.8165204Z I4B2B3B_PROGRESS r2 21000 [160, 160, 160] 2172
+2026-12-14T12:29:44.7688350Z I4B2B3B_PROGRESS r2 22000 [167, 167, 167] 2172
+2026-12-14T12:29:57.6819851Z I4B2B3B_PROGRESS r2 23000 [174, 174, 174] 2172
+2026-12-14T12:30:13.1055367Z I4B2B3B_PROGRESS r2 24000 [181, 181, 181] 2172
+2026-12-14T12:30:24.9318047Z I4B2B3B_PROGRESS r2 25000 [189, 189, 189] 2172
+2026-12-14T12:31:02.0711300Z I4B2B3B_PROGRESS r2 26000 [196, 196, 196] 2172
+2026-12-14T12:31:46.8455365Z I4B2B3B_PROGRESS r2 27000 [204, 204, 204] 2172
+2026-12-14T12:32:24.1871195Z I4B2B3B_PROGRESS r2 28000 [212, 212, 212] 2172
+2026-12-14T12:32:50.3754386Z I4B2B3B_PROGRESS r2 29000 [219, 219, 219] 2172
+2026-12-14T12:33:09.5013701Z I4B2B3B_PROGRESS r2 30000 [226, 226, 226] 2172
+2026-12-14T12:33:30.1063644Z I4B2B3B_PROGRESS r2 31000 [233, 233, 233] 2172
+2026-12-14T12:33:57.8041198Z I4B2B3B_PROGRESS r2 32000 [241, 241, 241] 2172
+2026-12-14T12:34:27.4717758Z I4B2B3B_PROGRESS r2 33000 [249, 249, 249] 2172
+2026-12-14T12:35:13.3457996Z I4B2B3B_PROGRESS r2 34000 [257, 257, 257] 2172
+2026-12-14T12:35:39.1089711Z I4B2B3B_PROGRESS r2 35000 [264, 264, 264] 2172
+2026-12-14T12:36:10.4048245Z I4B2B3B_PROGRESS r2 36000 [272, 272, 272] 2172
+2026-12-14T12:36:58.8675310Z I4B2B3B_PROGRESS r2 37000 [279, 279, 279] 2172
+2026-12-14T12:37:13.6860555Z I4B2B3B_PROGRESS r2 38000 [287, 287, 287] 2172
+2026-12-14T12:37:52.1970774Z I4B2B3B_PROGRESS r2 39000 [294, 294, 294] 2172
+2026-12-14T12:38:20.1031093Z I4B2B3B_PROGRESS r2 40000 [301, 302, 302] 2172
+2026-12-14T12:38:43.5174375Z I4B2B3B_PROGRESS r2 41000 [310, 310, 310] 2172
+2026-12-14T12:39:41.0744122Z I4B2B3B_PROGRESS r2 42000 [318, 319, 319] 2172
+2026-12-14T12:40:10.3264011Z I4B2B3B_PROGRESS r2 43000 [326, 326, 326] 2172
+2026-12-14T12:41:49.1821878Z I4B2B3B_PROGRESS r2 44000 [334, 334, 334] 2172
+2026-12-14T12:42:36.1717972Z I4B2B3B_PROGRESS r2 45000 [342, 342, 342] 2172
+2026-12-14T12:43:12.7168481Z I4B2B3B_PROGRESS r2 46000 [350, 350, 350] 2172
+2026-12-14T12:43:24.2373049Z I4B2B3B_PROGRESS r2 47000 [358, 358, 358] 2172
+2026-12-14T12:43:39.4808363Z I4B2B3B_PROGRESS r2 48000 [365, 365, 365] 2172
+2026-12-14T12:43:52.7362925Z I4B2B3B_PROGRESS r2 49000 [372, 373, 373] 2172
+2026-12-14T12:44:10.4472620Z I4B2B3B_PROGRESS r2 50000 [380, 380, 380] 2172
+2026-12-14T12:44:20.9719973Z I4B2B3B_PROGRESS r2 51000 [387, 387, 387] 2172
+2026-12-14T12:44:58.7424191Z I4B2B3B_PROGRESS r2 52000 [394, 395, 395] 2172
+2026-12-14T12:45:14.2105152Z I4B2B3B_PROGRESS r2 53000 [402, 402, 402] 2172
+2026-12-14T12:45:31.1821768Z I4B2B3B_PROGRESS r2 54000 [409, 409, 409] 2172
+2026-12-14T12:45:41.7862154Z I4B2B3B_PROGRESS r2 55000 [416, 416, 416] 2172
+2026-12-14T12:46:10.7601948Z I4B2B3B_PROGRESS r2 56000 [423, 423, 423] 2172
+2026-12-14T12:46:32.1889432Z I4B2B3B_PROGRESS r2 57000 [432, 432, 432] 2172
+2026-12-14T12:46:43.2027438Z I4B2B3B_PROGRESS r2 58000 [439, 439, 439] 2172
+2026-12-14T12:46:55.9956954Z I4B2B3B_PROGRESS r2 59000 [446, 446, 446] 2172
+2026-12-14T12:47:59.8893116Z I4B2B3B_PROGRESS r2 60000 [453, 453, 454] 2172
+2026-12-14T12:48:29.4667349Z I4B2B3B_PROGRESS r2 61000 [461, 461, 461] 2172
+2026-12-14T12:48:54.0426809Z I4B2B3B_PROGRESS r2 62000 [469, 469, 469] 2172
+2026-12-14T12:49:04.8570246Z I4B2B3B_PROGRESS r2 63000 [478, 478, 478] 2172
+2026-12-14T12:49:19.9531343Z I4B2B3B_PROGRESS r2 64000 [485, 486, 486] 2172
+2026-12-14T12:50:03.6141924Z I4B2B3B_PROGRESS r2 65000 [493, 493, 493] 2172
+2026-12-14T12:50:34.1066466Z I4B2B3B_PROGRESS r2 66000 [500, 500, 500] 2172
+2026-12-14T12:51:26.6516293Z I4B2B3B_PROGRESS r2 67000 [508, 508, 508] 2172
+2026-12-14T12:52:04.9010865Z I4B2B3B_PROGRESS r2 68000 [516, 516, 516] 2172
+2026-12-14T12:52:16.8236517Z I4B2B3B_PROGRESS r2 69000 [523, 523, 523] 2172
+2026-12-14T12:53:00.4507160Z I4B2B3B_PROGRESS r2 70000 [530, 530, 530] 2172
+2026-12-14T12:54:14.0009297Z I4B2B3B_PROGRESS r2 71000 [537, 538, 538] 2172
+2026-12-14T12:54:31.9707524Z I4B2B3B_PROGRESS r2 72000 [546, 546, 546] 2172
+2026-12-14T12:55:53.3999010Z I4B2B3B_PROGRESS r2 73000 [553, 553, 553] 2172
+2026-12-14T12:56:43.9242712Z I4B2B3B_PROGRESS r2 74000 [562, 562, 562] 2172
+2026-12-14T12:57:36.2913543Z I4B2B3B_PROGRESS r2 75000 [569, 569, 569] 2172
+2026-12-14T12:57:49.2936049Z I4B2B3B_PROGRESS r2 76000 [576, 577, 577] 2172
+2026-12-14T12:58:50.9043599Z I4B2B3B_PROGRESS r2 77000 [585, 585, 585] 2172
+2026-12-14T12:59:25.4546820Z I4B2B3B_PROGRESS r2 78000 [593, 594, 594] 2172
+2026-12-14T12:59:36.3206294Z I4B2B3B_PROGRESS r2 79000 [601, 601, 601] 2172
+2026-12-14T13:01:22.9206042Z I4B2B3B_PROGRESS r2 80000 [610, 610, 610] 2172
+2026-12-14T13:02:41.4935471Z I4B2B3B_PROGRESS r2 81000 [618, 618, 618] 2172
+2026-12-14T13:02:56.6228643Z I4B2B3B_PROGRESS r2 82000 [626, 626, 626] 2172
+2026-12-14T13:03:08.1461094Z I4B2B3B_PROGRESS r2 83000 [635, 635, 635] 2172
+2026-12-14T13:03:21.1796072Z I4B2B3B_PROGRESS r2 84000 [642, 642, 642] 2172
+2026-12-14T13:05:29.0361461Z I4B2B3B_PROGRESS r2 85000 [649, 649, 649] 2172
+2026-12-14T13:06:45.3173887Z I4B2B3B_PROGRESS r2 86000 [657, 657, 657] 2172
+2026-12-14T13:08:12.6171258Z I4B2B3B_PROGRESS r2 87000 [664, 664, 664] 2172
+2026-12-14T13:08:39.8029209Z I4B2B3B_PROGRESS r2 88000 [672, 672, 672] 2172
+2026-12-14T13:09:10.1723350Z I4B2B3B_PROGRESS r2 89000 [680, 680, 680] 2172
+2026-12-14T13:09:22.9482968Z I4B2B3B_PROGRESS r2 90000 [687, 688, 688] 2172
+2026-12-14T13:10:46.0589454Z I4B2B3B_PROGRESS r2 91000 [695, 695, 695] 2172
+2026-12-14T13:12:26.4893961Z I4B2B3B_PROGRESS r2 92000 [702, 703, 703] 2172
+2026-12-14T13:12:38.1268837Z I4B2B3B_PROGRESS r2 93000 [711, 711, 711] 2172
+2026-12-14T13:13:55.2658568Z I4B2B3B_PROGRESS r2 94000 [719, 719, 719] 2172
+2026-12-14T13:14:09.6001513Z Traceback (most recent call last):
+2026-12-14T13:14:09.6011525Z   File "/home/runner/work/UCSN-Coin/UCSN-Coin/simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i4b2b3c2.py", line 237, in <module>
+2026-12-14T13:14:09.6012759Z     c1.prior.main()
+2026-12-14T13:14:09.6014152Z   File "/home/runner/work/UCSN-Coin/UCSN-Coin/simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i4b2b3b.py", line 263, in main
+2026-12-14T13:14:09.6015147Z     r=run(w,local_batch,order,Path(tmp),ledger,a.witness_dir/(ledger+".jsonl"))
+2026-12-14T13:14:09.6015618Z       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T13:14:09.6016493Z   File "/home/runner/work/UCSN-Coin/UCSN-Coin/simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i4b2b3b.py", line 225, in run
+2026-12-14T13:14:09.6017426Z     wire.report_dispersion(stats);wire.report_helper(stats);wire.check_user(stats)
+2026-12-14T13:14:09.6017926Z                                                             ^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T13:14:09.6018785Z   File "/home/runner/work/UCSN-Coin/UCSN-Coin/simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i4b2b3c2.py", line 162, in check_user
+2026-12-14T13:14:09.6019697Z     assert s["fifo_mixed_choices"] > 0, "no actual same-edge SYSTEM competition"
+2026-12-14T13:14:09.6020125Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T13:14:09.6020461Z AssertionError: no actual same-edge SYSTEM competition
+2026-12-14T13:14:09.9118968Z ##[error]Process completed with exit code 1.
+2026-12-14T13:14:09.9204468Z ##[group]Run actions/upload-artifact@v4
+2026-12-14T13:14:09.9204792Z with:
+2026-12-14T13:14:09.9205018Z   name: h3-l2-integrated-i4b2b3c2
+2026-12-14T13:14:09.9205559Z   path: /tmp/ucsn-i4b2b3c2.jsonl
+/tmp/ucsn-i4b2b3c2-witnesses/*.jsonl
+/tmp/ucsn-i4b2b3c2-i4b2a-regression.jsonl
+
+2026-12-14T13:14:09.9206103Z   if-no-files-found: warn
+2026-12-14T13:14:09.9206365Z   compression-level: 6
+2026-12-14T13:14:09.9206590Z   overwrite: false
+2026-12-14T13:14:09.9206814Z   include-hidden-files: false
+2026-12-14T13:14:09.9207056Z env:
+2026-12-14T13:14:09.9207309Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T13:14:09.9207737Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-14T13:14:09.9208174Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T13:14:09.9208569Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T13:14:09.9208960Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-14T13:14:09.9209400Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-14T13:14:09.9209746Z ##[endgroup]
+2026-12-14T13:14:10.1012849Z (node:3094) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T13:14:10.1013943Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T13:14:10.1095665Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-14T13:14:10.1097471Z The least common ancestor is /tmp. This will be the root directory of the artifact
+2026-12-14T13:14:10.1098148Z With the provided path, there will be 2 files uploaded
+2026-12-14T13:14:10.1099082Z Artifact name is valid!
+2026-12-14T13:14:10.1099503Z Root directory input is valid!
+2026-12-14T13:14:10.3440098Z Beginning upload of artifact content to blob storage
+2026-12-14T13:14:10.4905193Z (node:3094) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T13:14:10.5354918Z Uploaded bytes 884294
+2026-12-14T13:14:10.5506691Z Finished uploading artifact content to blob storage!
+2026-12-14T13:14:10.5507805Z SHA256 digest of uploaded artifact zip is 0f454f7241fc32050399c560387e1a369742e43e6ccc7884ca84991693ea1c94
+2026-12-14T13:14:10.5509557Z Finalizing artifact upload
+2026-12-14T13:14:10.8742280Z Artifact h3-l2-integrated-i4b2b3c2.zip successfully finalized. Artifact ID 16754671607
+2026-12-14T13:14:10.8743860Z Artifact h3-l2-integrated-i4b2b3c2 has been successfully uploaded! Final size is 884294 bytes. Artifact ID is 16754671607
+2026-12-14T13:14:10.8749144Z Artifact download URL: https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49285629322/artifacts/16754671607
+2026-12-14T13:14:10.8980679Z Post job cleanup.
+2026-12-14T13:14:10.9826340Z [command]/usr/bin/git version
+2026-12-14T13:14:10.9871814Z git version 2.56.1
+2026-12-14T13:14:10.9915206Z Temporarily overriding HOME='/home/runner/work/_temp/af026a98-4002-443b-b240-0c70685cebd7' before making global git config changes
+2026-12-14T13:14:10.9916574Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T13:14:10.9920533Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/UCSN-Coin/UCSN-Coin
+2026-12-14T13:14:10.9962364Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T13:14:11.0004735Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T13:14:11.0345461Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T13:14:11.0395531Z http.https://github.com/.extraheader
+2026-12-14T13:14:11.0406832Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T13:14:11.0463421Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T13:14:11.0805611Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T13:14:11.0849592Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T13:14:11.1298110Z Cleaning up orphan processes
+2026-12-14T13:14:11.1700467Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
