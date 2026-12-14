@@ -1,5 +1,7 @@
 # Compatibility research
 
+> **Documentation currency — 2026-12-14.** The original text below is a historical concept; later approved decisions and verified implementations cannot be inferred from it alone. See [Current source map](09_CURRENT_SOURCES.md). Reconciliation notes do not establish new economic or technical rules.
+
 Status: updated concept; research questions and final parameters distinguished.
 
 Interfaces, dependencies, licenses and verification results.
@@ -28,3 +30,10 @@ The following investigations are planned, not completed compatibility results.
 Measure actual node performance, consensus security and fee coverage. Artificial valid traffic is a stress scenario, not a target for exclusion. No source integration, benchmark or security proof has been completed.
 
 Starting references: [Bitcoin Core](https://github.com/bitcoin/bitcoin), [Namecoin Core](https://github.com/namecoin/namecoin-core), [OpenCBDC](https://github.com/mit-dci/opencbdc-tx), [Calvin](https://www.cs.umd.edu/~abadi/papers/calvin-sigmod12.pdf), [CometBFT](https://github.com/cometbft/cometbft), [RFC 9381](https://www.rfc-editor.org/rfc/rfc9381).
+
+
+## Currency and reconciliation notes — 2026-12-14
+
+- The statement that no integration or benchmark exists describes December 4, not the current state. [R2-P9 / DAG-2](../../simulations/computational/block_geometry/DEVELOPMENT_SEQUENCE.md), [T05](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/README.md), [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [Development checkpoint](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md) contain research implementations and measurements, not production security proofs.
+- K02/K03/K12: replicated state, holds, certified transactions, transport and block storage – [Reuse register](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/REUSE_REGISTER.md), [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md).
+- K04/K05/K10: [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md), [SIM-013](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md), [DAG economic scaling](../../simulations/computational/block_geometry/DAG_ECONOMIC_SCALING.md). Final compatibility for K01/K06–K09/K11 is unverified; wallet and external integration remain separate research. [POST-R001](../../research/en/2026-12-14_post_working_version_integrations.md).

@@ -1,0 +1,23 @@
+# Aktuális forrástérkép és dokumentációs rend
+
+2026-12-14 · Projektgazdai irányelv, nem új protokollszabály.
+
+A történeti tanulmányokat megőrizzük. Az elfogadott gazdasági döntések normatívak; a kutatási dokumentumok a saját státuszuk szerint értelmezendők; a megvalósított kód és a kapcsolódó dokumentáció az implementáció tényleges állapotát igazolja, a teszteredmény csak a mért körre vonatkozik. Eltérés esetén jelölés, közvetlen hivatkozás és egyeztetés szükséges; a kód nem írhatja felül hallgatólagosan a döntést. PROPOSED ≠ ACCEPTED ≠ IMPLEMENTED ≠ VERIFIED. A régi ACCEPTED bejegyzéseket az újabb kifejezett felülírásokkal együtt kell olvasni.
+
+| Téma | Irányadó forrás és státusz |
+|---|---|
+| Tulajdon, tárcakapacitás, aktivitás, díjválasztás, referencia | [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md) (G01, G14, M02–M05); [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) |
+| Megújuló jutalék, két ciklus, kibocsátás és fenntarthatóság | [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) (M06–M10); végleges arány/díj/készletparaméterek nyitottak |
+| Közösségi elsámolás | G09 alapváltozat; M06 A/B/C és 2026-12-09-i tartozásalapú, részleges, sorrendi, időablakos PROPOSED változat: [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) |
+| Szimuláció | [SIM-013](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md); [történeti szimulátor](../../simulations/computational/README.md); [külön fejlesztési ág](https://github.com/neero03gds-a11y/UCSN-Coin/tree/sim-013/daily-simulator-v0) |
+| Blokkarchitektúra és hálózat | [R2-P9 / DAG-2](../../simulations/computational/block_geometry/DEVELOPMENT_SEQUENCE.md), [DAG economic scaling](../../simulations/computational/block_geometry/DAG_ECONOMIC_SCALING.md), [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [Újrahasznosítási nyilvántartás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/REUSE_REGISTER.md) |
+| Tárcaállapot, tranzakciós konszenzus, bizonyíték, kommunikáció, helyreállítás | [Fejlesztési állapot](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md), [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md); [tárcareplika kutatási kód](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/h3_wallet_replica.py); [célzott tesztek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/test_h3_wallet_replica.py) |
+| I7 és későbbi integrációk | [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [POST-R001](../../research/hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md); nem indulnak a teljes T10 alapmérés előtt |
+
+## Ellenőrzési pillanatkép
+
+A main dokumentáció ellenőrzött kiindulása: [e0c8906b8768](https://github.com/neero03gds-a11y/UCSN-Coin/commit/e0c8906b87682e6596570e25903be34db62aa9b8). Az integrációs ág ellenőrzött pillanatképe: [c0c3b04e7003](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c0c3b04e7003fcc40f0c240f4f3b1ab0d7e20fce/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md). A checkpoint I4b2b3c2-FCC-A célzott transzportkontrollt igazolt, FCC-B teljes futását még nem igazolt eredményként rögzíti; I4–I6 nincs lezárva. Élő állapot: [Fejlesztési állapot](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md). Ez nem önálló kód- vagy tesztaudit.
+
+A 01–08 tanulmányok helyi megjegyzései és ez a térkép együtt olvasandók. Új módosításnál mindkét nyelvet és a vonatkozó hivatkozásokat karban kell tartani.
+
+[English](../en/09_CURRENT_SOURCES.md)

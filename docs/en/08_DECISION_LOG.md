@@ -1,5 +1,7 @@
 # Decision log
 
+> **Documentation currency — 2026-12-14.** The original text below is a historical concept; later approved decisions and verified implementations cannot be inferred from it alone. See [Current source map](09_CURRENT_SOURCES.md). Reconciliation notes do not establish new economic or technical rules.
+
 Status: updated concept; research questions and final parameters distinguished.
 
 Identifier, date, decision, rationale, source and status.
@@ -34,3 +36,11 @@ Source: project discussion and approval to update documentation, 4 December 2026
 | ID | Decision | Status |
 |---|---|---|
 | DOC-006 | UCSN-Coin and all three research directions are open source and freely usable. The development assistant selected the permissive MIT license to implement the owner's explicit direction; it applies to project-owned code and associated documentation. Third-party licenses remain intact. | Recorded in root LICENSE |
+
+
+## Currency and reconciliation notes — 2026-12-14
+
+- DOC-002 documentation-only is historical; research code and measurements now exist. [R2-P9 / DAG-2](../../simulations/computational/block_geometry/DEVELOPMENT_SEQUENCE.md), [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [Development checkpoint](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md).
+- ECO-002 and NET-003 fee/buffer statements were amended by later M06/M10 research directions; no final model. Detailed decisions: [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md); mathematical breakdown: [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+- NET-001–002 are directions, not an automatic transition or verified complete protocol.
+- 2026-12-14 owner documentation direction: decisions, research, actual code and supporting evidence govern within their respective status; flag differences and link sources. [Current source map](09_CURRENT_SOURCES.md).

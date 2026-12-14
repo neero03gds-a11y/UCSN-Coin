@@ -1,5 +1,7 @@
 # Open questions
 
+> **Documentation currency — 2026-12-14.** The original text below is a historical concept; later approved decisions and verified implementations cannot be inferred from it alone. See [Current source map](09_CURRENT_SOURCES.md). Reconciliation notes do not establish new economic or technical rules.
+
 Status: updated concept; research questions and final parameters distinguished.
 
 Questions and proposals awaiting agreement only; not approved rules.
@@ -19,3 +21,10 @@ Questions and proposals awaiting agreement only; not approved rules.
 - Exact buffer threshold, eligibility cycle and scalable distribution parameters.
 
 Research candidates are not approved operating rules.
+
+
+## Currency and reconciliation notes — 2026-12-14
+
+- This list is historical. M05 removes minimum balance; G09 and M06 settlement alternatives, December 9 PROPOSED; final technology and window remain open. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+- M06/M10 fee rate, coverage, 50/50 and 33/67; M07–M09 baseline 210,000 and 1.33, final supply parameters open. [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md), [SIM-013](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md).
+- Technical gates and scoped verified mechanisms: [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [Development checkpoint](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md), [Reuse register](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/REUSE_REGISTER.md). I7 and POST-R001 are not current integration prerequisites. [POST-R001](../../research/en/2026-12-14_post_working_version_integrations.md).
