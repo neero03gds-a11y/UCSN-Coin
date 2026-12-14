@@ -1,0 +1,45 @@
+name: UCSN H3 L2 I4b2b3c2 FCC-B full historical wallet and block execution
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-l2-integrated-i4b2b3c2-fcc-full.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i4b2b3c2_fcc_full.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ucsn-h3-l2-integrated-i4b2b3c2-fcc-full
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    defaults:
+      run:
+        working-directory: simulations/computational/block_geometry/T05_integrated_scheduling/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: h3-l2-integrated-i4b2b1
+          run-id: 49214905056
+          github-token: ${{ github.token }}
+          path: /tmp/ucsn-i4b2b1-prior
+      - run: python -m pip install networkx==3.4.2
+      - run: python -m py_compile run_h3_l2_integrated_i4b2b3c2_fcc_full.py
+      - run: python -m unittest -v test_h3_local_neighbor_policy test_h3_relay_queue test_h3_relay_transit_fixture test_three_modes
+      - run: python run_h3_l2_integrated_i4b2b3c2_fcc_full.py --prior /tmp/ucsn-i4b2b1-prior --out /tmp/ucsn-i4b2b3c2-fcc-full.jsonl --witness-dir /tmp/ucsn-i4b2b3c2-fcc-full-witnesses
+      - run: python run_h3_l2_integrated_i4b2a.py --out /tmp/ucsn-i4b2b3c2-fcc-full-i4b2a-regression.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h3-l2-integrated-i4b2b3c2-fcc-full
+          path: |
+            /tmp/ucsn-i4b2b3c2-fcc-full.jsonl
+            /tmp/ucsn-i4b2b3c2-fcc-full-witnesses/*.jsonl
+            /tmp/ucsn-i4b2b3c2-fcc-full-i4b2a-regression.jsonl
