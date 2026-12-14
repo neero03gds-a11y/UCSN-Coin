@@ -1,0 +1,83 @@
+name: UCSN H3 L2 I4b2b3c6 fresh certificate wallet and block execution
+on:
+  push:
+    branches: [research/t05-integrated-scheduling]
+    paths:
+      - '.github/workflows/ucsn-h3-l2-integrated-i4b2b3c6-execute.yml'
+      - 'simulations/computational/block_geometry/T05_integrated_scheduling/run_h3_l2_integrated_i4b2b3c6_execute.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ucsn-h3-l2-integrated-i4b2b3c6-execute
+  cancel-in-progress: false
+jobs:
+  execute:
+    name: Execute ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        variant: [r2_v1, r2_v2, dag2]
+    defaults:
+      run:
+        working-directory: simulations/computational/block_geometry/T05_integrated_scheduling/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: h3-l2-integrated-i4b2b1
+          run-id: 49214905056
+          github-token: ${{ github.token }}
+          path: /tmp/ucsn-i4b2b1-prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: h3-l2-integrated-i4b2b3c5-full-live
+          run-id: 49410204493
+          github-token: ${{ github.token }}
+          path: /tmp/ucsn-i4b2b3c5
+      - run: python -m pip install networkx==3.4.2
+      - run: python -m py_compile run_h3_l2_integrated_i4b2b3c6_execute.py
+      - run: >-
+          python -u run_h3_l2_integrated_i4b2b3c6_execute.py
+          --variant ${{ matrix.variant }}
+          --prior /tmp/ucsn-i4b2b1-prior
+          --fresh /tmp/ucsn-i4b2b3c5/ucsn-i4b2b3c5-witness
+          --out /tmp/ucsn-c6-${{ matrix.variant }}/result.jsonl
+          --witness-dir /tmp/ucsn-c6-${{ matrix.variant }}/witness
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-c6-arm-${{ matrix.variant }}
+          path: /tmp/ucsn-c6-${{ matrix.variant }}/
+  compare:
+    needs: execute
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: simulations/computational/block_geometry/T05_integrated_scheduling/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ucsn-c6-arm-*
+          path: /tmp/ucsn-c6-arms
+      - run: python -m pip install networkx==3.4.2
+      - run: python -u run_h3_l2_integrated_i4b2b3c6_execute.py --compare-dir /tmp/ucsn-c6-arms
+      - run: python -m unittest -v test_h3_local_neighbor_policy test_h3_relay_queue test_h3_relay_transit_fixture test_three_modes
+      - run: python -u run_h3_l2_integrated_i4b2a.py --out /tmp/ucsn-i4b2b3c6-i4b2a-regression.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-c6-regression
+          path: /tmp/ucsn-i4b2b3c6-i4b2a-regression.jsonl
