@@ -210,7 +210,7 @@ def run(w,local_batch,order,path,ledger,witness):
             assert stats["block_hop_bytes"]==block["serialized_wire_origin_bytes"]*(block["block_all_peers"]-1)
             assert stats["shared_served_frames"]==stats["m1_served_frames"]+stats["block_served_hops"]+stats["user_served_hops"]
             assert stats["shared_served_bytes"]==stats["m1_served_bytes"]+stats["block_hop_bytes"]+stats["user_hop_bytes"]
-            return dict(ledger=ledger,input_hash=scaled.INPUT,order_hash=scaled.ORDER,offer_hash=wire.offer_hash,
+            return dict(input_hash=scaled.INPUT,order_hash=scaled.ORDER,offer_hash=wire.offer_hash,
                 prefix_order=prefix,actual_state_hash=digest(s),certificate_refs_hash=digest(refs),
                 requested=720,executed=LIMIT,success=len(ok),reject=LIMIT-len(ok),slots=slots,
                 balance=sum(bal),fee=sum(fee.values()),ops=sum(ops.values()),ticks=t,**stats,**block)
