@@ -1,0 +1,3 @@
+{"certified_requests": 6, "epochs": 2, "messages": 156, "remote_frames": 240, "root": "752c71300e7468905cdf657d0c97f26129f6b773761be8b56f69b98bb86ae66e", "ticks": 715, "variant": "r2_v1"}
+{"certified_requests": 6, "epochs": 2, "messages": 156, "remote_frames": 240, "root": "752c71300e7468905cdf657d0c97f26129f6b773761be8b56f69b98bb86ae66e", "ticks": 533, "variant": "r2_v2"}
+{"certified_requests": 6, "epochs": 2, "messages": 156, "remote_frames": 240, "root": "752c71300e7468905cdf657d0c97f26129f6b773761be8b56f69b98bb86ae66e", "ticks": 715, "variant": "dag2"}
