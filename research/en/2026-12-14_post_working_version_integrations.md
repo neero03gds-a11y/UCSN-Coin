@@ -15,6 +15,35 @@ Building on separate logical routing, investigate an independent user communicat
 
 Investigate an open, provider-independent UCSN API/SDK enabling external financial apps to create native UCSN wallets or connect existing wallets and perform owner-approved transactions. Revolut is a possible initial integration example, not confirmed support or a partnership. Alternatives: self-custodial embedded wallet, external wallet connection, fiat/crypto conversion interface. Preserve owner control, uniform eligibility rules and independent UCSN consensus. Open questions: provider cooperation and actual API support, key management, conversion and liquidity, legal compliance and interoperability. Providers receive no special consensus rights.
 
+### 2.1. Connecting a standalone UCSN wallet to an external bank account
+
+In addition to native wallet support inside the Revolut app, a separate integration direction is API-based connection of a standalone UCSN wallet to the user's existing Revolut account. This does not necessarily require displaying the UCSN wallet within the Revolut app. The UCSN wallet application could initiate user-approved fiat payments and, where a suitable conversion service exists, purchases and sales of UCSN.
+
+Investigate two distinct functions:
+
+| Interface | Purpose | Prerequisite |
+|---|---|---|
+| Open Banking API | Account and transaction information, user-approved payment initiation | Region-appropriate regulated TPP access or authorized partner, suitable certificate and consent |
+| Crypto Ramp API | Fiat–crypto purchases and sales, exchange quotes and order status | Partner approval, supported asset and network, adequate liquidity and regional availability |
+
+Open Banking does not itself convert fiat into UCSN. Direct UCSN purchases and sales require provider support for UCSN or a separate appropriately authorized intermediary conversion service. The existence of Revolut Crypto Ramp does not imply current UCSN support or an established partnership.
+
+### 2.2. Proposed connection model and wallet interface
+
+```mermaid
+flowchart LR
+    R["Revolut / other bank account"] <-->|"Approved fiat payment"| A["Open Banking / payment interface"]
+    A <--> C["Conversion service and liquidity"]
+    C <-->|"Supported network transfer"| W["Self-custodial UCSN wallet"]
+    W <-->|"Owner signature"| N["Decentralized UCSN network"]
+```
+
+After completion of a working core version, investigate a provider-independent, documented UCSN wallet API and SDK. Potential functions include wallet address handling, balance and transaction history retrieval, transaction preparation, local owner signing, submission and confirmation, and conversion order status retrieval. Private keys are not transferred to the external financial provider; integration does not grant the provider independent disposal or consensus rights. Community eligibility remains governed by UCSN's own uniform rules.
+
+Research direct and intermediary conversion, coordination of payment and network settlement, differing order states, reconciliation, regional and legal compliance, and provider-independent adapters. Exact API specifications and partner requirements must be verified during later research. Implementation remains deferred until a working UCSN version is completed.
+
+**Official starting references (2026-12-14):** [Open Banking API](https://developer.revolut.com/docs/api/open-banking), [access requirements](https://developer.revolut.com/docs/guides/build-banking-apps/introduction-to-the-open-banking-api/who-can-access-the-api), [Crypto Ramp API](https://developer.revolut.com/docs/api/crypto-ramp), [partner integration](https://developer.revolut.com/docs/guides/crypto-ramp/get-started/integrate-with-revolut-ramp).
+
 ## Reconciliation with the first study
 
 [Philosophical concept](../../docs/en/01_PHILOSOPHY.md)
