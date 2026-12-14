@@ -26,9 +26,6 @@ def run(w, historical, path, variant, ledger):
         return verifier.request(p.encode(body).decode())
 
     with ExitStack() as stack:
-        stack.enter_context(patch.object(p.c1, "NativeIntentFIFO", p.c2.UnifiedSystemFIFO))
-        stack.enter_context(patch.object(p.i1.batch, "REQUESTS", w["requests"]))
-        stack.enter_context(patch.object(p.i1.batch, "verify", verify))
         ingress = {}
         replicas = {}
         for n in p.old.MEMBERS:
@@ -43,6 +40,9 @@ def run(w, historical, path, variant, ledger):
                          open_routes=False, physical_fault="none")
         wire.install_workload(w)
         stack.callback(wire.block_stage.close)
+        stack.enter_context(patch.object(p.c1, "NativeIntentFIFO", p.c2.UnifiedSystemFIFO))
+        stack.enter_context(patch.object(p.i1.batch, "REQUESTS", w["requests"]))
+        stack.enter_context(patch.object(p.i1.batch, "verify", verify))
         stack.enter_context(patch.object(batch, "EPOCHS", 1))
         sent = Counter()
         received = Counter()
