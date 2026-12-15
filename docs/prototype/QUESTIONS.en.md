@@ -139,7 +139,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q55"></a>Q55 | D | Which public metrics, issue process, data boundaries and stop conditions govern the trial? Who reviews reports? |
 | <a id="q56"></a>Q56 | D | Which acceptance criteria permit public testing? Which defects block it? Opening the network requires a separate decision. |
 | <a id="q70"></a>Q70 | M | W08.2. On which targets have build, install, backup, recovery, addressing, payment and upgrade passed? Count new and changed files, custom code, dependencies and platform differences. |
-| <a id="q71"></a>Q71 | D | W06. What consent permits publishing, searching and withdrawing an aid profile, donation history or optional report? Which belong in the first test release? |
+| <a id="q71"></a>Q71 | D | W06.1 accepted: wallet address published on an external website, W03 address-based contact card and ordinary M01 transfer; no separate network-native aid directory or donation dataset. Open: W03 public profile data scope, publication consent and revocation, and fields supported in the first test release. |
 | <a id="q72"></a>Q72 | M | W04/W07. When can an offline or background wallet receive notices or require resync? Test stale quotes, repeated notices and missing receipts. Test scheduled transfers only in a separately authorized trial. |
 
 ## Before mainnet

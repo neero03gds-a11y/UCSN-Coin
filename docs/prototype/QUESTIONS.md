@@ -139,7 +139,7 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q55"></a>Q55 | D | Milyen nyilvános mérőszámok, hibajelentési folyamat, adatkezelési határok és leállítási feltételek tartoznak a próbaüzemhez? Ki fogadja és értékeli a visszajelzést? |
 | <a id="q56"></a>Q56 | D | Mely konkrét elfogadási feltételek teljesülésekor nyitható meg a teszthálózat? Milyen hibák zárják ki a nyitást? A közzététel külön döntés. |
 | <a id="q70"></a>Q70 | M | W08.2. Melyik célplatformon igazolt a fordítás, telepítés, mentés, visszaállítás, címkezelés, fizetés és frissítés? Mérjük az új és módosított fájlokat, saját kódot, függőségeket és a platformonkénti eltérést. |
-| <a id="q71"></a>Q71 | D | W06. Milyen hozzájárulás alapján tehető közzé, kereshetővé vagy visszavonhatóvá egy segélykérő profilja, támogatási előzménye és önkéntes beszámolója? Mi tartozzon az első tesztkiadásba? |
+| <a id="q71"></a>Q71 | D | W06.1 elfogadva: külső weboldalon közzétett tárcacím, W03 cím alapú névjegy és normál M01-utalás; külön hálózati segélykatalógus és támogatási adathalmaz nélkül. Nyitott: a W03 nyilvános profil adatköre, közzétételi hozzájárulása és visszavonása, valamint az első tesztkiadás támogatott mezői. |
 | <a id="q72"></a>Q72 | M | W04/W07. Offline vagy háttérben lévő tárcán mikor érkezik értesítés, mikor kell újraszinkronizálni? Ellenőrizzük a régi díjelőnézet, az ismételt jelzés és az elmaradt nyugta kezelését. Időzített küldést csak külön engedélyezett próbában vizsgáljunk. |
 
 ## Éles indulás előtt

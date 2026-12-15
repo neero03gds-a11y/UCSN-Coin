@@ -127,7 +127,7 @@ Identify costly or overlapping mechanisms. Disable each separately, then test co
 
 **Status** – planned. [Q49–Q56](QUESTIONS.en.md#q49) · [Q70](QUESTIONS.en.md#q70) · [Q71](QUESTIONS.en.md#q71) · [Q72](QUESTIONS.en.md#q72)
 
-**Wallet acceptance test.** W08.2 selects Cake Wallet as the primary candidate. Record iOS, Android, macOS, Windows and Linux separately. Check the W03 card, two independent tallies and unrated state. M01 requires no recipient action. Receive is reserved for supported shared requests. Display levy, any U, total debit and net credit before approval. Identify unavailable features.
+**Wallet acceptance test.** W08.2 selects Cake Wallet as the primary candidate. Record iOS, Android, macOS, Windows and Linux separately. Check the W03 card, two independent tallies and unrated state. M01 requires no recipient action. W06.1: entering an address from an organization's external website must display the W03 contact card, and an ordinary M01 transfer must be possible without a separate aid directory or aid transaction type. Receive is reserved for supported shared requests. Display levy, any U, total debit and net credit before approval. Identify unavailable features.
 
 Prepare release candidates for node, miner and unified test wallet. Include isolated test coins, installers, bootstrap peers, versioning, logs, recovery guide, issue reporting and an upgrade drill. The [wallet repository](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main) tracks its own development.
 

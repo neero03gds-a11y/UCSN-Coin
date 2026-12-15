@@ -127,7 +127,7 @@ Azonosítjuk a költséges vagy egymást átfedő elemeket. Először egyenként
 
 **Állapot** – tervezett. [Q49–Q56](QUESTIONS.md#q49) · [Q70](QUESTIONS.md#q70) · [Q71](QUESTIONS.md#q71) · [Q72](QUESTIONS.md#q72)
 
-**Tárcaátvételi próba.** A W08.2 alapján a Cake Wallet az elsődleges jelölt. iOS, Android, macOS, Windows és Linux külön eredménysort kap. Ellenőrizzük a W03 névjegyet, a két független értékelést és a szavazat nélküli állapotot. Az M01 utalás fogadói művelet nélkül működjön. A Fogadás menü csak támogatott megosztott kérelemhez használható. Jóváhagyás előtt látható legyen a külön jutalék, az esetleges U, a teljes terhelés és a nettó jóváírás. A felület jelezze az elérhetetlen funkciókat.
+**Tárcaátvételi próba.** A W08.2 alapján a Cake Wallet az elsődleges jelölt. iOS, Android, macOS, Windows és Linux külön eredménysort kap. Ellenőrizzük a W03 névjegyet, a két független értékelést és a szavazat nélküli állapotot. Az M01 utalás fogadói művelet nélkül működjön. W06.1: egy szervezet külső weboldaláról származó cím beírásakor a W03 névjegy jelenjen meg, és a normál M01 utalás teljesíthető legyen külön segélykatalógus vagy segélytranzakció nélkül. A Fogadás menü csak támogatott megosztott kérelemhez használható. Jóváhagyás előtt látható legyen a külön jutalék, az esetleges U, a teljes terhelés és a nettó jóváírás. A felület jelezze az elérhetetlen funkciókat.
 
 Kiadásjelölt node, bányász és egységes teszttárca, elkülönített tesztérmék, telepítők, induló kapcsolatok, verziókezelés, naplózás, helyreállítási útmutató, hibajelentés és frissítési próba. A [tárca külön fejlesztési tárolója](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main) a kapcsolódó feladatokat saját ütemezéssel viszi tovább.
 
