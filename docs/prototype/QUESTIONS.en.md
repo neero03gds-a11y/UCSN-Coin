@@ -78,7 +78,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q24"></a>Q24 | M | What history must be retained for verified recovery? Test journals, snapshots, pruning, partial sync, storage migration and corruption. |
 | <a id="q25"></a>Q25 | D | Which API/SDK version, commands, events, proofs and errors should all three variants expose? Separate available, held, pending, credited, earned and paid amounts. When does a network quote expire? |
 | <a id="q65"></a>Q65 | M | W08.2. Can a pinned Cake Wallet release use the common API? Check licensing, dependencies, key format, addresses, signed sends, status and custom code. Measure fallback candidates where necessary. |
-| <a id="q66"></a>Q66 | D | W03.1–8. What binds an address to a profile revision? Separate local, queryable and consensus data. How are outdated facts invalidated independently of trust votes? |
+| <a id="q66"></a>Q66 | D | W03.1–9. Accepted: Info request button and direct request to the recipient wallet. What binds an address to a profile revision and community tally evidence? How are offline recipients, outdated facts and the boundaries between queryable, local and consensus data handled? |
 
 ## [S06 · Private physical testnet](SPRINTS.en.md#s06)
 

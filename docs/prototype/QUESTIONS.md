@@ -78,7 +78,7 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q24"></a>Q24 | M | Mennyi előzményt őrizzünk meg, mi törölhető biztonságosan és mi kell a hiteles visszaállításhoz? Vizsgáljuk a naplózást, pillanatképeket, részleges szinkront, adatbázisváltást és sérülést. |
 | <a id="q25"></a>Q25 | D | Mely API- és SDK-verzió, parancs, esemény, bizonyíték és hibakód szükséges a három rendszer közös tárcakapcsolatához? Legyen külön az elérhető, foglalt, függő, jóváírt, megszerzett és kifizetett összeg. Mitől válik érvénytelenné egy hálózati díjelőnézet? |
 | <a id="q65"></a>Q65 | M | W08.2. Összeilleszthető-e a közös tárca-API a Cake Wallet rögzített verziójával? Vizsgáljuk a licencet, függőségeket, kulcsformátumot, címzést, aláírt küldést, állapotlekérést és a szükséges saját kódot. Eltérésnél mérjük a tartalékjelölteket is. |
-| <a id="q66"></a>Q66 | D | W03.1–8. Milyen bizonyíték köt címet a profil verziójához? Mely adatok maradnak helyben, melyek kérhetők le, melyek kerülnek konszenzusba? Hogyan érvénytelenítünk elavult adatot a bizalmi szavazatoktól elkülönítve? |
+| <a id="q66"></a>Q66 | D | W03.1–9. Elfogadva: Infó lekérés gomb, közvetlen kérés a címzett tárcájához. Milyen bizonyíték köt címet a profil verziójához és a közösségi értékelésekhez? Hogyan kezeljük az offline címzettet, az elavult adatot, a lekérdezhető, helyi és konszenzusadatok határát? |
 
 ## [S06 · Zárt fizikai teszthálózat](SPRINTS.md#s06)
 
