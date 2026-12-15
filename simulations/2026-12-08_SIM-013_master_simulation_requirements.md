@@ -1,5 +1,7 @@
 # UCSN Coin – SIM-013 teljes szimulációs követelményjegyzék / Master simulation requirements
 
+[2026-12-15 · M06/M08 döntés](../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · A korábbi mérési eredményeket az eredeti szabályokkal kell értelmezni.
+
 **Verzió / Version:** 0.1 · **Dátum / Date:** 2026-12-08
 **Állapot / Status:** a projektgazda kérésére rögzített kutatási és fejlesztési követelményjegyzék; az itt javasolt paraméterértékek nem új gazdasági konszenzusok. A működési státusz kiinduló ellenőrzése: 32f7fb8f210ff706e622390860e6e5b651e2e299, fejlesztési ág sim-013/daily-simulator-v0. Az aktuálisan futó történelmi kísérleteket nem módosítja és nem állítja le. Nem új szimulátor, hanem a meglévő szimulátor közös, verziózott fejlesztési és kutatási ellenőrzőlistája.
 
@@ -65,13 +67,13 @@ Rögzített első bemenet: BTC_daily_merged_v01_2026-12-08, manifest SHA-256 fa1
 | E04.01 | Önkéntes 1 pozitív adatközlés/tárca/30 nap, azonos súly, medián ±50%, megmaradók átlaga a következő ciklusra; nincs induló mesterséges alapérték; adat nélkül előző érvényes, üres szűrés nyitott | F/O | R: függvény megvan, teljes ciklusgyűjtés és validálás szükséges |
 | E05.01 | Utolsó tulajdonosi gazdasági aktivitás <30 nap és kizárás nulla → jogosult; automatikus jóváírás nem aktivitás; vagyonfüggetlen | F | I |
 | E05.02 | Új aktivitás → újra jogosultság, ha kizárás megszűnt; tulajdon és megszerzett követelés megmarad; induló jogosultság/aktivitási esemény definíciója explicit | F/O | I/R |
-| E06.01 | Ténylegesen teljesített tranzakciók jutalékai → 30 napos gyűjtés → összevetés J_n>J_(n-1); első, egyenlő vagy csökkenő ciklus 100% bányász; sikeresnél 50/50 vagy 33/67 | F/P | I/V R1 |
+| E06.01 | Ténylegesen teljesített tranzakciók jutalékai → 30 napos gyűjtés → első 33/67, minden tárcának, előzetes aktivitás nélkül is. Utána J_n pozitív és 10 J_n ≥ 11 J_(n-1) esetén 50/50 vagy 33/67, egyébként 100/0 | F/P | I/V R1 |
 | E06.02 | Lezárt jutalék következő 30 nap során eltelt idővel arányosan elérhető; tényleges újrabányászás csak blokknál; blokkhiány áthúzódik, eredeti arány változatlan; nincs felezés, nincs új eredeti kibocsátás | F | I |
 | E06.03 | A blokk közösségi hányada / adott blokk jogosultjai (azonos időben azonos jog); bányász is jogosult lehet; nulla jogosult és atommaradék elkülönített puffer, időbeli hozzárendelés nyitott | F/O | I/R |
 | E06.04 | Jogosultságszerzés és elkölthető jóváírás külön: A eltolt 30 nap, B blokkonkénti, C kumulatív/igénybevételkor; azonos jogosultság mellett azonos gazdasági követelés; likviditás eltérhet | P | I/R: kumulatív mutató tényleges skálázható megoldása nem igazolt |
 | E07.01 | Véges eredeti készlet, normál bányászati rész; felezés 210000 blokkonként kiindulásként; pontos atomkerekítés és normál kifutási pont explicit | F/P/O | I/V R1 |
 | E08.01 | Kollektív eredeti aktivitási készlet véges; növekvő normalizált lépcsők A_k=A_0*q^k, q=1,33 kiindulás; lépcsőszám nyitott | F/P | I |
-| E08.02 | W_j>W_(j-1) a lezárt 210000 blokkos ciklusok tényleges jutalékából; első referencia, második értékelés, legkorábban harmadikban folytonos, blokkonként arányos közösségi kibocsátás | F | I/V R1 |
+| E08.02 | Első lépcső az első 210000 blokkban, 33/67 minden tárcával nulla aktivitásnál is. A második ciklustól pozitív W_j és 10 W_j ≥ 11 W_(j-1) esetén a következő szabad lépcső a következő ciklusban indul | F | I/V R1 |
 | E08.03 | Aktivitási közösségi kibocsátás valamennyi jogosultnak, beleértve jogosult bányászokat; M06 elszámolással összehangolva, eredete külön nyomon követhető | F | I/R |
 | E09.01 | Sikertelen feltétel → következő még fel nem használt lépcső és teljes maradék sorrend eltolódik; nincs dupla összevont felzárkóztatás, nincs automatikus növekedés várakozás miatt | F | I |
 | E09.02 | Normál kifutás után következő lépcső kizárólag bányászoknak, sikeres feltételnél az ezt követő közösségnek; egy utolsó lépcsőnél siker esetén közösség, különben bányász; nincs kétszeres készletfelhasználás | F/O | I, szintetikus egységteszt |
@@ -119,7 +121,7 @@ Az értékek alább vizsgálati pontok, nem új elfogadott protokollértékek. A
 | P04 subsidy_factor | Normál felezés | 0,5; harmadolás/negyedelés csak külön jóváhagyandó alternatíva | F/P |
 | P05 activity_ratio | Növekedési szorzó | 1,33 elfogadott kiinduló; 1,30 történeti kontroll, 1,5 és 2 érzékenység | P |
 | P06 activity_steps | Normalizált lépcsőszám | 8 kiinduló; 4, 12 érzékenység | P |
-| P07 miner_percent | M06 sikeres ciklus aránya | 50/50, 33/67; első és sikertelen 100/0 változatlan | P/F |
+| P07 miner_percent | M06 sikeres ciklus aránya | Első 33/67, későbbi sikeres 50/50 vagy 33/67, sikertelen 100/0 | P/F |
 | P08 fee_tiers | Díjtípusok és kulcsok | 0,25%, 0,5%, önkéntes 1% és 2% példák; dinamikus normál/kedvezményes külön | F/P |
 | P09 fee_mode | Díjképlet | állandó, dinamikus, vegyes; dinamikus képlet és korlát nincs lezárva | P/O |
 | P10 operating_fee | Üzemeltetési díj U | 0 és külön pozitív U, terhelési/fedezeti függvények | P/O |
@@ -210,8 +212,8 @@ A konvergenciavizsgálat során azonos gazdasági léptékű és aggregált igé
 | V02 | Minden funded esemény után pénzkészlet és nemnegativitás; jutalék egyszeri levonása, jogosultság és kifizetés kettős számítás nélkül |
 | V03 | Díjtípus és díjkulcs külön; aktuális utalás M02 fallback, 365 napos kifutás, törtnapos M03, 30 nap határ és korábbi jog megőrzése |
 | V04 | M04 cikluson belüli adatgyűjtés, egy/tárca, szűrés, következő ciklus, adat nélküli állapot; nincs jogosultsági minimum |
-| V05 | M06 szigorú >, első/equal/decline, külön gyűjtés és következő ciklus, több cikluson át tartó blokkhiány, nulla jogosult és kerekítési maradék, A/B/C jogosultsági ekvivalencia |
-| V06 | M07/M08 ciklushatárok, génesis, lépcsők normalizálása, aktiválás harmadik ciklustól, eltolás, M09 egy utolsó lépcső, pontos normál és teljes kifutás, utána M06 |
+| V05 | M06 első 33/67, nulla bázis, 9,99% / 10% / 10,01%, külön gyűjtés és következő ciklus, több cikluson át tartó blokkhiány, nulla jogosult és kerekítési maradék, A/B/C jogosultsági ekvivalencia |
+| V06 | M07/M08 ciklushatárok, génesis, lépcsők normalizálása, első lépcső egyszer és feltétel nélkül, további aktiválás legkorábban a harmadik ciklusban, eltolás, M09 egy utolsó lépcső, pontos normál és teljes kifutás, utána M06 |
 | V07 | M10 egységek, időszaki B/C/P, r_eff és p_eff, V_min, nulla nevező/hiány, normál és megújuló jövedelmek elkülönítése |
 | V08 | Determinisztikus futás és checkpoint folytatás, azonos config/adat/kód/mag mellett egyező gazdasági állapot és export; független világok |
 | V09 | R1/R2/R3 kontroll: azonos külső igény és normalizálás ahol alkalmazható; R3 visszacsatolás kikapcsolásával R2-höz hasonlítható; nincs jövőbeli adat felhasználása oksági módban |

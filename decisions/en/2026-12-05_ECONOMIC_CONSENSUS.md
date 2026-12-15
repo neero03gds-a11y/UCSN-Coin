@@ -1,4 +1,20 @@
 # Economic consensus register – 2026-12-05
+
+<a id="m06-m08-20261215"></a>
+
+## 2026-12-15 – M06 and M08 opening shares and the 10% threshold (ACCEPTED)
+
+The project owner's decision supersedes the first-cycle 100/0 split, the reference-only first activity cycle and the previous any-growth condition.
+
+- **M06.** Miners receive 33% and the community 67% of actual levies collected in the first 30 days. Time-based release over the next 30 days remains in effect. Zero collections give zero to both groups.
+- **M08.** The first block-count cycle releases the first stage of the finite activity reserve even with no economic activity. Miners receive 33% and the community 67%. Count this stage once. The first cycle also provides a baseline. The first conditional activation can be evaluated at the end of cycle two for cycle three.
+- **Community share.** All wallets, including miners' wallets, participate equally in the initial 67% without any prior payment or balance requirement. Automatic credits do not constitute owner activity.
+- **Later cycles.** Actual levies must exceed the preceding period of the same kind by at least 10%. Compare 30-day and 210,000-block periods independently. After 1000, 1099 fails and 1100 qualifies. Later M06 ratio experiments, M08 deferral, M09 end-of-supply rules and normal mining remain unchanged.
+
+Simulation conventions for edge cases follow. From zero, another zero fails and any positive amount qualifies. Opening allocations use wallets already created at release. Remainder atoms rotate separately by source.
+
+## Earlier entries
+
 Status: accepted principles pending integration. This register records newer agreements without automatically amending docs/.
 Sources: available December 3–5 project conversation extracts, especially explicit December 5 approval; [ECO-R002](../../research/en/2026-12-05_economic_reform.md), [ECO-R003](../../research/en/2026-12-05_community_reference.md).
 

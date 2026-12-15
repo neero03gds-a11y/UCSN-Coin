@@ -20,7 +20,13 @@ def fee(amount, bps):
 
 
 def growth(current, previous):
-    return previous is not None and current > previous
+    # Positive movement is required even with a zero reference. Avoid floats.
+    return previous is not None and current > previous and 10 * current >= 11 * previous
+
+
+def opening_split(total):
+    miner = total * 33 // 100
+    return miner, total - miner
 
 
 def steps(total, ratio, count):
@@ -66,6 +72,7 @@ class Batch:
     start: int
     miner: int
     community: int
+    opening: bool = False
     miner_taken: int = 0
     community_taken: int = 0
 
@@ -92,6 +99,9 @@ class Ledger:
     next_step: int = 0
     activity_miner: int = 0
     activity_community: int = 0
+    opening_remint: int = 0
+    opening_activity_cursor: int = 0
+    opening_fee_cursor: int = 0
     batches: list[Batch] = field(default_factory=list)
 
     @classmethod
@@ -109,8 +119,12 @@ class Ledger:
 
     def calendar_boundary(self, timestamp, percent):
         total = self.calendar_fee
-        miner = total * percent // 100 if growth(total, self.calendar_previous) else total
-        self.batches.append(Batch(timestamp, miner, total - miner))
+        first = self.calendar_previous is None
+        if first:
+            miner, _ = opening_split(total)
+        else:
+            miner = total * percent // 100 if growth(total, self.calendar_previous) else total
+        self.batches.append(Batch(timestamp, miner, total - miner, opening=first))
         self.calendar_previous, self.calendar_fee = total, 0
         return total, miner, total - miner
 
@@ -130,8 +144,11 @@ class Ledger:
 
     def remint(self, timestamp):
         miner = community = 0
+        self.opening_remint = 0
         for batch in self.batches:
             first, second = batch.remint(timestamp)
+            if batch.opening:
+                self.opening_remint += second
             miner += first
             community += second
         self.batches = [batch for batch in self.batches if timestamp < batch.start + PERIOD]
@@ -147,6 +164,20 @@ class Economy:
         self.schedule = steps(config.total_atoms - self.initial_normal,
                               Fraction(config.activity_ratio), config.activity_steps)
         self.ledger = ledger or Ledger.open(config)
+        if ledger is None:
+            # Reserve A1 once. Its block-by-block release debits the finite pot.
+            self.ledger.activity_miner, self.ledger.activity_community = opening_split(self.schedule[0])
+            self.ledger.next_step = 1
+
+    def activity_reward(self, offset, blocks):
+        ledger, cfg = self.ledger, self.config
+        width = cfg.block_cycle
+        if ledger.block_previous is None and cfg.genesis == "clock_only" and width > 1:
+            # Height zero is not mined in this historical replay mode.
+            offset -= 1
+            width -= 1
+        return (share(ledger.activity_miner, offset, blocks, width),
+                share(ledger.activity_community, offset, blocks, width))
 
     def normal_reward(self, cycle, offset, blocks):
         remaining = self.ledger.normal
@@ -183,6 +214,10 @@ class Economy:
         # so the first post-genesis cycle contains heights 1 through width-1.
         if genesis:
             normal += self.normal_reward(0, 0, 1)
+            activity_miner, activity_community = self.activity_reward(0, 1)
+            ledger.activity -= activity_miner + activity_community
+            if cfg.block_cycle == 1:
+                ledger.block_boundary(self.schedule)
         while remaining:
             height = ledger.height + 1
             cycle, offset = divmod(height, cfg.block_cycle)
@@ -194,8 +229,7 @@ class Economy:
                 subsidy = min(subsidy, ledger.normal - normal)
             normal += subsidy
             ledger.normal -= normal if processed == 0 else subsidy
-            miner = share(ledger.activity_miner, offset, count, cfg.block_cycle)
-            community = share(ledger.activity_community, offset, count, cfg.block_cycle)
+            miner, community = self.activity_reward(offset, count)
             activity_miner += miner
             activity_community += community
             ledger.activity -= miner + community

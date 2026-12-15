@@ -4,8 +4,8 @@ from fractions import Fraction
 from heapq import heappop, heappush
 
 from demand import draw, requests
-from economy import ATOMS, DAY, PERIOD, Economy, block_time, share
-from wallet import Wallet, food_index, maintenance, transfer
+from economy import ATOMS, DAY, PERIOD, Economy, block_time
+from wallet import allocate_rewards, Wallet, food_index, maintenance, transfer
 
 
 @dataclass(frozen=True)
@@ -95,8 +95,7 @@ class Funded(Economy):
         height = ledger.height if genesis else ledger.height + 1
         cycle, offset = divmod(height, cfg.block_cycle)
         normal = self.normal_reward(cycle, offset, 1)
-        activity_miner = share(ledger.activity_miner, offset, 1, cfg.block_cycle)
-        activity_community = share(ledger.activity_community, offset, 1, cfg.block_cycle)
+        activity_miner, activity_community = self.activity_reward(offset, 1)
         ledger.normal -= normal
         ledger.activity -= activity_miner + activity_community
         ledger.circulating += normal + activity_miner
@@ -106,17 +105,10 @@ class Funded(Economy):
         miner.receive(timestamp, normal, "normal_mining")
         miner.receive(timestamp, activity_miner, "activity")
         miner.receive(timestamp, miner_fee, "remint", self.actors.remint_is_income)
-        self.unallocated += activity_community + community_fee
-        eligible = [wallet for wallet in self.wallets.values() if wallet.eligible(timestamp)] if (
-            self.unallocated or self.actors.settlement == "block"
-        ) else []
-        if eligible and self.unallocated:
-            each, self.unallocated = divmod(self.unallocated, len(eligible))
-            for wallet in eligible:
-                wallet.pending += each
-                wallet.earned += each
+        self.unallocated, _, credited = allocate_rewards(
+            ledger, self.wallets, timestamp, activity_community, community_fee, self.unallocated)
         self.verify()
-        paid = sum(self.settle(wallet, timestamp) for wallet in eligible) if (
+        paid = sum(self.settle(self.wallets[k], timestamp) for k in credited) if (
             self.actors.settlement == "block"
         ) else 0
         ledger.height = height

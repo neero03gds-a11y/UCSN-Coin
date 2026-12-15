@@ -1,5 +1,7 @@
 # Aktuális forrástérkép és dokumentációs rend
 
+**2026-12-15** · [M06 és M08 módosítása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · Mindkét első ciklusban 33% a bányászoké, 67% a közösségé, előzetes aktivitás nélkül is. A későbbi aktiváláshoz legalább 10% jutaléknövekedés kell.
+
 2026-12-14 · Projektgazdai irányelv, nem új protokollszabály.
 
 A történeti tanulmányokat megőrizzük. Az elfogadott gazdasági döntések normatívak; a kutatási dokumentumok a saját státuszuk szerint értelmezendők; a megvalósított kód és a kapcsolódó dokumentáció az implementáció tényleges állapotát igazolja, a teszteredmény csak a mért körre vonatkozik. Eltérés esetén jelölés, közvetlen hivatkozás és egyeztetés szükséges; a kód nem írhatja felül hallgatólagosan a döntést. PROPOSED ≠ ACCEPTED ≠ IMPLEMENTED ≠ VERIFIED. A régi ACCEPTED bejegyzéseket az újabb kifejezett felülírásokkal együtt kell olvasni.

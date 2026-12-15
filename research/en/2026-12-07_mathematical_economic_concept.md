@@ -1,5 +1,7 @@
 # UCSN Coin – Mathematical and economic concept study
 
+**2026-12-15** · [M06 and M08 amendment](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) · Both opening cycles allocate 33% to miners and 67% to the community even without prior activity. Later activation requires at least 10% levy growth.
+
 **Version:** 0.1 · **Date:** 7 December 2026 · **ID:** M01–M10  
 **Status:** synthesis of accepted principles, pre-simulation research baseline; not INTEGRATED.  
 [Magyar](../hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) · [Interactive calculators (HTML)](../tools/2026-12-07_M01-M10_calculators.html)
@@ -236,11 +238,11 @@ flowchart LR
     J3["Cycle 3: collect J3"] --> R3["Cycle 4: re-mine J3"]
 ```
 
-The community share is activated if the levies collected in a completed 30-day cycle exceed those collected in the immediately preceding cycle. The first cycle establishes the reference and its entire levy belongs to miners. If the total remains equal or decreases, the entire levy also belongs to miners; no community portion carries forward into a later cycle.
+The first 30 days use a 33/67 split. Subsequent periods require at least 10% growth in levies. Otherwise miners receive the full amount and no community share carries over. The simulation requires a positive amount after a zero baseline.
 
 $$
 G_n=\begin{cases}
-1,&n\ge2,\ J_n>J_{n-1}\\
+1,&n\ge2,\ J_n>0,\ 10J_n\ge11J_{n-1}\\
 0,&\text{otherwise}
 \end{cases}
 $$
@@ -251,13 +253,14 @@ $$
 |---|---:|---:|
 | Growth, A (baseline) | 50% | 50% |
 | Growth, B (alternative) | 33% | 67% |
-| First cycle or no growth | 100% | 0% |
+| First cycle | 33% | 67% |
+| Later cycle below threshold | 100% | 0% |
 
-The final ratio is a simulation decision. Let $p$ be the mining share during successful cycles, and $B_n$ and $C_n$ the mining and community reserves assigned to that collection cycle.
+The final ratio for later successful cycles is a simulation decision. Let $p$ be the mining share during successful cycles, and $B_n$ and $C_n$ the mining and community reserves assigned to that collection cycle.
 
 $$
 p\in\{0.50,0.33\},\quad
-B_n=\begin{cases}pJ_n,&G_n=1\\J_n,&G_n=0\end{cases}
+B_n=\begin{cases}0.33J_n,&n=1\\pJ_n,&n\ge2,\ G_n=1\\J_n,&n\ge2,\ G_n=0\end{cases}
 $$
 
 $$
@@ -317,7 +320,7 @@ The following example uses the 50/50 variant, assumes continuous block productio
 | Cycle | Collected | Re-mined | Miners | Community |
 | --- | --- | --- | --- | --- |
 | 1 | 1,000 | 0 | 0 | 0 |
-| 2 | 1,200 | 1,000 | 1,000 | 0 |
+| 2 | 1,200 | 1,000 | 330 | 670 |
 | 3 | 900 | 1,200 | 600 | 600 |
 | 4 | 1,100 | 900 | 900 | 0 |
 | 5 | 1,300 | 1,100 | 550 | 550 |
@@ -330,15 +333,15 @@ xychart-beta
     title "Renewable levy allocation"
     x-axis [1, 2, 3, 4, 5, 6, 7, 8]
     y-axis "UCSN" 0 --> 1500
-    bar [0, 1000, 600, 900, 550, 650, 750, 1400]
-    bar [0, 0, 600, 0, 550, 650, 750, 0]
+    bar [0, 330, 600, 900, 550, 650, 750, 1400]
+    bar [0, 670, 600, 0, 550, 650, 750, 0]
 ```
 
 The first bar series shows mining shares, the second community shares.
 
 ### 7.5. Community share
 
-The economic objective is simultaneous accrual of each block's community reward to all eligible users, in alignment with the mining reward. Equal shares depend on eligibility and the number of eligible users at the relevant time, not on wealth or turnover. With $C_b$ the block's community share and $N_b>0$ the number of eligible users:
+The prototype shares opening community amounts equally among all existing wallets even without prior economic activity. Later funds use normal eligibility. The economic objective is simultaneous accrual of each block's community reward to all eligible users, in alignment with the mining reward. Equal shares depend on eligibility and the number of eligible users at the relevant time, not on wealth or turnover. With $C_b$ the block's community share and $N_b>0$ the number of eligible users:
 
 $$
 R_b^{\mathrm{individual}}=\frac{C_b}{N_b},\qquad
@@ -483,13 +486,13 @@ The first bar series shows normal issuance and the second activity stages. The c
 
 ### 9.2. Collective activation and continuous issuance
 
-Activity issuance requires the total levy collected during a completed 210,000-block cycle to exceed that of the preceding cycle of the same block count. The first cycle establishes the reference; the first comparison is possible at the end of the second cycle. A successful condition activates the next activity stage during the subsequent 210,000-block cycle, with proportional per-block issuance.
+The first stage of the finite reserve starts during the first 210,000-block cycle, proportionally per block. Miners receive 33% and the community 67% even at zero turnover. First-cycle levies also provide the baseline for cycle two. From cycle two onward, growth of at least 10% activates the next unused stage for the following cycle.
 
 $$
-W_j>W_{j-1},\qquad a_b=\frac{A_k}{210000}
+j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1},\qquad a_b=\frac{A_k}{210000}
 $$
 
-Here $W_j$ is the total levy collected in the completed block-count cycle. Activity issuance is a shared reward for all individually eligible economic participants, including eligible miners. The original activity reserve's 210,000-block evaluation cycle remains separate from the renewable reserve's 30-day economic cycle. Actual settlement must align with M06 community accounting requirements.
+Here $W_j$ is the total levy collected in the completed block-count cycle. After the opening stage, conditional activity issuance is a shared reward for all individually eligible economic participants, including eligible miners. The original activity reserve's 210,000-block evaluation cycle remains separate from the renewable reserve's 30-day economic cycle. Actual settlement must align with M06 community accounting requirements.
 
 ## 10. M09 – Issuance cycle transitions
 
@@ -500,13 +503,13 @@ When the collective condition is not met, the next activity stage is not activat
 | Block-count cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | Normal mining | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 |
-| Continuous success | Ref. | Eval. | A1 | A2 | A3 | A4 | A5 | A6 |
-| Two failed activations | Ref. | Eval. | A1 | – | A2 | A3 | – | A4 |
+| Continuous success | A1 | – | A2 | A3 | A4 | A5 | A6 | A7 |
+| Two failed activations | A1 | – | A2 | – | A3 | A4 | – | A5 |
 
-The first activity issuance can begin no earlier than the third cycle. With $k_j$ the number of previously activated stages and $g_j$ the completed cycle's growth condition, during normal issuance while activity stages remain:
+A1 in the table denotes $A_0$ in the formula. After the opening stage $k_1=1$. The first comparison takes place in cycle two. During normal issuance the next stage follows this rule.
 
 $$
-g_j=\begin{cases}1,&W_j>W_{j-1}\\0,&\text{otherwise}\end{cases},
+g_j=\begin{cases}1,&j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1}\\0,&\text{otherwise}\end{cases},
 \qquad k_{j+1}=\min(m,k_j+g_j)
 $$
 
@@ -603,7 +606,7 @@ $$
 V_{\min}=\frac{C_H}{r_{\mathrm{eff}}p_{\mathrm{eff}}P_{\mathrm{UCSN}}}
 $$
 
-Here $p_{\mathrm{eff}}$ is 0.50 or 0.33 after a successful cycle, otherwise 1. This is necessary but not sufficient for network security and decentralization. Operating costs, value and turnover are not validated forecasts. Illustrative calculator defaults: 10 million UCSN turnover, 0.5% rate, 10,000 eligible users, assumed HUF 100/UCSN and HUF 2 million in costs. [Interactive sustainability calculator](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
+Here $p_{\mathrm{eff}}$ is 0.33 for the opening cycle, 0.50 or 0.33 after a successful cycle, otherwise 1. This is necessary but not sufficient for network security and decentralization. Operating costs, value and turnover are not validated forecasts. Illustrative calculator defaults: 10 million UCSN turnover, 0.5% rate, 10,000 eligible users, assumed HUF 100/UCSN and HUF 2 million in costs. [Interactive sustainability calculator](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
 
 ### 11.4. Fixed and dynamic levy rates
 

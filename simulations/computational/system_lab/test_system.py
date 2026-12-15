@@ -26,12 +26,13 @@ class Economics(unittest.TestCase):
         return self.e.apply(simple(i, amount), [3*i], {3*i: True})
 
     def test_calendar_and_pause(self):
+        self.e = EconomyState(dict(normal_percent=100), [[0, 10**8], [0, 0], [0, 0]])
         self.apply(1)
-        self.assertEqual(self.apply(30, 20000)["closed"], [[50, 50, 0]])
+        self.assertEqual(self.apply(30, 20000)["closed"], [[50, 16, 34]])
         result = self.apply(91)
         self.assertEqual(result["closed"], [[100, 50, 50], [0, 0, 0]])
-        self.assertEqual(result["remint"], [100, 50])
-        self.assertEqual(result["paid"], {"0": 50})
+        self.assertEqual(result["remint"], [66, 84])
+        self.assertEqual(result["paid"], {"0": 62, "1": 11, "2": 11})
         self.assertEqual(result["pending"], 0)
 
     def test_strict_growth(self):
@@ -82,13 +83,35 @@ class Economics(unittest.TestCase):
         self.assertEqual(values[-1]["normal"], 0)
         self.e.verify()
 
-    def test_last_activity_step_priority(self):
+    def test_opening_uses_only_step_once(self):
         self.e = EconomyState(dict(total_atoms=1000000, normal_percent=70,
                                    activity_steps=1, block_cycle=1),
                               [[0, 300000], [0, 0], [0, 0]])
-        self.apply(0, 1000)
+        self.assertEqual(self.apply(0, 1000)["activity"], [99000, 201000])
         self.apply(1, 2000)
-        self.assertEqual(self.apply(2)["activity"], [0, 300000])
+        self.assertEqual(self.apply(2)["activity"], [0, 0])
+        self.assertEqual(self.e.book.activity, 0)
+
+    def test_unconditional_opening_then_threshold(self):
+        e = EconomyState(dict(total_atoms=1000000, normal_percent=70,
+                              activity_steps=2, activity_ratio="1", block_cycle=2),
+                         [[0, 0], [0, 0], [0, 0], [80*DAY, 0]])
+        def empty(day):
+            return e.apply(dict(clock=[day*DAY]*3, miner=0, payments=[]), [], {})
+        for d in (0, 30):
+            r = empty(d)
+            self.assertEqual(r["activity"], [24750, 50250])
+            self.assertEqual(r["eligible"], [])
+            self.assertEqual(r["credited"], [0, 1, 2])
+            self.assertEqual(r["remint"], [0, 0])
+        self.assertEqual(r["paid"], {"0": 33500, "1": 33500, "2": 33500})
+        self.assertEqual(r["closed"], [[0, 0, 0]])
+        for d in (60, 90, 120):
+            self.assertEqual(empty(d)["activity"], [0, 0])
+        self.assertEqual(e.book.activity, 150000)
+        self.assertEqual(e.wallets[3].earned, 0)
+        self.assertTrue(all(w.last_owner_activity is None for w in e.wallets.values()))
+        e.verify()
 
 
 class Integration(unittest.TestCase):

@@ -131,3 +131,37 @@ def maintenance(miner_atoms, price_per_atom=None, cost=None):
     revenue = miner_atoms * Fraction(price_per_atom)
     return dict(revenue=revenue, cost=Fraction(cost), covered=revenue >= cost,
                 ratio=None if cost == 0 else revenue / Fraction(cost))
+
+
+def allocate_rewards(ledger, wallets, now, activity, fees, carry):
+    """Keep unconditional startup amounts separate even across a mining pause."""
+    regular = [w for w in wallets.values() if w.created <= now and w.eligible(now)]
+    first_activity = activity if ledger.block_previous is None else 0
+    first_fee = ledger.opening_remint
+    credited = set()
+
+    def credit(w, amount):
+        if amount:
+            w.pending += amount
+            w.earned += amount
+            credited.add(w.identifier)
+
+    def opening(amount, cursor):
+        if amount == 0:
+            return cursor
+        # All existing wallets share equally, including miners and inactive owners.
+        group = sorted((w for w in wallets.values() if w.created <= now),
+                       key=lambda w: w.identifier)
+        each, dust = divmod(amount, len(group))
+        for i, w in enumerate(group):
+            credit(w, each + int((i - cursor) % len(group) < dust))
+        return (cursor + dust) % len(group)
+
+    ledger.opening_activity_cursor = opening(first_activity, ledger.opening_activity_cursor)
+    ledger.opening_fee_cursor = opening(first_fee, ledger.opening_fee_cursor)
+    carry += (activity - first_activity) + (fees - first_fee)
+    if regular and carry:
+        each, carry = divmod(carry, len(regular))
+        for w in regular:
+            credit(w, each)
+    return carry, [w.identifier for w in regular], sorted(credited)

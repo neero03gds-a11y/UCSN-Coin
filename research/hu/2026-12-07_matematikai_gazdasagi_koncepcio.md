@@ -1,5 +1,7 @@
 # UCSN Coin – Matematikai és gazdasági koncepciótanulmány
 
+**2026-12-15** · [M06 és M08 módosítása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · Mindkét első ciklusban 33% a bányászoké, 67% a közösségé, előzetes aktivitás nélkül is. A későbbi aktiváláshoz legalább 10% jutaléknövekedés kell.
+
 **Verzió:** 0.1 · **Dátum:** 2026. december 7. · **Azonosító:** M01–M10  
 **Státusz:** elfogadott elvek szintézise, szimuláció előtti kutatási alap; nem INTEGRATED.  
 [English](../en/2026-12-07_mathematical_economic_concept.md) · [Interaktív kalkulátorok (HTML)](../tools/2026-12-07_M01-M10_calculators.html)
@@ -236,11 +238,11 @@ flowchart LR
     J3["3. ciklus: J3 gyűjtése"] --> R3["4. ciklus: J3 újrabányászása"]
 ```
 
-A közösségi részesedés feltétele, hogy az adott lezárt 30 napos ciklus jutalékmennyisége meghaladja a közvetlenül megelőző ciklusét. Az első ciklus referencia; annak teljes jutaléka a bányászokat illeti. Stagnálás vagy csökkenés esetén szintén a teljes jutalék a bányászokat illeti, és nem keletkezik későbbi ciklusra továbbvihető felhasználói hányad.
+Az első 30 napban összegyűlt jutalékot 33/67 arányban osztjuk fel. Később legalább 10% jutaléknövekedés kell. Ha ez elmarad, a teljes összeg a bányászoké, és nincs továbbvihető közösségi hányad. A szimulációban nulla után pozitív összeg kell.
 
 $$
 G_n=\begin{cases}
-1,&n\ge2,\ J_n>J_{n-1}\\
+1,&n\ge2,\ J_n>0,\ 10J_n\ge11J_{n-1}\\
 0,&\text{egyébként}
 \end{cases}
 $$
@@ -251,13 +253,14 @@ $$
 |---|---:|---:|
 | Növekedés, A változat (kiinduló) | 50% | 50% |
 | Növekedés, B változat (alternatíva) | 33% | 67% |
-| Első ciklus vagy nincs növekedés | 100% | 0% |
+| Első ciklus | 33% | 67% |
+| Későbbi ciklus küszöb alatt | 100% | 0% |
 
-A végleges arány szimulációs döntés. Legyen $p$ a bányászati hányad sikeres ciklusnál, $B_n$ és $C_n$ pedig az adott begyűjtési ciklushoz rendelt bányászati és közösségi készlet.
+A későbbi sikeres ciklusok végleges aránya szimulációs döntés. Legyen $p$ a bányászati hányad sikeres ciklusnál, $B_n$ és $C_n$ pedig az adott begyűjtési ciklushoz rendelt bányászati és közösségi készlet.
 
 $$
 p\in\{0.50,0.33\},\quad
-B_n=\begin{cases}pJ_n,&G_n=1\\J_n,&G_n=0\end{cases}
+B_n=\begin{cases}0.33J_n,&n=1\\pJ_n,&n\ge2,\ G_n=1\\J_n,&n\ge2,\ G_n=0\end{cases}
 $$
 
 $$
@@ -317,7 +320,7 @@ Az alábbi szemléltető folyamat az 50–50%-os változattal számol, folyamato
 | Ciklus | Begyűjtött | Újrabányászott | Bányászok | Közösség |
 | --- | --- | --- | --- | --- |
 | 1 | 1 000 | 0 | 0 | 0 |
-| 2 | 1 200 | 1 000 | 1 000 | 0 |
+| 2 | 1 200 | 1 000 | 330 | 670 |
 | 3 | 900 | 1 200 | 600 | 600 |
 | 4 | 1 100 | 900 | 900 | 0 |
 | 5 | 1 300 | 1 100 | 550 | 550 |
@@ -330,15 +333,15 @@ xychart-beta
     title "Megújuló jutalék elosztása"
     x-axis [1, 2, 3, 4, 5, 6, 7, 8]
     y-axis "UCSN" 0 --> 1500
-    bar [0, 1000, 600, 900, 550, 650, 750, 1400]
-    bar [0, 0, 600, 0, 550, 650, 750, 0]
+    bar [0, 330, 600, 900, 550, 650, 750, 1400]
+    bar [0, 670, 600, 0, 550, 650, 750, 0]
 ```
 
 Az első oszlopsor a bányászati, a második a közösségi részesedés.
 
 ### 7.5. Közösségi részesedés
 
-Gazdasági cél, hogy a blokkhoz rendelt közösségi jutalom valamennyi jogosult számára a bányászati jutalommal egyidejűleg keletkezzen. Az egyenlő részesedés a jogosultsági állapottól és az adott időpontban jogosultak számától függ, nem a vagyontól vagy forgalomtól. Ha $C_b$ a blokk közösségi hányada és $N_b>0$ a jogosultak száma:
+Az induló közösségi részeket a prototípus minden már létező tárcára egyenlően osztja, előzetes gazdasági aktivitás nélkül is. A későbbi forrásokra a rendes jogosultság érvényes. Gazdasági cél, hogy a blokkhoz rendelt közösségi jutalom valamennyi jogosult számára a bányászati jutalommal egyidejűleg keletkezzen. Az egyenlő részesedés a jogosultsági állapottól és az adott időpontban jogosultak számától függ, nem a vagyontól vagy forgalomtól. Ha $C_b$ a blokk közösségi hányada és $N_b>0$ a jogosultak száma:
 
 $$
 R_b^{\mathrm{egyéni}}=\frac{C_b}{N_b},\qquad
@@ -483,13 +486,13 @@ Az első oszlopsor a normál, a második az aktivitási kibocsátási lépcső. 
 
 ### 9.2. Kollektív aktiválás és folyamatos kibocsátás
 
-Az aktivitási készlet feltétele, hogy egy lezárt 210 000 blokkos ciklus teljes jutalékmennyisége meghaladja a megelőző azonos blokkszámú ciklusét. Az első ciklus referenciafelmérés; a második végén lehet először összehasonlítást végezni. Sikeres feltétel esetén a következő 210 000 blokkos ciklusban aktiválódik a soron következő lépcső, amelynek kibocsátása blokkonként arányos.
+Az első 210 000 blokkos ciklusban a véges keret első lépcsője azonnal indul, blokkonként arányosan. A bányászati hányad 33%, a közösségi 67%, nulla forgalomnál is. Az első ciklus jutaléka egyúttal a második ciklus viszonyítási alapja. A második ciklustól legalább 10%-os növekedés aktiválja a következő még fel nem használt lépcsőt a következő ciklusra.
 
 $$
-W_j>W_{j-1},\qquad a_b=\frac{A_k}{210000}
+j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1},\qquad a_b=\frac{A_k}{210000}
 $$
 
-A $W_j$ a lezárt blokkszámciklus teljes jutaléka. Az aktivitási kibocsátás minden egyénileg jogosult szereplő közös jutalma, beleértve a jogosult bányászokat is. Az eredeti aktivitási készlet 210 000 blokkos értékelési ciklusa elkülönül a megújuló jutalékkészlet 30 napos gazdasági ciklusától. A jogosultak közötti tényleges elszámolás az M06 közösségi követelményeivel hangolandó össze.
+A $W_j$ a lezárt blokkszámciklus teljes jutaléka. Az induló lépcső utáni feltételes aktivitási kibocsátás minden egyénileg jogosult szereplő közös jutalma, beleértve a jogosult bányászokat is. Az eredeti aktivitási készlet 210 000 blokkos értékelési ciklusa elkülönül a megújuló jutalékkészlet 30 napos gazdasági ciklusától. A jogosultak közötti tényleges elszámolás az M06 közösségi követelményeivel hangolandó össze.
 
 ## 10. M09 – Kibocsátási ciklusátmenetek
 
@@ -500,13 +503,13 @@ Ha a kollektív feltétel nem teljesül, a következő aktivitási lépcső nem 
 | Blokkszámciklus | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | Normál bányászat | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 |
-| Folyamatos siker | Ref. | Mér. | A1 | A2 | A3 | A4 | A5 | A6 |
-| Két elmaradt aktiválás | Ref. | Mér. | A1 | – | A2 | A3 | – | A4 |
+| Folyamatos siker | A1 | – | A2 | A3 | A4 | A5 | A6 | A7 |
+| Két elmaradt aktiválás | A1 | – | A2 | – | A3 | A4 | – | A5 |
 
-Az első aktivitási kibocsátás legkorábban a harmadik ciklusban indul. Ha $k_j$ az addig aktivált lépcsők száma és $g_j$ a lezárt ciklus növekedési feltételének eredménye, akkor a normál kibocsátás alatt, amíg marad aktivitási lépcső:
+A táblázat A1 jelölése a képletben $A_0$. Az első lépcső után $k_1=1$. A második ciklusban zajlik az első összehasonlítás. A normál kibocsátás alatt a következő lépcsőt így választjuk ki.
 
 $$
-g_j=\begin{cases}1,&W_j>W_{j-1}\\0,&\text{egyébként}\end{cases},
+g_j=\begin{cases}1,&j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1}\\0,&\text{egyébként}\end{cases},
 \qquad k_{j+1}=\min(m,k_j+g_j)
 $$
 
@@ -603,7 +606,7 @@ $$
 V_{\min}=\frac{C_H}{r_{\mathrm{eff}}p_{\mathrm{eff}}P_{\mathrm{UCSN}}}
 $$
 
-A $p_{\mathrm{eff}}$ sikeres ciklusnál 0,50 vagy 0,33, egyébként 1. Ez szükséges, de nem elégséges feltétel a hálózat megfelelő technológiai biztonságához és decentralizáltságához. A működési költség, érték és forgalom nem tekinthető igazolt előrejelzésnek. A kalkulátor szemléltető alapértékei: 10 millió UCSN forgalom, 0,5%-os kulcs, 10 000 jogosult, feltételezett 100 Ft/UCSN és 2 millió Ft költség. [Interaktív fenntarthatósági kalkulátor](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
+A $p_{\mathrm{eff}}$ az első ciklusnál 0,33, későbbi sikeres ciklusnál 0,50 vagy 0,33, egyébként 1. Ez szükséges, de nem elégséges feltétel a hálózat megfelelő technológiai biztonságához és decentralizáltságához. A működési költség, érték és forgalom nem tekinthető igazolt előrejelzésnek. A kalkulátor szemléltető alapértékei: 10 millió UCSN forgalom, 0,5%-os kulcs, 10 000 jogosult, feltételezett 100 Ft/UCSN és 2 millió Ft költség. [Interaktív fenntarthatósági kalkulátor](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
 
 ### 11.4. Állandó és dinamikus jutalékkulcs
 

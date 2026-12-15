@@ -4,7 +4,7 @@ from datetime import timedelta
 from decimal import Decimal
 from fractions import Fraction
 
-from economy import ATOMS, PERIOD, Config, Economy, Ledger, block_time, fee, share, steps
+from economy import growth, ATOMS, PERIOD, Config, Economy, Ledger, block_time, fee, share, steps
 from history import Day, Flow, GENESIS
 from simulate import replay
 
@@ -29,16 +29,52 @@ class TestP00(unittest.TestCase):
             for i, total in enumerate([4000, 5000, 5000, 3000]):
                 ledger.calendar_fee = total
                 _, miner, community = ledger.calendar_boundary(i * PERIOD, percent)
-                self.assertEqual(miner, expected if i == 1 else total)
+                self.assertEqual(miner, 1320 if i == 0 else expected if i == 1 else total)
                 self.assertEqual(miner + community, total)
+
+    def test_common_ten_percent_threshold(self):
+        for old, new, ok in [(None, 1, False), (0, 0, False), (0, 1, True),
+                             (1000, 1099, False), (1000, 1100, True), (1000, 1101, True),
+                             (11, 12, False), (11, 13, True), (10**30, 11*10**29-1, False)]:
+            self.assertEqual(growth(new, old), ok)
+            b = Ledger(1, 100, calendar_previous=old, calendar_fee=new,
+                       block_previous=old, block_fee=new)
+            self.assertEqual(b.block_boundary([100]), (new, ok))
+            self.assertEqual(b.activity_community, 100 if ok else 0)
+            miner = new * 33 // 100 if old is None else new // 2 if ok else new
+            self.assertEqual(b.calendar_boundary(PERIOD, 50), (new, miner, new-miner))
+
+    def test_first_step_no_volume_and_genesis_modes(self):
+        for genesis, blocks in [("normal_reward", 3), ("clock_only", 3)]:
+            model = Economy(Config("opening", total_atoms=10000, block_cycle=4,
+                                   genesis=genesis, activity_steps=1))
+            row = model.advance(0, day(0, blocks, tx=0), 0, "derived_zero_tx")
+            self.assertEqual((row["activity_miner"], row["activity_community"]), (990, 2010))
+            self.assertEqual(model.ledger.activity, 0)
+            self.assertEqual(model.ledger.next_step, 1)
+            row = model.advance(1, day(1, 4, tx=0), 0, "derived_zero_tx")
+            self.assertEqual(row["activity_community"] + row["activity_miner"], 0)
+
+    def test_full_width_opening_without_fees(self):
+        cfg = Config("210k", genesis="normal_reward")
+        e = Economy(cfg)
+        row = e.advance(0, day(0, 209999, tx=0), 0, "derived_zero_tx")
+        first = e.schedule[0]
+        self.assertEqual(row["activity_miner"], first * 33 // 100)
+        self.assertEqual(row["activity_community"], first - first * 33 // 100)
+        self.assertEqual(row["activity_remaining"], sum(e.schedule[1:]))
+        self.assertEqual(row["block_closed"][0]["next_step"], 1)
+        row = e.advance(1, day(1, 210000, tx=0), 0, "derived_zero_tx")
+        self.assertEqual(row["activity_miner"] + row["activity_community"], 0)
+        self.assertEqual(row["activity_remaining"], sum(e.schedule[1:]))
 
     def test_m06_pause_and_remainders(self):
         ledger = Ledger(0, 0, calendar_previous=0, calendar_fee=11)
         ledger.calendar_boundary(PERIOD, 50)
         self.assertEqual(ledger.remint(PERIOD + PERIOD // 2), (2, 3))
-        ledger.calendar_fee = 12
+        ledger.calendar_fee = 13
         ledger.calendar_boundary(2 * PERIOD, 33)
-        self.assertEqual(ledger.remint(3 * PERIOD), (6, 12))
+        self.assertEqual(ledger.remint(3 * PERIOD), (7, 12))
         self.assertEqual(ledger.remint(4 * PERIOD), (0, 0))
 
     def test_m07_halving_and_crossing_mid_day(self):
@@ -58,10 +94,10 @@ class TestP00(unittest.TestCase):
         self.assertEqual(schedule, sorted(schedule))
         self.assertEqual(sum(share(schedule[0], i, 1, 11) for i in range(11)), schedule[0])
 
-    def test_m08_first_growth_issues_in_cycle_three_and_shift(self):
+    def test_m08_subsequent_growth_issues_in_cycle_three_and_shift(self):
         ledger = Ledger(1, 500)
         schedule = [100, 200, 200]
-        for total, expected in zip([100, 101, 101, 5, 6], [0, 100, 0, 0, 200]):
+        for total, expected in zip([100, 110, 110, 5, 6], [0, 100, 0, 0, 200]):
             ledger.block_fee = total
             ledger.block_boundary(schedule)
             self.assertEqual(ledger.activity_community, expected)

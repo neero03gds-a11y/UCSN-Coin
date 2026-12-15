@@ -10,8 +10,8 @@ HERE = Path(__file__).resolve().parent
 GEOM = HERE.parent / "block_geometry"
 sys.path[:0] = [str(HERE.parent / "daily_simulator"), str(GEOM / "T05_integrated_scheduling"),
                 str(GEOM / "I01_R2_DAG2_integrated" / "engine")]
-from economy import Config, Economy, DAY, PERIOD, fee, share
-from wallet import Wallet, food_index, transfer, maintenance
+from economy import Config, Economy, DAY, PERIOD, fee
+from wallet import allocate_rewards, Wallet, food_index, transfer, maintenance
 from h3_wallet_replica import digest
 
 def plain(obj):
@@ -88,7 +88,7 @@ class EconomyState:
         miner = block["miner"]
         require(uint(miner) and miner in self.wallets and self.wallets[miner].created <= now,
                 "unknown miner")
-        require(0 < len(block["payments"]) <= 3, "L2 batch capacity")
+        require(len(block["payments"]) <= 3, "L2 batch capacity")
         for p in block["payments"]:
             n, s, d, amount, bps = p
             require(all(map(uint, p)) and s != d and amount > 0, "invalid payment")
@@ -143,26 +143,20 @@ class EconomyState:
         # Calendar time and logical mining height are independent.
         cycle, offset = divmod(b.height, cfg.block_cycle)
         normal = self.engine.normal_reward(cycle, offset, 1)
-        am = share(b.activity_miner, offset, 1, cfg.block_cycle)
-        ac = share(b.activity_community, offset, 1, cfg.block_cycle)
+        am, ac = self.engine.activity_reward(offset, 1)
         b.normal -= normal
         b.activity -= am + ac
         b.circulating += normal + am
         b.pending += ac
         rm, rc = b.remint(now)
         producer = self.wallets[miner]
-        producer.receive(now, normal + am, "normal_mining")
+        producer.receive(now, normal, "normal_mining")
+        producer.receive(now, am, "activity")
         producer.receive(now, rm, "remint", remint_is_income=True)
+        self.buffer, eligible, credited = allocate_rewards(b, self.wallets, now, ac, rc, self.buffer)
         b.height += 1
         if b.height % cfg.block_cycle == 0:
             b.block_boundary(self.engine.schedule)
-        self.buffer += rc + ac
-        eligible = [w for w in self.wallets.values() if w.created <= now and w.eligible(now)]
-        if eligible:
-            part, self.buffer = divmod(self.buffer, len(eligible))
-            for w in eligible:
-                w.pending += part
-                w.earned += part
         paid = {}
         for k, w in self.wallets.items():
             w.reference.expire(now)
@@ -180,6 +174,7 @@ class EconomyState:
         coverage = maintenance(normal + am + rm, 1, block.get("cost_atoms"))
         return plain(dict(height=b.height, time=now, closed=closed, charged=charged,
                           net=dict(delta), normal=normal, activity=[am, ac], remint=[rm, rc],
-                          eligible=[w.identifier for w in eligible], paid=paid, index=self.index,
+                          eligible=eligible, credited=credited, opening_fee=b.opening_remint,
+                          paid=paid, index=self.index,
                           coverage=coverage, renewable=renewable, circulating=b.circulating,
                           pending=b.pending, state=digest(self.snapshot())))

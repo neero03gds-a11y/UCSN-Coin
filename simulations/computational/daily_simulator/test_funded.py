@@ -32,6 +32,7 @@ class TestFunded(unittest.TestCase):
             world = Funded(Config(settlement), Actors(settlement=settlement))
             world.ensure_wallets(2, 0)
             wallet = world.wallets[0]
+            world.ledger.block_previous = 0  # ordinary post-opening cycle
             world.ledger.activity_community = 210_000
             world.block(0, 0, 2)
             self.assertEqual(world.unallocated, 1)
@@ -43,6 +44,21 @@ class TestFunded(unittest.TestCase):
             elif settlement == "claim":
                 self.assertEqual(world.settle(wallet, 2), 2)
             self.assertEqual(wallet.pending, 0)
+
+    def test_opening_zero_demand_in_all_settlement_modes(self):
+        for settlement in ("block", "offset", "claim"):
+            cfg = Config(settlement, total_atoms=10000, activity_steps=1, block_cycle=4)
+            world = Funded(cfg, Actors(settlement=settlement))
+            r = world.advance(0, day(0, 3, tx=0), 0, "derived_zero_tx")
+            self.assertEqual((r["activity_miner"], r["activity_community"]), (990, 2010))
+            self.assertEqual([w.earned for w in world.wallets.values()], [1005, 1005])
+            self.assertEqual(r["eligible"], 0)
+            if settlement == "offset":
+                self.assertEqual(world.pay_due(30*86400), 2010)
+            if settlement == "claim":
+                self.assertEqual(sum(world.settle(w, 1) for w in world.wallets.values()), 2010)
+            self.assertEqual(world.ledger.pending, 0)
+            world.verify()
 
     def test_food_reference_and_external_maintenance(self):
         world = Funded(Config("indices"), Actors())
