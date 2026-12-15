@@ -16,7 +16,8 @@
 | S01 · Shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |
 | S01 · Accepted and tested | Final credit is available by recipient ID. An unacknowledged hold notice is retired. Proof retention is separate. |
 | W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). [18 additional trials](READ_REPLICA_CATCHUP.md) measured reader catch-up with profile queries during settlement. |
-| [S02.1 · Repairs](#s02-1) | Signed rates and network-bound payments work on all three variants. Four batch types recovered after interrupting the first voting round, covering 12 cases. Next S02 trial will keep one replica disconnected during settlement. |
+| [S02.2 · Codi items 3–6](#s02-2) | Millisecond time, durable incremental state, cumulative allocation and driver independence tested in the lab. Settlement during a partition is next. |
+| [S02.1 · Repairs](#s02-1) | Signed rates and network-bound payments work on all three variants. Four batch types recovered after interrupting the first voting round, covering 12 cases. |
 | S02 · Q06, Q07, Q62 | [36 trials](PAYMENT_OVERLAP.md) measured admission and settlement. Three replicas persisted the next batch during settlement. Local scheduling advanced both credits under burst load. Reader catch-up took 19 extra ticks versus staged. |
 | S02 · Q06, Q10, Q62 | [27 trials](PUBLICATION_OVERLAP.md) compared block propagation and ordering. All nine overlap runs started voting during dissemination. Settlement waited for the prior posting. |
 | S02 · Q10 | [Six interrupted runs](PARTIAL_ORDER.md) recovered from one or two saved copies of a quorum certificate. Three further interruptions during repair also recovered. |
@@ -73,6 +74,16 @@ Add switches to the common runner for direct notice after verified reservation, 
 - The signed request carries the commission rate. Replicas recompute the fee. The signature covers network, variant, version and genesis. In the 100-atom control the two equal charges now correspond to distinct requests and the expected eligibility outcomes.
 - The journal closes empty and fully rejected batches without a block or reward when there are no system messages. Profile-only publication resumes after restart. The previous lab reward remains a control. [Q33](QUESTIONS.en.md#q33) stays open.
 - The [regression test](../../simulations/computational/system_lab/test_s021.py) checks restart without re-signing. Old notice databases require the previous code. Use a fresh state directory for new runs. Settlement during a partition remains unmeasured.
+
+<a id="s02-2"></a>
+**S02.2 · 15 December 2026 · [Codi items 3–6 and measurements](S02_2.md#english)**
+
+- **[Q41](QUESTIONS.en.md#q41).** All variants processed ten logical blocks in a one-second interval across the 30-day boundary. Adding an eleventh batch at an existing timestamp still closed the period once.
+- **[Q62](QUESTIONS.en.md#q62).** Historical block reads for system-message validation dropped from 4,950 per peer to zero for 100 updates. Blocks and their state changes commit atomically.
+- **[Q43](QUESTIONS.en.md#q43) and [Q44](QUESTIONS.en.md#q44).** Cumulative allocation updates claims on eligibility changes. Replay uses the earlier allocator as an independent control. Full audits still depend on wallet count.
+- **[S09](#s09).** The common runner works independently of the historical experiment drivers. The full S09 comparison remains scheduled after the T10 baseline.
+
+Codi items 7–9 keep their original places. Standalone nodes and keys belong to [S05](#s05). Open-network security review depends on the [Q22](QUESTIONS.en.md#q22) trust model and [S10](#s10). Physical performance and cost measurements belong to [S06](#s06) and [S07](#s07).
 
 **Q09 · Existing evidence.** [L2.1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48991686759) passed 88 wallet cases. [L2.3b](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964) passed 56 autonomous ordering cases including each single-replica crash. [I4a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49161227574) showed peer progress during financial actor pauses. In the [short suite](../../simulations/computational/system_lab/evidence/comparison.json), all 12 fault runs across three variants and four profiles recorded three replica catch-ups and 21 certificate replays each. [The runner](../../simulations/computational/system_lab/network.py#L262-L298) rotates the paused replica and checks unchanged state after repeated delivery. These remain controls. The [fixed notice sender](../../experiments/hold_notice/notice.py#L22) belongs to a separate experiment. Q09 targets its outage under simultaneous S02 traffic. An unavailable route alone does not reproduce this combination.
 
@@ -149,7 +160,7 @@ Reconcile the decision log, code and outcomes item by item. Test low and high vo
 <a id="s09"></a>
 ### S09 · Simplification and optimization
 
-**Status** – after full T10 baseline. I7. [Q46–Q48](QUESTIONS.en.md#q46)
+**Status** – driver separation moved forward to [S02.2](#s02-2). Full evaluation follows the T10 baseline. I7. [Q46–Q48](QUESTIONS.en.md#q46)
 
 Identify costly or overlapping mechanisms. Disable each separately, then test combinations. Retain unchanged controls, sources and rollback instructions.
 

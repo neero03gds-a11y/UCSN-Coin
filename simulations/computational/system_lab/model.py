@@ -33,15 +33,22 @@ def uint(value):
     return type(value) is int and value >= 0
 
 
-def clock(previous, votes):
+def clock(previous, votes, unit="s"):
+    require(unit in ("s", "ms"), "unknown clock unit")
     require(len(votes) == 3 and all(map(uint, votes)), "three clock observations required")
     t = median(votes)
-    require(t > previous and t <= previous + 366 * DAY, "non-monotone or excessive clock step")
+    # Millisecond ties follow the signed batch epoch and its committed order.
+    scale = 1000 if unit == "ms" else 1
+    require((t > previous or (scale == 1000 and t == previous))
+            and t <= previous + 366 * DAY * scale, "non-monotone or excessive clock step")
     return t
 
 
 class EconomyState:
-    def __init__(self, policy, opening):
+    def __init__(self, policy, opening, *, unit="s", indexed=False):
+        require(unit in ("s", "ms"), "unknown clock unit")
+        self.unit = unit
+        self.epoch = 0
         require(set(policy) <= {"normal_percent", "miner_percent", "activity_ratio",
                   "activity_steps", "block_cycle", "total_atoms"}, "unsupported policy")
         require(all(uint(v) for k,v in policy.items() if k != "activity_ratio"),
@@ -53,7 +60,7 @@ class EconomyState:
         self.wallets = {}
         for k, (created, amount) in enumerate(opening):
             require(uint(created) and uint(amount) and (not created or not amount), "opening")
-            self.wallets[k] = Wallet(k, created, amount)
+            self.wallets[k] = Wallet(k, self.seconds(created), amount)
         self.book.circulating = sum(self.balances())
         self.book.normal -= self.book.circulating
         self.last = -1
@@ -63,23 +70,35 @@ class EconomyState:
         self.samples = (0, 0)
         self.buffer = 0
         self.seen = set()
+        self.rewards = None
+        if indexed:
+            from rewards import RewardIndex
+            self.rewards = RewardIndex(self.wallets)
         self.verify()
+
+    def seconds(self, tick):
+        # The monetary model uses exact seconds, including fractional durations.
+        return Fraction(tick, 1000) if self.unit == "ms" else tick
 
     def balances(self):
         return [w.balance for w in self.wallets.values()]
 
     def snapshot(self):
-        return plain(dict(policy=asdict(self.cfg), book=asdict(self.book), last=self.last,
+        timing = dict(time_unit=self.unit, epoch=self.epoch) if self.unit == "ms" else {}
+        return plain(dict(**timing, policy=asdict(self.cfg), book=asdict(self.book), last=self.last,
                           boundary=self.boundary, index=self.index, reports=self.reports,
                           samples=self.samples, buffer=self.buffer, seen=sorted(self.seen),
-                          wallets=[asdict(w) for w in self.wallets.values()]))
+                          wallets=[asdict(self.rewards.view(k) if self.rewards else w)
+                                   for k, w in self.wallets.items()]))
 
     def verify(self):
         b = self.book
         renewable = b.verify(self.cfg.total_atoms)
         require(min(self.balances()) >= 0 and sum(self.balances()) == b.circulating,
                 "circulation differs from wallet balances")
-        require(b.pending == self.buffer + b.fee_carry + sum(w.pending for w in self.wallets.values())
+        claims = sum((self.rewards.view(k) if self.rewards else w).pending
+                     for k, w in self.wallets.items())
+        require(b.pending == self.buffer + b.fee_carry + claims
                 and self.buffer >= 0, "unbacked distribution")
         return renewable
 
@@ -108,21 +127,24 @@ class EconomyState:
                 "publication disagrees with certified outcomes")
         if published:
             return self.apply(block, list(outcomes), outcomes)
-        now = clock(self.last, block["clock"])
+        tick = clock(self.last, block["clock"], self.unit)
+        now = self.seconds(tick)
         requests = self.requests(block, now)
         require(requests.keys() == outcomes.keys() and all(v is False for v in outcomes.values()),
                 "incomplete rejection set")
         # Only the clock and consumed IDs advance. Block inputs (including
         # reports), calendar processing and rewards require a published block.
         self.seen.update(requests)
-        self.last = now
+        self.last = tick
+        self.epoch += 1
         self.verify()
-        return plain(dict(height=self.book.height, time=now, published=False,
+        return plain(dict(height=self.book.height, time=tick, published=False,
                           normal=0, activity=[0, 0], remint=[0, 0], charged=0,
                           net={}, paid={}, state=digest(self.snapshot())))
 
     def apply(self, block, order, outcomes):
-        now = clock(self.last, block["clock"])
+        tick = clock(self.last, block["clock"], self.unit)
+        now = self.seconds(tick)
         requests = self.requests(block, now)
         require(sorted(order) == sorted(requests) == sorted(outcomes), "incomplete order")
         miner = block["miner"]
@@ -139,16 +161,23 @@ class EconomyState:
                     uint(value) and value and k not in self.reports, "invalid price report")
             self.reports[k] = value
 
+        if self.rewards:
+            self.rewards.advance(now)
         opening = self.balances()
         delta = Counter()
         charged = 0
         for n in order:
             r = requests[n]
             s, d, a = r["source"], r["destination"], r["amount"]
+            if self.rewards:
+                self.rewards.settle(s)
+                self.rewards.settle(d)
             event = transfer(self.wallets, s, d, miner, now, a, r["bps"])
             require(event.fulfilled is outcomes[n] and event.commission == r["fee"],
                     "certified result disagrees with economy")
             if event.fulfilled:
+                if self.rewards:
+                    self.rewards.refresh(s, now)
                 delta[s] -= event.debit
                 delta[d] += a
                 charged += event.commission
@@ -170,7 +199,11 @@ class EconomyState:
         producer.receive(now, normal, "normal_mining")
         producer.receive(now, am, "activity")
         producer.receive(now, rm, "remint", remint_is_income=True)
-        self.buffer, eligible, credited = allocate_rewards(b, self.wallets, now, ac, rc, self.buffer)
+        if self.rewards:
+            self.buffer = self.rewards.allocate(b, ac, rc, self.buffer)
+            eligible, credited = self.rewards.details()
+        else:
+            self.buffer, eligible, credited = allocate_rewards(b, self.wallets, now, ac, rc, self.buffer)
         b.height += 1
         if b.height % cfg.block_cycle == 0:
             b.block_boundary(self.engine.schedule)
@@ -179,6 +212,8 @@ class EconomyState:
             w.reference.expire(now)
             due = (w.paid_at if w.paid_at is not None else w.created) + PERIOD
             if due <= now:
+                if self.rewards:
+                    self.rewards.settle(k)
                 w.paid_at = due + (now - due) // PERIOD * PERIOD
                 if w.pending:
                     paid[k] = w.pending
@@ -187,10 +222,11 @@ class EconomyState:
                     b.circulating += w.pending
                     w.receive(now, w.pending, "distribution")
                     w.pending = w.fee_pending = 0
-        self.last = now
+        self.last = tick
+        self.epoch += 1
         renewable = self.verify()
         coverage = maintenance(normal + am + rm, 1, block.get("cost_atoms"))
-        return plain(dict(height=b.height, time=now, closed=closed, charged=charged,
+        return plain(dict(height=b.height, time=tick, closed=closed, charged=charged,
                           net=dict(delta), normal=normal, activity=[am, ac], remint=[rm, rc],
                           eligible=eligible, credited=credited, season_over=b.season_over,
                           paid_fees=paid_fees, fee_carry=b.fee_carry,

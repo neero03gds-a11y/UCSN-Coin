@@ -8,6 +8,8 @@ Ez az ág egy ismételhető helyi futásban kapcsolja össze az L2 sorrendi kons
 
 [English](README.en.md) · [Három rendszer eredményei](evidence/comparison.md) · [Korábbi mérés](evidence/summary.json) · [Források és döntések](../../../docs/hu/09_AKTUALIS_FORRASOK.md) · [Integrációs terv](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 
+**[S02.2 · Idő, állapot és elosztás](../../../docs/prototype/S02_2.md)** A forgatókönyv legfelső szintjén a `"time_unit": "ms"` beállítás az összes `clock` mintát és az `opening` létrehozási időpontjait egész milliszekundumban értelmezi. Alapértelmezésben marad az egész másodperc. Az időegység a genezis része. A közös futtató kumulatívan oszt, a visszajátszás a korábbi modellt használja. Az elfogadott rendszerüzenetek állapota a helyi blokkadatbázisba kerül.
+
 **[S02.1 · Kompatibilitás](../../../docs/prototype/S02_1.md)** A fizetési aláírás a hálózati adatokat és a jutalékkulcsot is lefedi. A forgatókönyv formátuma változatlan. Új méréshez üres értesítési állapotkönyvtárat használj. A korábbi naplók és aláírások ellenőrzéséhez tartsd meg a hozzájuk tartozó kódverziót. A napló sorszáma üres vagy teljesen elutasított kör esetén blokk nélkül is nőhet.
 
 <a id="three-systems"></a>
@@ -86,7 +88,7 @@ A naplóban a remint az új blokkba visszakerülő jutalék, az activity az új 
 
 ## Saját mérés
 
-A [scenario.json](scenario.json) másolata a run parancsnak a --scenario kapcsolóval adható át. Az opening elemei a létrehozás másodpercét és az induló egyenleget adják meg. A tárca azonosítója a listaindex. Az első három tárca egyúttal tesztblokk-előállító. Később létrejövő tárca nulla egyenlegről indulhat. Egy payments sor mezői sorrendben az egyedi azonosító, küldő, címzett, összeg egész alapegységben, jutalékkulcs bázispontban. A kedvezmény 25, a normál 50, az önkéntes többlet 50 feletti érték. A clock három másodpercben megadott időminta. A reports tárcaazonosító és pozitív érték párokat vár.
+A [scenario.json](scenario.json) másolata a run parancsnak a --scenario kapcsolóval adható át. Az opening elemei a létrehozás időpontját a választott időegységben és az induló egyenleget adják meg. A tárca azonosítója a listaindex. Az első három tárca egyúttal tesztblokk-előállító. Később létrejövő tárca nulla egyenlegről indulhat. Egy payments sor mezői sorrendben az egyedi azonosító, küldő, címzett, összeg egész alapegységben, jutalékkulcs bázispontban. A kedvezmény 25, a normál 50, az önkéntes többlet 50 feletti érték. A clock három másodpercben megadott időminta. A reports tárcaazonosító és pozitív érték párokat vár.
 
 A labor az eredeti előállító-hozzárendelést követi. Egy ablakba 1–3 kérelem fér, mindegyik azonosítójának hárommal vett maradéka a miner mezővel egyezzen. A blokképítés legalább egy sikeres utalást igényel. Az előre megadott forgalom, a soros szakaszok és a stabil útvonalak korlátozzák a mérés érvényességét. Az R2-P9 v1 és a DAG-2 ugyanazt az 536 irányított élt használja. Az R2-P9 v2 az eredeti külön 20 élt is használhatja. Az eltérő kapacitásokból nem adható sebességi rangsor.
 

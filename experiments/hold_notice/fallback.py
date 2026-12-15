@@ -51,14 +51,14 @@ class Delivery:
             return mesh.t - begin
 
         def confirm(ack):
-            if not authentic(ack, old.OWNERS[dest], dest, root, ref):
+            if not authentic(ack, p.runtime.owners[dest], dest, root, ref):
                 event["invalid_ack"] = now()
                 return
             event["acks"] += 1
             event.setdefault("ack", now())
 
         def reply(backup):
-            ack = receipt_ack(old.OWNERS[dest], dest, root, ref)
+            ack = receipt_ack(p.runtime.owners[dest], dest, root, ref)
 
             def arrived(msg):
                 if case == "ack_loss" and not backup:
@@ -73,7 +73,7 @@ class Delivery:
         def store(msg, backup):
             require(root == p.root, "unexpected expired batch")
             if "notice" in event:
-                require(valid(msg, dest, root, p.order), "bad late copy")
+                require(valid(msg, dest, root, p.order, p.runtime), "bad late copy")
                 db = self.output / f"wallet-{dest}.db"
                 require(not persist(db, msg) and reload(db, ref) == msg, "duplicate changed proof")
                 event["duplicates"] += 1

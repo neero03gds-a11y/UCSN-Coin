@@ -2,33 +2,32 @@
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from functools import partial
-from unittest.mock import patch
 import networkx as nx
 
 from model import require, clock
 from system_address import VARIANTS
-import run_h3_l2_integrated_i1 as i1
+import execution as i1
+import h3_lab_config as old
 import h3_l2_batch_agreement as batch
-from h3_i2c2b_address_wire import AddressWire
+from h3_lab_config import address_edges
 from h3_i3a2a_endpoint_cpu import EndpointCPU, POLL, RECEIVE
 from h3_i3b3_serialized_stage import SerializedLedger
 from h3_i3b1_certified_blocks import topology, SELECTION, BLOCK_RECEIVE
 from h3_message_adapter import fragment, reassemble
 from h3_wallet_replica import encode, decode
 from h3_l2_replica import signed, valid_wire
-from h3_transfer_proofs import request_proof, ProofVerifier
+from h3_transfer_proofs import request_proof
 from h3_l2_canonical import request_ref, decision_ref
 from three_modes import ClassQueue, serve_classes, USER, SYSTEM, BLOCK
 from t01_multipath import NODE_CAP, EDGE_CAP, PACKET_BYTES
 
-old = i1.old
 SEED = 402
 
 
 class Mesh:
     def __init__(self, variant, fault):
         self.base = topology(SEED, "fcc")[0]
-        self.extra = AddressWire("neighbor", "normal", SEED, Counter()).edges
+        self.extra = address_edges()
         self.separate = variant == "r2_v2"
         self.cpu = EndpointCPU()
         self.queues = defaultdict(lambda: ClassQueue(lambda kind: kind))
@@ -108,29 +107,20 @@ class Mesh:
                     cpu_used=cpu["cpu_used_msu"])
 
 
-def configure(stack, count):
-    require(count >= 3, "at least three wallets, including the producers")
-    owners = {w: f"l2-test-owner-{w}".encode() for w in range(count)}
-    stack.enter_context(patch.object(old, "OWNERS", owners))
-    stack.enter_context(patch.object(old, "ROSTER", {w: old.MEMBERS for w in owners}))
-
-
 class Protocol:
+    time_unit = "s"
+
     def __init__(self, stack, path, variant, epochs, fault, wallet_count, *, settlement_path=None):
         require(variant in VARIANTS, "unknown variant")
-        configure(stack, wallet_count)
+        self.runtime = i1.Runtime(wallet_count, epochs)
         self.mesh = Mesh(variant, fault)
         self.path = path if settlement_path is None else settlement_path
-        self.requests = {}
+        self.requests = self.runtime.requests
         self.records, self.proofs = {}, {}
         self.success = []
         self.root = batch.GENESIS
         self.slots = 0
-        stack.enter_context(patch.object(batch, "EPOCHS", epochs))
-        stack.enter_context(patch.object(i1.batch, "REQUESTS", self.requests))
-        v = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, i1.fee_policy)
-        self.verify = lambda body: v.request(encode(body).decode())
-        stack.enter_context(patch.object(i1.batch, "verify", self.verify))
+        self.verify = self.runtime
         self.replicas = {}
         for n in old.MEMBERS:
             replica = batch.Node(n, self.path / f"agreement{n}.db", old.MEMBERS, old.KEYS, self.verify)
@@ -140,12 +130,14 @@ class Protocol:
         self.blocks = SerializedLedger(mode, SEED, self.mesh.base, self.records,
                                        self.block_send, path, self.proofs, self.mesh.stats)
         stack.callback(self.blocks.close)
+        for peer in self.blocks.peers:
+            peer.runtime = self.runtime
 
     def receive_system_messages(self, messages, states):
         views = {n: [] for n in self.replicas}
         for msg in messages:
             source = msg.get("source") if isinstance(msg, dict) else None
-            require(type(source) is int and source in old.OWNERS, "unknown system message sender")
+            require(type(source) is int and source in self.runtime.owners, "unknown system message sender")
             for n in self.replicas:
                 self.mesh.message(USER, (32 + source) % len(self.mesh.base), n, msg, views[n].append)
         self.mesh.drain()
@@ -176,9 +168,11 @@ class Protocol:
     def send_clock(self, epoch, votes, source, views, on_ready=None):
         """One replica sends its sample, bound to the current certified order."""
         parent = self.root
+        domain = "system-lab-time-ms-v2" if self.time_unit == "ms" else "system-lab-time-v1"
 
         def receive(msg, dst):
             require(valid_wire(old.KEYS, old.MEMBERS, msg) and msg["dst"] == dst and
+                    msg["protocol"] == domain and
                     msg["epoch"] == epoch and msg["parent"] == parent == self.root and
                     msg["src"] == source and source not in views[dst], "invalid clock message")
             views[dst][source] = msg["time"]
@@ -186,7 +180,7 @@ class Protocol:
                 on_ready(dst)
 
         for d in old.MEMBERS:
-            body = dict(protocol="system-lab-time-v1", epoch=epoch, parent=parent,
+            body = dict(protocol=domain, epoch=epoch, parent=parent,
                         time=votes[source], src=source, dst=d)
             self.mesh.message(SYSTEM, source, d, signed(old.KEYS, source, body),
                               lambda msg, d=d: receive(msg, d))
@@ -197,14 +191,14 @@ class Protocol:
         for n in old.MEMBERS:
             self.send_clock(epoch, votes, n, views)
         self.mesh.drain()
-        times = [clock(previous, list(view.values())) for view in views.values()]
+        times = [clock(previous, list(view.values()), self.time_unit) for view in views.values()]
         require(len(set(times)) == 1, "clock divergence")
         return times
 
     def agree(self, epoch, requests):
         self.requests.update(requests)
         for j, r in requests.items():
-            body = decode(request_proof(old.OWNERS[r["source"]], r))
+            body = decode(request_proof(self.runtime.owners[r["source"]], r))
             for n in old.MEMBERS:
                 self.mesh.message(USER, (32 + r["source"]) % len(self.mesh.base), n, body,
                                   lambda p, n=n: self.dispatch(self.replicas, self.replicas[n].ingest(p)))
@@ -241,7 +235,7 @@ class Protocol:
         """The control uses only the existing replica-to-replica repair."""
 
     def open_actor(self, node, directory):
-        return i1.Local(node, directory, dict(epoch=0, root=batch.GENESIS, done=[]))
+        return i1.Local(node, directory, self.runtime, self.window_balances)
 
     def settle(self, epoch, balances, certs):
         directory = self.path / f"window{epoch}"
@@ -249,7 +243,7 @@ class Protocol:
         directory.mkdir(exist_ok=True)
         # Each financial window starts from the preceding quorum checkpoint.
         with ExitStack() as stack:
-            stack.enter_context(patch.object(old, "INITIAL", dict(enumerate(balances))))
+            self.window_balances = tuple(balances)
             nodes = {}
             for n, cert in zip(old.MEMBERS, certs):
                 node = nodes[n] = self.open_actor(n, directory)

@@ -7,7 +7,7 @@ from collections import defaultdict
 from h3_wallet_replica import encode,decode
 from h3_l2_canonical import RefVerifier,decision_ref,request_ref
 from h3_l2_replica import wire_sign
-from h3_i3b1_certified_blocks import make_block,old,i1,PACKET_BYTES,STRIDE
+from h3_i3b1_certified_blocks import make_block,old,PACKET_BYTES,STRIDE
 from relaxed_links import fcc_distance
 from network_sim import Block
 
@@ -57,7 +57,9 @@ class ParentView(dict):
     def __len__(self):return self.k
 
 class LocalBlocks:
-    def __init__(self,path,mode,seed,genesis):
+    def __init__(self,path,mode,seed,genesis,*,runtime=None):
+        self.runtime=runtime
+        self.system_index=None
         self.path=path;self.mode=mode;self.seed=seed;self.initial=len(genesis)
         self.db=sqlite3.connect(path)
         self.db.execute("PRAGMA synchronous=FULL")
@@ -97,7 +99,13 @@ class LocalBlocks:
             records=tuple(tuple(r) for r in b["records"])
             for j,r,proof in zip(tx,records,b["proofs"]):
                 if len(r)!=8 or r[6]!=b["root"] or j%len(old.MEMBERS)!=b["root"] or r[0]>b["tick"]:return False
-                v=RefVerifier(old.ROSTER,old.KEYS,old.OWNERS,i1.fee_policy,ProofObjects())
+                if self.runtime is None:
+                    # Only the historical standalone fixtures use their own workload.
+                    import run_h3_l2_integrated_i1 as historical
+                    v=RefVerifier(historical.old.ROSTER,old.KEYS,historical.old.OWNERS,
+                                  historical.fee_policy,ProofObjects())
+                else:
+                    v=self.runtime.verifier(ProofObjects())
                 if set(proof)!={"request","hold","debit","credit"}:return False
                 ref=v.insert_request(proof["request"])
                 if ref is None:return False
@@ -129,6 +137,13 @@ class LocalBlocks:
             return b
         except (ValueError,TypeError,KeyError,AttributeError,OverflowError,IndexError):return False
     def accept(self,raw):
+        if self.system_index is not None:
+            try:
+                k=decode(raw)["k"]
+                if type(k) is int and self.initial<=k<=self.system_index.tip:
+                    return "duplicate" if self.raw(k)==raw else False
+            except (ValueError,TypeError,KeyError,AttributeError):
+                return False
         b=self.check(raw)
         if b is None or b is False:return b
         existing=self.raw(b["k"])
@@ -137,6 +152,10 @@ class LocalBlocks:
         with self.db:
             self.db.execute("INSERT INTO blocks VALUES(?,?,?)",(b["k"],b["h"],raw))
             self.db.executemany("INSERT INTO recorded VALUES(?,?)",[(j,b["k"]) for j in b["tx"]])
+            if self.system_index is not None and "system" in b:
+                self.system_index.write(b)
+        if self.system_index is not None and "system" in b:
+            self.system_index.committed()
         return "accepted"
 
 def i1_tick_ms():

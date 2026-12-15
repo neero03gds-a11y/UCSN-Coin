@@ -8,9 +8,10 @@ independent serialized block replicas. This adapter does not change money.
 import hashlib,math,sys,time
 from pathlib import Path
 from h3_i3a2a_endpoint_cpu import SCALE
-from h3_i3a1_m1_wire import SUBTICKS,PACKET_BYTES
+from h3_lab_config import SUBTICKS
+from t01_multipath import PACKET_BYTES
 from h3_l2_canonical import decision_ref,request_ref
-from run_h3_l2_integrated_i2c1 import i1,old
+import h3_lab_config as old
 ROOT=Path(__file__).resolve().parent.parent
 for p in (ROOT/"I02_cpu_selection",ROOT/"I04_1_exact_P9"):
     sys.path.insert(0,str(p))
@@ -68,6 +69,7 @@ class CertifiedLedger(Ledger):
 class BlockStage:
     def __init__(self,wire,mode,seed):
         self.wire=wire;self.cpu=wire.cpu;self.mode=mode
+        from run_h3_l2_integrated_i2c1 import i1
         self.records=[None]*len(i1.batch.REQUESTS)
         self.admit_pending=set()
         self.graph,_,_=topology(seed,"fcc")

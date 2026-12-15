@@ -8,11 +8,9 @@ from pathlib import Path
 import sqlite3
 from statistics import median
 import tempfile
-from unittest.mock import patch
 
 from notice import (MODES, REPAIRS, VARIANTS, COLLECTOR, trial, run, encode, decode,
                     valid, persist, old, i1, signed, require, workload)
-from network import configure
 from system_address import identity
 from h3_transfer_proofs import payment_network
 from h3_wallet_replica import digest
@@ -40,15 +38,15 @@ def negative_controls(directory, variant):
                       if (p := decode(b))["owner"]["request"]["tx"] == 0)
     with ExitStack() as stack:
         stack.enter_context(payment_network(identity(workload(), variant)))
-        configure(stack, 5)
+        runtime = i1.Runtime(5, 1)
         r = packet["owner"]["request"]
         require(r["amount"] == 5 * run.ATOMS and r["fee"] == 2_500_000, "5 UCSN case")
-        stack.enter_context(patch.object(i1.batch, "REQUESTS", {0: r}))
+        runtime.requests[0] = r
         root = packet["root"]
         order = [packet["hold"]["command"]["proof"]]
-        require(valid(packet, 1, root, order), "positive control")
-        require(not valid(packet, 0, root, order) and not valid(packet, 1, "other", order)
-                and not valid(packet, 1, root, []), "wrong destination, root or order")
+        require(valid(packet, 1, root, order, runtime), "positive control")
+        require(not valid(packet, 0, root, order, runtime) and not valid(packet, 1, "other", order, runtime)
+                and not valid(packet, 1, root, [], runtime), "wrong destination, root or order")
         for fault in ("amount", "vote", "owner", "envelope", "quorum"):
             copy = deepcopy(packet)
             if fault == "amount":
@@ -64,7 +62,7 @@ def negative_controls(directory, variant):
             else:
                 del copy["sig"]
                 copy = signed(old.KEYS, COLLECTOR, copy)
-            require(not valid(copy, 1, root, order), "accepted " + fault)
+            require(not valid(copy, 1, root, order, runtime), "accepted " + fault)
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "copy.db"
             require(persist(path, packet) and not persist(path, packet), "duplicate notice")

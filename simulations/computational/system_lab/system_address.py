@@ -18,8 +18,13 @@ def identity(scenario, variant):
     require(variant in VARIANTS, "unknown lab network variant")
     # Bind the actual bootstrap blocks and opening parameters, never later workload.
     bootstrap = initial_blocks("dag2" if variant == "dag2" else "3D")
-    genesis = digest(["UCSN-genesis-manifest-v1", NETWORK, variant, [b.h.hex() for b in bootstrap],
-                      scenario["opening"], scenario["policy"]])
+    fields = ["UCSN-genesis-manifest-v1", NETWORK, variant, [b.h.hex() for b in bootstrap],
+              scenario["opening"], scenario["policy"]]
+    unit = scenario.get("time_unit", "s")
+    require(unit in ("s", "ms"), "unknown clock unit")
+    if unit == "ms":
+        fields.append(dict(time_unit=unit, tie_break="epoch/order"))
+    genesis = digest(fields)
     return dict(network=NETWORK, version=1, variant=variant, genesis=genesis,
                 system_address="ucsn-sys-v1-" + digest(["UCSN-system-address-v1", NETWORK, variant, genesis]))
 

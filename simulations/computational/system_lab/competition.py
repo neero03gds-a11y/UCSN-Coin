@@ -6,7 +6,7 @@ import tempfile
 from model import require
 from network import Protocol, VARIANTS, old, i1, decision_ref, request_proof, decode
 from h3_l2_replica import Replica, verify_certificate
-from h3_l2_canonical import RefVerifier, Store
+from h3_l2_canonical import Store
 
 
 def trial(variant, unavailable):
@@ -26,9 +26,9 @@ def trial(variant, unavailable):
         for n in old.MEMBERS:
             store = Store(path / f"proof{n}.db")
             stack.callback(store.close)
-            v = RefVerifier(old.ROSTER, old.KEYS, old.OWNERS, i1.fee_policy, store)
+            v = protocol.runtime.verifier(store)
             verifiers.append(v)
-            refs.append([v.insert_request(decode(request_proof(old.OWNERS[0], r))) for r in requests])
+            refs.append([v.insert_request(decode(request_proof(protocol.runtime.owners[0], r))) for r in requests])
             node = Replica(n, path / f"node{n}.db", 0, 10000, old.MEMBERS, old.KEYS, v)
             writers.callback(node.close)
             initial[n] = node.state()

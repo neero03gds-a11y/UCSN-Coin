@@ -2,17 +2,16 @@
 import sqlite3
 from collections import Counter
 from contextlib import ExitStack
-from unittest.mock import patch
 
 from model import EconomyState, clock, require, plain
-from system_address import SystemState, identity, block_messages, verify_graph_data
-from network import old, i1, batch, SEED, VARIANTS, configure
+from system_address import SystemState, identity, block_messages
+from system_index import SystemIndex
+from network import old, i1, batch, SEED, VARIANTS
 from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest, initial_state, transition
 from h3_l2_replica import wire_sign
 from h3_l2_canonical import RefVerifier, request_ref
 from h3_i3b3_local_blocks import ProofObjects, LocalBlocks
-from h3_transfer_proofs import ProofVerifier
 from adaptive_sim import initial_blocks
 
 DOMAIN = "UCSN-system-lab-v1"
@@ -36,17 +35,18 @@ def quorum(value, signatures):
     require(len(members) >= 2, "missing quorum")
 
 
-def opening(scenario):
-    return EconomyState(scenario["policy"], scenario["opening"])
+def opening(scenario, *, indexed=False):
+    return EconomyState(scenario["policy"], scenario["opening"],
+                        unit=scenario.get("time_unit", "s"), indexed=indexed)
 
 
 def anchor(scenario, variant):
     return digest([DOMAIN, variant, scenario])
 
 
-def validate_transfers(balances, requests, bodies, payload, rejected):
+def validate_transfers(runtime, balances, requests, bodies, payload, rejected):
     """Replay certificate commands using the prior committed balances only."""
-    verifier = RefVerifier(old.ROSTER, old.KEYS, old.OWNERS,
+    verifier = RefVerifier(runtime.roster, old.KEYS, runtime.owners,
                            lambda r: requests.get(r["tx"]) == r, ProofObjects())
     states = {w: initial_state(w, b) for w, b in enumerate(balances)}
     if payload is None:
@@ -142,22 +142,17 @@ def recover(journals, scenario, variant, dest):
     mode = "dag2" if variant == "dag2" else "r2"
     engine = opening(scenario)
     prev, order_root = anchor(scenario, variant), batch.GENESIS
-    requests = {}
-    def verify(p):
-        return verifier.request(encode(p).decode())
+    verify = i1.Runtime(len(scenario["opening"]), len(scenario["blocks"]))
+    requests = verify.requests
     with ExitStack() as stack:
         stack.enter_context(payment_network(identity(scenario, variant)))
-        configure(stack, len(scenario["opening"]))
-        verifier = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, lambda r: requests.get(r["tx"]) == r)
-        stack.enter_context(patch.object(batch, "EPOCHS", len(scenario["blocks"])))
-        stack.enter_context(patch.object(i1.batch, "REQUESTS", requests))
         genesis = initial_blocks("dag2" if mode == "dag2" else "3D")
-        peer = LocalBlocks(dest / "blocks.db", mode, SEED, tuple(genesis))
+        peer = LocalBlocks(dest / "blocks.db", mode, SEED, tuple(genesis), runtime=verify)
         stack.callback(peer.close)
         target = Journal(dest / "recovered.db")
         stack.callback(target.close)
-        system_state = SystemState(identity(scenario, variant)["system_address"], old.OWNERS)
-        peer.check_system = lambda k, pkt: verify_graph_data(peer, k, pkt, system_state.address, old.OWNERS)
+        system_state = SystemState(identity(scenario, variant)["system_address"], verify.owners)
+        SystemIndex(peer, system_state.address, verify.owners)
         system_seen = False
         for h, block in enumerate(scenario["blocks"], 1):
             options = Counter(j[h-1] for j in journals if len(j) >= h)
@@ -176,7 +171,7 @@ def recover(journals, scenario, variant, dest):
                 system_seen = True
             else:
                 require("system_root" not in body and "system" not in (body["payload"] or {}), "unexpected system state")
-            now = clock(engine.last, block["clock"])
+            now = engine.seconds(clock(engine.last, block["clock"], engine.unit))
             req = engine.requests(block, now)
             requests.update(req)
             cert = body["batch"]
@@ -190,7 +185,7 @@ def recover(journals, scenario, variant, dest):
                 require(payload["root"] == block["miner"] and peer.accept(encode(payload)) == "accepted",
                         "invalid serialized block")
             start = engine.balances()
-            results, states = validate_transfers(start, req, decode(cert["value"]),
+            results, states = validate_transfers(verify, start, req, decode(cert["value"]),
                                                  payload, body["rejected"])
             require(digest(plain(states)) == body["transfer_root"], "wallet root mismatch")
             require(body["result"] == engine.apply_step(block, results, payload is not None), "replay mismatch")

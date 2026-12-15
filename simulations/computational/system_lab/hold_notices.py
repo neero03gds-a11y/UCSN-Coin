@@ -25,19 +25,19 @@ def lock_run(stack, folder, scenario, variant):
             "notice state belongs to another scenario or variant")
 
 
-def verify_notice(packet, recipient, epoch, parent, root):
+def verify_notice(packet, recipient, epoch, parent, root, runtime):
     """Use only the received witnesses, a trusted preceding order root and lab roster."""
     try:
         order, hold = packet["batch"], packet["hold"]
         # The quorum's signed batch authorizes the ordered request and its fee terms.
-        verifier = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, lambda _: True)
+        verifier = ProofVerifier(runtime.roster, old.KEYS, runtime.owners, lambda _: True)
         verify = lambda body: verifier.request(encode(body))
         if (order["epoch"] != epoch or order["prev"] != parent or
-                not batch.verify_cert(order, old.MEMBERS, old.KEYS, verify) or
+                not batch.verify_cert(order, old.MEMBERS, old.KEYS, verify, epochs=runtime.epochs) or
                 batch.batch_root(parent, epoch, order["value"], verify) != root):
             return None
         command = hold["command"]
-        if command["kind"] != "hold" or not verify_certificate(hold, old.ROSTER[hold["wallet"]], old.KEYS):
+        if command["kind"] != "hold" or not verify_certificate(hold, runtime.roster[hold["wallet"]], old.KEYS):
             return None
         for body in decode(order["value"]):
             request = verify(body)
@@ -86,7 +86,7 @@ def confirmed_credits(db, recipient):
 
 class NoticeActor(i1.Local):
     def __init__(self, node, directory, protocol):
-        super().__init__(node, directory, dict(epoch=0, root=batch.GENESIS, done=[]))
+        super().__init__(node, directory, protocol.runtime, protocol.window_balances)
         self.protocol = protocol
         self.scheduled = set()
         self.reopened = True
@@ -443,7 +443,7 @@ class NoticeProtocol(Protocol):
         endpoint = (32 + dest) % len(self.mesh.base)
         gateway = (node + 1) % len(old.MEMBERS)
         root = self.root
-        ack_key = old.OWNERS[dest]
+        ack_key = self.runtime.owners[dest]
 
         log = self.ack_logs[node]
         if final_credit(log, root, ref, dest) is not None:
@@ -503,7 +503,7 @@ class NoticeProtocol(Protocol):
                 self.mesh.message(USER, endpoint, actor.node, decode(row[0]), apply)
 
         def apply(packet):
-            require(verify_notice(packet, dest, epoch, parent, root) == ref, "invalid returned receipt")
+            require(verify_notice(packet, dest, epoch, parent, root, self.runtime) == ref, "invalid returned receipt")
             proof = packet["hold"]
             require(proof["command"] == command and actor.v.insert_decision(proof),
                     "wrong recovery dependency")
@@ -522,7 +522,7 @@ class NoticeProtocol(Protocol):
         self.mesh.message(USER, actor.node, endpoint, dict(root=root, hold=ref), respond)
 
     def receive_notice(self, packet, recipient, epoch, parent, root, backup):
-        ref = verify_notice(packet, recipient, epoch, parent, root)
+        ref = verify_notice(packet, recipient, epoch, parent, root, self.runtime)
         require(ref is not None, "invalid recipient evidence")
         with closing(sqlite3.connect(self.receipt_path / f"recipient{recipient}.db")) as db, db:
             db.execute("PRAGMA synchronous=FULL")
@@ -531,4 +531,4 @@ class NoticeProtocol(Protocol):
             added = db.execute("INSERT OR IGNORE INTO receipts VALUES(?,?,?)",
                                (root, ref, encode(packet))).rowcount
         self.mesh.stats["notice_stored" if added else "notice_duplicate"] += 1
-        return receipt_ack(old.OWNERS[recipient], recipient, root, ref)
+        return receipt_ack(self.runtime.owners[recipient], recipient, root, ref)

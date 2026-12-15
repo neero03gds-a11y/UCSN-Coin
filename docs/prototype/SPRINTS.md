@@ -16,7 +16,8 @@
 | S01 · Közös futtató | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
 | S01 · Elfogadva és tesztelve | A visszatérő címzett a végleges jóváírást kapja. A korábbi foglalási értesítés újraküldése nyugta nélkül is lezárul. A bizonyíték megőrzése külön kérdés. |
 | W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
-| [S02.1 · Javítások](#s02-1) | Az aláírt jutalékkulcs és a hálózathoz kötött fizetés mindhárom változaton működik. Négyféle köteget állítottunk helyre az első szavazási kör megszakítása után, összesen 12 esetben. A következő S02-próba a szakadás alatti elszámolás. |
+| [S02.2 · Codi 3–6. pontja](#s02-2) | A milliszekundumos óra, a tartós rendszerállapot, a kumulatív elszámolás és a közös futtató leválasztása elkészült a laborban. A következő mérés a szakadás alatti elszámolás. |
+| [S02.1 · Javítások](#s02-1) | Az aláírt jutalékkulcs és a hálózathoz kötött fizetés mindhárom változaton működik. Négyféle köteget állítottunk helyre az első szavazási kör megszakítása után, összesen 12 esetben. |
 | S02 · Q06, Q07, Q62 | [36 próba](PAYMENT_OVERLAP.md) során mértük a befogadást és az elszámolást. Mindhárom replika tartósan rögzítette a következő köteget az elszámolás alatt. Sűrű terhelésnél a helyi ütemezés mindkét jóváírást előrehozta. Az olvasó felzárkózása a szakaszos kontrollhoz képest 19 időréssel hosszabb lett. |
 | S02 · Q06, Q10, Q62 | [27 próbában](PUBLICATION_OVERLAP.md) vizsgáltuk a blokkterjesztést és a sorrendképzést. Mind a kilenc párhuzamos esetben a terjesztés alatt indult a szavazás. Az elszámolás megvárta az előző könyvelést. |
 | S02 · Q10 | [Hat megszakított futás](PARTIAL_ORDER.md) helyreállt a teljes tanúsítvány egy vagy két mentett példányából. A helyreállítás közbeni újabb megszakítást is mindhárom változaton teszteltük. |
@@ -73,6 +74,16 @@ A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követ�
 - Az aláírt kérelem tartalmazza a jutalékkulcsot. A replikák újraszámolják a jutalékot. A hálózat, a változat, a verzió és a genezis az aláírás része. A 100 atomos próbában a két azonos összegű terhelés már eltérő kérelemhez és a megfelelő jogosultsághoz tartozik.
 - Az üres vagy teljesen elutasított köteget rendszerüzenet hiányában az igazolt napló zárja le, blokk és jutalom nélkül. A csak névjegyet tartalmazó blokk újraindítás után is feldolgozható. A labor korábbi jutalmát kontrollként megtartottuk. [Q33](QUESTIONS.md#q33) nyitott.
 - A [regressziós teszt](../../simulations/computational/system_lab/test_s021.py) új aláírás nélkül ellenőrzi a folytatást. A régi értesítési adatbázishoz a korábbi kód kell. Új méréshez külön állapotkönyvtár szükséges. A szakadás alatti elszámolást még mérni kell.
+
+<a id="s02-2"></a>
+**S02.2 · 2026. december 15. · [Codi 3–6. pontja és a mérések](S02_2.md)**
+
+- **[Q41](QUESTIONS.md#q41).** Mindhárom változaton tíz logikai blokk haladt át a 30. nap határán egy másodpercnyi ablakban. Külön próbában egy tizenegyedik, azonos időbélyegű köteg mellett is egyetlen cikluszárás történt.
+- **[Q62](QUESTIONS.md#q62).** A 100 frissítéshez szükséges korábbi blokklekérések száma csomópontonként 4 950-ről nullára csökkent a rendszerüzenetek ellenőrzésénél. A blokkot és az állapotváltozást együtt mentjük.
+- **[Q43](QUESTIONS.md#q43) és [Q44](QUESTIONS.md#q44).** A kumulatív elosztó a jogosultság változásakor frissíti a követeléseket. A visszajátszás a korábbi elosztóval ellenőriz. A teljes állapotvizsgálat költsége továbbra is tárcaszámfüggő.
+- **[S09](#s09).** A közös futtató önállóan működik a történeti kísérletek futtatóprogramjai nélkül. Az S09 teljes összevetése továbbra is a T10 alapmérés után következik.
+
+Codi 7–9. pontja az eredeti sprinttervben marad. Az önálló node és kulcskezelés az [S05](#s05), a nyílt hálózat előtti biztonsági vizsgálat a [Q22](QUESTIONS.md#q22) szerinti bizalmi modell és az [S10](#s10) része. A fizikai teljesítményt és költséget az [S06](#s06) és az [S07](#s07) vizsgálja.
 
 **Q09 · Korábbi bizonyítékok.** Az [L2.1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48991686759) 88 tárcapróbája és az [L2.3b](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964) 56 önálló sorrendképzési próbája sikerült. Utóbbi külön vizsgálta mindhárom replika egyenkénti kiesését. Az [I4a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49161227574) alatt a többi résztvevő a pénzügyi folyamat szünetelése közben is haladt. A [rövid tesztsor](../../simulations/computational/system_lab/evidence/comparison.json) mind a 12 hibás körülmények között végzett futásában három replikafelzárkózás és 21 tanúsítványismétlés történt a három változat négy profilján. A [futtató](../../simulations/computational/system_lab/network.py#L262-L298) váltogatja a kieső replikát és ellenőrzi az állapot változatlanságát az ismételt kézbesítés után. Ezek a kontrollok megmaradnak. A [rögzített értesítésküldő](../../experiments/hold_notice/notice.py#L22) a külön kísérlet része. A Q09 ennek kiesését vizsgálja az S02 egyidejű forgalma mellett. Egy útvonal kiesése önmagában ezt nem modellezi.
 
@@ -149,7 +160,7 @@ A döntésjegyzéket, a tényleges kódot és a gazdasági eredményeket tétele
 <a id="s09"></a>
 ### S09 · Egyszerűsítés és optimalizálás
 
-**Állapot** – a teljes T10 alapmérés után. I7. [Q46–Q48](QUESTIONS.md#q46)
+**Állapot** – a futtató leválasztását előrehoztuk az [S02.2-be](#s02-2). A teljes mérés a T10 alapmérés után következik. I7. [Q46–Q48](QUESTIONS.md#q46)
 
 Azonosítjuk a költséges vagy egymást átfedő elemeket. Először egyenként kapcsoljuk ki őket, majd a kombinációkat is mérjük. A változatlan kontrollokat, a forrásokat és a visszaállítás útját megőrizzük.
 

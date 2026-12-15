@@ -1,0 +1,331 @@
+{
+  "allocations": [
+    {
+      "activity_carry": 3,
+      "fee_carry": 7,
+      "fee_pending_per_wallet": 300,
+      "index_followup_checks": 0,
+      "index_initial_checks": 100,
+      "pending_per_wallet": 500,
+      "reference_eligible_visits": 10000,
+      "rounds": 100,
+      "wallets": 100
+    },
+    {
+      "activity_carry": 3,
+      "fee_carry": 7,
+      "fee_pending_per_wallet": 300,
+      "index_followup_checks": 0,
+      "index_initial_checks": 1000,
+      "pending_per_wallet": 500,
+      "reference_eligible_visits": 100000,
+      "rounds": 100,
+      "wallets": 1000
+    },
+    {
+      "activity_carry": 3,
+      "fee_carry": 7,
+      "fee_pending_per_wallet": 300,
+      "index_followup_checks": 0,
+      "index_initial_checks": 10000,
+      "pending_per_wallet": 500,
+      "reference_eligible_visits": 1000000,
+      "rounds": 100,
+      "wallets": 10000
+    }
+  ],
+  "clock": {
+    "ten": [
+      {
+        "balances": [
+          50750270256,
+          219250691,
+          219451190,
+          0,
+          0
+        ],
+        "calendar": [
+          [
+            250,
+            0,
+            250
+          ]
+        ],
+        "order": "57c81ea7bca6d96e91c5cb640e3c0f6c096c4d9d36d3efb9e257adffd8ae55f4",
+        "paid": {
+          "0": 129351191,
+          "1": 129351191,
+          "2": 129351190
+        },
+        "posted": 10,
+        "state": "5dbef8d51dcf6a3b73dfde10a37bac58f66267ccb34621dcad6f7da10c82c1e2",
+        "times": [
+          2591999500,
+          2591999600,
+          2591999700,
+          2591999800,
+          2591999900,
+          2592000000,
+          2592000100,
+          2592000200,
+          2592000300,
+          2592000400
+        ],
+        "variant": "r2_v1"
+      },
+      {
+        "balances": [
+          50750270256,
+          219250691,
+          219451190,
+          0,
+          0
+        ],
+        "calendar": [
+          [
+            250,
+            0,
+            250
+          ]
+        ],
+        "order": "57c81ea7bca6d96e91c5cb640e3c0f6c096c4d9d36d3efb9e257adffd8ae55f4",
+        "paid": {
+          "0": 129351191,
+          "1": 129351191,
+          "2": 129351190
+        },
+        "posted": 10,
+        "state": "5dbef8d51dcf6a3b73dfde10a37bac58f66267ccb34621dcad6f7da10c82c1e2",
+        "times": [
+          2591999500,
+          2591999600,
+          2591999700,
+          2591999800,
+          2591999900,
+          2592000000,
+          2592000100,
+          2592000200,
+          2592000300,
+          2592000400
+        ],
+        "variant": "r2_v2"
+      },
+      {
+        "balances": [
+          50750270256,
+          219250691,
+          219451190,
+          0,
+          0
+        ],
+        "calendar": [
+          [
+            250,
+            0,
+            250
+          ]
+        ],
+        "order": "57c81ea7bca6d96e91c5cb640e3c0f6c096c4d9d36d3efb9e257adffd8ae55f4",
+        "paid": {
+          "0": 129351191,
+          "1": 129351191,
+          "2": 129351190
+        },
+        "posted": 10,
+        "state": "5dbef8d51dcf6a3b73dfde10a37bac58f66267ccb34621dcad6f7da10c82c1e2",
+        "times": [
+          2591999500,
+          2591999600,
+          2591999700,
+          2591999800,
+          2591999900,
+          2592000000,
+          2592000100,
+          2592000200,
+          2592000300,
+          2592000400
+        ],
+        "variant": "dag2"
+      }
+    ],
+    "tied": [
+      {
+        "balances": [
+          55803362162,
+          219240641,
+          219461190,
+          0,
+          0
+        ],
+        "calendar": [
+          [
+            250,
+            0,
+            250
+          ]
+        ],
+        "order": "d1afcbc3d3e32bd09d3c3344dec283fe2572150bfc21dad7bfedc5b8477c74ea",
+        "paid": {
+          "0": 129351191,
+          "1": 129351191,
+          "2": 129351190
+        },
+        "posted": 11,
+        "state": "57b3f4ea3a802222a9bd6232db0c62cda084866f450f1ffbd2bc08572898fcd6",
+        "times": [
+          2591999500,
+          2591999600,
+          2591999700,
+          2591999800,
+          2591999900,
+          2592000000,
+          2592000000,
+          2592000100,
+          2592000200,
+          2592000300,
+          2592000400
+        ],
+        "variant": "r2_v1"
+      },
+      {
+        "balances": [
+          55803362162,
+          219240641,
+          219461190,
+          0,
+          0
+        ],
+        "calendar": [
+          [
+            250,
+            0,
+            250
+          ]
+        ],
+        "order": "d1afcbc3d3e32bd09d3c3344dec283fe2572150bfc21dad7bfedc5b8477c74ea",
+        "paid": {
+          "0": 129351191,
+          "1": 129351191,
+          "2": 129351190
+        },
+        "posted": 11,
+        "state": "57b3f4ea3a802222a9bd6232db0c62cda084866f450f1ffbd2bc08572898fcd6",
+        "times": [
+          2591999500,
+          2591999600,
+          2591999700,
+          2591999800,
+          2591999900,
+          2592000000,
+          2592000000,
+          2592000100,
+          2592000200,
+          2592000300,
+          2592000400
+        ],
+        "variant": "r2_v2"
+      },
+      {
+        "balances": [
+          55803362162,
+          219240641,
+          219461190,
+          0,
+          0
+        ],
+        "calendar": [
+          [
+            250,
+            0,
+            250
+          ]
+        ],
+        "order": "d1afcbc3d3e32bd09d3c3344dec283fe2572150bfc21dad7bfedc5b8477c74ea",
+        "paid": {
+          "0": 129351191,
+          "1": 129351191,
+          "2": 129351190
+        },
+        "posted": 11,
+        "state": "57b3f4ea3a802222a9bd6232db0c62cda084866f450f1ffbd2bc08572898fcd6",
+        "times": [
+          2591999500,
+          2591999600,
+          2591999700,
+          2591999800,
+          2591999900,
+          2592000000,
+          2592000000,
+          2592000100,
+          2592000200,
+          2592000300,
+          2592000400
+        ],
+        "variant": "dag2"
+      }
+    ]
+  },
+  "matched_profiles": [
+    {
+      "economic": "9b04a775bfc5a9e277e89fc391fe0bed9bacafff36ba44450d2159d8c65b40fe",
+      "order": "842dd68c21853f0127efea001a79ae15f8f5a9d77047dafd8dc0c9e06c1c49cd",
+      "profile": "dag8"
+    },
+    {
+      "economic": "2d958de6f6afed8031c2cdb719bf097ed4329532f7f2d796ac032538529b407b",
+      "order": "842dd68c21853f0127efea001a79ae15f8f5a9d77047dafd8dc0c9e06c1c49cd",
+      "profile": "standard"
+    },
+    {
+      "economic": "376c164a7325b2603900e52301edccfdfbc0216884aefc78d3246a4b17d46ff8",
+      "order": "666163ece169d19582a9d8c72246ea1e53f5471e1781897e0df5b88b3ecf64ce",
+      "profile": "threshold"
+    },
+    {
+      "economic": "1ccf4004827373ad0e42368060ebcdd002ec61dcdb3c40df7d08b9d7b1330cba",
+      "order": "842dd68c21853f0127efea001a79ae15f8f5a9d77047dafd8dc0c9e06c1c49cd",
+      "profile": "compressed"
+    }
+  ],
+  "networkx": "3.4.2",
+  "publications": [
+    {
+      "blocks": 100,
+      "bytes": {
+        "0": 30584
+      },
+      "historical_reads": {
+        "incremental": 0,
+        "reference": 4950
+      },
+      "root": "35e0fb6f85650439c2f7f62a075efdf4039a309dc6a74d7c0403446956926335",
+      "variant": "r2_v1"
+    },
+    {
+      "blocks": 100,
+      "bytes": {
+        "0": 30584
+      },
+      "historical_reads": {
+        "incremental": 0,
+        "reference": 4950
+      },
+      "root": "7204a4c24af57d77b8b93cdd94aa6b101f28c633bce901c64b7562d889c4fa96",
+      "variant": "r2_v2"
+    },
+    {
+      "blocks": 100,
+      "bytes": {
+        "0": 30584
+      },
+      "historical_reads": {
+        "incremental": 0,
+        "reference": 4950
+      },
+      "root": "9e1a71e8c6fd18cf1bb4cd17b0378683ceca9d14ae3a690b6bbfa15270336e40",
+      "variant": "dag2"
+    }
+  ],
+  "python": "3.12.16",
+  "reference": "ffcac481ac0104223c254db4bca665344b955a8c"
+}

@@ -15,7 +15,8 @@ from run import execute
 import hold_notices
 from hold_notices import NoticeActor, NoticeProtocol
 from network import old, USER, encode, decode, SEED, VARIANTS
-from system_address import identity, verify_graph_data, sign_message
+from system_address import identity, sign_message
+from system_index import SystemIndex
 from h3_i3b3_local_blocks import LocalBlocks
 
 READER = 48
@@ -54,9 +55,8 @@ def trial(path, variant, offline, load, *, probe=None):
             super().__init__(stack, work, *args, **kwargs)
             mode = self.blocks.mode
             self.reader = stack.enter_context(closing(LocalBlocks(
-                path / "reader.db", mode, SEED, self.blocks.genesis)))
-            self.reader.check_system = lambda k, pkt: verify_graph_data(
-                self.reader, k, pkt, identity_value, old.OWNERS)
+                path / "reader.db", mode, SEED, self.blocks.genesis, runtime=self.runtime)))
+            SystemIndex(self.reader, identity_value, self.runtime.owners)
             self.revision = 0
             self.profile = None
             self.pulling = False

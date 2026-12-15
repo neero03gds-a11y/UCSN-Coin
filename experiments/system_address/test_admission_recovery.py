@@ -27,7 +27,7 @@ class AdmissionCase(unittest.TestCase):
         self.requests = opening(data).requests(block, block["clock"][1])
         self.protocol.requests.update(self.requests)
         self.nodes = self.protocol.replicas
-        self.packets = [decode(request_proof(old.OWNERS[r["source"]], r))
+        self.packets = [decode(request_proof(self.protocol.runtime.owners[r["source"]], r))
                         for r in self.requests.values()]
         self.assertEqual(len(self.packets), 3)
         stack.enter_context(no_sign())

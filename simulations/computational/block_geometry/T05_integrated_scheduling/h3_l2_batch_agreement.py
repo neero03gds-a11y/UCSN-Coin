@@ -30,11 +30,12 @@ def batch_root(prev,epoch,value,verify):
     assert ids is not None
     return digest([DOMAIN,prev,epoch,ids])
 
-def verify_cert(cert,members,keys,verify):
+def verify_cert(cert,members,keys,verify,*,epochs=None):
+    if epochs is None:epochs=getattr(verify,"epochs",EPOCHS)
     try:
         if set(cert)!={"protocol","epoch","prev","rank","collector","token","value","responses"} or cert["protocol"]!=DOMAIN:return False
         epoch,rank,collector,token,value=cert["epoch"],cert["rank"],cert["collector"],cert["token"],cert["value"]
-        if type(epoch) is not int or not 1<=epoch<=EPOCHS or type(rank) is not int or rank<0:return False
+        if type(epoch) is not int or not 1<=epoch<=epochs or type(rank) is not int or rank<0:return False
         if type(token) is not int or token<=0 or collector not in members or batch_ids(value,verify) is None:return False
         if len(cert["responses"])!=2 or len({p["src"] for p in cert["responses"]})!=2:return False
         for p in cert["responses"]:
@@ -47,6 +48,7 @@ def verify_cert(cert,members,keys,verify):
 class Node:
     def __init__(self,node,path,members,keys,verify):
         self.node=node;self.members=tuple(members);self.keys=keys;self.verify=verify
+        self.epochs=getattr(verify,"epochs",EPOCHS)
         self.db=sqlite3.connect(path)
         self.db.execute("PRAGMA synchronous=FULL")
         self.db.execute("CREATE TABLE IF NOT EXISTS data(k TEXT PRIMARY KEY,v BLOB)")
@@ -76,7 +78,7 @@ class Node:
         return [self.packet(d,"req",epoch=e,prev=r["prev"],phase=p,rank=rank,token=r["token"],value=val) for d in self.members]
     def start(self,x,t):
         e=x["epoch"]+1
-        if e>EPOCHS or str(e) in x["rounds"] or t<20+50*(e-1)+self.node:return []
+        if e>self.epochs or str(e) in x["rounds"] or t<20+50*(e-1)+self.node:return []
         ids=sorted(x["pending"])[:CAP]
         v=encode([x["pending"][k] for k in ids]).decode()
         r=dict(prev=x["root"],done=list(x["done"]),phase="R",rank=0,v=v,token=0,responses={},R=[],A={},B={},decided=False)
@@ -151,7 +153,7 @@ class Node:
             if kind=="cert":
                 if not verify_cert(m["cert"],self.members,self.keys,self.verify):return []
             elif kind in ("req","resp"):
-                if not 1<=m["epoch"]<=EPOCHS or m["phase"] not in ("R","A","B") or type(m["rank"]) is not int or m["rank"]<0 or type(m["token"]) is not int or m["token"]<=0:return []
+                if not 1<=m["epoch"]<=self.epochs or m["phase"] not in ("R","A","B") or type(m["rank"]) is not int or m["rank"]<0 or type(m["token"]) is not int or m["token"]<=0:return []
             else:return []
             x=self.load()
             if not self.ready(x,m):

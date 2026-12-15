@@ -10,7 +10,7 @@ from unittest.mock import patch
 from model import HERE
 from checkpoint import opening, attest, recover
 from run import execute, compare
-from network import VARIANTS, batch, configure, old, request_proof, request_ref
+from network import VARIANTS, batch, i1, old, request_proof, request_ref
 from system_address import identity, sign_message
 from notice_transport import receipt_ack, authentic
 from h3_wallet_replica import encode, decode, digest
@@ -33,12 +33,12 @@ class Payment(unittest.TestCase):
     def test_owner_domain_and_exact_terms(self):
         data = sample()
         with ExitStack() as stack:
-            configure(stack, len(data["opening"]))
-            verifier = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, lambda _: True)
+            runtime = i1.Runtime(len(data["opening"]), 1)
+            verifier = ProofVerifier(runtime.roster, old.KEYS, runtime.owners, lambda _: True)
             request = dict(tx=0, source=0, destination=1, amount=100, bps=25, fee=0, ops=0)
             legacy = dict(request)
             del legacy["bps"]
-            key = old.OWNERS[0]
+            key = runtime.owners[0]
             historical = request_proof(key, legacy)
             self.assertEqual(verifier.request(historical), legacy)
             signatures = set()

@@ -10,14 +10,15 @@ from ucsn_units import ATOMS
 from network import Protocol, VARIANTS, old
 from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest
-from system_address import identity, join, SystemState, block_messages, verify_graph_data
+from system_address import identity, join, SystemState, block_messages
+from system_index import SystemIndex
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
 
 
 def execute(scenario, variant, directory, faults=True, *, notice_state=None):
     require(bool(scenario["blocks"]), "empty script")
     directory.mkdir()
-    engines = [opening(scenario) for _ in old.MEMBERS]
+    engines = [opening(scenario, indexed=True) for _ in old.MEMBERS]
     prev = anchor(scenario, variant)
     results = []
     with tempfile.TemporaryDirectory() as work, ExitStack() as stack:
@@ -33,17 +34,17 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
             from hold_notices import NoticeProtocol, lock_run
             lock_run(stack, notice_state, digest(scenario), variant)
             protocol = NoticeProtocol(*args, settlement_path=notice_state)
+        protocol.time_unit = engines[0].unit
         peers = scenario.get("peer_networks")
         advertised = manifest if peers is None else peers[variant]
         for replica in protocol.replicas.values():
             replica.system_address = join(manifest, advertised)
         for peer in protocol.blocks.peers:
             peer.system_address = join(manifest, advertised)
-            peer.check_system = lambda k, packet, peer=peer: verify_graph_data(
-                peer, k, packet, peer.system_address, old.OWNERS)
+            SystemIndex(peer, peer.system_address, protocol.runtime.owners)
         (directory / "network.json").write_bytes(encode(manifest))
         address = manifest["system_address"]
-        system_states = [SystemState(replica.system_address, old.OWNERS)
+        system_states = [SystemState(replica.system_address, protocol.runtime.owners)
                          for replica in protocol.replicas.values()]
         for h, block in enumerate(scenario["blocks"], 1):
             system_roots = None
@@ -53,7 +54,7 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
                 system_roots = protocol.receive_system_messages(messages, system_states)
                 protocol.blocks.system_payload = dict(address=address, messages=messages, state=system_roots[0])
             times = protocol.synchronize(h, engines[0].last, block["clock"])
-            requests = [e.requests(block, t) for e, t in zip(engines, times)]
+            requests = [e.requests(block, e.seconds(t)) for e, t in zip(engines, times)]
             require(requests[0] == requests[1] == requests[2], "fee mismatch")
             certs = protocol.agree(h, requests[0])
             balances = engines[0].balances()
@@ -64,7 +65,7 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
             for i, e in enumerate(engines):
                 # Read only bytes accepted by this replica's block validator.
                 local = decode(protocol.blocks.peers[i].raw(payload["k"])) if publish else None
-                verified, accounts = validate_transfers(e.balances(), requests[i],
+                verified, accounts = validate_transfers(protocol.runtime, e.balances(), requests[i],
                     decode(certs[i]["value"]), local, plain(rejected))
                 require(verified == outcomes and accounts == states, "local proof disagreement")
                 result = e.apply_step(block, verified, local is not None)

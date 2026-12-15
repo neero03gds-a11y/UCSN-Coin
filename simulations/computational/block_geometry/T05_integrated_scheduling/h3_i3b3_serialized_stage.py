@@ -5,7 +5,7 @@ Global structures remain for original selector and research metrics.
 """
 import hashlib,time
 from collections import defaultdict
-from h3_i3b1_certified_blocks import (CertifiedLedger,BlockStage,MAX_TX,SUBTICKS,TICK_MS,N,make_block,new_mask,ADMIT,BLOCK_RECEIVE,SELECTION,old,i1,decision_ref,request_ref)
+from h3_i3b1_certified_blocks import (CertifiedLedger,BlockStage,MAX_TX,SUBTICKS,TICK_MS,N,make_block,new_mask,ADMIT,BLOCK_RECEIVE,SELECTION,old,decision_ref,request_ref)
 from h3_i3b3_local_blocks import block_nonce,LocalBlocks,as_parent,envelope,frames,fragment_fields,DOMAIN
 from h3_wallet_replica import encode,decode
 
@@ -121,7 +121,10 @@ class SerializedLedger(CertifiedLedger):
             snapshot=peer.snapshot()
             assert dict(snapshot[1])==expected_records
             peer.close()
-            self.peers[n]=LocalBlocks(self.path/f"blocks{n}.sqlite",self.mode,self.seed,self.genesis)
+            self.peers[n]=LocalBlocks(self.path/f"blocks{n}.sqlite",self.mode,self.seed,self.genesis,
+                                      runtime=peer.runtime)
+            if peer.system_index is not None:
+                peer.system_index.reopen(self.peers[n])
             assert self.peers[n].snapshot()==snapshot
             self.stats["serialized_durable_reopen"]+=1
 
@@ -135,6 +138,7 @@ class SerializedStage(BlockStage):
         self.ledger.block_messages+=1
         self.wire.submit_block(s,d,raw)
     def observe(self,n,local):
+        from run_h3_l2_integrated_i2c1 import i1
         # Called after a successful durable wallet event, not an oracle.
         # Producer assignment is a deterministic research fixture. Each
         # producer reads only its own certified order and wallet state.

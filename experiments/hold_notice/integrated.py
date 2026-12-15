@@ -12,8 +12,8 @@ from unittest.mock import patch
 
 from notice import workload, run, VARIANTS, require, i1, old, encode, decode
 from hold_notices import NoticeProtocol, NoticeActor, verify_notice, final_credit, confirmed_credits
-from network import batch, configure
 from system_address import identity
+from network import batch
 from h3_transfer_proofs import payment_network
 from h3_l2_canonical import decision_ref
 
@@ -79,10 +79,9 @@ def receipts(folder, row):
     packet = decode(raw)
     with ExitStack() as stack:
         stack.enter_context(payment_network(identity(sample(), row["variant"])))
-        configure(stack, len(sample()["opening"]))
-        stack.enter_context(patch.object(batch, "EPOCHS", 1))
+        runtime = i1.Runtime(len(sample()["opening"]), 1)
         def check(p, dest=1, parent=batch.GENESIS, current=root):
-            return verify_notice(p, dest, 1, parent, current)
+            return verify_notice(p, dest, 1, parent, current, runtime)
         require(root == row["replay"]["order"] and check(packet) == ref, "invalid saved evidence")
         require(not check(packet, dest=2) and not check(packet, parent="wrong")
                 and not check(packet, current="wrong"), "unbound notice")

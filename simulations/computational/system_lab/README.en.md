@@ -8,6 +8,8 @@
 
 The lab runs a local, single-process network simulation. Public fixture keys authenticate simulated messages. Use test balances only. No public payment network, real mining, exchange service or multi-machine deployment is involved.
 
+**[S02.2 time, state and allocation](../../../docs/prototype/S02_2.md#english)** Top-level `"time_unit": "ms"` selects integer milliseconds for every `clock` sample and wallet creation time in `opening`. Integer seconds remain the default. The unit is bound to genesis. The shared runner uses cumulative allocation and replay checks it with the original model. Each block database retains accepted system-message state.
+
 **[S02.1 compatibility](../../../docs/prototype/S02_1.md#english)** Payment signatures now cover network identity and the commission rate. Scenario input is unchanged. Use a fresh notice state directory for new runs. Retain the matching code revision to verify historical journals and signatures. Journal sequence numbers can advance without a graph block for empty or fully rejected batches.
 
 <a id="three-systems"></a>
@@ -64,7 +66,7 @@ The [decision register](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.
 
 M08 alone waives eligibility at launch. Every activated stage splits 33/67. From the second assessment period onward, at least 10% levy growth activates a single stage for the following cycle. A miss defers it even after normal depletion. M10 compares mining revenue against synthetic costs. The final dynamic fee formula remains open. The historical BTC profile uses a 210,000-block interval and a 1.33 multiplier. The 30 million cap, 70/30 split, eight steps, fee floor, treatment of renewable miner income and precise payout ordering are experimental. Opening balances are charged against the normal reserve. [Compressed issuance](accelerated.json) uses two-block intervals and a small supply to reach terminal cases.
 
-For custom inputs pass a copy of [scenario.json](scenario.json) with --scenario to run. The opening list gives creation seconds and initial atoms by wallet index. Future wallets start at zero. The first three wallets are test producers. Each payment lists unique ID, sender, recipient, amount and basis points (25, 50 or above 50). Each batch holds 1–3 requests with ID modulo 3 equal to the producer, including at least one successful transfer. Clock entries are three simulated second counts. Reports are wallet/value pairs.
+For custom inputs pass a copy of [scenario.json](scenario.json) with --scenario to run. The opening list gives creation times in the selected unit and initial atoms by wallet index. Future wallets start at zero. The first three wallets are test producers. Each payment lists unique ID, sender, recipient, amount and basis points (25, 50 or above 50). Each batch holds 1–3 requests with ID modulo 3 equal to the producer, including at least one successful transfer. Clock entries are three simulated second counts. Reports are wallet/value pairs.
 
 ## Historical control
 

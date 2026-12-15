@@ -75,11 +75,11 @@ def initial(folder, cut, events):
 
 def recovery(folder, observations):
     class Reopened(i1.Local):
-        def __init__(self, node, path, state):
+        def __init__(self, node, path, runtime, balances):
             window = folder / "window1"
-            for name in [f"store{node}.sqlite", *(f"w{w}n{node}.sqlite" for w in old.INITIAL)]:
+            for name in [f"store{node}.sqlite", *(f"w{w}n{node}.sqlite" for w in range(len(balances)))]:
                 require((window / name).is_file(), "missing replica state")
-            super().__init__(node, window, state)
+            super().__init__(node, window, runtime, balances)
             if node == COLLECTOR:
                 hold = self.find_cert(0, 0, "hold")
                 require(hold and self.v.valid_decision(hold), "no durable authorized hold")
@@ -165,7 +165,7 @@ def recovery(folder, observations):
                     "replacement hold")
             if observations["cut"] == "delivered":
                 saved = reload(folder / "wallet-1.db", observations["original_hold"])
-                require(valid(saved, 1, self.root, [request_ref(payment)])
+                require(valid(saved, 1, self.root, [request_ref(payment)], self.runtime)
                         and decision_ref(saved["hold"]) == observations["original_hold"],
                         "recipient receipt differs")
             observations["hold"] = decision_ref(proof["hold"])

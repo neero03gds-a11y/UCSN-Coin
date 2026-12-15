@@ -4,7 +4,7 @@ slot. Endpoint logical-to-physical mapping and proxy job prices are research
 fixtures. Relay/binding/monitor CPU and batch/block jobs are not yet here.
 """
 from collections import Counter, defaultdict, deque
-from h3_i3a1_m1_wire import SUBTICKS
+from h3_lab_config import SUBTICKS
 from t03_state import CPU as BASE_CPU
 SCALE=1000
 CAP=BASE_CPU*SCALE

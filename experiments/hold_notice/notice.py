@@ -14,7 +14,6 @@ from network import Protocol, VARIANTS, SYSTEM, USER, old, i1, POLL, RECEIVE
 from h3_wallet_replica import encode, decode
 from h3_l2_replica import signed, valid_wire, verify_certificate
 from h3_l2_canonical import request_ref, decision_ref
-from h3_transfer_proofs import ProofVerifier
 
 MODES = ("off", "direct", "system", "peer", "recover", "direct_recover", "lost")
 REPAIRS = ("recover", "direct_recover")
@@ -22,7 +21,7 @@ DOMAIN = "ucsn-hold-notice-lab-v1"
 COLLECTOR, GATEWAY, LAGGING = 0, 1, 2
 
 
-def valid(packet, recipient, root, order):
+def valid(packet, recipient, root, order, runtime):
     """Check the actual two-vote HOLD plus the owner-signed destination and local batch."""
     try:
         if (set(packet) != {"protocol", "src", "dst", "root", "owner", "hold", "sig"} or
@@ -34,7 +33,7 @@ def valid(packet, recipient, root, order):
         if not verify_certificate(cert, old.MEMBERS, old.KEYS):
             return False
         c = cert["command"]
-        verifier = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, i1.fee_policy)
+        verifier = runtime.proofs
         r = verifier.request(encode(packet["owner"]))
         return bool(r and r["destination"] == recipient and c["kind"] == "hold"
                     and c["proof"] == request_ref(r) and c["proof"] in order
@@ -167,7 +166,7 @@ def experiment(mode, output, traces, transport=None):
                     lambda p: self.mesh.message(USER, GATEWAY, endpoint, p, deliver))
 
         def notify(self, packet, dest, endpoint, t):
-            require(valid(packet, dest, self.root, self.order), "bad notice")
+            require(valid(packet, dest, self.root, self.order, self.runtime), "bad notice")
             path = output / f"wallet-{dest}.db"
             require(persist(path, packet), "unexpected duplicate")
             t["notice"] = self.mesh.t - self.start
@@ -182,7 +181,7 @@ def experiment(mode, output, traces, transport=None):
                     self.mesh.message(USER, endpoint, GATEWAY, saved,
                         lambda p: self.mesh.message(SYSTEM, GATEWAY, LAGGING, p, restore))
                 def restore(p):
-                    require(valid(p, dest, self.root, self.actors[LAGGING].order), "bad replay")
+                    require(valid(p, dest, self.root, self.actors[LAGGING].order, self.runtime), "bad replay")
                     self.apply_proof(p["hold"], t)
                 self.mesh.cpu.add(endpoint, "poll", POLL, resend)
 

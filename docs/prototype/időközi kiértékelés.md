@@ -6,7 +6,7 @@
 
 **Módszer** — A közös gazdasági motor, a tranzakciókezelés, a konszenzus, a helyreállítás és a kapcsolódó tesztek statikus kódvizsgálata, valamint a GitHubon tárolt mérési eredmények összevetése. Az értékeléshez külön programot vagy tesztet nem indítottam. A megállapítások a fenti verzióra vonatkoznak. A javaslatok projektgazdai döntésre várnak.
 
-> **Fejlesztési napló · 2026. december 15.** Codi megállapításai a fent hivatkozott változatra vonatkoznak. A kiemelt jegyzetek és az 5. rész állapotoszlopa későbbi kiegészítések. Az [első ellenőrzés](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c4902a8a0835cf3a70e216dec4c35dae30e7e376) után az [S02.1 javításait](SPRINTS.md#s02-1) a 2.1., 2.2. és 2.5. pontnál jelöltem. A többi megjegyzés az első ellenőrzés állapotát rögzíti.
+> **Fejlesztési napló · 2026. december 15.** Codi megállapításai a fent hivatkozott változatra vonatkoznak. A kiemelt jegyzetek és az 5. rész állapotoszlopa későbbi kiegészítések. Az [első ellenőrzés](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c4902a8a0835cf3a70e216dec4c35dae30e7e376) után az [S02.1 javításait](SPRINTS.md#s02-1) a 2.1., 2.2. és 2.5. pontnál jelöltem. A 2.4. és a 3.1–3.3. pont az [S02.2](SPRINTS.md#s02-2) eredményeit is tartalmazza. A többi megjegyzés az első ellenőrzés állapotát rögzíti.
 
 ## 1. Szakmai összértékelés
 
@@ -83,7 +83,7 @@ Egész milliszekundumos időkezelést és az azonos időpontra eső események d
 
 [Logikai óra](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/model.py#L32-L40) · [Időegységek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/README.md#L87) · [DAG-referencia](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#L19-L30)
 
-> **Megerősítve · [Q41](QUESTIONS.md#q41).** A jelenlegi motor külön kezeli a blokkmagasságot és az eltelt naptári időt. A 30. nap határán az első 2 592 000 másodperces mediánt elfogadta, az ismételt azonos értéket elutasította. Ez az óra korlátját mutatja. A 10 blokk/s működést nem mértem. Az időfelbontás és az azonos időponthoz tartozó események sorrendje továbbra is nyitott.
+> **S02.2 · Megvalósítva és tesztelve · [Q41](QUESTIONS.md#q41).** A [milliszekundumos óra](../../simulations/computational/system_lab/model.py) a három minta mediánját használja. Azonos milliszekundumnál a tanúsított kötegsorszám, azon belül a hitelesített tranzakciós sorrend dönt. A [30 napos határpróba](../../simulations/computational/system_lab/millisecond_probe.py) mindhárom változaton tíz blokkot dolgozott fel 100 ms-os lépésekkel. Egy külön futásban azonos időpontú plusz köteggel is pontosan egyszer zárult a ciklus. A másodperces kontroll megmaradt. A fizikai áteresztőképesség mérése hátravan.
 
 ### 2.5. Üres és teljesen elutasított tranzakciós kötegek
 
@@ -125,7 +125,7 @@ Minden csomópont őrizze meg az utolsó hitelesített rendszerállapotot és a 
 
 [A rendszeradatok ellenőrzése](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/system_address.py#L81-L96)
 
-> **Megmérve · [Q62](QUESTIONS.md#q62).** A korábbi megvalósítás a helyi blokkokból ellenőrzi a rendszerállapotot. Most változatonként 100 egymást követő, egy-egy aláírt profilfrissítést tartalmazó blokkot ellenőriztem. Blokkonként egyszer hívtam meg a `verify_graph_data()` függvényt. A helyi blokklekérések számlálója mindhárom esetben 4 950-et mutatott. A táblázat nagyobb értékei számított értékek. Az utolsó ellenőrzött állapot tartós mentése és a csak változásokat feldolgozó útvonal még nem készült el.
+> **S02.2 · Megvalósítva és tesztelve · [Q62](QUESTIONS.md#q62).** A [helyi index](../../simulations/computational/system_lab/system_index.py) az elfogadott blokk azonosítóját és lenyomatát, a módosított adatfolyamokat és a közzétevők bájtszámlálóit egy tranzakcióban menti. A [100 frissítéses próba](../../simulations/computational/system_lab/index_probe.py) mindhárom változaton 4 950 korábbi blokklekérést mért a kontrollnál és nullát az új üzenetellenőrzésnél. Az állapot egyezett. Írási hiba, ismételt beérkezés, hiányzó előzmény, újranyitás és hibás számláló is szerepelt a tesztekben. A teljes állapot lenyomatának számítása továbbra is függ az aktuális bejegyzések számától.
 
 ### 3.2. Kumulatív közösségi elszámolás
 
@@ -137,7 +137,7 @@ Az egyéni elszámolás jogosultságváltozáskor, kifizetéskor vagy tárcaműv
 
 [Jelenlegi kiosztás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/daily_simulator/wallet.py#L138-L173) · [A december 9-i elszámolási javaslat](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#L242-L246)
 
-> **A jelenlegi elszámolást teszteltem · [Q43](QUESTIONS.md#q43) és [Q44](QUESTIONS.md#q44).** A közös motor már külön tartja nyilván a megszerzett, függő követelést és a kifizetést. Az `allocate_rewards()` egyetlen hívása 100, 1 000 és 10 000 aktív, már létrejött tárcánál rendre 100, 1 000 és 10 000 jogosultságvizsgálatot végzett. A próba tárcánként 2 atom aktivitási és 3 atom jutalékrészt osztott ki, a két forrásban 3 és 7 atom maradt. Ez a jelenlegi bejárás kontrollja. A kumulatív mutatóval működő alternatíva és a tízmillió tárcás mérés nyitott.
+> **S02.2 · Kumulatív változat bekötve · [Q43](QUESTIONS.md#q43) és [Q44](QUESTIONS.md#q44).** Az [elosztó](../../simulations/computational/system_lab/rewards.py) külön számlálja az aktivitási és a jutalékrészt, kezeli a tárcák jogosultsági határait és a megszerzett követelést. A napló visszajátszása a korábbi kiosztót használja. A [100 körös kontroll](../../simulations/computational/system_lab/reward_probe.py) 100, 1 000 és 10 000 tárcánál azonos követeléseket és 3, illetve 7 atom maradékot adott. Tízezer állandó jogosultnál egymillió bejárás helyett tízezer kezdeti jogosultságvizsgálat kellett az elosztóban. A teljes ellenőrzés és a kifizetések vizsgálata továbbra is bejárja a tárcákat. Tízmillió tárcát nem mértünk.
 
 ### 3.3. A program szerkezetének egyszerűsítése
 
@@ -161,7 +161,7 @@ A v1 és a v2 továbbra is ugyanazt az R2-P9 blokképítőt használhatná, kül
 
 [A futtató függőségei](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/network.py#L111-L142)
 
-> **Részben elkészült · [S09](SPRINTS.md#s09).** A [közös futtató](../../simulations/computational/system_lab/run.py) és a [hálózati adapter](../../simulations/computational/system_lab/network.py) már ugyanazt az R2 blokképítőt használja a v1 és a v2 esetén. Korábban a tartós állapotból folytatott szavazást és a hiányzó kérelmek pótlását is közös kódba építettem. Most ellenőriztem, hogy a futtató még globális állapotot cserél a `patch` segítségével. A történeti kísérletekről való leválasztást nem végeztem el.
+> **S02.2 · A közös futtató leválasztva · [S09](SPRINTS.md#s09).** A [futásonkénti állapot és elszámolás](../../simulations/computational/system_lab/execution.py) saját tárcalistát, kulcsokat, kérelmeket és köteghatárt kap. A közös végrehajtás és helyreállítás nem cserél globális beállításokat a `patch` segítségével. Tiszta Python-folyamatban a betöltött történeti `run_*` modulok száma 20-ról nullára csökkent. Két egyidejű példány eltérő tárcaszámát, korlátait és kérelmeit külön ellenőriztem. A közös H3 és blokképítő modulokat továbbra is használjuk. Az önálló node az S05 feladata.
 
 ## 4. A három változat összehasonlítása
 
@@ -192,10 +192,10 @@ Mindhárom változatot megtartanám. Az R2-P9 v2 lenne a fejlesztés fő jelölt
 |---:|---|---|
 | 1. | A tranzakciós aláírás teljes gazdasági adattartalma és hálózathoz kötése | S02.1 · A kulcs és a hálózati kötés tesztelve mindhárom változaton. Az érvényességi idő nyitott. |
 | 2. | Üres és elutasított kötegek, megszakított helyreállítás | S02.1 · 12 sikeres helyreállítás. A kibocsátási jogosultság külön döntés maradt (Q33). |
-| 3. | Milliszekundumos konszenzusidő | Az időhatár próbája elkészült. A felbontásról még nincs döntés. |
-| 4. | A rendszerállapot frissítése a változásokból | A visszaolvasások száma megmérve. A gyorsítás nyitott. |
-| 5. | Kumulatív közösségi elszámolás | A jelenlegi bejárás és a maradékok ellenőrizve. Az alternatíva kutatási feladat. |
-| 6. | A közös prototípusmag leválasztása a történeti kísérletekről | Közös futtató és helyreállítás működik. A teljes leválasztás hátravan. |
+| 3. | Milliszekundumos konszenzusidő | S02.2 · Mindhárom változaton ellenőrizve, azonos időbélyeggel is. Fizikai sebességmérés hátravan. |
+| 4. | A rendszerállapot frissítése a változásokból | S02.2 · Tartós frissítés és visszagörgetés tesztelve. Az üzenetellenőrzésnél 4 950 helyett 0 előzményolvasás. |
+| 5. | Kumulatív közösségi elszámolás | S02.2 · Kumulatív elosztás a közös futtatóban, független visszajátszás és kontroll 10 000 tárcáig. |
+| 6. | A közös prototípusmag leválasztása a történeti kísérletekről | S02.2 · A közös futtató és helyreállítás a történeti futtatóprogramok nélkül működik. A teljes optimalizálás S09-ben marad. |
 | 7. | Önálló csomópontok és kulcskezelés | A genezis és a csatlakozás laborban ellenőrzött. Az önálló folyamatok és a kulcskezelés nyitottak. |
 | 8. | Ellenséges hálózati környezet biztonsági vizsgálata | A kiesési modell próbái elkészültek. A nyílt hálózat biztonságát ezek nem igazolják. |
 | 9. | Valós hardveres teljesítmény- és költségmérés | A C6 szimulációs adatait ellenőriztem. A fizikai mérés az [S06](SPRINTS.md#s06) és az [S07](SPRINTS.md#s07) feladata. |
