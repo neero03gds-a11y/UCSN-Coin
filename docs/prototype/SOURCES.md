@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Q62 olvasói felzárkózás / Reader catch-up
+
+[18 futás, bemenet, hatókör és megismétlés / 18 trials, inputs, scope and reproduction](READ_REPLICA_CATCHUP.md).
+
 ### 2026-12-15 · W03.12 és S01 / W03.12 and S01
 
 [A geneziscím megvalósítása és megismételhető próbái / Genesis addressing and tests](GENESIS_SYSTEM_ADDRESS.md) · [Elfogadott offline értesítési szabály / Accepted offline notification rule](../../experiments/hold_notice/INTEGRATED.md). Mindhárom változaton mértük. / Exercised on all three variants.
