@@ -75,7 +75,7 @@ python ucsn.py verify ucsn-check/fault/dag8/33 --control ucsn-check/clean/dag8/3
 
 The [separate hold receipt experiment](../../experiments/hold_notice/README.md) checks the owner request and two-vote reservation certificate at the recipient. A pending transfer can be displayed before credit. Direct delivery took a median of 5 / 6 / 5 ticks for v1 / v2 / DAG-2. Returning the stored proof repaired all 168 injected gaps in the 21 trials. Spendable credit still follows the normal protocol. The experiment leaves the default lab and C6 unchanged.
 
-In the [acknowledgement and failover trial](../../experiments/hold_notice/FALLBACK.md), filtering notices on the shared last hop yielded 0/84 deliveries versus 84/84 with a link-disjoint relay. The 16-tick timeout worked in this fixture. Acknowledgement confirms storage. Payment finality remains a separate question.
+In the [acknowledgement and failover trial](../../experiments/hold_notice/FALLBACK.md), filtering notices on the shared last hop yielded 0/84 deliveries versus 84/84 with a link-disjoint relay. The 16-tick timeout worked in this fixture. Acknowledgement confirms storage. [Mandatory settlement after certified hold and launch](../../experiments/hold_notice/COMMITMENT.md#english) is an accepted requirement. Automated recovery still needs integration.
 
 ## Development status
 

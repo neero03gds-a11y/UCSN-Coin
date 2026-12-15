@@ -4,7 +4,7 @@
 
 2026. december 15. · [English](QUESTIONS.en.md) · [Sprintterv](SPRINTS.md) · [Források](SOURCES.md) · [Döntéstérkép](../hu/09_AKTUALIS_FORRASOK.md)
 
-A jelenleg azonosított 72 tételből **39 döntés (D)**, **33 mérés vagy megvalósítási ellenőrzés (M)**. A D jelű kérdésekhez javaslat és bizonyíték kell. Az M jelű feladatot a fejlesztő teszttel zárja le. Q01–Q56 és Q61–Q72 a tíz sprinthez, Q57–Q60 az éles indulás előtt elvégzendő értékeléshez tartozik. A sorszám állandó. Lezáráskor kerüljön a sorba dátum, döntés vagy mért eredmény, hivatkozás és külön a megvalósítás állapota. Új tétel új számot kap.
+A jelenleg azonosított 72 tételből **37 döntés (D)**, **35 mérés vagy megvalósítási ellenőrzés (M)**. A D jelű kérdésekhez javaslat és bizonyíték kell. Az M jelű feladatot a fejlesztő teszttel zárja le. Q01–Q56 és Q61–Q72 a tíz sprinthez, Q57–Q60 az éles indulás előtt elvégzendő értékeléshez tartozik. A sorszám állandó. Lezáráskor kerüljön a sorba dátum, döntés vagy mért eredmény, hivatkozás és külön a megvalósítás állapota. Új tétel új számot kap.
 
 ## Mihez tartjuk magunkat?
 
@@ -28,13 +28,13 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 
 | ID | Típus | Nyitott tétel |
 |---|---|---|
-| <a id="q01"></a>Q01 | D | [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5) A nyugtától független párhuzamos indítás eldőlt. Mikor válhat a tartósan fogadott foglalás fizetési garanciává, és mikor költhető el? A mentés, a nyugta, a terhelés, a jóváírás és a véglegesség állapotait külön rögzítsük. |
-| <a id="q02"></a>Q02 | D | Milyen igazolás alapján oldható fel vagy szakítható meg a foglalás, ha a küldő eltűnik vagy a címzett tartósan elérhetetlen? Késői teljesítés és visszavonás együtt ne legyen lehetséges. |
+| <a id="q01"></a>Q01 | M | [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6) · 2026-12-15 · Az igazolt foglalás és indítás utáni visszavonhatatlanság eldőlt. Ellenőrizzük a sorrendet, tranzakciót, címet, összeget és tartós kötelezettséget összekötő fogadói bizonyítékot. Külön állapot a tárolási nyugta, az igazoltan járó, még függő összeg és az elkölthető végleges jóváírás. [15 újraindítási próba](../../experiments/hold_notice/COMMITMENT.md). |
+| <a id="q02"></a>Q02 | M | [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6) · 2026-12-15 · Időtúllépés, nyugtahiány vagy bármelyik fél kiesése sem szabadíthatja fel a fizetéshez kötött összeget. Hosszú hálózati szakadás, megszakadt írás, koordinátorkiesés, ismételt bizonyíték és versengő helyreállítás után is ellenőrizzük az egyszeri teljesítést. [15 újraindítási próba](../../experiments/hold_notice/COMMITMENT.md). |
 | <a id="q03"></a>Q03 | M | Mekkora nyugtahatár, újrapróbálkozási szám és üzenetélettartam megfelelő? Hasonlítsuk össze a 6, 16, 21 és adaptív időrést, a második 44 időréses határt és az offline esetet. [Előzetes mérés](../../experiments/hold_notice/PARALLEL.md) |
 | <a id="q04"></a>Q04 | M | Milyen útvonal és átjáró marad elérhető közös él, csomópont vagy régió kiesésekor? Mennyibe kerül a tartalékút keresése, igazolása és fenntartása? |
 | <a id="q05"></a>Q05 | M | Ki észleli és kéri a hiányzó bizonyítékot? Milyen tartós azonosító, nyugta, időadat, megőrzési idő és ismétlésvédelem kell a fogadónál és az esetleges köztes tárolóknál? Mérjük a versengő javításokat. |
 | <a id="q61"></a>Q61 | D | W04.2–3. Milyen azonosító, címzés, verzió, aláíró és bizonyíték tartozzon a kérelemhez, elfogadáshoz, elutasításhoz, foglaláshoz, nyugtához, helyreállításhoz és profilválaszhoz? Mely adatokat szabad továbbítani? |
-| <a id="q64"></a>Q64 | D | W04.2. Mikor jár le vagy vonható vissza a címzett kérelem? Mi dönt párhuzamos elfogadás és visszavonás esetén? Hogyan kötjük a két fél jóváhagyását ugyanahhoz az összeghez és feltételhez, legfeljebb egy teljesítéssel? |
+| <a id="q64"></a>Q64 | D | W04.2. Mikor jár le vagy vonható vissza a címzett kérelem? Mi dönt párhuzamos elfogadás és visszavonás esetén? Hogyan kötjük a két fél jóváhagyását ugyanahhoz az összeghez és feltételhez, legfeljebb egy teljesítéssel? A W04.6 szerinti kötelező teljesítés kezdetétől nincs visszavonás. |
 
 ## [S02 · Folyamatos, párhuzamos feldolgozás](SPRINTS.md#s02)
 

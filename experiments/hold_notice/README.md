@@ -10,9 +10,9 @@
 
 ## A javaslat és a mérés határa / Proposal and scope
 
-A javasolt fizetési garancia kezdőpontja a fogadó által ellenőrzött és tartósan rögzített igazolás. A kísérletben ekkor „Igazolt foglalás, jóváírásra vár” állapot jelezhető. A címzett elkölthető egyenlegét csak a rendes CREDIT növeli. A garancia még nyitott protokolldöntés. Külön igazolást igényel a tartós zárolás, a kézbesítés visszaigazolása és a végleges teljesülés hosszan tartó hálózati szakadás után is.
+A javasolt fizetési garancia kezdőpontja a fogadó által ellenőrzött és tartósan rögzített igazolás. A kísérletben ekkor „Igazolt foglalás, jóváírásra vár” állapot jelezhető. A címzett elkölthető egyenlegét csak a rendes CREDIT növeli. Az azóta elfogadott [kötelező teljesítés](COMMITMENT.md) az igazolt foglaláshoz és indításhoz kötődik. Külön igazolást igényel a tartós zárolás, a kézbesítés visszaigazolása és a végleges teljesülés hosszan tartó hálózati szakadás után is.
 
-The proposed guarantee would begin on verified, durable receipt. This experiment supports a pending status. Only the normal CREDIT increases spendable funds. Irrevocability remains an open protocol decision requiring durable locking, acknowledgement and evidence of eventual settlement across long partitions.
+The proposed guarantee would begin on verified, durable receipt. This experiment supports a pending status. Only the normal CREDIT increases spendable funds. The subsequent [mandatory settlement decision](COMMITMENT.md#english) applies after certified hold and launch.
 
 1. A 0. replika a két hiteles szavazattal igazolt HOLD után az eredeti aláírt kérelmet, a teljes foglalási tanúsítványt és az aktuális L2-sorrend gyökerét hitelesített borítékban továbbítja. A tranzakcióazonosító önmagában kevés a helyreállításhoz. A sorrendgyökér és a tárca előző állapotának lenyomata adja a kontextust. Külön falióra-időbélyeg nincs.
 2. A fogadó ellenőrzi a címzettet, a díjakat, az összeget, az eredeti kérelmet, az aláírásokat és az adott köteghez tartozást. A helyi SQLite-adatbázisba ugyanaz a döntés egyszer kerülhet be. A fogadó a laborban ismeri a hiteles köteget és a tesztkulcsokat.

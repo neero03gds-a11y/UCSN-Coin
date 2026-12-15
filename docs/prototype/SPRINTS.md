@@ -24,7 +24,13 @@ A mindenkori új képességet R2-P9 v1, R2-P9 v2 és DAG-2 rendszeren ugyanazokk
 
 **Elfogadott indítási sorrend · [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5).** A fizető jóváhagyása és az ellenőrzés után az első pénzügyi lépés a teljes terhelés azonnali lefoglalása. Normál M01 utalásnál ez az összeg, a jutalék és az esetleges U együtt. Az igazolt foglaláskor párhuzamosan indítjuk a hiteles tranzakciós adatok küldését és az elszámolást. A fizetés nem vár kézbesítésre vagy tárolási nyugtára. A fizetési kérelem önmagában nem foglal. Sikertelen foglalásról nem küldhető sikeres jelzés. Újraküldéskor az azonosító változatlan.
 
-A [21 különálló próba](../../experiments/hold_notice/PARALLEL.md) sikerült. Mind az 504 foglalásnál azonos időrésben indult mindkét feladat ütemezése. A közös integráció és a végleges nyugtaidő még nyitott.
+A **Kötelező teljesítés · [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6) · 2026-12-15.** A hitelesített, tartós foglalás és az értesítés, illetve az elszámolás elindítása után a hálózat visszavonhatatlanul köteles az eredeti címzettnek az eredeti összeget pontosan egyszer jóváírni. Az indítás a két feladat ütemezése, a kézbesítés és a nyugta nem feltétel. A küldő vagy a fogadó kilépése, az üzenet elvesztése, az időtúllépés és az újraindítás nem törölheti a kötelezettséget. A foglalás csak az azonos fizetés igazolt terhelésével fogyhat el. Megszakításkor a hálózat a megőrzött bizonyítékokból, azonos azonosítóval folytatja az elszámolást, új tulajdonosi jóváhagyás nélkül.
+
+Az egyszerű kérelem, az indítási szándék és a kézbesítési nyugta önmagában nem alapoz meg garanciát. A fogadó az összeghez, címzetthez és tranzakcióhoz kötött kötelezettség ellenőrzése után láthatja a „Garantált, jóváírásra vár” állapotot. Az összeg csak igazolt végleges jóváírás után költhető. Ha a bizonyíték nem ellenőrizhető, a tárca függő állapotot mutat. A késői értesítés nem írhatja felül a jóváírást.
+
+[15 újraindítási próba](../../experiments/hold_notice/COMMITMENT.md) sikerült ép tartós adatokkal. A lezáráshoz még kell automatikus folytatás, önálló bizonyíték-ellenőrzés, feladatátvétel és versengő javítások próbája. A kiesés késlelteti a teljesítést, a kötelezettség nem jár le.
+
+[21 különálló próba](../../experiments/hold_notice/PARALLEL.md) sikerült. Mind az 504 foglalásnál azonos időrésben indult mindkét feladat ütemezése. A közös integráció és a végleges nyugtaidő még nyitott.
 
 W04.2–3. Vizsgáljuk a gyors csatornán a hitelesített kérelmet, elfogadást, elutasítást és profilkérést is. A tárolási nyugta nem fizetési jóváhagyás. **Kiegészítő próba.** A kérelem, az elutasítás, a lejárat és a profilolvasás nem okozhat pénzmozgást. Minden esemény azonosítható, az ismétlés nem indít új fizetést. Az ECO-R004 külön kísérlet marad.
 

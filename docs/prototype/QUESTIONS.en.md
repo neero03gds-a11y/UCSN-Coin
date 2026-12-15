@@ -4,7 +4,7 @@
 
 15 December 2026 · [Magyar](QUESTIONS.md) · [Sprint plan](SPRINTS.en.md) · [Sources](SOURCES.md) · [Decision map](../en/09_CURRENT_SOURCES.md)
 
-The 72 items identified so far include **39 decisions (D)** and **33 measurements or implementation checks (M)**. Decisions require a proposal and evidence. Developers close M items with tests. Q01–Q56 and Q61–Q72 belong to the ten sprints. Q57–Q60 cover pre-launch evaluation. Keep IDs stable. On closure append date, decision or result, link and separate implementation status. Assign new items new IDs.
+The 72 items identified so far include **37 decisions (D)** and **35 measurements or implementation checks (M)**. Decisions require a proposal and evidence. Developers close M items with tests. Q01–Q56 and Q61–Q72 belong to the ten sprints. Q57–Q60 cover pre-launch evaluation. Keep IDs stable. On closure append date, decision or result, link and separate implementation status. Assign new items new IDs.
 
 ## Current baseline
 
@@ -28,13 +28,13 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 
 | ID | Type | Open item |
 |---|---|---|
-| <a id="q01"></a>Q01 | D | [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) Concurrent launch without waiting for ACK is agreed. When can a persisted hold become a payment guarantee and when are funds spendable? Define distinct storage, ACK, debit, credit and finality states. |
-| <a id="q02"></a>Q02 | D | What evidence permits release or abort if a party disappears? Exclude races between cancellation and late settlement. |
+| <a id="q01"></a>Q01 | M | [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6) · 2026-12-15 · Irrevocability after certified hold and launch is agreed. Verify recipient evidence binding the order, transaction, address, amount and durable obligation. Keep storage ACK, guaranteed pending and final spendable credit distinct. [15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english). |
+| <a id="q02"></a>Q02 | M | [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6) · 2026-12-15 · Timeout, missing ACK or either party going offline cannot release the committed amount. Verify continued execution after a long partition, interrupted writes, coordinator loss, duplicate proofs and racing repairs, with exactly one posting. [15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english). |
 | <a id="q03"></a>Q03 | M | Which timeout, retry count and message lifetime work? Compare 6, 16, 21 and adaptive ticks, the 44-tick second wait and offline recipients. [Preliminary comparison](../../experiments/hold_notice/PARALLEL.md) |
 | <a id="q04"></a>Q04 | M | Which gateway and route survive a shared link, node or region failure? Measure route discovery, validation and maintenance. |
 | <a id="q05"></a>Q05 | M | Who detects and requests missing evidence? Specify durable IDs, ACK, time data, retention and deduplication at the recipient and any relays. Measure competing repairs. |
 | <a id="q61"></a>Q61 | D | W04.2–3. Define identifiers, addressing, versions, signers, evidence and disclosable fields for requests, acceptance, rejection, holds, receipts, repair and profile replies. |
-| <a id="q64"></a>Q64 | D | W04.2. Define expiry, cancellation and ordering of competing acceptance and withdrawal. How do both approvals bind the same amount and terms with at most one payment? |
+| <a id="q64"></a>Q64 | D | W04.2. Define expiry, cancellation and ordering of competing acceptance and withdrawal. How do both approvals bind the same amount and terms with at most one payment? Cancellation applies only before commitment under W04.6. |
 
 ## [S02 · Continuous concurrent processing](SPRINTS.en.md#s02)
 

@@ -2,9 +2,9 @@
 
 2026-12-15 · [Első kísérlet / Initial experiment](README.md) · [Kód / Code](fallback.py) · [Összevetés / Audit](compare_fallback.py) · [Eredmények / Results](fallback.json)
 
-**Javaslat.** Az igazolt foglalás először közvetlenül érkezzen. A fogadó csak az ellenőrzés és tartós mentés után küldjön nyugtát. Ha ez elmarad, a küldő egyszer próbálkozzon újra olyan útvonalon, amely a közvetlen út egyetlen fizikai kapcsolatát sem használja. Az eredmény kísérleti. A fizetési garancia kérdése nyitott marad.
+**Javaslat.** Az igazolt foglalás először közvetlenül érkezzen. A fogadó csak az ellenőrzés és tartós mentés után küldjön nyugtát. Ha ez elmarad, a küldő egyszer próbálkozzon újra olyan útvonalon, amely a közvetlen út egyetlen fizikai kapcsolatát sem használja. Az eredmény kísérleti. Az azóta elfogadott [kötelező teljesítés](COMMITMENT.md) az igazolt foglaláshoz és indításhoz kötődik.
 
-**Proposal.** Deliver the certified reservation directly. Acknowledge only after verification and durable storage. If no valid acknowledgement arrives, retry once on a path sharing no physical link with the primary. This is an experiment. A payment guarantee remains an open decision.
+**Proposal.** Deliver the certified reservation directly. Acknowledge only after verification and durable storage. If no valid acknowledgement arrives, retry once on a path sharing no physical link with the primary. This is an experiment. The subsequent [mandatory settlement decision](COMMITMENT.md#english) applies after certified hold and launch.
 
 ## Milyen különbséget jelentett? · What changed?
 
