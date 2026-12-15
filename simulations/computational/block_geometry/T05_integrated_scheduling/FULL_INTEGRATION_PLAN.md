@@ -1,5 +1,9 @@
 # Teljes integráció, majd visszafelé egyszerűsítés / Integration-first, reverse simplification
 
+> 2026-12-15 · Az integráció és az egyszerűsítés során végig megőrizzük az R2-P9 v1, R2-P9 v2 és DAG-2 változatot. A közös fejlesztési lépések lezárásához mindhárom változattal azonos terhelésű, visszajátszható mérés szükséges. A hiányzó változatot külön jelezni kell. [Mérési szabályok](../../system_lab/README.md#three-systems) · [24 rövid futás](../../system_lab/evidence/comparison.md) · [C6 időzítés és párhuzamosítás](C6_RETRY.md)
+>
+> 2026-12-15 · Retain R2-P9 v1, R2-P9 v2 and DAG-2 through integration and simplification. Complete shared milestones only after reproducible comparisons under the same workload on all three. Report missing variants explicitly. [Comparison requirements](../../system_lab/README.en.md#three-systems) · [Short suite](../../system_lab/evidence/comparison.json) · [C6 update](C6_RETRY.md)
+
 2026-12-12 — OWNER requests a complete assembly of accepted research implementations, then simplification from a measured full baseline. This is a staged integration plan, not a claim that the full system exists. Preserve all prior source, controls and evidence. Main and monetary rules unchanged; research branch only.
 
 | Gate | Actual integration requirement | Status at creation |

@@ -4,7 +4,23 @@
 
 Ez az ág egy ismételhető helyi futásban kapcsolja össze az L2 sorrendi konszenzust, a tárcareplikákat, az eredeti blokkválasztókat és a SIM-013 gazdasági számításait. A hálózatot egy Python-folyamat szimulálja. A tesztkulcsok nyilvánosak, a tesztegyenlegeknek nincs pénzértékük. A program nem kapcsolódik külső hálózathoz.
 
-[English](README.en.md) · [Mért eredmények](evidence/summary.json) · [Források és döntések](../../../docs/hu/09_AKTUALIS_FORRASOK.md) · [Integrációs terv](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
+[English](README.en.md) · [Három rendszer eredményei](evidence/comparison.md) · [Korábbi mérés](evidence/summary.json) · [Források és döntések](../../../docs/hu/09_AKTUALIS_FORRASOK.md) · [Integrációs terv](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
+
+<a id="three-systems"></a>
+
+## A három rendszer összehasonlítása
+
+A fejlesztés során minden közös funkciót az **R2-P9 v1, az R2-P9 v2 és a DAG-2** változaton is ellenőrizni kell. Az összehasonlítás csak mindhárom eredményével teljes. Az [N-SN-t is vizsgáló korábbi mérés](../block_geometry/T05_integrated_scheduling/THREE_SYSTEM_PARITY.md) külön kísérlet.
+
+| Rendszer | Blokkválasztás | Rendszerüzenetek | Irányított élek |
+|---|---|---|---:|
+| R2-P9 v1 | R2, P9 ellenőrzéssel | közös útvonalakon | 536 |
+| R2-P9 v2 | R2, P9 ellenőrzéssel | külön útvonalakon | 556 |
+| DAG-2 | két előd | közös útvonalakon | 536 |
+
+A [közös teszt](suite.py) a 180 milliárdos DAG-referenciát, a történeti 30 milliós modellt, a 10%-os aktiválási küszöböt és a gyorsított készletkifutást méri. Mindegyik próbát normál üzemben és kieséssel is végrehajtja. Profilonként azonos a bemenet, a gazdasági szabály, a tranzakciós sorrend és a hibaforgatókönyv a három rendszeren. A teszt minden blokk pénzügyi eredményét és a visszaállított egyenlegeket összeveti. Hibánál a többi változat eredménye megmarad, a teljes összehasonlítás sikertelen.
+
+A [GitHub-ellenőrzés](../../../.github/workflows/ucsn-system-lab-comparison.yml) a laborág kódváltozásainál automatikusan lefut. A [mérési táblázat](evidence/comparison.md) és a [részletes adatok](evidence/comparison.json) a 2026. december 15-i helyi futást őrzik. Az új futások saját eredményt készítenek. A 14 blokkos próba és a [720 kéréses C6](../block_geometry/T05_integrated_scheduling/C6_RETRY.md) eltérő terhelést használ.
 
 ## DAG-referencia nyolc tizedesjeggyel
 
@@ -27,7 +43,7 @@ python -m pip install -r simulations/computational/system_lab/requirements.txt
 python ucsn.py suite --out ucsn-meres
 ```
 
-A suite először négy tesztcsomagot futtat. Utána mindhárom hálózaton lefuttatja az alapesetet és a [10%-os határérték vizsgálatát](threshold.json) kieséssel és anélkül, végül a rövidített kibocsátási próbát is. Újranyitja a tartós naplókat, visszajátssza a döntéseket, ellenőrzi a kifizetéseket és a teljes készletet. Csak az összes ellenőrzés után írja ki a summary.json összesítést. Az egyes lépések külön is használhatók.
+A suite először négy tesztcsomagot futtat. Ezután 24 futást végez a négy profillal. Újranyitja a tartós naplókat, visszajátssza a döntéseket, ellenőrzi a kifizetéseket és a teljes készletet. Csak az összes ellenőrzés után írja ki a comparison.md és a summary.json összesítést. Az egyes lépések külön is használhatók.
 
 ```bash
 python ucsn.py test
@@ -77,6 +93,6 @@ python ucsn.py historical --out elozo --c5-zip c5.zip
 python ucsn.py historical --out teljes-kontroll --execute
 ```
 
-Az első parancs a [C5 archívum](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49410204493/artifacts/16818514435) pontos SHA-256 lenyomatát, mindhárom tanúsítványláncot és a nettó referenciaeredményt ellenőrzi. Az archívum nélkül helyben készül a B1 és C5, ami hosszú futás. Az --execute az eredeti három C6 futást, az összevetést és az I4b2a regressziót is elindítja. A régi terhelés az eredeti díjakat használja. A referenciavizsgálat és a C6 végrehajtás külön eredmény.
+Az első parancs a [C5 archívum](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49410204493/artifacts/16818514435) pontos SHA-256 lenyomatát, mindhárom tanúsítványláncot és a nettó referenciaeredményt ellenőrzi. Az archívum nélkül helyben készül a B1 és C5, ami hosszú futás. Az --execute a három frissített C6 futást, az összevetést és az I4b2a regressziót is elindítja. A régi terhelés az eredeti díjakat használja. A referenciavizsgálat és a C6 végrehajtás külön eredmény.
 
 A [teljes terv](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md) I4–I6 lépéseinél még szükséges a folyamatos párhuzamos terhelés, a teljes eredeti hibamátrix, az összehangolt fizikai kapacitás, a tartós skálázási mérés és a gazdasági profilok szélesebb vizsgálata. Az I7 egyszerűsítés és a későbbi banki kapcsolatok nem indultak el. Ez a prototípus nem üzemeltet valódi pénzügyi szolgáltatást, nyilvános bányászatot vagy több gépből álló teszthálózatot.

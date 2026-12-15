@@ -1,12 +1,13 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from copy import deepcopy
 from pathlib import Path
 
 from model import HERE, DAY, clock, EconomyState
 from checkpoint import Journal, recover, quorum, attest, digest, encode, decode
-from run import execute, compare, VARIANTS
+from run import execute, compare, run_all, VARIANTS
 from competition import trial
 
 
@@ -160,6 +161,44 @@ class Integration(unittest.TestCase):
                 cls.logs.append(j.records())
             finally:
                 j.close()
+
+    def test_three_variants_in_every_comparison(self):
+        from historical import c6
+        from suite import PROFILES
+        expected = ("r2_v1", "r2_v2", "dag2")
+        self.assertEqual(VARIANTS, expected)
+        self.assertEqual(tuple(c6.VARIANTS), expected)
+        self.assertEqual(tuple(v[0] for v in c6.VARIANTS.values()), ("r2", "r2", "dag2"))
+        self.assertTrue({"standard", "dag8", "threshold", "compressed"} <= set(PROFILES))
+        for i in range(3):
+            with self.assertRaisesRegex(ValueError, "exactly once"):
+                compare(self.rows[:i] + self.rows[i+1:])
+        with self.assertRaisesRegex(ValueError, "exactly once"):
+            compare([self.rows[0], self.rows[0], self.rows[2]])
+
+    def test_mismatched_comparisons_fail(self):
+        for path, value in [(("faults",), False), (("scenario_hash",), "other"),
+                            (("balances",), []), (("supply_cap",), 42),
+                            (("replay", "state"), "wrong"), (("metrics", "directed_edges"), 536),
+                            (("metrics", "p9_checks"), 0), (("metrics", "order_root"), "wrong")]:
+            with self.subTest(path=path):
+                rows = deepcopy(self.rows)
+                target = rows[1]
+                for key in path[:-1]:
+                    target = target[key]
+                target[path[-1]] = value
+                with self.assertRaises(ValueError):
+                    compare(rows)
+
+    def test_failed_arm_keeps_sibling_results(self):
+        directory = self.base / "partial"
+        directory.mkdir()
+        with patch("run.execute", side_effect=[self.rows[0], ValueError("injected"), self.rows[2]]):
+            with self.assertRaisesRegex(ValueError, "failed variants.*r2_v2"):
+                run_all(self.data, directory, True)
+        self.assertTrue((directory / "r2_v1.json").is_file())
+        self.assertTrue((directory / "r2_v2.error.txt").is_file())
+        self.assertTrue((directory / "dag2.json").is_file())
 
     def test_variant_agreement(self):
         compare(self.rows)

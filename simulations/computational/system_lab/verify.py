@@ -9,15 +9,17 @@ from contextlib import closing
 from model import require
 from network import VARIANTS
 from h3_wallet_replica import digest
-from checkpoint import recover, read_balances
+from checkpoint import recover, read_balances, opening
 from run import compare
 
 
 def verify_split(folder):
     scenario = json.loads((folder / "input.json").read_text())
+    cap = opening(scenario).cfg.total_atoms
     rows = []
     for v in VARIANTS:
         row = json.loads((folder / f"{v}.json").read_text())
+        require(row["variant"] == v and row["supply_cap"] == cap, "variant or supply mismatch")
         require(row["scenario_hash"] == digest(scenario), "scenario mismatch")
         logs = []
         for n in range(3):

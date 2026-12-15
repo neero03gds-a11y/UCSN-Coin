@@ -1,6 +1,10 @@
 # UCSN — Three-system functional parity and calibrated-cost gate
 # Háromrendszeres funkcionális paritás és költségkalibráció
 
+> Történeti H2-vizsgálat. [Az aktuális összevetésben R2-P9 v1, R2-P9 v2 és DAG-2 szerepel.](../../system_lab/README.md#three-systems)
+>
+> Historical H2 study. [Current comparison of R2-P9 v1, R2-P9 v2 and DAG-2](../../system_lab/README.en.md#three-systems).
+
 2026-12-10 · EXPERIMENTAL / KÍSÉRLETI · User-directed matched integration.
 
 ## Magyar

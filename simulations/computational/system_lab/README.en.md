@@ -2,9 +2,17 @@
 
 [8 decimal places](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
 
-[Magyar](README.md) · [Measured results](evidence/summary.json) · [Decision map](../../../docs/en/09_CURRENT_SOURCES.md) · [Integration plan](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
+[Magyar](README.md) · [Three-system results](evidence/comparison.md) · [Previous results](evidence/summary.json) · [Decision map](../../../docs/en/09_CURRENT_SOURCES.md) · [Integration plan](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 
 The lab runs a local, single-process network simulation. Public fixture keys authenticate simulated messages. Use test balances only. No public payment network, real mining, exchange service or multi-machine deployment is involved.
+
+<a id="three-systems"></a>
+
+## Three-system comparison
+
+Keep R2-P9 v1, R2-P9 v2 and DAG-2 in every shared feature comparison. R2-P9 v1 and DAG-2 use the 536 directed edges of the shared network. R2-P9 v2 has 20 extra directed edges for system messages. Both R2 variants cross-check P9 selection. DAG-2 uses its own parent selector. The [earlier N-SN study](../block_geometry/T05_integrated_scheduling/THREE_SYSTEM_PARITY.md) is a separate experiment.
+
+The [suite](suite.py) requires all three outcomes, identical inputs and fault settings within each comparison, matching certified order, block-by-block economic results and recovered balances. Missing or divergent results fail the comparison. Successful sibling results are retained. The [GitHub workflow](../../../.github/workflows/ucsn-system-lab-comparison.yml) runs on lab code changes. See the [local comparison](evidence/comparison.md) and [raw summary](evidence/comparison.json) from 2026-12-15. These 14-block trials and the [720-request C6 run](../block_geometry/T05_integrated_scheduling/C6_RETRY.md) use different workloads.
 
 ## DAG reference with eight decimal places
 
@@ -26,10 +34,10 @@ Use Python 3.11 or 3.12 with assertions enabled and a fresh output directory.
 python -m pip install -r simulations/computational/system_lab/requirements.txt
 python ucsn.py suite --out ucsn-run
 python ucsn.py verify ucsn-run/fault/threshold/33 --control ucsn-run/clean/threshold/33
-python ucsn.py verify ucsn-run/fault/33 --control ucsn-run/clean/33
+python ucsn.py verify ucsn-run/fault/dag8/33 --control ucsn-run/clean/dag8/33
 ```
 
-The suite runs the original network, atomic settlement and daily simulator tests plus the integration tests. It compares three variants across the standard and [10% threshold](threshold.json) scenarios with and without faults, then checks the compressed supply schedule. It writes summary.json after independent replay. The verifier opens original journals read-only and reconstructs the economic state from two matching copies. It checks signatures, order, local parents, original commands, balances and distributions. Performance counters are observations outside the certified economic state.
+The suite runs the original network, atomic settlement and daily simulator tests plus the integration tests. It compares three variants across the DAG reference, historical baseline, [10% threshold](threshold.json) and compressed supply schedule with and without faults for a total of 24 runs. It writes comparison.md and summary.json after independent replay. The verifier opens original journals read-only and reconstructs the economic state from two matching copies. It checks signatures, order, local parents, original commands, balances and distributions. Performance counters are observations outside the certified economic state.
 
 ```bash
 python ucsn.py test
@@ -61,6 +69,6 @@ python ucsn.py historical --out reference --c5-zip c5.zip
 python ucsn.py historical --out full-control --execute
 ```
 
-The first command pins the exact [C5 artifact](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49410204493/artifacts/16818514435) by digest, checks three certificate chains and computes net reference postings for the historical 720 requests. Without the archive, the runner rebuilds B1 and C5 locally. The long --execute option also invokes the original three C6 wallet and block runs, comparison and I4b2a regression. Historical inputs retain their original fees. The C5 reference audit alone cannot establish C6 completion.
+The first command pins the exact [C5 artifact](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49410204493/artifacts/16818514435) by digest, checks three certificate chains and computes net reference postings for the historical 720 requests. Without the archive, the runner rebuilds B1 and C5 locally. The long --execute option also invokes the three updated C6 wallet and block runs, comparison and I4b2a regression. Historical inputs retain their original fees. The C5 reference audit alone cannot establish C6 completion.
 
 I4–I6 remain open for concurrent admission, the full original fault matrix, matched physical budgets, sustained scale and wider economic testing. I7 simplification and deferred fintech integrations have not started.

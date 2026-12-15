@@ -6,13 +6,12 @@
 
 ## Futtatható kutatási rendszer / Runnable research system
 
-[Magyar útmutató](simulations/computational/system_lab/README.md) · [English guide](simulations/computational/system_lab/README.en.md) · [Eredmények / Results](simulations/computational/system_lab/evidence/summary.json)
+[Magyar útmutató](simulations/computational/system_lab/README.md) · [English guide](simulations/computational/system_lab/README.en.md) · [R2-P9 v1 · R2-P9 v2 · DAG-2](simulations/computational/system_lab/evidence/comparison.md)
 
 ```bash
 python -m pip install -r simulations/computational/system_lab/requirements.txt
-python ucsn.py test
-python ucsn.py run --out ucsn-run
-python ucsn.py verify ucsn-run/33
+python ucsn.py suite --out ucsn-run
+python ucsn.py verify ucsn-run/fault/dag8/33 --control ucsn-run/clean/dag8/33
 ```
 
 ## Magyar

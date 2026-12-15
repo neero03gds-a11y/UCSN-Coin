@@ -2,6 +2,7 @@
 import argparse
 import json
 import tempfile
+import traceback
 from pathlib import Path
 from contextlib import ExitStack
 from model import HERE, require, plain
@@ -76,14 +77,28 @@ def execute(scenario, variant, directory, faults=True):
 
 
 def compare(summaries):
-    require([r["variant"] for r in summaries] == list(VARIANTS), "missing variant")
+    # Pin the required systems independently of the loop producing the rows.
+    require(tuple(r["variant"] for r in summaries) == ("r2_v1", "r2_v2", "dag2"),
+            "expected R2-P9 v1, R2-P9 v2 and DAG-2 exactly once, in order")
+    first = summaries[0]
     for r in summaries:
-        require(r["results"] == summaries[0]["results"] and
-                r["balances"] == summaries[0]["balances"] and
-                r["scenario_hash"] == summaries[0]["scenario_hash"], "economic divergence")
+        require(type(r["faults"]) is bool and r["faults"] == first["faults"],
+                "different fault settings")
+        require(r["scenario_hash"] == first["scenario_hash"] and
+                r["supply_cap"] == first["supply_cap"], "different workload or supply")
+        require(r["results"] == first["results"] and r["balances"] == first["balances"],
+                "economic divergence")
+        m = r["metrics"]
+        require(m["directed_edges"] == (556 if r["variant"] == "r2_v2" else 536),
+                "unexpected network for variant")
+        require(m["p9_checks"] == (0 if r["variant"] == "dag2" else m["blocks"]),
+                "unexpected block selector")
+        require(m["peers"] == 64 and len(r["results"]) == m["blocks"] > 0,
+                "incomplete block run")
+        require(r["replay"]["order"] == m["order_root"] and
+                r["replay"]["state"] == r["results"][-1]["state"], "replay divergence")
         for key in ("financial_slots", "accepted", "rejected", "blocks", "order_root"):
             require(r["metrics"][key] == summaries[0]["metrics"][key], key)
-        m = r["metrics"]
         require(m["financial_slots"] == 3*m["accepted"] + m["rejected"], "slot count")
         require(m["serialized_local_accept"] == m["blocks"] * m["peers"], "peer count")
 
@@ -93,6 +108,23 @@ def dag_reference():
     scenario = json.loads((HERE / "scenario.json").read_text(encoding="utf-8"))
     scenario["policy"].update(total_atoms=180_000_000_000 * ATOMS, block_cycle=1_260_000_000)
     return scenario
+
+
+def run_all(scenario, root, faults):
+    # Keep successful siblings and each failure diagnostic for investigation.
+    summaries, failed = [], []
+    raw = encode(scenario)
+    for v in VARIANTS:
+        try:
+            row = execute(decode(raw), v, root / v, faults)
+            (root / (v + ".json")).write_text(json.dumps(row, indent=2, sort_keys=True) + "\n")
+            summaries.append(row)
+            print(v, row["metrics"]["accepted"], row["metrics"]["rejected"], row["replay"]["state"], flush=True)
+        except Exception:
+            failed.append(v)
+            (root / (v + ".error.txt")).write_text(traceback.format_exc(), encoding="utf-8")
+    require(not failed, "failed variants (see .error.txt): " + ", ".join(failed))
+    compare(summaries)
 
 
 def main():
@@ -111,13 +143,7 @@ def main():
     root = a.out / str(split)
     root.mkdir()
     (root / "input.json").write_bytes(encode(scenario))
-    summaries = []
-    for v in VARIANTS:
-        row = execute(scenario, v, root / v, not a.clean)
-        summaries.append(row)
-        (root / (v + ".json")).write_text(json.dumps(row, indent=2, sort_keys=True) + "\n")
-        print(v, row["metrics"]["accepted"], row["metrics"]["rejected"], row["replay"]["state"], flush=True)
-    compare(summaries)
+    run_all(scenario, root, not a.clean)
     print("PARITY PASS", split, flush=True)
 
 

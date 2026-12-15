@@ -24,11 +24,47 @@ VARIANTS = {
 }
 
 
+# Calibrated against the real C5 orders. Restore the shared link during
+# ingress, before all competing protocol traffic has already drained.
+SHARED_RESTORE_TICK = 165
+
+
+def check_ingress(s, shared):
+    assert s["user_accepted"] == 2160 and s["user_invalid"] == s["user_duplicate"] == 6
+    assert s["fifo_request_departures"] == s["native_system_request_hops"] > 0
+    assert s["fifo_protocol_departures"] == s["m1_served_frames"] > 0
+    assert s["fifo_mixed_choices"] == sum(s["fifo_mixed_" + k + "_first"]
+                                         for k in ("protocol", "request", "regional"))
+    if shared:
+        assert s["physical_fault_end"] == SHARED_RESTORE_TICK
+        assert s["physical_fault_eligible_slot_blocks"] > 0 and s["physical_fault_edge_repairs"] > 0
+        assert s["fifo_mixed_choices"] > 0, "missing natural SYSTEM contention at ingress"
+    else:
+        assert s["fifo_mixed_choices"] == 0, "unexpected overlap on separate links"
+
+
 class ExecutionPhysicalAudit:
+    def tick(self, t):
+        frames = super().tick(t)
+        s = self.stats
+        # After the last actual request there can be no new request/protocol
+        # competition. Fail here, not after hours of wallet and block replay.
+        if "c6_ingress_tick" not in s and s["user_arrivals"] == self.user_expected:
+            shared = hasattr(self, "fcc_edges")
+            check_ingress(s, shared)
+            s["c6_ingress_tick"] = t
+            s["c6_ingress_choices"] = s["fifo_mixed_choices"]
+            print("C6_INGRESS_PASS", t, "shared" if shared else "separate",
+                  s["user_arrivals"], s["c6_ingress_choices"], flush=True)
+        return frames
+
+
     def check_user(self, cpu):
         """Keep C3's paid physical checks and account for actual block frames."""
         super().check_user(cpu)
         s = self.stats
+        assert "c6_ingress_tick" in s and s["c6_ingress_choices"] == s["fifo_mixed_choices"]
+        check_ingress(s, hasattr(self, "fcc_edges"))
         assert not self.phys_sample_pending and not self.phys_stalled
         assert set(self.phys_heard) <= self.physical_edges
         assert self.phys_observed_edges <= self.physical_edges
@@ -49,6 +85,17 @@ class ExecutionPhysicalAudit:
 
 
 class SharedExecutionWire(ExecutionPhysicalAudit, physical.SharedPhysicalWire):
+    def install_workload(self, w):
+        super().install_workload(w)
+        self.fault_end = self.stats["physical_fault_end"] = SHARED_RESTORE_TICK
+
+    def physical_views(self):
+        # The FCC snapshot is read-only after construction. Missing edges
+        # never have protocol items to pop. Avoid 536 new deques per tick.
+        views = super().physical_views()
+        views.default_factory = tuple
+        return views
+
     def check_user(self, cpu):
         super().check_user(cpu)
         s = self.stats
@@ -99,7 +146,11 @@ def execute(args):
         path = Path(tmp)
         states, order = load_fresh(w, args.prior, args.fresh, args.variant, path / "fresh")
         print("FRESH_EXECUTION_START", args.variant, evidence_hash, flush=True)
-        with patch.object(prior, "PauseCPU", physical.c1.NativeCPU), patch.object(prior, "ScaledWire", wire):
+        # As in C3/C5, the separate-plane dispatcher looks up this FIFO
+        # in c1 at runtime. Its legacy implementation skips stamp accounting.
+        with patch.object(prior, "PauseCPU", physical.c1.NativeCPU), \
+                patch.object(prior, "ScaledWire", wire), \
+                patch.object(physical.c1, "NativeIntentFIFO", physical.c2.UnifiedSystemFIFO):
             row = prior.run(w, states, order, path, ledger, args.witness_dir / "wallets.jsonl")
     row.update(variant=args.variant, consensus_root=scaled.ROOT,
                consensus_epochs=245, consensus_witness_sha256=evidence_hash)
@@ -121,6 +172,13 @@ def compare(directory):
         assert row["cpu_max_node_slot_msu"] <= 8000
         assert row["m1_max_port_tx"] <= physical.NODE_CAP and row["m1_max_port_rx"] <= physical.NODE_CAP
         assert row["m1_max_edge"] <= physical.EDGE_CAP
+        assert row["c6_ingress_tick"] > 0
+        assert row["c6_ingress_choices"] == row.get("fifo_mixed_choices", 0)
+        if variant != "r2_v2":
+            assert row["physical_fault_end"] == SHARED_RESTORE_TICK
+            assert row["c6_ingress_choices"] > 0 and row["physical_fault_edge_repairs"] > 0
+        else:
+            assert row["c6_ingress_choices"] == 0
         rows[variant] = row
     keys = ("input_hash", "order_hash", "offer_hash", "prefix_order", "actual_state_hash",
             "certificate_refs_hash", "oracle_state_hash", "success", "reject", "slots",
@@ -135,6 +193,8 @@ def compare(directory):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("C6 requires assertions")
     parser = argparse.ArgumentParser()
     parser.add_argument("--variant", choices=VARIANTS)
     parser.add_argument("--prior", type=Path)

@@ -9,6 +9,7 @@ import tempfile
 import zipfile
 
 from model import GEOM, require
+from network import VARIANTS
 import run_h3_l2_integrated_i4b2b3c6_execute as c6
 from h3_i4b2b_workload import oracle, manifest, validate_requests
 from h3_wallet_replica import encode, digest
@@ -66,6 +67,7 @@ def main():
     p.add_argument("--c5-zip", type=Path, help="Optional pinned GitHub artifact 16818514435")
     p.add_argument("--execute", action="store_true", help="Also run the full original C6 and I4b2a jobs")
     a = p.parse_args()
+    require(tuple(c6.VARIANTS) == VARIANTS == ("r2_v1", "r2_v2", "dag2"), "C6 variant set")
     root = a.out.resolve()
     root.mkdir(parents=True, exist_ok=False)
     prior = root / "prior"
@@ -90,11 +92,16 @@ def main():
     (root / "reference.json").write_text(json.dumps(rows, indent=2) + "\n")
     print("C5 certificate and net posting audit PASS", flush=True)
     if a.execute:
+        failures = []
         for v in c6.VARIANTS:
             arm = root / ("ucsn-c6-arm-" + v)
             arm.mkdir()
-            run(PREFIX + "3c6_execute", "--prior", prior, "--fresh", fresh,
-                "--out", arm / "result.jsonl", "--witness-dir", arm / "witness", "--variant", v)
+            try:
+                run(PREFIX + "3c6_execute", "--prior", prior, "--fresh", fresh,
+                    "--out", arm / "result.jsonl", "--witness-dir", arm / "witness", "--variant", v)
+            except subprocess.CalledProcessError:
+                failures.append(v)
+        require(not failures, "failed C6 variants: " + ", ".join(failures))
         c6.compare(root)
         run("run_h3_l2_integrated_i4b2a", "--out", root / "regression.jsonl")
         print("C6 and regression PASS")
