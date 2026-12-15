@@ -13,9 +13,9 @@
 
 | S01 | Current position |
 |---|---|
-| Verified in isolated trials | All three prototypes were tested. In the [concurrent launch trials](../../experiments/hold_notice/PARALLEL.md), notice and debit were queued in the same slot for 504/504 certified holds. In the [recovery trials](../../experiments/hold_notice/COMMITMENT.md), 15/15 cases recovered the control state from intact durable data. |
-| Next implementation step | In the shared runner, persist the certified hold and the scheduling of both notification and settlement under the same payment ID. After interruption, automatically resume the missing step. |
-| Evidence still needed | The recipient independently verifies the commitment. With the notifier offline and retries racing, each variant still posts exactly one debit and one credit. [S01 completion criteria](#s01) · [Q09 under continuous load](QUESTIONS.en.md#q09) |
+| Verified in the shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |
+| Open decision | After final credit, does an offline recipient still need separate delivery and acknowledgement of the earlier hold notice? [Q03](QUESTIONS.en.md#q03) · [Q05](QUESTIONS.en.md#q05) |
+| Next step | Apply the decision to the notice retry lifecycle. Continuous mixed traffic remains an S02 measurement. |
 
 ## Starting point
 
@@ -31,7 +31,7 @@ Test every new capability on R2-P9 v1, R2-P9 v2 and DAG-2 with the same inputs. 
 <a id="s01"></a>
 ### S01 · Integrated payment notices
 
-**Status** – separate experiments verified, integration open. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01) · [Q61](QUESTIONS.en.md#q61) · [Q64](QUESTIONS.en.md#q64)
+**Status** – [All 33 targeted shared-runner trials](../../experiments/hold_notice/INTEGRATED.md) passed. The offline notice retirement rule remains open. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01) · [Q61](QUESTIONS.en.md#q61) · [Q64](QUESTIONS.en.md#q64)
 
 **Accepted launch order · [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5).** The first financial action after payer authorization and validation is to reserve the full debit immediately. For ordinary M01 transfers this includes the amount, levy and any U. On certified hold, enqueue the authenticated transaction details and start settlement in parallel. Neither delivery nor a storage acknowledgement is a prerequisite. A payment request alone reserves nothing. Failed holds cannot trigger positive notices. A retry retains the same transaction ID.
 
@@ -39,9 +39,9 @@ Test every new capability on R2-P9 v1, R2-P9 v2 and DAG-2 with the same inputs. 
 
 A request, intent or delivery ACK alone proves no guarantee. The receiver may see “Guaranteed, awaiting credit” only after verification of the obligation bound to the amount, recipient and transaction. Only verified final credit makes the funds spendable. When evidence cannot be verified the wallet shows pending. Late notices cannot reverse a credit.
 
-[15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english) passed with intact durable records. Completion still requires automatic restart, independent proof validation, testing simultaneous loss of the fixed notifier and competing repairs. Availability affects completion time, never expiry.
+[15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english) passed with intact durable records. The [shared runner](../../experiments/hold_notice/INTEGRATED.md) now exercises resumption on restart, independent validation and competing repairs with a notifier outage. Availability affects completion time, never expiry.
 
-[21 isolated trials](../../experiments/hold_notice/PARALLEL.md) passed. All 504 holds triggered both queues in the same slot. Full integration and a final timeout remain open.
+[21 isolated trials](../../experiments/hold_notice/PARALLEL.md) passed. All 504 holds triggered both queues in the same slot. The final timeout remains open.
 
 W04.2–3. Evaluate the fast channel for authenticated requests, acceptance, rejection and profile lookup. A storage receipt cannot authorize payment. **Additional test.** Requests, rejection, expiry and profile lookup move no funds. Correlate each event and prevent replay from starting another payment. Keep ECO-R004 experimental.
 

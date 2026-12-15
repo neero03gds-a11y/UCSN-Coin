@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S01 értesítés a közös futtatóban / Integrated hold notices
+
+[33 célzott mérés és ismétlési parancsok / 33 trials and commands](../../experiments/hold_notice/INTEGRATED.md) · [Nyers adatok / Data](../../experiments/hold_notice/integrated.json). A három változat eredménye egyezett a pénzügyi kontrollal. A régi 24 futás mind a négy profil összesített adatait reprodukálta. Nyitott a nyugtázatlan értesítés sorsa a végleges jóváírás után (Q03/Q05). / All variants matched their financial controls. The 24 legacy runs reproduced all four profile comparisons. Retirement of an unacknowledged notice after final credit remains open.
+
 ### 2026-12-15 · Q09 helyesbítés / Q09 correction
 
 - [S02](SPRINTS.md#s02) · [English](SPRINTS.en.md#s02) · [Q02](QUESTIONS.md#q02) · [Q09](QUESTIONS.md#q09) · [S01](../../experiments/hold_notice/COMMITMENT.md). A vezetőválasztásra utaló korábbi szöveg téves volt. A közös L2 önállóan működő replikákat használ. A külön próba kijelölt értesítésküldője nem pénzügyi vezető. / Removed the incorrect election requirement. L2 replicas operate independently. The experiment’s fixed notifier has no financial leadership role.

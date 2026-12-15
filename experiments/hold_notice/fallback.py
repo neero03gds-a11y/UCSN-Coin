@@ -1,16 +1,12 @@
 """Paired, deterministic failover trials. No live messaging or real keys."""
 from functools import partial
-import hashlib
-import hmac
 from pathlib import Path
 from unittest.mock import patch
 
-import networkx as nx
 
 from notice import (COLLECTOR, GATEWAY, USER, SYSTEM, POLL, RECEIVE, VARIANTS,
                     valid, decision_ref, persist, reload, encode, old, require,
                     experiment, workload, run)
-from network import fragment, reassemble
 
 CASES = ("off", "direct", "healthy", "short", "drop", "late", "ack_loss",
          "both", "shared", "bypass", "repair", "isolated")
@@ -19,50 +15,7 @@ DELAY = 40
 SECOND_WAIT = 44
 
 
-def edges(path):
-    return {frozenset(pair) for pair in zip(path, path[1:])}
-
-
-def paths(mesh, endpoint, legacy=False):
-    # The normal relay uses exactly the stages of Mesh.message(SYSTEM,0,1).
-    base = mesh.base
-    primary = nx.shortest_path(base, COLLECTOR, endpoint)
-    graph = base.copy()
-    if not legacy:
-        graph.remove_edges_from(zip(primary, primary[1:]))
-    legs = [COLLECTOR, 10 + COLLECTOR, 20 + (COLLECTOR + GATEWAY) % 2, GATEWAY]
-    system = legs if mesh.separate else [COLLECTOR] + [
-        n for a, b in zip(legs, legs[1:]) for n in nx.shortest_path(graph, a, b)[1:]]
-    last = nx.shortest_path(graph, GATEWAY, endpoint)
-    ack = nx.shortest_path(graph, endpoint, COLLECTOR)
-    if not legacy:
-        require(not edges(primary) & (edges(system) | edges(last) | edges(ack)), "shared edge")
-    return primary, system, last, ack
-
-
-def transmit(mesh, kind, path, body, callback):
-    """Same framing, queues, endpoint CPU and limits as Mesh.message, explicit path."""
-    pieces = fragment(body)
-    received = []
-
-    def accept(frame):
-        received.append(frame)
-        if len(received) == len(pieces):
-            decoded = reassemble(received)
-            require(decoded == body, "receipt reassembly")
-            callback(decoded)
-    for frame in pieces:
-        mesh.cpu.add(path[0], "poll", POLL, partial(mesh.packet, kind, path, frame, accept))
-
-
-def receipt_ack(key, dest, root, ref):
-    fields = dict(domain="hold-stored-v1", recipient=dest, batch=root, decision=ref)
-    return dict(fields, sig=hmac.digest(key, encode(fields), hashlib.sha256).hex())
-
-
-def authentic(message, key, dest, root, ref):
-    expected = receipt_ack(key, dest, root, ref)
-    return isinstance(message, dict) and hmac.compare_digest(encode(expected), encode(message))
+from notice_transport import edges, paths, transmit, receipt_ack, authentic
 
 
 class Delivery:

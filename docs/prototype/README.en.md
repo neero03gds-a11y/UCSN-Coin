@@ -10,6 +10,8 @@
 
 This guide describes the [15 December 2026 baseline](https://github.com/neero03gds-a11y/UCSN-Coin/tree/d125989a4d322e729c0ecd1526e980746ed57bfd). A single Python process simulates a network using public test keys. The results below apply to this workload.
 
+The shared runner supports opt-in durable hold notices and resumes settlement on restart. [Results and reproduction](../../experiments/hold_notice/INTEGRATED.md).
+
 ## Why keep all three?
 
 | Variant | Implementation | Question |

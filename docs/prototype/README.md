@@ -10,6 +10,8 @@
 
 Ez a leírás a [2026. december 15-i állapotot](https://github.com/neero03gds-a11y/UCSN-Coin/tree/d125989a4d322e729c0ecd1526e980746ed57bfd) rögzíti. A program egy Python-folyamatban szimulál hálózatot, nyilvános tesztkulcsokkal. Az alábbi eredmények erre a terhelésre érvényesek.
 
+A közös futtatóban bekapcsolható a tartós foglalási értesítés és a fizetés újraindítás utáni folytatása. [Eredmények és futtatás](../../experiments/hold_notice/INTEGRATED.md).
+
 ## Miért tartjuk meg mindhármat?
 
 | Változat | Mit építettünk be? | Milyen kérdéshez kell? |

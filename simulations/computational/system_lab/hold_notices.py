@@ -1,0 +1,250 @@
+"""Opt-in S01 laboratory settlement. The durable HOLD is the intent for both jobs."""
+import sqlite3
+from contextlib import closing
+from functools import partial
+
+from model import require
+from network import (Protocol, USER, SYSTEM, old, i1, batch, encode,
+                     decode, request_ref, decision_ref)
+from h3_l2_replica import verify_certificate
+from h3_transfer_proofs import ProofVerifier
+from notice_transport import paths, transmit, receipt_ack, authentic
+
+
+def lock_run(stack, folder, scenario, variant):
+    folder.mkdir(parents=True, exist_ok=True)
+    db = stack.enter_context(closing(sqlite3.connect(folder / "run.db", timeout=0)))
+    db.execute("CREATE TABLE IF NOT EXISTS identity(id INTEGER PRIMARY KEY, value BLOB NOT NULL)")
+    identity = encode(["S01-v1", scenario, variant])
+    with db:
+        db.execute("INSERT OR IGNORE INTO identity VALUES(1,?)", (identity,))
+    db.execute("BEGIN IMMEDIATE")  # Single simulation writer until all replica stores close.
+    require(db.execute("SELECT value FROM identity WHERE id=1").fetchone() == (identity,),
+            "notice state belongs to another scenario or variant")
+
+
+def verify_notice(packet, recipient, epoch, parent, root):
+    """Use only the received witnesses, a trusted preceding order root and lab roster."""
+    try:
+        order, hold = packet["batch"], packet["hold"]
+        # The quorum's signed batch authorizes the ordered request and its fee terms.
+        verifier = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, lambda _: True)
+        verify = lambda body: verifier.request(encode(body))
+        if (order["epoch"] != epoch or order["prev"] != parent or
+                not batch.verify_cert(order, old.MEMBERS, old.KEYS, verify) or
+                batch.batch_root(parent, epoch, order["value"], verify) != root):
+            return None
+        command = hold["command"]
+        if command["kind"] != "hold" or not verify_certificate(hold, old.ROSTER[hold["wallet"]], old.KEYS):
+            return None
+        for body in decode(order["value"]):
+            request = verify(body)
+            if (request["destination"] == recipient and command["proof"] == request_ref(request)
+                    and verifier.source_match(command, request)):
+                return decision_ref(hold)
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+        pass
+    return None
+
+
+class NoticeActor(i1.Local):
+    def __init__(self, node, directory, protocol):
+        super().__init__(node, directory, dict(epoch=0, root=batch.GENESIS, done=[]))
+        self.protocol = protocol
+        self.scheduled = set()
+        self.reopened = True
+
+    def launch(self, cert):
+        ref = decision_ref(cert)
+        if ref in self.scheduled:
+            return []
+        require(self.v.valid_decision(cert), "invalid stored hold")
+        self.scheduled.add(ref)
+        self.protocol.queue_notice(self, cert)
+        # planned() resolves the dependency from this replica's persistent state.
+        choice = self.planned()
+        if choice is None:
+            return []
+        wallet, cmd = choice
+        if cmd["kind"] != "debit" or cmd["proof"] != ref:
+            return []
+        replica = self.wallets[wallet]
+        slot = replica.state()["height"] + 1
+        if str(slot) in replica.load()["rounds"]:
+            return []
+        self.stats["starts"] += 1
+        messages = replica.start(cmd)
+        self.protocol.after_launch(self)
+        return messages
+
+    def process(self, message):
+        replies = super().process(message)
+        if message["kind"] == "wallet_cert":
+            cert = message["cert"]
+        elif message["kind"] == "resp" and message["phase"] == "B":
+            cert = self.wallets[message["wallet"]].certificate(message["slot"])
+        else:
+            return replies
+        if cert and cert["command"]["kind"] == "hold":
+            replies += self.launch(cert)
+        return replies
+
+    def tick(self):
+        replies = []
+        if self.reopened:
+            self.reopened = False
+            for wallet in self.wallets.values():
+                state = wallet.load()
+                slot = state["state"]["height"] + 1
+                pending = state["rounds"].get(str(slot))
+                if pending and not pending["decided"]:
+                    replies += wallet.broadcast(slot, pending)
+                    wallet.save(state)
+                for n in range(1, slot):
+                    cert = wallet.certificate(n)
+                    if cert["command"]["kind"] == "hold":
+                        replies += self.launch(cert)
+        return replies + super().tick()
+
+
+class NoticeProtocol(Protocol):
+    def __init__(self, stack, *args, settlement_path):
+        super().__init__(stack, *args, settlement_path=settlement_path)
+        self.receipt_path = settlement_path
+        self.pending_notices = {}
+        self.ack_logs = {}
+        for node in old.MEMBERS:
+            db = stack.enter_context(closing(sqlite3.connect(settlement_path / f"acks{node}.db")))
+            db.execute("PRAGMA synchronous=FULL")
+            db.execute("CREATE TABLE IF NOT EXISTS acks(root TEXT, hold TEXT, ack BLOB NOT NULL,"
+                       " PRIMARY KEY(root,hold))")
+            self.ack_logs[node] = db
+
+    def agree(self, epoch, requests):
+        self.parent = self.root
+        have = [str(epoch) in replica.load()["certs"] for replica in self.replicas.values()]
+        if any(have) or (self.path / f"window{epoch}").exists():
+            require(all(have), "incomplete saved batch; quorum recovery required")
+            self.requests.update(requests)
+            return self.read_order(epoch, requests, replay=True)
+        return super().agree(epoch, requests)
+
+    def open_actor(self, node, directory):
+        return NoticeActor(node, directory, self)
+
+    def settle(self, epoch, balances, certs):
+        self.epoch, self.certs = epoch, dict(zip(old.MEMBERS, certs, strict=True))
+        self.pending_notices.clear()
+        result = super().settle(epoch, balances, certs)
+        # The first route and ACK have drained. Retry only still-unacknowledged
+        # notices on the separate route. Financial progress never waits for ACK.
+        for retry in list(self.pending_notices.values()):
+            retry()
+        self.mesh.drain()
+        self.mesh.stats["notice_unconfirmed"] += len(self.pending_notices)
+        return result
+
+    def after_launch(self, actor):
+        # Additional S01 fault: the first notifier loses connectivity after
+        # scheduling both jobs. The other replicas keep their original roles.
+        if (self.mesh.fault and self.epoch == 3 and actor.node == 0 and
+                actor.node in self.active_wallets):
+            self.active_wallets.pop(actor.node)
+            actor.inbox.clear()
+            self.mesh.stats["notifier_outages_after_launch"] += 1
+
+    def queue_notice(self, actor, hold):
+        node, ref = actor.node, decision_ref(hold)
+        body = actor.v.request(hold["command"]["proof"])
+        dest = body["destination"]
+        key = (node, ref)
+        packet = dict(batch=self.certs[node], hold=hold)
+        endpoint = (32 + dest) % len(self.mesh.base)
+        gateway = (node + 1) % len(old.MEMBERS)
+        root = self.root
+        ack_key = old.OWNERS[dest]
+
+        log = self.ack_logs[node]
+        saved = log.execute("SELECT ack FROM acks WHERE root=? AND hold=?", (root, ref)).fetchone()
+        if saved:
+            require(authentic(decode(saved[0]), ack_key, dest, root, ref), "invalid saved ACK")
+            self.mesh.stats["notice_ack_restored"] += 1
+            return
+        primary, relay, last, ack_path = paths(self.mesh, endpoint, source=node, gateway=gateway)
+
+        def confirm(ack):
+            require(authentic(ack, ack_key, dest, root, ref), "invalid receipt ACK")
+            with log:
+                log.execute("INSERT OR IGNORE INTO acks VALUES(?,?,?)", (root, ref, encode(ack)))
+            self.pending_notices.pop(key, None)
+            self.mesh.stats["notice_acks"] += 1
+
+        def receive(msg, backup):
+            if node not in self.active_wallets:
+                self.mesh.stats["offline_notices"] += 1
+                return
+            ack = self.receive_notice(msg, dest, self.epoch, self.parent, root, backup)
+            if ack is None:
+                return
+            if backup:
+                transmit(self.mesh, USER, ack_path, ack, confirm)
+            else:
+                self.mesh.message(USER, endpoint, node, ack, confirm)
+
+        def retry():
+            self.mesh.stats["notice_backup"] += 1
+            transmit(self.mesh, SYSTEM, relay, packet, lambda msg:
+                     transmit(self.mesh, USER, last, msg, partial(receive, backup=True)))
+
+        self.pending_notices[key] = retry
+        self.mesh.stats["notice_primary"] += 1
+        transmit(self.mesh, USER, primary, packet, partial(receive, backup=False))
+
+    def repair_from_receipt(self, actor, command, cert):
+        if command["kind"] != "hold":
+            return
+        dest = actor.v.request(command["proof"])["destination"]
+        endpoint = (32 + dest) % len(self.mesh.base)
+        ref = decision_ref(cert)
+        epoch, parent, root = self.epoch, self.parent, self.root
+
+        def respond(query):
+            path = self.receipt_path / f"recipient{dest}.db"
+            if not path.is_file():
+                return
+            with closing(sqlite3.connect(path)) as db:
+                row = db.execute("SELECT packet FROM receipts WHERE root=? AND hold=?",
+                                 (query["root"], query["hold"])).fetchone()
+            if row:
+                self.mesh.message(USER, endpoint, actor.node, decode(row[0]), apply)
+
+        def apply(packet):
+            require(verify_notice(packet, dest, epoch, parent, root) == ref, "invalid returned receipt")
+            proof = packet["hold"]
+            require(proof["command"] == command and actor.v.insert_decision(proof),
+                    "wrong recovery dependency")
+            wallet = actor.wallets[command["wallet"]]
+            existing = wallet.certificate(proof["slot"])
+            if existing is None:
+                require(actor.planned() == (command["wallet"], command) and wallet.catch_up(proof),
+                        "recipient recovery failed")
+                actor.stats["network_catchup"] += 1
+                self.mesh.stats["recipient_repairs"] += 1
+            else:
+                require(decision_ref(existing) == ref and not wallet.catch_up(proof),
+                        "late recipient recovery conflict")
+                self.mesh.stats["recipient_replays"] += 1
+
+        self.mesh.message(USER, actor.node, endpoint, dict(root=root, hold=ref), respond)
+
+    def receive_notice(self, packet, recipient, epoch, parent, root, backup):
+        ref = verify_notice(packet, recipient, epoch, parent, root)
+        require(ref is not None, "invalid recipient evidence")
+        with closing(sqlite3.connect(self.receipt_path / f"recipient{recipient}.db")) as db, db:
+            db.execute("PRAGMA synchronous=FULL")
+            db.execute("CREATE TABLE IF NOT EXISTS receipts(root TEXT, hold TEXT, packet BLOB NOT NULL,"
+                       " PRIMARY KEY(root,hold))")
+            added = db.execute("INSERT OR IGNORE INTO receipts VALUES(?,?,?)",
+                               (root, ref, encode(packet))).rowcount
+        self.mesh.stats["notice_stored" if added else "notice_duplicate"] += 1
+        return receipt_ack(old.OWNERS[recipient], recipient, root, ref)

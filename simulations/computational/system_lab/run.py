@@ -12,7 +12,7 @@ from h3_wallet_replica import encode, decode, digest
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
 
 
-def execute(scenario, variant, directory, faults=True):
+def execute(scenario, variant, directory, faults=True, *, notice_state=None):
     require(bool(scenario["blocks"]), "empty script")
     directory.mkdir()
     engines = [opening(scenario) for _ in old.MEMBERS]
@@ -22,7 +22,13 @@ def execute(scenario, variant, directory, faults=True):
         journals = [Journal(directory / f"replica{i}.db") for i in old.MEMBERS]
         for journal in journals:
             stack.callback(journal.close)
-        protocol = Protocol(stack, Path(work), variant, len(scenario["blocks"]), faults, len(scenario["opening"]))
+        args = (stack, Path(work), variant, len(scenario["blocks"]), faults, len(scenario["opening"]))
+        if notice_state is None:
+            protocol = Protocol(*args)
+        else:
+            from hold_notices import NoticeProtocol, lock_run
+            lock_run(stack, notice_state, digest(scenario), variant)
+            protocol = NoticeProtocol(*args, settlement_path=notice_state)
         for h, block in enumerate(scenario["blocks"], 1):
             times = protocol.synchronize(h, engines[0].last, block["clock"])
             requests = [e.requests(block, t) for e, t in zip(engines, times)]
@@ -110,13 +116,14 @@ def dag_reference():
     return scenario
 
 
-def run_all(scenario, root, faults):
+def run_all(scenario, root, faults, notice_state=None):
     # Keep successful siblings and each failure diagnostic for investigation.
     summaries, failed = [], []
     raw = encode(scenario)
     for v in VARIANTS:
         try:
-            row = execute(decode(raw), v, root / v, faults)
+            options = {} if notice_state is None else {"notice_state": notice_state / v}
+            row = execute(decode(raw), v, root / v, faults, **options)
             (root / (v + ".json")).write_text(json.dumps(row, indent=2, sort_keys=True) + "\n")
             summaries.append(row)
             print(v, row["metrics"]["accepted"], row["metrics"]["rejected"], row["replay"]["state"], flush=True)
@@ -136,15 +143,25 @@ def main():
     profile.add_argument("--dag8", action="store_true", help="180 billion UCSN DAG reference, 8 decimals")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--clean", action="store_true", help="omit fault injections")
+    p.add_argument("--notice-state", type=Path, help="enable S01 notices; retain signed order and wallet state here; repeating the command creates a fresh audit")
     a = p.parse_args()
     scenario = dag_reference() if a.dag8 else json.loads(a.scenario.read_text(encoding="utf-8"))
-    a.out.mkdir(parents=True, exist_ok=False)
     split = scenario["policy"]["miner_percent"]
-    root = a.out / str(split)
+    output = a.out
+    if a.notice_state is not None and output.is_dir():
+        previous = output / str(split) / "input.json"
+        require(previous.is_file() and previous.read_bytes() == encode(scenario),
+                "existing output does not match the requested input")
+        output = Path(tempfile.mkdtemp(prefix="audit-", dir=output))
+    else:
+        output.mkdir(parents=True, exist_ok=False)
+    root = output / str(split)
     root.mkdir()
     (root / "input.json").write_bytes(encode(scenario))
-    run_all(scenario, root, not a.clean)
+    run_all(scenario, root, not a.clean, a.notice_state)
     print("PARITY PASS", split, flush=True)
+    if a.notice_state is not None:
+        print("Audit", root, flush=True)
 
 
 if __name__ == "__main__":

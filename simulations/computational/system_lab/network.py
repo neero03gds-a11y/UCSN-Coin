@@ -114,11 +114,11 @@ def configure(stack, count):
 
 
 class Protocol:
-    def __init__(self, stack, path, variant, epochs, fault, wallet_count):
+    def __init__(self, stack, path, variant, epochs, fault, wallet_count, *, settlement_path=None):
         require(variant in VARIANTS, "unknown variant")
         configure(stack, wallet_count)
         self.mesh = Mesh(variant, fault)
-        self.path = path
+        self.path = path if settlement_path is None else settlement_path
         self.requests = {}
         self.records, self.proofs = {}, {}
         self.success = []
@@ -131,7 +131,7 @@ class Protocol:
         stack.enter_context(patch.object(i1.batch, "verify", self.verify))
         self.replicas = {}
         for n in old.MEMBERS:
-            replica = batch.Node(n, path / f"agreement{n}.db", old.MEMBERS, old.KEYS, self.verify)
+            replica = batch.Node(n, self.path / f"agreement{n}.db", old.MEMBERS, old.KEYS, self.verify)
             self.replicas[n] = replica
             stack.callback(replica.close)
         mode = "dag2" if variant == "dag2" else "r2"
@@ -145,13 +145,19 @@ class Protocol:
                          lambda r: self.blocks.receive_bytes(d, r, self.mesh.t))
 
     def dispatch(self, nodes, messages):
+        def deliver(msg, dst):
+            if dst in nodes:
+                self.dispatch(nodes, nodes[dst].receive(msg))
+            else:
+                self.mesh.stats["unavailable_replies"] += 1
+
         for m in messages:
             dst = m["dst"]
-            if dst not in nodes:
+            if dst not in nodes or m["src"] not in nodes:
                 self.mesh.stats["unavailable_replies"] += 1
                 continue
             self.mesh.message(SYSTEM, m["src"], dst, m,
-                              lambda msg, d=dst: self.dispatch(nodes, nodes[d].receive(msg)))
+                              partial(deliver, dst=dst))
 
     def synchronize(self, epoch, previous, votes):
         """Exchange three signed logical time samples and use the local median."""
@@ -186,13 +192,16 @@ class Protocol:
             self.mesh.cpu.add(n, "poll", POLL,
                               lambda node=node: self.dispatch(self.replicas, node.tick(50 * epoch)))
         self.mesh.drain()
+        return self.read_order(epoch, requests)
+
+    def read_order(self, epoch, requests, *, replay=False):
         certs = []
         for node in self.replicas.values():
             state = node.load()
             cert = state["certs"][str(epoch)]
             require(batch.verify_cert(cert, old.MEMBERS, old.KEYS, self.verify) and
                     cert["prev"] == self.root and cert["epoch"] == epoch and
-                    not state["pending"] and state["epoch"] == epoch, "batch certificate")
+                    (replay or (not state["pending"] and state["epoch"] == epoch)), "batch certificate")
             require(batch.batch_ids(cert["value"], self.verify) ==
                     sorted(map(request_ref, requests.values())), "batch membership")
             certs.append(cert)
@@ -200,23 +209,31 @@ class Protocol:
         self.root = batch.batch_root(self.root, epoch, certs[0]["value"], self.verify)
         return certs
 
+    def repair_from_receipt(self, actor, command, cert):
+        """The control uses only the existing replica-to-replica repair."""
+
+    def open_actor(self, node, directory):
+        return i1.Local(node, directory, dict(epoch=0, root=batch.GENESIS, done=[]))
+
     def settle(self, epoch, balances, certs):
         directory = self.path / f"window{epoch}"
-        directory.mkdir()
+        reopening = directory.is_dir()
+        directory.mkdir(exist_ok=True)
         # Each financial window starts from the preceding quorum checkpoint.
         with ExitStack() as stack:
             stack.enter_context(patch.object(old, "INITIAL", dict(enumerate(balances))))
             nodes = {}
             for n, cert in zip(old.MEMBERS, certs):
-                node = nodes[n] = i1.Local(n, directory, dict(epoch=0, root=batch.GENESIS, done=[]))
+                node = nodes[n] = self.open_actor(n, directory)
                 stack.callback(node.close)
                 node.order = [node.v.insert_request(p) for p in decode(cert["value"])]
                 require(all(node.order), "unverified order")
                 node.root = self.root
             # Lose one wallet actor after order certification, process with a
             # majority, then deliver certified dependencies in canonical order.
-            missing = (epoch - 1) % 3 if self.mesh.fault and epoch in (1, 2, 5) else None
+            missing = (epoch - 1) % 3 if self.mesh.fault and not reopening and epoch in (1, 2, 5) else None
             active = {n: node for n, node in nodes.items() if n != missing}
+            self.active_wallets = active
             for _ in range(32):
                 for n, node in active.items():
                     self.mesh.cpu.add(n, "poll", POLL, lambda node=node: self.dispatch(active, node.tick()))
@@ -225,9 +242,11 @@ class Protocol:
                     break
             else:
                 raise RuntimeError("unsettled transfer")
+            missing = next((n for n in nodes if n not in active), None)
             if missing is not None:
                 saved = nodes[missing]
-                require(all(s["height"] == 0 for s in saved.states().values()), "paused actor ran")
+                if epoch in (1, 2, 5):
+                    require(all(s["height"] == 0 for s in saved.states().values()), "paused actor ran")
                 for _ in range(10):
                     planned = saved.planned()
                     if planned is None:
@@ -238,6 +257,7 @@ class Protocol:
                     require(cert and cert["command"] == command, "no matching catch-up")
                     msg = signed(old.KEYS, sender, dict(protocol=i1.DOMAIN, src=sender,
                                  dst=missing, kind="wallet_cert", cert=cert))
+                    self.repair_from_receipt(saved, command, cert)
                     self.mesh.message(SYSTEM, sender, missing, msg, saved.receive)
                     self.mesh.drain()
                     before = saved.states()
@@ -248,6 +268,7 @@ class Protocol:
                 require(saved.planned() is None and saved.stats["network_catchup"] > 0,
                         "incomplete catch-up")
                 self.mesh.stats["healed_actors"] += 1
+                active[missing] = saved
             states = [node.states() for node in nodes.values()]
             require(all(x == states[0] for x in states), "wallet divergence")
             require(not any(x["holds"] for x in states[0].values()), "open hold")

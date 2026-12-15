@@ -13,15 +13,15 @@
 
 | S01 | Jelenlegi állás |
 |---|---|
-| Igazolt külön próbában | Mindhárom prototípuson vizsgáltuk. A [párhuzamos indításnál](../../experiments/hold_notice/PARALLEL.md) 504/504 foglaláskor ugyanabban az időrésben került sorba az értesítés és a terhelés. A [helyreállítási próbákban](../../experiments/hold_notice/COMMITMENT.md) ép tartós adatokból 15/15 esetben a kontrollal egyező végállapot állt helyre. |
-| Következő fejlesztés | A közös futtatóban ugyanahhoz a fizetési azonosítóhoz tartósan kapcsoljuk a hitelesített foglalást, az értesítés indítását és az elszámolás indítását. Megszakítás után automatikusan a hiányzó lépést kell folytatni. |
-| Még igazolandó | A fogadó önállóan ellenőrzi a kötelezettség bizonyítékát. Az értesítésküldő kiesése és egyidejű újrapróbálkozás mellett is pontosan egy terhelés és egy jóváírás történik mindhárom változaton. [S01 lezárási feltételei](#s01) · [Q09 folyamatos terhelés mellett](QUESTIONS.md#q09) |
+| Igazolt a közös futtatóban | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
+| Nyitott döntés | Ha a jóváírás már végleges, de a címzett offline volt, kell-e még külön kézbesíteni és nyugtázni a korábbi foglalási értesítést? [Q03](QUESTIONS.md#q03) · [Q05](QUESTIONS.md#q05) |
+| Következő lépés | A döntés alapján rögzítjük, mikor zárható le az értesítés újraküldése. Az S02-ben még mérni kell a folyamatos vegyes terhelést. |
 
 ## Kiinduló állapot
 
 - A [három prototípus](README.md) közös, egyfolyamatos laborban fut. Az I1–I2 eredményei a vizsgált modellben érvényesek. Az I3–I6 teljes lezárásához még kell egyidejű terhelés, teljes hibavizsgálat, mért hardverköltség és skálázási adat. [I1–I7 eredeti terv](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 - A [korábbi C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) mindhárom ága, összevetése és I4b2a ellenőrzése sikerült. Rendszerenként 720 kérelem, 649 teljesítés, 71 elutasítás. A C5 sorrend és a C6 végrehajtás külön szakasz. A [24 rövid gazdasági próba](../../simulations/computational/system_lab/evidence/comparison.md) terhelése eltér.
-- A [21 értesítési](../../experiments/hold_notice/README.md) és [36 tartalékút-próba](../../experiments/hold_notice/FALLBACK.md) külön kísérlet. Az S01 feladata a közös rendszerbe építés. Az [azonos összkapacitású összevetés](../../experiments/equal_capacity/README.md) előrehozott S03-részmérés. Az [azonos összkeretű C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) sikeres. A v2 94 241, a v1 és a DAG-2 egyenként 205 955 szimulációs időegységet használt. A teljes S03-hoz az S02 terhelését is meg kell ismételni.
+- A [21 értesítési](../../experiments/hold_notice/README.md) és [36 tartalékút-próba](../../experiments/hold_notice/FALLBACK.md) külön kísérlet. Az [S01 közös mérése](../../experiments/hold_notice/INTEGRATED.md) ezekre épül. Az [azonos összkapacitású összevetés](../../experiments/equal_capacity/README.md) előrehozott S03-részmérés. Az [azonos összkeretű C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) sikeres. A v2 94 241, a v1 és a DAG-2 egyenként 205 955 szimulációs időegységet használt. A teljes S03-hoz az S02 terhelését is meg kell ismételni.
 - A [gazdasági döntések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) és a [nyitott kérdések](QUESTIONS.md) elkülönülnek. Egy mérés önmagában nem módosítja az elfogadott szabályokat.
 
 ## Tíz sprint
@@ -31,7 +31,7 @@ A mindenkori új képességet R2-P9 v1, R2-P9 v2 és DAG-2 rendszeren ugyanazokk
 <a id="s01"></a>
 ### S01 · Közös prototípus és fizetési értesítés
 
-**Állapot** – külön kísérletek igazolva, közös integráció nyitott. I3–I5. [Q01–Q05](QUESTIONS.md#q01) · [Q61](QUESTIONS.md#q61) · [Q64](QUESTIONS.md#q64)
+**Állapot** – [A közös futtató 33 célzott próbája](../../experiments/hold_notice/INTEGRATED.md) sikerült. Az offline értesítés lezárási szabálya nyitott. I3–I5. [Q01–Q05](QUESTIONS.md#q01) · [Q61](QUESTIONS.md#q61) · [Q64](QUESTIONS.md#q64)
 
 **Elfogadott indítási sorrend · [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5).** A fizető jóváhagyása és az ellenőrzés után az első pénzügyi lépés a teljes terhelés azonnali lefoglalása. Normál M01 utalásnál ez az összeg, a jutalék és az esetleges U együtt. Az igazolt foglaláskor párhuzamosan indítjuk a hiteles tranzakciós adatok küldését és az elszámolást. A fizetés nem vár kézbesítésre vagy tárolási nyugtára. A fizetési kérelem önmagában nem foglal. Sikertelen foglalásról nem küldhető sikeres jelzés. Újraküldéskor az azonosító változatlan.
 
@@ -39,9 +39,9 @@ A **Kötelező teljesítés · [W04.6](https://github.com/neero03gds-a11y/UCSN-W
 
 Az egyszerű kérelem, az indítási szándék és a kézbesítési nyugta önmagában nem alapoz meg garanciát. A fogadó az összeghez, címzetthez és tranzakcióhoz kötött kötelezettség ellenőrzése után láthatja a „Garantált, jóváírásra vár” állapotot. Az összeg csak igazolt végleges jóváírás után költhető. Ha a bizonyíték nem ellenőrizhető, a tárca függő állapotot mutat. A késői értesítés nem írhatja felül a jóváírást.
 
-[15 újraindítási próba](../../experiments/hold_notice/COMMITMENT.md) sikerült ép tartós adatokkal. A lezáráshoz még kell automatikus folytatás, önálló bizonyíték-ellenőrzés, a rögzített értesítésküldő kiesésének és a versengő javításoknak az együttes próbája. A kiesés késlelteti a teljesítést, a kötelezettség nem jár le.
+[15 újraindítási próba](../../experiments/hold_notice/COMMITMENT.md) sikerült ép tartós adatokkal. A folytatást, az önálló bizonyíték-ellenőrzést és a kiesés melletti versengő javításokat azóta a [közös futtatóban](../../experiments/hold_notice/INTEGRATED.md) is vizsgáltuk. A kiesés késlelteti a teljesítést, a kötelezettség nem jár le.
 
-[21 különálló próba](../../experiments/hold_notice/PARALLEL.md) sikerült. Mind az 504 foglalásnál azonos időrésben indult mindkét feladat ütemezése. A közös integráció és a végleges nyugtaidő még nyitott.
+[21 különálló próba](../../experiments/hold_notice/PARALLEL.md) sikerült. Mind az 504 foglalásnál azonos időrésben indult mindkét feladat ütemezése. A végleges nyugtaidő nyitott.
 
 W04.2–3. Vizsgáljuk a gyors csatornán a hitelesített kérelmet, elfogadást, elutasítást és profilkérést is. A tárolási nyugta nem fizetési jóváhagyás. **Kiegészítő próba.** A kérelem, az elutasítás, a lejárat és a profilolvasás nem okozhat pénzmozgást. Minden esemény azonosítható, az ismétlés nem indít új fizetést. Az ECO-R004 külön kísérlet marad.
 
