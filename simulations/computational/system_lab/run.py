@@ -10,7 +10,7 @@ from ucsn_units import ATOMS
 from network import Protocol, VARIANTS, old
 from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest
-from system_address import identity, join, SystemState, block_messages
+from system_address import identity, join, SystemState, block_messages, work_profile
 from system_index import SystemIndex
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
 
@@ -21,6 +21,10 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
     require(not partitions or (notice_state is not None and
             all(type(h) is int and 1 <= h <= len(scenario["blocks"]) for h in partitions)),
             "partition trial needs a durable admission run and valid epochs")
+    profile = work_profile(scenario)
+    for block in scenario["blocks"]:
+        require(block.get("work_mode") in ("direct", "aux") if profile else "work_mode" not in block,
+                "work mode and network profile disagree")
     directory.mkdir()
     engines = [opening(scenario, indexed=True) for _ in old.MEMBERS]
     prev = anchor(scenario, variant)
@@ -46,6 +50,8 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
             replica.system_address = join(manifest, advertised)
         for peer in protocol.blocks.peers:
             peer.system_address = join(manifest, advertised)
+            if profile:
+                peer.work_rules = profile.Rules(manifest, encode)
             SystemIndex(peer, peer.system_address, protocol.runtime.owners)
         (directory / "network.json").write_bytes(encode(manifest))
         address = manifest["system_address"]
@@ -67,6 +73,8 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
             certs = protocol.agree(h, requests[0])
             outcomes, rejected, states = protocol.settle(h, balances, certs)
             publish = any(outcomes.values()) or system_roots is not None
+            if profile:
+                protocol.blocks.work_mode = block["work_mode"]
             payload = protocol.publish(block["miner"], outcomes) if publish else None
             votes = []
             for i, e in enumerate(engines):

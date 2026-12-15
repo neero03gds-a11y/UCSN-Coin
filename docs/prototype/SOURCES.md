@@ -70,6 +70,24 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S04 · Q15, Q17, Q18 · Közös laborpróba / Combined lab trial
+
+[Coin 0ca9ded4](https://github.com/neero03gds-a11y/UCSN-Coin/tree/0ca9ded42b2cba42bc6729dcae9f74591a5ca994) · [Wallet e9e4d480](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/e9e4d4808f69c3d214899572bc61641fc14ca16d) · [Mérés és korlátok / Evidence and limits](../../experiments/mining/DUAL.md) · [Adatok / Data](../../experiments/mining/dual_results.json)
+
+A projektgazda az első páros vizsgálatát hagyta jóvá. A külön genezisű labor az önálló és a szimulált Bitcoin-AuxPoW bizonyítékot a blokk mentése előtt és visszaállításkor ellenőrzi. Az R2-P9 v1, az R2-P9 v2 és a DAG-2 nyolc-nyolc futása azonos pénzügyi eredményt adott. A kézi nehézségváltás külön vizsgálata indokolja a Q17 folytatását. A tényleges Bitcoin-pool, a különálló gépek és a versengő blokkok közös kiválasztása hátravan. A Wallet Linux-próbája külön ágon halad, a fizetési felület változatlan.
+
+The owner approved testing the first pair. A distinct lab genesis enables direct and synthetic Bitcoin AuxPoW checks before block storage and during recovery. R2-P9 v1, R2-P9 v2 and DAG-2 ran eight cases each with identical financial results. A separate manual difficulty experiment motivates Q17. Live pools, separate machines and agreement on competing blocks remain open. The Wallet Linux trial proceeds separately with no change to the payment interface.
+
+224 + 38 + 7 + 3 sikeres teszt, 12 korábbi és 48 új OpenSSL-ellenőrzés / passing tests, 12 earlier and 48 new OpenSSL checks
+
+```sh
+python -B ucsn.py test
+python -B -m unittest discover -s experiments/system_address -v
+python -B -m unittest discover -s experiments/equal_capacity -v
+python -B -m unittest discover -s docs/prototype -v
+python -B experiments/mining/check_vectors.py
+```
+
 ### 2026-12-15 · S04 · Q15 · Egyesített bányászat / Merged mining
 
 [Coin 9f3071f8](https://github.com/neero03gds-a11y/UCSN-Coin/tree/9f3071f8f5eec77b89ec03d9914422801793f9cf) · [Wallet 3f947e12](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/3f947e122af163b7b5e4ce5d9f821eddfe5f5f45/docs/hu/09_HELYI_FIZETESI_PROBA.md) · [Rangsor](../../experiments/mining/README.md#rangsor) · [Ranking](../../experiments/mining/README.md#ranking)

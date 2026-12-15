@@ -19,7 +19,8 @@ def main():
     if args.action == "test":
         if args.options:
             cli.error("test takes no arguments")
-        for path in (TECH, TECH.parent / "T05_1_atomic_settlement", ROOT / "daily_simulator", LAB):
+        for path in (TECH, TECH.parent / "T05_1_atomic_settlement", ROOT / "daily_simulator", LAB,
+                     ROOT.parents[1] / "experiments" / "mining"):
             print("Testing", path.name, flush=True)
             subprocess.run([sys.executable, "-B", "-m", "unittest", "discover"], cwd=path, check=True)
     else:

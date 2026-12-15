@@ -1,0 +1,56 @@
+{
+  "seed": 402,
+  "blocks_per_phase": 10000,
+  "phases": [
+    {
+      "phase": "direct",
+      "extra_rate": 0,
+      "difficulty": 1,
+      "expected_interval": 1.0,
+      "mean_interval": 1.00366,
+      "p95": 2.94713,
+      "merged_wins": 0,
+      "direct_wins": 10000
+    },
+    {
+      "phase": "join",
+      "extra_rate": 9,
+      "difficulty": 1,
+      "expected_interval": 0.1,
+      "mean_interval": 0.10008,
+      "p95": 0.30355,
+      "merged_wins": 8978,
+      "direct_wins": 1022
+    },
+    {
+      "phase": "adjusted",
+      "extra_rate": 9,
+      "difficulty": 10,
+      "expected_interval": 1.0,
+      "mean_interval": 1.00503,
+      "p95": 3.01913,
+      "merged_wins": 8998,
+      "direct_wins": 1002
+    },
+    {
+      "phase": "exit",
+      "extra_rate": 0,
+      "difficulty": 10,
+      "expected_interval": 10.0,
+      "mean_interval": 10.09823,
+      "p95": 30.36484,
+      "merged_wins": 0,
+      "direct_wins": 10000
+    },
+    {
+      "phase": "restored",
+      "extra_rate": 0,
+      "difficulty": 1,
+      "expected_interval": 1.0,
+      "mean_interval": 0.99833,
+      "p95": 2.99723,
+      "merged_wins": 0,
+      "direct_wins": 10000
+    }
+  ]
+}

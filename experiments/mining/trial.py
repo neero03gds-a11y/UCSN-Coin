@@ -21,9 +21,13 @@ TARGET = (1 << 244) - 1
 STOP = 1 << 16
 
 
-def scenario():
+def scenario(modes=None):
     data = decode((LAB / "scenario.json").read_bytes())
     data["blocks"] = data["blocks"][:2]
+    if modes is not None:
+        data["work_profile"] = "s04-dual-v1"
+        for block, mode in zip(data["blocks"], modes, strict=True):
+            block["work_mode"] = mode
     owners = i1.Runtime(len(data["opening"]), 2).owners
     messages = {v: [sign_message(identity(data, v)["system_address"], owners,
                                  "profile", 0, 0, 1, "S04")] for v in VARIANTS}

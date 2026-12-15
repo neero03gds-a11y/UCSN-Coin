@@ -1,6 +1,8 @@
-# S04 · A munkabizonyíték első próbája
+# S04 · Bányászat és munkabizonyíték
 
 2026-12-15 · [English](#english) · [K01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/hu/06_KOMPATIBILITASI_KUTATAS.md) · [Sprint](../../docs/prototype/SPRINTS.md#s04) · [Q15–Q19](../../docs/prototype/QUESTIONS.md#q15) · [Mérési alap](https://github.com/neero03gds-a11y/UCSN-Coin/tree/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c)
+
+**[Elfogadott és elvégzett közös próba](DUAL.md).** Az önálló és az egyesített munkát 24 futásban ellenőriztük blokkmentés előtt és helyreállításkor. A Bitcoin-formátumú szülőadatokat helyben állítottuk elő. A korábbi mérés alább kontrollként marad meg.
 
 <a id="rangsor"></a>
 ## Q15 · Bányászati lehetőségek sorrendje
@@ -18,9 +20,9 @@
 
 Ha a GPU-s részvétel kap elsőbbséget, a 2. változatot érdemes előre venni. A 2–4. változat mindegyikében két eltérő algoritmus versenyezne. A nyers hash/s értékeket nem lehet közvetlenül összeadni. A külön nehézségállítás céljai közvetve meghatározhatják a blokkarányokat. Az alacsony induló nehézség azonos algoritmuson belül minden résztvevő esélyét emeli próbálkozásonként, a lassabb gép relatív hátránya megmarad.
 
-**Az első helyezett próbája.** Az [önálló referencia](work.py) 120 + 8 bájtos bemenetét a 12 vektoron ellenőriztük. A [Bitcoin bányászati felülete](https://developer.bitcoin.org/devguide/mining.html) 80 bájtos fejlécet használ. Azonos hashfüggvény mellett is külön ellenőrzendő a [szülőblokk és az UCSN-jelölt kapcsolata](https://github.com/namecoin/namecoin-core/blob/master/src/auxpow.cpp), valamint az UCSN saját célértéke. A két út tényleges számítási és ellenőrzési költségét külön mérjük.
+**Az első próba terve.** Az [önálló referencia](work.py) 120 + 8 bájtos bemenetét a 12 vektoron ellenőriztük. A [Bitcoin bányászati felülete](https://developer.bitcoin.org/devguide/mining.html) 80 bájtos fejlécet használ. Azonos hashfüggvény mellett is külön ellenőrzendő a [szülőblokk és az UCSN-jelölt kapcsolata](https://github.com/namecoin/namecoin-core/blob/master/src/auxpow.cpp), valamint az UCSN saját célértéke. A két út tényleges számítási és ellenőrzési költségét külön mérjük.
 
-A következő próbában mindhárom prototípus ugyanazokat az önálló, egyesített és vegyes eseteket kapja. Legyen köztük hibás szülőbizonyíték, másik hálózathoz tartozó blokk, két bizonyíték ugyanarra a jelöltre, valamint a külső kapacitás hirtelen belépése és kiesése. Az elfogadás előtt ellenőrizzük a bizonyítékot. Egy jogosult blokkért egyszer járhat UCSN-jutalom, a meglévő keretből. Mérjük a blokközt, a helyreállást, az ellenőrzési költséget és a jutalmak koncentrációját. A Bitcoin-bányászok részvétele és a két hálózat gazdasági hatása mérendő feltételezés.
+A [közös próbában](DUAL.md) mindhárom prototípus ugyanazokat az önálló, egyesített és vegyes eseteket kapja. Legyen köztük hibás szülőbizonyíték, másik hálózathoz tartozó blokk, két bizonyíték ugyanarra a jelöltre, valamint a külső kapacitás hirtelen belépése és kiesése. Az elfogadás előtt ellenőrizzük a bizonyítékot. Egy jogosult blokkért egyszer járhat UCSN-jutalom, a meglévő keretből. Mérjük a blokközt, a helyreállást, az ellenőrzési költséget és a jutalmak koncentrációját. A Bitcoin-bányászok részvétele és a két hálózat gazdasági hatása mérendő feltételezés.
 
 ## Eddigi SHA-256d próba
 
@@ -46,12 +48,14 @@ A [labor meglévő kódolása](../../simulations/computational/block_geometry/T0
 - A [kereső](work.py) a fejléc mögé 8 bájtos előjel nélküli egész számot ír. Minden szám legnagyobb helyi értékű bájtja áll elöl. A kétszeres SHA-256 eredménye legfeljebb a helyben meghatározott célérték lehet. A mérésben a cél 2²⁴⁴ − 1, a keresési tartomány 0–65 535.
 - A 40 bájtos bizonyíték a fejléc egyszeres SHA-256 lenyomatából és a keresési értékből áll. Az ellenőrző a saját feladatából indul ki. Az ismételt ellenőrzés azonos választ ad. Az ismételt jutalom kizárása és a lejárat kezelése további feladat.
 
-**Nyitott határ.** A laborban csak egyféle bizonyítékot értelmezünk. Az ismeretlen szerkezet elutasítása nem igazolja az AuxPoW ellenőrzését. A protokollba építés előtt a blokkjelöltet minden résztvevő számára azonos bájtokkal kell előállítani. A végleges kódolás, a nehézség és a blokköz, a versengő és csak névjegyet hordozó blokkok jutalma, a közös bányászat és a hardverválasztás továbbra is nyitott.
+**A korábbi próba határa.** Ez a kontroll csak egyféle bizonyítékot értelmez. Az ismeretlen szerkezet elutasítása nem igazolja az AuxPoW ellenőrzését. A protokollba építés előtt a blokkjelöltet minden résztvevő számára azonos bájtokkal kell előállítani. A végleges kódolás, a nehézség és a blokköz, a versengő és csak névjegyet hordozó blokkok jutalma, a közös bányászat és a hardverválasztás továbbra is nyitott.
 
 <a id="english"></a>
 ## English
 
 <a id="ranking"></a>
+**[Approved joint trial completed](DUAL.md#english).** The opt-in profile checked both paths before storage and during recovery in 24 runs with synthetic Bitcoin-format parents. The earlier post-publication experiment below remains a control.
+
 ### Q15 · Mining options in order of investigation
 
 [Earlier compatibility plan](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/en/06_COMPATIBILITY_RESEARCH.md) · [Infrastructure](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/en/04_INFRASTRUCTURE.md)

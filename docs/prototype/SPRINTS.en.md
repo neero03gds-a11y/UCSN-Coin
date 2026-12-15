@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Current sprint · 15 December 2026
 
-**[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) gives R2-P9 v2 development priority. The final choice follows S07 hardware measurements. [S04, mining and block eligibility](#s04) is under way. [Q15](QUESTIONS.en.md#q15) awaits a decision on the first closed trial.** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
+**[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) gives R2-P9 v2 development priority. The final choice follows S07 hardware measurements. [S04, mining and block eligibility](#s04) is under way. The [Q15](QUESTIONS.en.md#q15) trial is complete. Next is [Q17](QUESTIONS.en.md#q17).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
 
 | Sprint | Current position |
 |---|---|
@@ -18,7 +18,7 @@
 | W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). [18 additional trials](READ_REPLICA_CATCHUP.md) measured reader catch-up with profile queries during settlement. |
 | [S02 · Lab results](BOUNDED.md#english) | All six runs with 12 pending places per replica matched the control for every ID. Each run credited 480 transfers and rejected 240 before HOLD. All queues drained. |
 | [S03 · Equal resources](../../experiments/equal_capacity/S03.md#english) | Six sustained runs, 32 sensitivity checks, 66 message trials and six saturation configurations. Every long run credited the same 480 and rejected the same 240 requests. All three prototypes remain available. |
-| [S04 · Proof of work](../../experiments/mining/README.md#english) | 12 SHA-256d vectors from three prototypes. Journal checks passed in 36 cases. All 132 mismatched pairs were rejected. Block acceptance and rewards are unchanged. [Merged mining retained](../../experiments/mining/README.md#ranking). |
+| [S04 · Dual proof trial](../../experiments/mining/DUAL.md#english) | 24 runs, 48 blocks, 3,072 local acceptances. Both work paths passed replay. External capacity loss makes difficulty adjustment the next priority. |
 
 <details>
 <summary>Earlier S02 trials and controls</summary>
@@ -137,7 +137,7 @@ Match requests, arrival times, economic profile, CPU, port and aggregate link bu
 
 **Status** – in progress. [Q15–Q19](QUESTIONS.en.md#q15)
 
-**[Q15 · Ranked options](../../experiments/mining/README.md#ranking).** Retain merged mining by owner direction. The first proposed comparison pairs independent SHA-256d with Bitcoin AuxPoW. KAWPOW, RandomX and Ethash or Etchash follow as alternative independent paths. The [12 existing vectors](../../experiments/mining/README.md#english) cover independent work after publication only. Test both proof formats before acceptance, a single reward per eligible block, and recovery after external capacity leaves. Selection and activation remain open.
+**[Q15 · Approved joint trial](../../experiments/mining/DUAL.md#english).** The first [ranked option](../../experiments/mining/README.md#ranking) passed standalone SHA-256d, synthetic Bitcoin AuxPoW and both mixed orders on all three prototypes. Work is checked before block storage and on replay in the opt-in lab. Live pools, ASICs and competing block eligibility remain open. After a simulated 90% capacity loss the mean interval rose to 10.10 baseline units until manual correction. Next, compare automatic responses under [Q17](QUESTIONS.en.md#q17) without fixing a production interval.
 
 Specify work, proof, target, difficulty adjustment, independent work ranges, block acceptance and reward rules. Provide shared test vectors and a reference miner. Evaluate CPU, GPU and combined execution.
 

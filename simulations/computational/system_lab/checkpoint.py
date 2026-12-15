@@ -4,7 +4,7 @@ from collections import Counter
 from contextlib import ExitStack
 
 from model import EconomyState, clock, require, plain
-from system_address import SystemState, identity, block_messages
+from system_address import SystemState, identity, block_messages, work_profile
 from system_index import SystemIndex
 from network import old, i1, batch, SEED, VARIANTS
 from h3_transfer_proofs import payment_network
@@ -149,6 +149,9 @@ def recover(journals, scenario, variant, dest):
         genesis = initial_blocks("dag2" if mode == "dag2" else "3D")
         peer = LocalBlocks(dest / "blocks.db", mode, SEED, tuple(genesis), runtime=verify)
         stack.callback(peer.close)
+        profile = work_profile(scenario)
+        if profile:
+            peer.work_rules = profile.Rules(identity(scenario, variant), encode)
         target = Journal(dest / "recovered.db")
         stack.callback(target.close)
         system_state = SystemState(identity(scenario, variant)["system_address"], verify.owners)

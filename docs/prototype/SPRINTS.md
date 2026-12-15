@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Hol tartunk? · 2026. december 15.
 
-**Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) alapján az R2-P9 v2 az elsődleges fejlesztési jelölt. A végleges választás az S07 hardvermérései után következik. Az [S04, bányászat és blokkjogosultság](#s04) folyamatban van. Az első zárt próba eljárásáról a [Q15](QUESTIONS.md#q15) szerint döntés szükséges.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
+**Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) alapján az R2-P9 v2 az elsődleges fejlesztési jelölt. A végleges választás az S07 hardvermérései után következik. Az [S04, bányászat és blokkjogosultság](#s04) folyamatban van. A [Q15](QUESTIONS.md#q15) közös próbája elkészült. Következik a [Q17](QUESTIONS.md#q17).** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
 | Sprint | Jelenlegi állás |
 |---|---|
@@ -18,7 +18,7 @@
 | W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
 | [S02 · Laboreredmény](BOUNDED.md) | Replikánként 12 várakozó hellyel mind a hat futásban azonosítónként egyezett az eredmény a kontrollal. Futásonként 480 jóváírás és 240 foglalás előtti elutasítás történt. A sorok kiürültek. |
 | [S03 · Azonos erőforrások](../../experiments/equal_capacity/S03.md) | Hat tartós futás, 32 érzékenységi próba, 66 üzenetköltség-mérés és hat telítési konfiguráció. Mindegyik hosszú futásban ugyanaz a 480 fizetés teljesült, és ugyanaz a 240 kérelem kapott elutasítást. Mindhárom prototípus megmaradt. |
-| [S04 · Munkabizonyíték](../../experiments/mining/README.md) | 12 SHA-256d tesztvektor a három prototípusból. 36 helyes ellenőrzés és 132 elutasított idegen párosítás. A blokkelfogadás és a jutalomszabály változatlan. [Az egyesített bányászat megmarad](../../experiments/mining/README.md#rangsor). |
+| [S04 · Kétféle munkabizonyíték](../../experiments/mining/DUAL.md) | 24 futás, 48 blokk, 3072 helyi elfogadás. Mindkét mód helyreállítható. A külső kapacitás kiesése miatt a következő feladat a nehézségállítás vizsgálata. |
 
 <details>
 <summary>Korábbi S02-próbák és kontrollok</summary>
@@ -137,7 +137,7 @@ Azonos kérelmek, időzítés, gazdasági profil, CPU-, port- és összesített 
 
 **Állapot** – folyamatban. [Q15–Q19](QUESTIONS.md#q15)
 
-**[Q15 · Bányászati rangsor](../../experiments/mining/README.md#rangsor).** A projektgazda kérésére az egyesített bányászat megmarad. Elsőként az önálló SHA-256d és a Bitcoin-AuxPoW együttes vizsgálatát javasoljuk. Az önálló ág további jelöltjei sorrendben a KAWPOW, a RandomX, majd az Ethash vagy Etchash. A [12 eddigi vektor](../../experiments/mining/README.md) csak az önálló munkát igazolja közzététel után. A következő próbában a két bizonyítékforma elfogadás előtti ellenőrzését, az egyszeri jutalmazást és a külső kapacitás kiesése utáni helyreállást vizsgáljuk. A választás és az aktiválás nyitott.
+**[Q15 · Jóváhagyott közös próba](../../experiments/mining/DUAL.md).** A [rangsor](../../experiments/mining/README.md#rangsor) első párosát mindhárom prototípuson kipróbáltuk önálló SHA-256d, szimulált Bitcoin-AuxPoW és mindkét vegyes sorrend mellett. A külön bekapcsolható labor a mentés előtt és helyreállításkor vizsgálja a munkát. Az élő pool, az ASIC és a versengő blokkok jutalmazása nyitott. A kapacitás 90%-ának szimulált kiesésekor az átlagos blokköz a kézi korrekcióig az alapérték 10,10-szeresére nőtt. Következik az automatikus nehézségállítás összevetése a [Q17](QUESTIONS.md#q17) szerint, a végleges blokköz rögzítése nélkül.
 
 Rögzítsük a munkafeladatot, bizonyítékot, célértéket, nehézségállítást, párhuzamos munkák felosztását, blokkelfogadást és jutalmazást. Legyen közös ellenőrző tesztvektor és egyszerű referencia-bányász. A CPU, GPU és együttes végrehajtás mérendő lehetőségek.
 

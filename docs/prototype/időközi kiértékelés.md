@@ -83,6 +83,8 @@ A következő lépcsőben különálló csomópontfolyamatokat, csomópontonkén
 
 > **[S04 · A konszenzus határa](../../experiments/mining/README.md) · 2026. december 15.** A három replika naplójából utólag ellenőriztük a munkabizonyítékot. A feladatot a hálózati leíró és az aláírt blokk lenyomatához kötöttük. Mind a 36 egyező eset sikerült, a 132 eltérő feladathoz adott bizonyítékot elutasítottuk. A mérés egyetlen folyamatban történt. A különálló node-ok, saját kulcsok és az elfogadás előtti ellenőrzés továbbra is nyitottak.
 
+> **[S04 · Kétféle bizonyíték](../../experiments/mining/DUAL.md) · 2026. december 15.** A külön bekapcsolható laborban már a blokk mentése előtt ellenőriz mind a 64 szimulált végpont. A helyreállítás a hibás munkát hat esetben akkor is elutasította, ha a naplót a tesztkulcsokkal újrahitelesítettük. A szimulált szülőadatok és az egyfolyamatos végrehajtás nem igazolják a nyílt hálózati konszenzust. A több előállítótól eltérő sorrendben érkező jelöltek kezelése a Q18 feladata.
+
 ### 2.4. A 10 blokk/másodperces referencia időkezelése
 
 A gazdasági motor egész másodpercekben számol, és blokkonként szigorúan növekvő időértéket követel. Így egy logikai másodpercen belül legfeljebb egy blokkot tud időbélyegezni. A DAG-referencia másodpercenként tíz kibocsátásra jogosító blokkot feltételez. A készlet- és felezésszámítás ettől még helyes lehet, az ilyen ütemű időbeli működés viszont külön igazolást igényel.

@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Wallet register](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Open items](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md)
 
-[Ten sprints to testnet preparation](SPRINTS.en.md) · [Decision and verification register](QUESTIONS.en.md) · [S03 equal capacity measurements](../../experiments/equal_capacity/S03.md#english) · [S04 mining trial](../../experiments/mining/README.md#english) · [Mining options](../../experiments/mining/README.md#ranking)
+[Ten sprints to testnet preparation](SPRINTS.en.md) · [Decision and verification register](QUESTIONS.en.md) · [S03 equal capacity measurements](../../experiments/equal_capacity/S03.md#english) · [S04 mining trial](../../experiments/mining/README.md#english) · [Mining options](../../experiments/mining/README.md#ranking) · [Direct and merged work](../../experiments/mining/DUAL.md#english)
 
 **[Q14](QUESTIONS.en.md#q14) · 2026-12-15.** R2-P9 v2 leads development. All three variants remain under comparison. The final choice follows S07 hardware measurements. [Cake Wallet integration and the Coin reference test](SPRINTS.en.md#s05)
 

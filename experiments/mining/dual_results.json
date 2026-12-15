@@ -1,0 +1,887 @@
+{
+  "financial": {
+    "balances": [
+      5143041406,
+      5143191907,
+      89949625,
+      0,
+      0
+    ],
+    "events": [
+      {
+        "activity": [
+          53091906,
+          107792658
+        ],
+        "charged": 875,
+        "circulating": 5323091031,
+        "closed": [],
+        "coverage": {
+          "cost": [
+            1000000,
+            1
+          ],
+          "covered": true,
+          "ratio": [
+            2526545953,
+            500000
+          ],
+          "revenue": [
+            5053091906,
+            1
+          ]
+        },
+        "credited": [
+          0,
+          1,
+          2
+        ],
+        "eligible": [
+          0,
+          2
+        ],
+        "fee_carry": 0,
+        "height": 1,
+        "index": null,
+        "net": {
+          "0": -50500,
+          "1": 100000,
+          "2": -50375
+        },
+        "normal": 5000000000,
+        "paid": {},
+        "paid_fees": {},
+        "pending": 107792658,
+        "remint": [
+          0,
+          0
+        ],
+        "renewable": 875,
+        "season_over": false,
+        "state": "cdf41db96ba3b42949a195ae3999419110adc63566c6ebc08629309e1c13a19e",
+        "time": 86400
+      },
+      {
+        "activity": [
+          53091907,
+          107792659
+        ],
+        "charged": 0,
+        "circulating": 10376182938,
+        "closed": [],
+        "coverage": {
+          "cost": [
+            1000000,
+            1
+          ],
+          "covered": true,
+          "ratio": [
+            5053091907,
+            1000000
+          ],
+          "revenue": [
+            5053091907,
+            1
+          ]
+        },
+        "credited": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "eligible": [
+          0,
+          2
+        ],
+        "fee_carry": 0,
+        "height": 2,
+        "index": null,
+        "net": {},
+        "normal": 5000000000,
+        "paid": {},
+        "paid_fees": {},
+        "pending": 215585317,
+        "remint": [
+          0,
+          0
+        ],
+        "renewable": 875,
+        "season_over": false,
+        "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2",
+        "time": 777600
+      }
+    ],
+    "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2"
+  },
+  "runs": [
+    {
+      "block_hops": 1260,
+      "faults": false,
+      "hop_bytes": 4234024,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b232691af8bfee05c387052bdaf92523234ce6f34f6adb47352178fa5528b04e7e1000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "4aebdf766ea5c66a9525cd7ad0e9fa9f1030432e8508b51c793b283da47487950000000000000fdd"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b236c1ec4e8b18697013d028809e8ca7135078b4cdad084fbeea27ea01163ac7c13000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "45546dee7eff06883d3dea772135360d21b98f38b2d6525b3dbf73d20def078700000000000009ac"
+          }
+        }
+      ],
+      "ticks": 728,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1260,
+      "faults": false,
+      "hop_bytes": 2269204,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30e9ee1c7a3351a4d12ccd0e26865f46f7c0c1016b37461daf77280f1515704a90000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "9c2a1bb69c6ff6fcbbb6084c701021ab78ca6b3f103dc20857fac8670239677e00000000000001c7"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30dc5b3cfc521a0b783e786ac2b833a5bc1b2efa2065981770e221e7f7140ab7c2000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "be3728761f3674805b1da1ac9f1d1c119cec28d58361acbc127283b12f26a8a800000000000018bd"
+          }
+        }
+      ],
+      "ticks": 374,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1197,
+      "faults": false,
+      "hop_bytes": 4219660,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b127936e74497209ca41fee9f23ccf8b953695f9b9591a855412bc092460e0a25000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "16f3516381ab80af2a227870481e09ff8a8a3a8a95e873c99799ed9794a57fdb0000000000000277"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b9dd440a22d34017b90502b9b8c23854ca82ebac681faa1d1140b54d73c554237000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "8b1fea70912688a2ff25231b929d24a3bce2d36e16167d42bfb250d18ff64e2a000000000000345c"
+          }
+        }
+      ],
+      "ticks": 725,
+      "variant": "dag2"
+    },
+    {
+      "block_hops": 1260,
+      "faults": true,
+      "hop_bytes": 2979898,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23c4f5c795308dfb1298be9cf3e65f14bb3a9dafadcdd4aec8266fe01b57647930000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "3783bb28d2139b154fdcb139ac8359b8ebba9c73fce05f6492f682b9461f064d0000000000000fa9"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b2336c046c1219f564cd16c67206abf86e8f870c803c0e9db258042ae7c12446bcf000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "1029a67aa6d5fa987f0b76b399f7dd6631863e5206eca5c15284215712805a5a0000000000000648"
+          }
+        }
+      ],
+      "ticks": 790,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1260,
+      "faults": true,
+      "hop_bytes": 1804210,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d3075d81a19b9b58b0f0fd7eef150d587730c34150e0d1638e5795aba94e8755223000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "bd40cf09abf032fc6c838c45e6ff8bb7bfbc5eb871fd2ede190e49786c0a9d170000000000000c35"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d303daf4095156c63f1230683b93cd1faad1d1cba150affc6e11dad3bd55ecfcbc1000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "152777da96d9103437fba0742c704d7b957e6a6d82268e1fbf562fc70e0f332d0000000000000bf4"
+          }
+        }
+      ],
+      "ticks": 418,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1197,
+      "faults": true,
+      "hop_bytes": 2965030,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b9ae768ce42e6573fcac220817f99a82268808904d2b682cc29fa7c46ba77285f000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "7b2a4d834429af8493b7e3f5c113698f7cb4d08f1f3e17f939d73116f034055c0000000000000653"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b718988a9d075eed18ef207744094f71843916c1249549a0ed4c5be17741a074d000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "22fbee944f15fc4c5e10d1c22819c8ec81d0f4bf231f8dc2540a5683f1178114000000000000104b"
+          }
+        }
+      ],
+      "ticks": 787,
+      "variant": "dag2"
+    },
+    {
+      "block_hops": 1323,
+      "faults": false,
+      "hop_bytes": 4319830,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b232691af8bfee05c387052bdaf92523234ce6f34f6adb47352178fa5528b04e7e1000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d0b0f5400d97418ed29b7889124e318ba1af6f0a5e5f6575ead85f2e3d569f72c0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf4e4334d330d06cdb34085f138bd82fef6589e27dfe24818ba0291357878d2d8c80e14e68ffff001dbb070000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23634746d9ea8dc33f91bffb2664c98b8ae30bba4004d7d4c7a7da5f88ece9a097000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d9937ad94f4674a051e9556c703d736fa891532f27a234e92b53cb4308cd5b1c40200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfa20d6df59dddc59fed374c47f3f51f3670edbfd058e730b83587e0d9cc7fe8d480e14e68ffff001d99170000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 731,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1323,
+      "faults": false,
+      "hop_bytes": 2355010,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30e9ee1c7a3351a4d12ccd0e26865f46f7c0c1016b37461daf77280f1515704a90000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d844f33016d146210dcabbc90bf9f013fda815648c0a96b793e052b9753f8f9ff0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf92450b32b153dbafe12625c26ade10ad84f34857233de86a6a9df05473be6e6880e14e68ffff001da3040000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d303a44b1642444d57ead790e3c465fdbd011681114326253758f76ce60e41133d5000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d30c6546c6b6d3019a5a70aeee3f4d247cbf01273cd5b04720c3295c333e401300200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf37ad9821a015bd68c38810eb3742019bda6ee0b14c2d4ae33fdb4f8c75fd569d80e14e68ffff001d33010000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 377,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1323,
+      "faults": false,
+      "hop_bytes": 4312270,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b127936e74497209ca41fee9f23ccf8b953695f9b9591a855412bc092460e0a25000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6de54cc305a722dbf6031f2c062ea755530c293b53bb6a84273fbb50722dc8917c0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf36b7ccdf1cfd8382bd0b65c2f41d9ffa51887c22ff9d7d3c77e7ab4583fd0b5280e14e68ffff001d4c320000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6bf8ffe273ad6de28ff2bc3fbe24eb3847de75ea454877096ecadc970380d5bad5000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6de312fcfe7ec0aa975d6085f2855048cb33a28fb8e311d1f6f6c0cbf376fe4fb90200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfef9419db364a14c3f727dd343d78aa0586f1ba82c1766025d53a1b8fc786363080e14e68ffff001d4e0b0000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 731,
+      "variant": "dag2"
+    },
+    {
+      "block_hops": 1323,
+      "faults": true,
+      "hop_bytes": 3065704,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23c4f5c795308dfb1298be9cf3e65f14bb3a9dafadcdd4aec8266fe01b57647930000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6dfdd7ef26d5b16613b630d877e678e378707221c5bf88568b54d11280b71f8b1e0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf1333ed997ee8d81fae63f1adeba4a7710d77b065a6ac5de6f07e7d4c414b4af380e14e68ffff001dd6000000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23d95e8c900e6848569cc07bd5cbaa1c04ed67a0f3417203d36c28bc7488ef4f2f000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d2e44ab165dbe8f204698b51640f6f6f600b3a0c0ad33aef109d42e54c83d85cd0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf41acedc5a0c54969d6a0c7cf241f70664822f4001143fb4792b80d2796a9cec480e14e68ffff001d99270000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 793,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1323,
+      "faults": true,
+      "hop_bytes": 1890016,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d3075d81a19b9b58b0f0fd7eef150d587730c34150e0d1638e5795aba94e8755223000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6df349bceb8bd503cc233cdcce0e4c5fad02ef613548cc68ceea0811117674eaf40200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf3f7ec4ad4bb19f155978c638e6dcb7d62f7152630c781e7032203952704f297e80e14e68ffff001dfc050000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30297c2d7e0ad84dc971403b695f71c2d078b55c3abce2b8ca45bb4b88a9fe9cba000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6dc8f17a8e45dbcc4ddc9726746694eec1d99777f262d69041f1217efe40e220e80200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfff47d910498e64328ae1f57ee61ad4fa7e78635150b0c24bea5302d3bdd5482c80e14e68ffff001d80070000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 421,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1323,
+      "faults": true,
+      "hop_bytes": 3058144,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b9ae768ce42e6573fcac220817f99a82268808904d2b682cc29fa7c46ba77285f000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d6d33814e4c2d985b4d3f9022511ccc364126b814fcefa16f03d5084a50e0fc150200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfa03c7e09d4f8d86acf51e5dd22582778db968a298e6b512ab3fe9829f2ff062380e14e68ffff001d42170000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b643758569d124fd9a9865e93782220815433979e1513ac90ad180da94c8096ea000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6de85c5514399127e0ce2cd734865629335cb875f2a3710f7e270900542f4d25140200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfddbe50affebc4557a3150c7b3096be68c50b1f87c213183e0bb08304f4b8150080e14e68ffff001d691b0000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 793,
+      "variant": "dag2"
+    },
+    {
+      "block_hops": 1260,
+      "faults": false,
+      "hop_bytes": 4273336,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b232691af8bfee05c387052bdaf92523234ce6f34f6adb47352178fa5528b04e7e1000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "4aebdf766ea5c66a9525cd7ad0e9fa9f1030432e8508b51c793b283da47487950000000000000fdd"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b236c1ec4e8b18697013d028809e8ca7135078b4cdad084fbeea27ea01163ac7c13000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6dc04776bf4be8531a46c43ca03024b4dbc801bfffecad93531e15f0d4341272440200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf22efb1754b09faeb3e85f3c05587e7dfd39d4dec3cd575a2d63a24d7c81a726d80e14e68ffff001d63050000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 728,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1260,
+      "faults": false,
+      "hop_bytes": 2308516,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30e9ee1c7a3351a4d12ccd0e26865f46f7c0c1016b37461daf77280f1515704a90000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "9c2a1bb69c6ff6fcbbb6084c701021ab78ca6b3f103dc20857fac8670239677e00000000000001c7"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30dc5b3cfc521a0b783e786ac2b833a5bc1b2efa2065981770e221e7f7140ab7c2000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d77c23c272d3dee41d02218895ef6ffa20c01ef21f23b73165f9cc688365e1c3b0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfad418663ac185bc4499727a7718c96b3d0732f82eccdb588a06bf2d09ef31fda80e14e68ffff001dc7310000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 374,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1260,
+      "faults": false,
+      "hop_bytes": 4266028,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b127936e74497209ca41fee9f23ccf8b953695f9b9591a855412bc092460e0a25000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "16f3516381ab80af2a227870481e09ff8a8a3a8a95e873c99799ed9794a57fdb0000000000000277"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b9dd440a22d34017b90502b9b8c23854ca82ebac681faa1d1140b54d73c554237000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d249abff610524bc4a6a1ee7e120a74e0ce563e70ffaebac487b98a447ca41f0f0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfc78a0a0c5988139d4edad16fd3b5a24001037666b8358415d53784a4227ceffe80e14e68ffff001db1270000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 728,
+      "variant": "dag2"
+    },
+    {
+      "block_hops": 1260,
+      "faults": true,
+      "hop_bytes": 3019210,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23c4f5c795308dfb1298be9cf3e65f14bb3a9dafadcdd4aec8266fe01b57647930000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "3783bb28d2139b154fdcb139ac8359b8ebba9c73fce05f6492f682b9461f064d0000000000000fa9"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b2336c046c1219f564cd16c67206abf86e8f870c803c0e9db258042ae7c12446bcf000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d8d55e51e74efd5b52ba303d70a26e84aa0871b67515737fd51e92e5d4f967fd00200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf881effecf4fae8fd94197e7e409939b2e41bf3bf4d54fd91835f10a8f628eeb880e14e68ffff001df0070000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 790,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1260,
+      "faults": true,
+      "hop_bytes": 1843522,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d3075d81a19b9b58b0f0fd7eef150d587730c34150e0d1638e5795aba94e8755223000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "bd40cf09abf032fc6c838c45e6ff8bb7bfbc5eb871fd2ede190e49786c0a9d170000000000000c35"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d303daf4095156c63f1230683b93cd1faad1d1cba150affc6e11dad3bd55ecfcbc1000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d94db858f7df76baa5522e6025f34363945bca632daffc7ba33c54520569f74aa0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf75f3992b68888bad82271dfd41019e2e1671b197b9414c57260d8383550c6f5180e14e68ffff001d05290000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 418,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1260,
+      "faults": true,
+      "hop_bytes": 3011398,
+      "packets": [
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b9ae768ce42e6573fcac220817f99a82268808904d2b682cc29fa7c46ba77285f000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "7b2a4d834429af8493b7e3f5c113698f7cb4d08f1f3e17f939d73116f034055c0000000000000653"
+          }
+        },
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b718988a9d075eed18ef207744094f71843916c1249549a0ed4c5be17741a074d000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d32ef22a8f84fa7fa8dee18fcd43cd57771cb8e2fc108a37a88f8eb662efc6a210200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf240c47ca11a35cf3f816edce8c9cddc7af6349c66fb3bd1312a03705ebc1e15a80e14e68ffff001d5a0d0000",
+            "kind": "aux"
+          }
+        }
+      ],
+      "ticks": 790,
+      "variant": "dag2"
+    },
+    {
+      "block_hops": 1323,
+      "faults": false,
+      "hop_bytes": 4280518,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b232691af8bfee05c387052bdaf92523234ce6f34f6adb47352178fa5528b04e7e1000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d0b0f5400d97418ed29b7889124e318ba1af6f0a5e5f6575ead85f2e3d569f72c0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf4e4334d330d06cdb34085f138bd82fef6589e27dfe24818ba0291357878d2d8c80e14e68ffff001dbb070000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23634746d9ea8dc33f91bffb2664c98b8ae30bba4004d7d4c7a7da5f88ece9a097000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "ddbc00e45ce121da361bacacbf0b32355afb56f4bd20cd2f7ea8bd631b4c8fe2000000000000102c"
+          }
+        }
+      ],
+      "ticks": 731,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1323,
+      "faults": false,
+      "hop_bytes": 2315698,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30e9ee1c7a3351a4d12ccd0e26865f46f7c0c1016b37461daf77280f1515704a90000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d844f33016d146210dcabbc90bf9f013fda815648c0a96b793e052b9753f8f9ff0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf92450b32b153dbafe12625c26ade10ad84f34857233de86a6a9df05473be6e6880e14e68ffff001da3040000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d303a44b1642444d57ead790e3c465fdbd011681114326253758f76ce60e41133d5000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "d6bc20841d9d9956e189542acd1671955daa3577c9c462bdcbeb0a222e63d1dd000000000000059e"
+          }
+        }
+      ],
+      "ticks": 377,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1260,
+      "faults": false,
+      "hop_bytes": 4265902,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b127936e74497209ca41fee9f23ccf8b953695f9b9591a855412bc092460e0a25000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6de54cc305a722dbf6031f2c062ea755530c293b53bb6a84273fbb50722dc8917c0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf36b7ccdf1cfd8382bd0b65c2f41d9ffa51887c22ff9d7d3c77e7ab4583fd0b5280e14e68ffff001d4c320000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6bf8ffe273ad6de28ff2bc3fbe24eb3847de75ea454877096ecadc970380d5bad5000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "31cd2935335cfb8782d85e2fdc86be00304d43d6fdab4019d5e91bc67a8537a50000000000000ba9"
+          }
+        }
+      ],
+      "ticks": 728,
+      "variant": "dag2"
+    },
+    {
+      "block_hops": 1323,
+      "faults": true,
+      "hop_bytes": 3026392,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23c4f5c795308dfb1298be9cf3e65f14bb3a9dafadcdd4aec8266fe01b57647930000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6dfdd7ef26d5b16613b630d877e678e378707221c5bf88568b54d11280b71f8b1e0200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf1333ed997ee8d81fae63f1adeba4a7710d77b065a6ac5de6f07e7d4c414b4af380e14e68ffff001dd6000000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100e53e3a08eb76ed41464b06d497d4a83c214b3844b220cefa595a965278ef0b23d95e8c900e6848569cc07bd5cbaa1c04ed67a0f3417203d36c28bc7488ef4f2f000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "518ec6baf056b229998843ffa9ed2e2d0ac950fb9a97825874a58166b585cd220000000000000805"
+          }
+        }
+      ],
+      "ticks": 793,
+      "variant": "r2_v1"
+    },
+    {
+      "block_hops": 1323,
+      "faults": true,
+      "hop_bytes": 1850704,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d3075d81a19b9b58b0f0fd7eef150d587730c34150e0d1638e5795aba94e8755223000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6df349bceb8bd503cc233cdcce0e4c5fad02ef613548cc68ceea0811117674eaf40200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf3f7ec4ad4bb19f155978c638e6dcb7d62f7152630c781e7032203952704f297e80e14e68ffff001dfc050000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d763100fb61c74773d247dfdf929ecdb818e185df161f9373391f14c56daa3654b79d30297c2d7e0ad84dc971403b695f71c2d078b55c3abce2b8ca45bb4b88a9fe9cba000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "39b5b44c65ceb85f7030e56fbd399b1a6ae7dd8d9c3c08b996aaf87c594de0720000000000001399"
+          }
+        }
+      ],
+      "ticks": 421,
+      "variant": "r2_v2"
+    },
+    {
+      "block_hops": 1260,
+      "faults": true,
+      "hop_bytes": 3011776,
+      "packets": [
+        {
+          "added_bytes": 583,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b9ae768ce42e6573fcac220817f99a82268808904d2b682cc29fa7c46ba77285f000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d6d33814e4c2d985b4d3f9022511ccc364126b814fcefa16f03d5084a50e0fc150200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfa03c7e09d4f8d86acf51e5dd22582778db968a298e6b512ab3fe9829f2ff062380e14e68ffff001d42170000",
+            "kind": "aux"
+          }
+        },
+        {
+          "added_bytes": 115,
+          "job": "5543534e2d5330342d4c41422d534841323536442d7631003f089bb7d62a4a01c6222f46b68568bc1d9219f57db86117be17afece0351e6b643758569d124fd9a9865e93782220815433979e1513ac90ad180da94c8096ea000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "proof": {
+            "kind": "direct",
+            "work": "09db0332c7572c89c48c62ebb9c914aed90a27fe3105de193be7f61e7cf24cb800000000000016e8"
+          }
+        }
+      ],
+      "ticks": 790,
+      "variant": "dag2"
+    }
+  ]
+}

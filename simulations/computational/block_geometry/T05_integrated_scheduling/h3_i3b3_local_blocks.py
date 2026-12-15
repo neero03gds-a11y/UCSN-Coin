@@ -60,6 +60,7 @@ class LocalBlocks:
     def __init__(self,path,mode,seed,genesis,*,runtime=None):
         self.runtime=runtime
         self.system_index=None
+        self.work_rules=None
         self.path=path;self.mode=mode;self.seed=seed;self.initial=len(genesis)
         self.db=sqlite3.connect(path)
         self.db.execute("PRAGMA synchronous=FULL")
@@ -85,6 +86,9 @@ class LocalBlocks:
         either a locally accepted parent or included authenticated proof."""
         try:
             x=decode(raw)
+            if self.work_rules is not None:
+                if type(x) is not dict or encode(x)!=raw:return False
+                proof_of_work=x.pop("work",None)
             b={k:v for k,v in x.items() if k!="sig"}
             fields=set(b)-{"system"}
             if fields!={"domain","mode","seed","root","k","t","tick","coord","parents","depth","tx","h","size","nonce","geom","temp","records","proofs","parent_hashes"}:return False
@@ -134,6 +138,7 @@ class LocalBlocks:
             elif coord or g or r or len(ps)!=2:return False
             expected=make_block(ParentView(k,parents),b["t"],coord,ps,tx,nonce)
             if as_parent(expected)!={a:b[a] for a in as_parent(expected)}:return False
+            if self.work_rules is not None and not self.work_rules.check(x,proof_of_work):return False
             return b
         except (ValueError,TypeError,KeyError,AttributeError,OverflowError,IndexError):return False
     def accept(self,raw):

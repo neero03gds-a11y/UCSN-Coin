@@ -64,6 +64,11 @@ class SerializedLedger(CertifiedLedger):
         if wrong["proofs"]:wrong["proofs"][0]["credit"]["responses"][0]["sig"]="0"*64
         else:wrong["system"]["state"]="0"*64
         assert peer.accept(envelope(wrong)) is False
+        if peer.work_rules is not None:
+            # Exercise the unchanged negative controls above before adding work.
+            assert peer.accept(raw) is False
+            raw=peer.work_rules.seal(decode(raw),self.work_mode)
+            self.stats["missing_work_rejected"]+=1
         # Missing local parent must defer even though the simulator's
         # global ledger knows it. Roll back the isolated control deletion.
         peer.db.execute("SAVEPOINT missing_parent_control")
@@ -123,6 +128,7 @@ class SerializedLedger(CertifiedLedger):
             peer.close()
             self.peers[n]=LocalBlocks(self.path/f"blocks{n}.sqlite",self.mode,self.seed,self.genesis,
                                       runtime=peer.runtime)
+            self.peers[n].work_rules=peer.work_rules
             if peer.system_index is not None:
                 peer.system_index.reopen(self.peers[n])
             assert self.peers[n].snapshot()==snapshot

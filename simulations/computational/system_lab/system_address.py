@@ -14,6 +14,19 @@ VARIANTS = ("r2_v1", "r2_v2", "dag2")
 TYPES = ("profile", "data_vote", "trust_vote")
 
 
+def work_profile(scenario):
+    if "work_profile" not in scenario:
+        return None
+    # Keep the optional research module out of historical runs.
+    import sys
+    root = str(HERE.parents[2])
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from experiments.mining import auxpow
+    require(scenario["work_profile"] == auxpow.PROFILE and __debug__, "unsupported work profile")
+    return auxpow
+
+
 def identity(scenario, variant):
     require(variant in VARIANTS, "unknown lab network variant")
     # Bind the actual bootstrap blocks and opening parameters, never later workload.
@@ -24,6 +37,9 @@ def identity(scenario, variant):
     require(unit in ("s", "ms"), "unknown clock unit")
     if unit == "ms":
         fields.append(dict(time_unit=unit, tie_break="epoch/order"))
+    profile = work_profile(scenario)
+    if profile:
+        fields.append(dict(work_profile=profile.PROFILE, target=profile.TARGET, chain=profile.CHAIN))
     genesis = digest(fields)
     return dict(network=NETWORK, version=1, variant=variant, genesis=genesis,
                 system_address="ucsn-sys-v1-" + digest(["UCSN-system-address-v1", NETWORK, variant, genesis]))
