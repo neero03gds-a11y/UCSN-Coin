@@ -45,7 +45,7 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q08"></a>Q08 | M | Mi történik versengő foglalással, részben átfedő tranzakcióval, késői döntéssel és elavult munkával a teljes könyvelésig? Azonosítsuk a döntési pontot és az egyetlen érvényes végállapotot. |
 | <a id="q09"></a>Q09 | M | A [vezető nélküli helyreállítás](SPRINTS.md#s02) a vizsgált esetekben sikerült. Folyamatos terhelésnél, ha az igazolt foglalás után kiesik a tesztben rögzített értesítésküldő, a többi replika eljuttatja-e ugyanazt az értesítést? Versengő ismétlések és visszatérés után is egyezzen az állapot, egyetlen terheléssel és jóváírással. Nincs vezetőválasztás. |
 | <a id="q10"></a>Q10 | M | Mi történik megszakított naplóírás, elveszett helyi napló, hálózati szakadás, sorrendcsere, duplikáció és újraindítás esetén? Határozzuk meg a biztonságos leállás és újraindulás feltételeit. |
-| <a id="q62"></a>Q62 | M | Mit okoz a kérelmek, profilolvasás és szavazatok egyidejű terhelése a fizetések sorában? Vizsgáljuk az offline visszatérést, ismétlést, hibás sorrendet és a fizetés előrehaladását túlterheléskor is. |
+| <a id="q62"></a>Q62 | M | Mit okoz a kérelmek, profilolvasás és szavazatok egyidejű terhelése a fizetések sorában? W03.11: mérjük a közzététel/frissítés tényleges kódolt méretét, továbbítását, ellenőrzését, tárolását és offline lekérdezését a közzétevői adatköltség meghatározásához. Vizsgáljuk az offline visszatérést, ismétlést, hibás sorrendet és a fizetés előrehaladását túlterheléskor is. |
 
 ## [S03 · Összevetés azonos erőforrásokkal](SPRINTS.md#s03)
 
@@ -78,7 +78,7 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q24"></a>Q24 | M | Mennyi előzményt őrizzünk meg, mi törölhető biztonságosan és mi kell a hiteles visszaállításhoz? Vizsgáljuk a naplózást, pillanatképeket, részleges szinkront, adatbázisváltást és sérülést. |
 | <a id="q25"></a>Q25 | D | Mely API- és SDK-verzió, parancs, esemény, bizonyíték és hibakód szükséges a három rendszer közös tárcakapcsolatához? Legyen külön az elérhető, foglalt, függő, jóváírt, megszerzett és kifizetett összeg. Mitől válik érvénytelenné egy hálózati díjelőnézet? |
 | <a id="q65"></a>Q65 | M | W08.2. Összeilleszthető-e a közös tárca-API a Cake Wallet rögzített verziójával? Vizsgáljuk a licencet, függőségeket, kulcsformátumot, címzést, aláírt küldést, állapotlekérést és a szükséges saját kódot. Eltérésnél mérjük a tartalékjelölteket is. |
-| <a id="q66"></a>Q66 | D | W03.1–10. Elfogadva: Infó lekérés gomb, közvetlen kérés a címzett tárcájához. Vizsgálandó: aláírt profilváltozás tranzakciószerű üzenetként a hitelesített gráfban; teljes minimális adatcsomag vagy verzió/hash. Milyen bizonyíték köt címet a profil verziójához és a közösségi értékelésekhez? Offline címzett, elavult adat, adattárolás, sorrend és költség nyitott R2-P9 és DAG2 esetén is. |
+| <a id="q66"></a>Q66 | D | W03.1–11 elfogadva: Infó lekérés gomb; aláírt, visszaolvasható nyilvános profil tranzakciószerű üzenetként a hitelesített gráfban, a közzétevő viseli a közzététel/frissítés adatköltségét. Offline címzett esetén a gráfállapotból is lekérhető. Nyitott: pontos mezők/méret, cím/verzió és közösségi értékelés bizonyítéka, közvetlen/gráf út sorrendje, tárolás, visszavonás, díjképlet és költség R2-P9/DAG2 esetén. |
 
 ## [S06 · Zárt fizikai teszthálózat](SPRINTS.md#s06)
 

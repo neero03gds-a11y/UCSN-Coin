@@ -45,7 +45,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q08"></a>Q08 | M | How should competing reservations, overlapping transfers, late decisions and stale work resolve through final posting? Identify one valid outcome. |
 | <a id="q09"></a>Q09 | M | [Leaderless recovery](SPRINTS.en.md#s02) already passed in the tested scenarios. Under continuous load, if the fixed test notifier disappears after a certified hold, can surviving replicas deliver the same notice and converge after rejoin with concurrent retries, one debit and one credit? No leader election. |
 | <a id="q10"></a>Q10 | M | What happens after interrupted writes, lost journals, partitions, reordering, duplicates and restart? Define safe pause and resume conditions. |
-| <a id="q62"></a>Q62 | M | How do concurrent requests, profile reads and votes affect payments? Measure offline catch-up, repeats, reordering and payment progress under overload. |
+| <a id="q62"></a>Q62 | M | How do concurrent requests, profile reads and votes affect payments? W03.11: measure encoded size, transmission, verification, storage and offline lookup for publication/updates to determine publisher data costs. Measure offline catch-up, repeats, reordering and payment progress under overload. |
 
 ## [S03 · Equal resource comparison](SPRINTS.en.md#s03)
 
@@ -78,7 +78,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q24"></a>Q24 | M | What history must be retained for verified recovery? Test journals, snapshots, pruning, partial sync, storage migration and corruption. |
 | <a id="q25"></a>Q25 | D | Which API/SDK version, commands, events, proofs and errors should all three variants expose? Separate available, held, pending, credited, earned and paid amounts. When does a network quote expire? |
 | <a id="q65"></a>Q65 | M | W08.2. Can a pinned Cake Wallet release use the common API? Check licensing, dependencies, key format, addresses, signed sends, status and custom code. Measure fallback candidates where necessary. |
-| <a id="q66"></a>Q66 | D | W03.1–10. Accepted: Info request button and direct request to the recipient wallet. Research signed profile changes as transaction-like messages in the certified graph; minimal full payload versus revision/hash. What binds an address to a profile revision and community tally evidence? Offline recipients, outdated facts, storage, ordering and cost remain open for R2-P9 and DAG2. |
+| <a id="q66"></a>Q66 | D | W03.1–11 accepted: Info request button; signed, retrievable public profile as a transaction-like message in certified graph state, with publisher bearing publication/update data costs. Retrievable from graph state even when the recipient is offline. Open: fields/size, address/revision and community tally proof, direct/graph route ordering, storage, revocation, fee formula and costs for R2-P9/DAG2. |
 
 ## [S06 · Private physical testnet](SPRINTS.en.md#s06)
 
