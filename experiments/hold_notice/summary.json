@@ -1,0 +1,771 @@
+{
+  "financial_state": "0aa88715257bfed914afa8bdfe5eaa0890184e8b51e57c7d7c49715c73c95d73",
+  "input_hash": "430852e7a33c16b79c19ed0cf0d1e89a7c7f122d4cc0f7ad5fc26e00951ab99a",
+  "intervals": [
+    "min",
+    "median",
+    "max"
+  ],
+  "order": "2594077ef7907dde5f6756b031b921fa3f56d26b6cb1ce4285e086b74e8135d3",
+  "per_trial": {
+    "accepted": 28,
+    "blocks": 14,
+    "rejected": 14
+  },
+  "seed": 402,
+  "trials": [
+    {
+      "checkpoint": "da12cc10eeb7cf853c5f423ac51ab03a46aa680dbeacab1aa03f1cbbea5093d2",
+      "example": {
+        "block": 509,
+        "credit": 390,
+        "hold": 256,
+        "window": 1
+      },
+      "mode": "off",
+      "totals": {
+        "cpu_used": 326581600,
+        "hop_bytes": 54270532,
+        "ticks": 8866
+      },
+      "variant": "r2_v1",
+      "vs_off": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      }
+    },
+    {
+      "checkpoint": "3a9e8944c86db38ea168c64e28e83866395545d5da0febffb23265a48355c8a3",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "example": {
+        "block": 516,
+        "credit": 397,
+        "hold": 259,
+        "notice": 264,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead": [
+        133,
+        133.0,
+        133
+      ],
+      "lead_vs_off": [
+        123,
+        126.5,
+        130
+      ],
+      "mode": "direct",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "totals": {
+        "cpu_used": 328581600,
+        "hop_bytes": 54522576,
+        "ticks": 8984
+      },
+      "variant": "r2_v1",
+      "vs_off": {
+        "cpu_used": 2000000,
+        "hop_bytes": 252044,
+        "ticks": 118
+      }
+    },
+    {
+      "checkpoint": "dd8c7d34fccbe7d993042073715523f008ed52f2726f98536c6b5a2ca36a782a",
+      "delivery": [
+        14,
+        14.0,
+        16
+      ],
+      "example": {
+        "block": 535,
+        "credit": 416,
+        "hold": 269,
+        "notice": 283,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead": [
+        133,
+        133.0,
+        133
+      ],
+      "lead_vs_off": [
+        105,
+        112.5,
+        120
+      ],
+      "mode": "system",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "totals": {
+        "cpu_used": 332341600,
+        "hop_bytes": 55101040,
+        "ticks": 9247
+      },
+      "variant": "r2_v1",
+      "vs_off": {
+        "cpu_used": 5760000,
+        "hop_bytes": 830508,
+        "ticks": 381
+      }
+    },
+    {
+      "checkpoint": "fa497977e4cd8bf9b1a252ba03933a7c33272c33a7ce4e1c76b40c858d3723fe",
+      "example": {
+        "block": 529,
+        "credit": 410,
+        "hold": 266,
+        "repair": 277,
+        "window": 1
+      },
+      "mode": "peer",
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 330053600,
+        "hop_bytes": 54823816,
+        "ticks": 9146
+      },
+      "variant": "r2_v1",
+      "vs_off": {
+        "cpu_used": 3472000,
+        "hop_bytes": 553284,
+        "ticks": 280
+      }
+    },
+    {
+      "checkpoint": "d25f930ea70ffb6497aa3f24e2f24bec63c778527582cddf4ebef8cf0ee8b79a",
+      "delivery": [
+        14,
+        14.0,
+        16
+      ],
+      "example": {
+        "block": 565,
+        "credit": 446,
+        "hold": 284,
+        "notice": 298,
+        "payload": 1833,
+        "repair": 313,
+        "window": 1
+      },
+      "lead": [
+        148,
+        148.0,
+        150
+      ],
+      "lead_vs_off": [
+        88,
+        105.0,
+        120
+      ],
+      "mode": "recover",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 338213600,
+        "hop_bytes": 55931044,
+        "ticks": 9684
+      },
+      "variant": "r2_v1",
+      "vs_notice": {
+        "cpu_used": 5872000,
+        "hop_bytes": 830004,
+        "ticks": 437
+      },
+      "vs_off": {
+        "cpu_used": 11632000,
+        "hop_bytes": 1660512,
+        "ticks": 818
+      },
+      "vs_peer": {
+        "cpu_used": 8160000,
+        "hop_bytes": 1107228,
+        "ticks": 538
+      }
+    },
+    {
+      "checkpoint": "a9bf374ef8ff0f89319cf95c1c6e7b662112b453c63e1d8cd5d7844d754b1201",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "example": {
+        "block": 526,
+        "credit": 407,
+        "hold": 264,
+        "notice": 269,
+        "payload": 1833,
+        "repair": 274,
+        "window": 1
+      },
+      "lead": [
+        138,
+        138.0,
+        139
+      ],
+      "lead_vs_off": [
+        118,
+        124.0,
+        130
+      ],
+      "mode": "direct_recover",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 330277600,
+        "hop_bytes": 54701708,
+        "ticks": 9132
+      },
+      "variant": "r2_v1",
+      "vs_notice": {
+        "cpu_used": 1696000,
+        "hop_bytes": 179132,
+        "ticks": 148
+      },
+      "vs_off": {
+        "cpu_used": 3696000,
+        "hop_bytes": 431176,
+        "ticks": 266
+      },
+      "vs_peer": {
+        "cpu_used": 224000,
+        "hop_bytes": -122108,
+        "ticks": -14
+      }
+    },
+    {
+      "checkpoint": "dd8c7d34fccbe7d993042073715523f008ed52f2726f98536c6b5a2ca36a782a",
+      "example": {
+        "block": 535,
+        "credit": 416,
+        "hold": 269,
+        "lost": 283,
+        "payload": 1833,
+        "window": 1
+      },
+      "mode": "lost",
+      "totals": {
+        "cpu_used": 332229600,
+        "hop_bytes": 55101040,
+        "ticks": 9247
+      },
+      "variant": "r2_v1",
+      "vs_off": {
+        "cpu_used": 5648000,
+        "hop_bytes": 830508,
+        "ticks": 381
+      }
+    },
+    {
+      "checkpoint": "18e59a60f5c56bcabe883aa6608b57d28e4ed8d5fcec3a0d584085dcaf41e0e4",
+      "example": {
+        "block": 255,
+        "credit": 172,
+        "hold": 112,
+        "window": 1
+      },
+      "mode": "off",
+      "totals": {
+        "cpu_used": 190501600,
+        "hop_bytes": 28719112,
+        "ticks": 4545
+      },
+      "variant": "r2_v2",
+      "vs_off": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      }
+    },
+    {
+      "checkpoint": "dd50e3918369a9701e235f3925769d514cd2f53951d2b6f05eec43e9b0a716cf",
+      "delivery": [
+        4,
+        6.0,
+        8
+      ],
+      "example": {
+        "block": 261,
+        "credit": 178,
+        "hold": 114,
+        "notice": 120,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead": [
+        58,
+        58.0,
+        58
+      ],
+      "lead_vs_off": [
+        48,
+        52.0,
+        56
+      ],
+      "mode": "direct",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "totals": {
+        "cpu_used": 192501600,
+        "hop_bytes": 28971156,
+        "ticks": 4652
+      },
+      "variant": "r2_v2",
+      "vs_off": {
+        "cpu_used": 2000000,
+        "hop_bytes": 252044,
+        "ticks": 107
+      }
+    },
+    {
+      "checkpoint": "0b24aa2f279484e3774f9fdc1eef6ce8e8eb0c4818886c588f651437e11a5a2d",
+      "delivery": [
+        9,
+        9.0,
+        11
+      ],
+      "example": {
+        "block": 269,
+        "credit": 186,
+        "hold": 119,
+        "notice": 128,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead": [
+        58,
+        58.0,
+        58
+      ],
+      "lead_vs_off": [
+        42,
+        46.5,
+        51
+      ],
+      "mode": "system",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "totals": {
+        "cpu_used": 194021600,
+        "hop_bytes": 29157624,
+        "ticks": 4758
+      },
+      "variant": "r2_v2",
+      "vs_off": {
+        "cpu_used": 3520000,
+        "hop_bytes": 438512,
+        "ticks": 213
+      }
+    },
+    {
+      "checkpoint": "604b8cb03662f12375779dcea2b4bd8fb9a20a266ef22ae2da465e5f5fcd82bf",
+      "example": {
+        "block": 261,
+        "credit": 178,
+        "hold": 115,
+        "repair": 120,
+        "window": 1
+      },
+      "mode": "peer",
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 191957600,
+        "hop_bytes": 28903372,
+        "ticks": 4629
+      },
+      "variant": "r2_v2",
+      "vs_off": {
+        "cpu_used": 1456000,
+        "hop_bytes": 184260,
+        "ticks": 84
+      }
+    },
+    {
+      "checkpoint": "919bb080766694757fbbb8e5538a50054c8af72bc988adf4803b0d5c0b46ff22",
+      "delivery": [
+        9,
+        9.0,
+        11
+      ],
+      "example": {
+        "block": 289,
+        "credit": 206,
+        "hold": 129,
+        "notice": 138,
+        "payload": 1833,
+        "repair": 148,
+        "window": 1
+      },
+      "lead": [
+        68,
+        68.0,
+        70
+      ],
+      "lead_vs_off": [
+        30,
+        41.5,
+        51
+      ],
+      "mode": "recover",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 197653600,
+        "hop_bytes": 29596892,
+        "ticks": 5055
+      },
+      "variant": "r2_v2",
+      "vs_notice": {
+        "cpu_used": 3632000,
+        "hop_bytes": 439268,
+        "ticks": 297
+      },
+      "vs_off": {
+        "cpu_used": 7152000,
+        "hop_bytes": 877780,
+        "ticks": 510
+      },
+      "vs_peer": {
+        "cpu_used": 5696000,
+        "hop_bytes": 693520,
+        "ticks": 426
+      }
+    },
+    {
+      "checkpoint": "6fc6facfefb6d95ee1660428631c49afc5fc5fc1f25df8f7aa3f2a04f3b4dfd1",
+      "delivery": [
+        4,
+        6.0,
+        8
+      ],
+      "example": {
+        "block": 271,
+        "credit": 188,
+        "hold": 119,
+        "notice": 125,
+        "payload": 1833,
+        "repair": 130,
+        "window": 1
+      },
+      "lead": [
+        63,
+        63.0,
+        64
+      ],
+      "lead_vs_off": [
+        43,
+        49.5,
+        56
+      ],
+      "mode": "direct_recover",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 194197600,
+        "hop_bytes": 29149280,
+        "ticks": 4800
+      },
+      "variant": "r2_v2",
+      "vs_notice": {
+        "cpu_used": 1696000,
+        "hop_bytes": 178124,
+        "ticks": 148
+      },
+      "vs_off": {
+        "cpu_used": 3696000,
+        "hop_bytes": 430168,
+        "ticks": 255
+      },
+      "vs_peer": {
+        "cpu_used": 2240000,
+        "hop_bytes": 245908,
+        "ticks": 171
+      }
+    },
+    {
+      "checkpoint": "0b24aa2f279484e3774f9fdc1eef6ce8e8eb0c4818886c588f651437e11a5a2d",
+      "example": {
+        "block": 269,
+        "credit": 186,
+        "hold": 119,
+        "lost": 128,
+        "payload": 1833,
+        "window": 1
+      },
+      "mode": "lost",
+      "totals": {
+        "cpu_used": 193909600,
+        "hop_bytes": 29157624,
+        "ticks": 4758
+      },
+      "variant": "r2_v2",
+      "vs_off": {
+        "cpu_used": 3408000,
+        "hop_bytes": 438512,
+        "ticks": 213
+      }
+    },
+    {
+      "checkpoint": "b9fbb44caea08666143bd7d3a33da8284853ec49b3f9e923cf85a0cbfefeb3a2",
+      "example": {
+        "block": 509,
+        "credit": 390,
+        "hold": 256,
+        "window": 1
+      },
+      "mode": "off",
+      "totals": {
+        "cpu_used": 326579360,
+        "hop_bytes": 54187120,
+        "ticks": 8866
+      },
+      "variant": "dag2",
+      "vs_off": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      }
+    },
+    {
+      "checkpoint": "d1db3502ef57256197502cd53c532588cd66cc2ef364165a58a54ea26e4fd23e",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "example": {
+        "block": 516,
+        "credit": 397,
+        "hold": 259,
+        "notice": 264,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead": [
+        133,
+        133.0,
+        133
+      ],
+      "lead_vs_off": [
+        123,
+        126.5,
+        130
+      ],
+      "mode": "direct",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "totals": {
+        "cpu_used": 328579360,
+        "hop_bytes": 54438660,
+        "ticks": 8984
+      },
+      "variant": "dag2",
+      "vs_off": {
+        "cpu_used": 2000000,
+        "hop_bytes": 251540,
+        "ticks": 118
+      }
+    },
+    {
+      "checkpoint": "6c629f2909b57e01c9653f3d96f67d902979590bf744e23db268ae8a5cfc1379",
+      "delivery": [
+        14,
+        14.0,
+        16
+      ],
+      "example": {
+        "block": 535,
+        "credit": 416,
+        "hold": 269,
+        "notice": 283,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead": [
+        133,
+        133.0,
+        133
+      ],
+      "lead_vs_off": [
+        105,
+        112.5,
+        120
+      ],
+      "mode": "system",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "totals": {
+        "cpu_used": 332339360,
+        "hop_bytes": 55017376,
+        "ticks": 9247
+      },
+      "variant": "dag2",
+      "vs_off": {
+        "cpu_used": 5760000,
+        "hop_bytes": 830256,
+        "ticks": 381
+      }
+    },
+    {
+      "checkpoint": "5a3df5f08ee715a5dea4a9e1f66e6a029bb093207072f490b771bbb99d148331",
+      "example": {
+        "block": 529,
+        "credit": 410,
+        "hold": 266,
+        "repair": 277,
+        "window": 1
+      },
+      "mode": "peer",
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 330051360,
+        "hop_bytes": 54739900,
+        "ticks": 9146
+      },
+      "variant": "dag2",
+      "vs_off": {
+        "cpu_used": 3472000,
+        "hop_bytes": 552780,
+        "ticks": 280
+      }
+    },
+    {
+      "checkpoint": "ce69cc8eec3fb4f0089857271cbaf3663aad32ea502a0de6a0b0f4a3e2c00e31",
+      "delivery": [
+        14,
+        14.0,
+        16
+      ],
+      "example": {
+        "block": 565,
+        "credit": 446,
+        "hold": 284,
+        "notice": 298,
+        "payload": 1833,
+        "repair": 313,
+        "window": 1
+      },
+      "lead": [
+        148,
+        148.0,
+        150
+      ],
+      "lead_vs_off": [
+        88,
+        105.0,
+        120
+      ],
+      "mode": "recover",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 338211360,
+        "hop_bytes": 55847128,
+        "ticks": 9684
+      },
+      "variant": "dag2",
+      "vs_notice": {
+        "cpu_used": 5872000,
+        "hop_bytes": 829752,
+        "ticks": 437
+      },
+      "vs_off": {
+        "cpu_used": 11632000,
+        "hop_bytes": 1660008,
+        "ticks": 818
+      },
+      "vs_peer": {
+        "cpu_used": 8160000,
+        "hop_bytes": 1107228,
+        "ticks": 538
+      }
+    },
+    {
+      "checkpoint": "1200b48e16fe48e3d6976c7c6d932103e1b605c76de5db9408d16c038fba3895",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "example": {
+        "block": 526,
+        "credit": 407,
+        "hold": 264,
+        "notice": 269,
+        "payload": 1833,
+        "repair": 274,
+        "window": 1
+      },
+      "lead": [
+        138,
+        138.0,
+        139
+      ],
+      "lead_vs_off": [
+        118,
+        124.0,
+        130
+      ],
+      "mode": "direct_recover",
+      "payload_bytes": 50668,
+      "receipts": 28,
+      "repairs": 28,
+      "totals": {
+        "cpu_used": 330275360,
+        "hop_bytes": 54618044,
+        "ticks": 9132
+      },
+      "variant": "dag2",
+      "vs_notice": {
+        "cpu_used": 1696000,
+        "hop_bytes": 179384,
+        "ticks": 148
+      },
+      "vs_off": {
+        "cpu_used": 3696000,
+        "hop_bytes": 430924,
+        "ticks": 266
+      },
+      "vs_peer": {
+        "cpu_used": 224000,
+        "hop_bytes": -121856,
+        "ticks": -14
+      }
+    },
+    {
+      "checkpoint": "6c629f2909b57e01c9653f3d96f67d902979590bf744e23db268ae8a5cfc1379",
+      "example": {
+        "block": 535,
+        "credit": 416,
+        "hold": 269,
+        "lost": 283,
+        "payload": 1833,
+        "window": 1
+      },
+      "mode": "lost",
+      "totals": {
+        "cpu_used": 332227360,
+        "hop_bytes": 55017376,
+        "ticks": 9247
+      },
+      "variant": "dag2",
+      "vs_off": {
+        "cpu_used": 5648000,
+        "hop_bytes": 830256,
+        "ticks": 381
+      }
+    }
+  ]
+}

@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Foglalási értesítés / Hold notice
+
+A [külön kísérlet](../../experiments/hold_notice/README.md) azt méri, hogy a fogadó korábban értesülhet-e az igazolt foglalásról, és az üzenete helyreállíthatja-e egy lemaradt replika állapotát. R2-P9 v1 **7/7**, R2-P9 v2 **7/7**, DAG-2 **7/7**. Két független futtatás [eredménye](../../experiments/hold_notice/summary.json) bájtra azonos volt. A javasolt garancia nincs elfogadva véglegességi szabályként.
+
+The [experiment](../../experiments/hold_notice/README.md) tested early confirmation of a hold and recovery of a lagging replica from the recipient's proof. Two runs of seven modes per variant produced identical summaries. A payment guarantee on receipt remains a proposal.
+
 ### 2026-12-15 · Erőforrásigény / Resource use
 
 A [24 futás egységköltségei](RESOURCES.md) a fenti három változat teljes hálózati forgalmát és modellezett CPU-munkáját vetik össze sikeres utalásonként. A mérés alapja a [rögzített eredmény](https://github.com/neero03gds-a11y/UCSN-Coin/blob/d46a60ade471e9ab73e466417a640d65d461b889/simulations/computational/system_lab/evidence/comparison.json). A tényleges energia- és tárhelyigényt külön kell mérni.

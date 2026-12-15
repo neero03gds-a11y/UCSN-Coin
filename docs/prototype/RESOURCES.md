@@ -2,6 +2,8 @@
 
 [Magyar](README.md) · [English](README.en.md) · [Rögzített adatok / Pinned data](https://github.com/neero03gds-a11y/UCSN-Coin/blob/d46a60ade471e9ab73e466417a640d65d461b889/simulations/computational/system_lab/evidence/comparison.json) · [Mérés / Counters](../../simulations/computational/system_lab/network.py)
 
+[Gyors értesítés és helyreállítás költsége külön kontrollal / Hold notice and recovery with a separate baseline](../../experiments/hold_notice/README.md)
+
 ## 2026-12-15 · Rövid összehasonlítás / Short comparison
 
 A `dag8` normál próbában a v2 a v1-hez viszonyítva **48,74%-kal kevesebb időrést, 41,67%-kal kevesebb modellezett CPU-munkát és 47,08%-kal kevesebb adatforgalmat** igényelt. Kiesés mellett a csökkenés rendre 48,62%, 40,83% és 45,93%. A DAG-2 adatigénye a v1-hez közeli. A v2 556 irányított élt használ, a v1 és a DAG-2 536-ot.
