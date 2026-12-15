@@ -1,5 +1,5 @@
 {
-  "policy": {"miner_percent": 50, "normal_percent": 70, "activity_ratio": "1.33", "activity_steps": 8, "block_cycle": 210000, "total_atoms": 3000000000000000},
+  "policy": {"miner_percent": 33, "normal_percent": 70, "activity_ratio": "1.33", "activity_steps": 8, "block_cycle": 210000, "total_atoms": 3000000000000000},
   "opening": [[0, 90000000], [0, 90000000], [0, 90000000], [432000, 0], [1036800, 0]],
   "blocks": [
     {"clock": [86398, 86400, 86404], "miner": 0, "payments": [[0, 0, 1, 100000, 50], [3, 2, 0, 50000, 75], [6, 1, 0, 1000000000000000000, 50]], "cost_atoms": 1000000, "reports": [[0, 140], [1, 150], [2, 10000]]},

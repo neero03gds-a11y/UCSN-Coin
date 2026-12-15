@@ -11,16 +11,16 @@ Use Python 3.11 or 3.12 with assertions enabled and a fresh output directory.
 ```bash
 python -m pip install -r simulations/computational/system_lab/requirements.txt
 python ucsn.py suite --out ucsn-run
-python ucsn.py verify ucsn-run/fault/50 --control ucsn-run/clean/50
+python ucsn.py verify ucsn-run/fault/threshold/33 --control ucsn-run/clean/threshold/33
 python ucsn.py verify ucsn-run/fault/33 --control ucsn-run/clean/33
 ```
 
-The suite runs the original network, atomic settlement and daily simulator tests plus the integration tests. It compares three variants across two renewable splits with and without faults, then checks the compressed supply schedule. It writes summary.json after independent replay. The verifier opens original journals read-only and reconstructs the economic state from two matching copies. It checks signatures, order, local parents, original commands, balances and distributions. Performance counters are observations outside the certified economic state.
+The suite runs the original network, atomic settlement and daily simulator tests plus the integration tests. It compares three variants across the standard and [10% threshold](threshold.json) scenarios with and without faults, then checks the compressed supply schedule. It writes summary.json after independent replay. The verifier opens original journals read-only and reconstructs the economic state from two matching copies. It checks signatures, order, local parents, original commands, balances and distributions. Performance counters are observations outside the certified economic state.
 
 ```bash
 python ucsn.py test
-python ucsn.py run --out example --both-splits
-python ucsn.py run --out control --clean --both-splits
+python ucsn.py run --out example
+python ucsn.py run --out control --clean
 python ucsn.py regression --out i4b2a.jsonl
 ```
 
@@ -34,9 +34,9 @@ The stable FCC profile uses 536 directed edges for R2-P9 v1 and DAG-2. R2-P9 v2 
 
 ## Monetary assumptions
 
-The [decision register](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md) takes precedence over earlier descriptions. M01–M05 use the single-commission M06 profile with U = 0, rolling 365-day volume, additive fractional exclusions, a filtered food index and owner activity independent of balance. Automatic rewards do not activate eligibility. M06 splits the first 30 days of levies 33/67. The first M08 stage also starts immediately at 33/67, even at zero turnover. Each opening community share reaches all existing wallets with rotating remainder atoms. Later cycles compare actual levies against their own prior period. At least 10% growth triggers the next M08 stage or, for M06, a 50/50 or 33/67 miner/community split. Time releases funds over the next cycle, including catch-up after pauses. After startup, whole shares accrue to eligible wallets and dust remains pooled. Payment occurs on the first available block at or after each creation-based 30-day due date.
+The [decision register](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md) takes precedence over earlier descriptions. M01–M05 use the single-commission M06 profile with U = 0, rolling 365-day volume, additive fractional exclusions, a filtered food index and owner activity independent of balance. Automatic rewards do not activate eligibility. M06 splits the first 30 days of levies 33/67. The first M08 stage also starts immediately at 33/67, even at zero turnover. Each opening community share reaches all existing wallets with rotating remainder atoms. Later cycles compare actual levies against their own prior period. Both sources use a 33/67 miner/community split at growth of at least 10%. Below threshold miners receive all M06 levies and M08 defers while normal issuance continues. Time releases funds over the next cycle, including catch-up after pauses. After startup, whole shares accrue to eligible wallets and dust remains pooled. Payment occurs on the first available block at or after each creation-based 30-day due date.
 
-M07–M09 retain normal halvings, conditional increasing activity steps, deferral, last-step community priority and continued production. M10 compares mining revenue against synthetic costs. The final dynamic fee formula remains open. The 210,000-block interval and 1.33 factor follow the research baseline. The 30 million cap, 70/30 split, eight steps, 10⁻⁸ unit, fee floor, treatment of renewable miner income and precise payout ordering are experimental. Opening balances are charged against the normal reserve. [Compressed issuance](accelerated.json) uses two-block intervals and a small supply to reach terminal cases.
+M07–M09 retain normal halvings, conditional increasing activity steps, deferral and continued production. After normal exhaustion the prototype splits the next two stages together or the last single stage 33/67 on success. On failure it allocates one available stage to miners. M10 compares mining revenue against synthetic costs. The final dynamic fee formula remains open. The 210,000-block interval and 1.33 factor follow the research baseline. The 30 million cap, 70/30 split, eight steps, 10⁻⁸ unit, fee floor, treatment of renewable miner income and precise payout ordering are experimental. Opening balances are charged against the normal reserve. [Compressed issuance](accelerated.json) uses two-block intervals and a small supply to reach terminal cases.
 
 For custom inputs pass a copy of [scenario.json](scenario.json) with --scenario to run. The opening list gives creation seconds and initial atoms by wallet index. Future wallets start at zero. The first three wallets are test producers. Each payment lists unique ID, sender, recipient, amount and basis points (25, 50 or above 50). Each batch holds 1–3 requests with ID modulo 3 equal to the producer, including at least one successful transfer. Clock entries are three simulated second counts. Reports are wallet/value pairs.
 

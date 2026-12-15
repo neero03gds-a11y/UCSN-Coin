@@ -24,13 +24,25 @@ class TestP00(unittest.TestCase):
                 fee(amount, rate)
 
     def test_m06_strict_growth_and_split(self):
-        for percent, expected in [(50, 2500), (33, 1650)]:
-            ledger = Ledger(0, 0)
-            for i, total in enumerate([4000, 5000, 5000, 3000]):
-                ledger.calendar_fee = total
-                _, miner, community = ledger.calendar_boundary(i * PERIOD, percent)
-                self.assertEqual(miner, 1320 if i == 0 else expected if i == 1 else total)
-                self.assertEqual(miner + community, total)
+        ledger = Ledger(0, 0)
+        for i, (total, expected) in enumerate([(4000, 1320), (5000, 1650), (5000, 5000),
+                                               (3000, 3000), (3300, 1089)]):
+            ledger.calendar_fee = total
+            self.assertEqual(ledger.calendar_boundary(i * PERIOD), (total, expected, total-expected))
+
+    def test_retired_ratio_is_rejected(self):
+        with self.assertRaises(ValueError):
+            Config("legacy", miner_percent=50)
+
+    def test_m09_combined_budget_rounds_once(self):
+        b = Ledger(0, 303, block_fee=110, block_previous=100)
+        b.block_boundary([102, 102, 99])
+        self.assertEqual((b.activity_miner, b.activity_community, b.next_step), (67, 137, 2))
+        b.block_fee = 121
+        b.block_boundary([102, 102, 99])
+        self.assertEqual((b.activity_miner, b.activity_community, b.next_step), (32, 67, 3))
+        b.block_boundary([102, 102, 99])
+        self.assertEqual((b.activity_miner, b.activity_community, b.next_step), (0, 0, 3))
 
     def test_common_ten_percent_threshold(self):
         for old, new, ok in [(None, 1, False), (0, 0, False), (0, 1, True),
@@ -40,9 +52,9 @@ class TestP00(unittest.TestCase):
             b = Ledger(1, 100, calendar_previous=old, calendar_fee=new,
                        block_previous=old, block_fee=new)
             self.assertEqual(b.block_boundary([100]), (new, ok))
-            self.assertEqual(b.activity_community, 100 if ok else 0)
-            miner = new * 33 // 100 if old is None else new // 2 if ok else new
-            self.assertEqual(b.calendar_boundary(PERIOD, 50), (new, miner, new-miner))
+            self.assertEqual((b.activity_miner, b.activity_community), (33, 67) if ok else (0, 0))
+            miner = new * 33 // 100 if old is None or ok else new
+            self.assertEqual(b.calendar_boundary(PERIOD), (new, miner, new-miner))
 
     def test_first_step_no_volume_and_genesis_modes(self):
         for genesis, blocks in [("normal_reward", 3), ("clock_only", 3)]:
@@ -70,11 +82,11 @@ class TestP00(unittest.TestCase):
 
     def test_m06_pause_and_remainders(self):
         ledger = Ledger(0, 0, calendar_previous=0, calendar_fee=11)
-        ledger.calendar_boundary(PERIOD, 50)
-        self.assertEqual(ledger.remint(PERIOD + PERIOD // 2), (2, 3))
+        ledger.calendar_boundary(PERIOD)
+        self.assertEqual(ledger.remint(PERIOD + PERIOD // 2), (1, 4))
         ledger.calendar_fee = 13
-        ledger.calendar_boundary(2 * PERIOD, 33)
-        self.assertEqual(ledger.remint(3 * PERIOD), (7, 12))
+        ledger.calendar_boundary(2 * PERIOD)
+        self.assertEqual(ledger.remint(3 * PERIOD), (6, 13))
         self.assertEqual(ledger.remint(4 * PERIOD), (0, 0))
 
     def test_m07_halving_and_crossing_mid_day(self):
@@ -97,19 +109,19 @@ class TestP00(unittest.TestCase):
     def test_m08_subsequent_growth_issues_in_cycle_three_and_shift(self):
         ledger = Ledger(1, 500)
         schedule = [100, 200, 200]
-        for total, expected in zip([100, 110, 110, 5, 6], [0, 100, 0, 0, 200]):
+        for total, expected in zip([100, 110, 110, 5, 6], [0, 67, 0, 0, 134]):
             ledger.block_fee = total
             ledger.block_boundary(schedule)
             self.assertEqual(ledger.activity_community, expected)
 
     def test_m09_post_normal_and_final_step(self):
         for prior, current, expected in [
-            (1, 2, (10, 20)), (2, 2, (10, 0)), (3, 2, (10, 0))
+            (1, 2, (9, 21)), (2, 2, (10, 0)), (3, 2, (10, 0))
         ]:
             ledger = Ledger(0, 30, block_fee=current, block_previous=prior)
             ledger.block_boundary([10, 20])
             self.assertEqual((ledger.activity_miner, ledger.activity_community), expected)
-        for current, expected in [(2, (0, 10)), (1, (10, 0))]:
+        for current, expected in [(2, (3, 7)), (1, (10, 0))]:
             ledger = Ledger(0, 10, block_fee=current, block_previous=1)
             ledger.block_boundary([10])
             self.assertEqual((ledger.activity_miner, ledger.activity_community), expected)

@@ -111,7 +111,7 @@ class EconomyState:
         rates = {p[0]: p[-1] for p in block["payments"]}
         closed = []
         while self.boundary <= now:
-            closed.append(b.calendar_boundary(self.boundary, cfg.miner_percent))
+            closed.append(b.calendar_boundary(self.boundary))
             self.index, count, retained = food_index(self.reports, self.index)
             self.samples = (count, retained)
             self.reports.clear()

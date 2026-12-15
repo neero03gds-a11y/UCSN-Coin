@@ -123,7 +123,7 @@ class Funded(Economy):
         self.ensure_wallets(population, start)
         calendar_closed = None
         if day_index and day_index % 30 == 0:
-            calendar_closed = ledger.calendar_boundary(start, cfg.miner_percent)
+            calendar_closed = ledger.calendar_boundary(start)
             self.food_reference, self.food_count, self.food_retained = food_index(
                 reports or {}, self.food_reference
             )

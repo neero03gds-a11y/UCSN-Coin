@@ -2,6 +2,14 @@
 
 <a id="m06-m08-20261215"></a>
 
+## 2026-12-15 – M06 és M08 megosztása minden sikeres ciklusban (ACCEPTED)
+
+A projektgazda pontosítása alapján az első és minden későbbi sikeres ciklusban mind a megújuló jutalékot, mind az aktivált aktivitási keretet **33% bányászati és 67% közösségi részre** osztjuk. Ez lezárja az 50/50 és 33/67 közötti választást. A korábbi arányvizsgálat történeti. A két forrásnak külön órája és összehasonlítási alapja van.
+
+Az előzetes aktivitás alóli mentesség csak az indulásra vonatkozik. Később a szokásos egyéni jogosultság és a legalább 10%-os kollektív jutaléknövekedés érvényes. Sikertelen ciklusban a megújuló jutalék teljes összege a bányászoké. A normál kibocsátás alatt ilyenkor az aktivitási lépcső eltolódik. A normál bányászat felezése és a készletkorlát változatlan.
+
+**M09 a prototípusban.** A normál jutalom kifutása után megmarad a felhasznált lépcsők száma. Siker esetén a két soron következő lépcső együttes összegére, egyetlen fennmaradó lépcsőnél annak összegére alkalmazzuk a 33/67-et. Sikertelenség esetén egy lépcső jut a bányászoknak, amíg van keret. Minden lépcsőt egyszer számolunk el. A bányászati részt egész alapegységre lefelé kerekítjük, a maradék a közösségé.
+
 ## 2026-12-15 – M06 és M08 induló részesedése és a 10%-os küszöb (ACCEPTED)
 
 A projektgazda döntése felülírja a korábbi első ciklusra vonatkozó 100/0 elosztást, a kizárólag referenciaként kezelt első aktivitási ciklust és a bármilyen pozitív növekedést elfogadó feltételt.
@@ -9,7 +17,7 @@ A projektgazda döntése felülírja a korábbi első ciklusra vonatkozó 100/0 
 - **M06.** Az első 30 nap ténylegesen beszedett jutalékának 33%-a a bányászoké és 67%-a a közösségé. A következő 30 nap időarányos felszabadítása megmarad. Nulla beszedett jutalékból mindkét rész nulla.
 - **M08.** Az első blokkszámciklusban a véges aktivitási keret első lépcsője gazdasági forgalom nélkül is jár, 33% bányászati és 67% közösségi résszel. Az első lépcsőt egyszer számoljuk el. Az első ciklus egyúttal összehasonlítási alap. A második végén lehet először feltételes lépcsőt aktiválni a harmadikra.
 - **Közösségi rész.** Az induló 67%-ból minden tárca egyenlő súllyal részesülhet, a bányászok tárcáit is beleértve. Nincs előzetes tranzakció- vagy egyenlegfeltétel. Az automatikus jóváírás nem minősül tulajdonosi aktivitásnak.
-- **Későbbi ciklusok.** A közvetlenül előző azonos típusú időszak tényleges jutalékát legalább 10%-kal kell meghaladni. A 30 napos és a 210 000 blokkos összegeket külön mérjük. 1000 után 1099 kevés, 1100 elegendő. A későbbi M06 arányvizsgálat, az M08 eltolása, az M09 kifutási szabályai és a normál bányászat változatlanok.
+- **Későbbi ciklusok.** A közvetlenül előző azonos típusú időszak tényleges jutalékát legalább 10%-kal kell meghaladni. A 30 napos és a 210 000 blokkos összegeket külön mérjük. 1000 után 1099 kevés, 1100 elegendő. Az arányt a fenti pontosítás rögzíti.
 
 A szimulációban a nulla bázist külön kezeljük. Nulla után nulla nem növekedés, pozitív jutalék teljesíti a feltételt. Az induló részeknél a felszabadításkor már létező tárcák számítanak. A maradék alapegységeket körben, forrásonként külön osztjuk ki. Ezek a határesetek a prototípus számítási választásai.
 

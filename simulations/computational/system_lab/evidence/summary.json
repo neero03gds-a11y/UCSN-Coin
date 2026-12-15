@@ -2,306 +2,6 @@
   "comparisons": [
     {
       "balances": [
-        25676470046,
-        25676734911,
-        20623002127,
-        286561620,
-        259613457
-      ],
-      "economic_root": "29ed4d469094c72deb37924da1da25ddc6b8a3723d98384d4fea8c1db6c26098",
-      "miner_percent": 50,
-      "months": [
-        [
-          [
-            2375,
-            783,
-            1592
-          ]
-        ],
-        [
-          [
-            9049,
-            4524,
-            4525
-          ]
-        ],
-        [
-          [
-            4400,
-            4400,
-            0
-          ]
-        ],
-        [
-          [
-            2100,
-            2100,
-            0
-          ]
-        ],
-        [
-          [
-            1050,
-            1050,
-            0
-          ]
-        ]
-      ],
-      "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-      "paid": 1509103337,
-      "profile": "standard",
-      "runs": [
-        {
-          "checkpoint": "a5ef84d908428d95fd5af5d487fc6c1c3bbb84cbd4ec85bd2d335aef2fa5dd74",
-          "clean_checkpoint": "cd1d55623e1901dbe3f995ecffdff205f18a1be6a2af114992d47ad926aa8e0f",
-          "clean_metrics": {
-            "accepted": 28,
-            "block_hops": 14994,
-            "blocks": 14,
-            "cpu_peak": 8000,
-            "cpu_used": 326581600,
-            "directed_edges": 536,
-            "financial_slots": 98,
-            "hop_bytes": 54251560,
-            "max_edge": 2,
-            "max_port": 4,
-            "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-            "p9_checks": 14,
-            "peers": 64,
-            "rejected": 14,
-            "serialized_duplicate_reject": 14,
-            "serialized_durable_reopen": 64,
-            "serialized_fragment_receive": 14994,
-            "serialized_local_accept": 896,
-            "serialized_missing_parent_control": 14,
-            "serialized_negative_reject": 42,
-            "system_hops": 54432,
-            "ticks": 8866,
-            "user_hops": 332
-          },
-          "metrics": {
-            "accepted": 28,
-            "block_hops": 14994,
-            "blocks": 14,
-            "cpu_peak": 8000,
-            "cpu_used": 304033600,
-            "directed_edges": 536,
-            "financial_slots": 98,
-            "healed_actors": 3,
-            "hop_bytes": 50510258,
-            "max_edge": 2,
-            "max_port": 4,
-            "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-            "p9_checks": 14,
-            "paused_edge_slots": 36,
-            "peers": 64,
-            "rejected": 14,
-            "replayed_certificates": 21,
-            "serialized_duplicate_reject": 14,
-            "serialized_durable_reopen": 64,
-            "serialized_fragment_receive": 14994,
-            "serialized_local_accept": 896,
-            "serialized_missing_parent_control": 14,
-            "serialized_negative_reject": 42,
-            "system_hops": 49662,
-            "ticks": 9056,
-            "unavailable_replies": 162,
-            "user_hops": 332
-          },
-          "variant": "r2_v1"
-        },
-        {
-          "checkpoint": "74ef683fec64a18b1dd9209dae27a5feefe81e6e84184a5ba8c214056fe5cfe0",
-          "clean_checkpoint": "4f6a4d2147947564b53ecc9152fd98cb3f2fea8bfdf50a5a3b8e7a0d9a15c7e2",
-          "clean_metrics": {
-            "accepted": 28,
-            "block_hops": 14994,
-            "blocks": 14,
-            "cpu_peak": 8000,
-            "cpu_used": 190501600,
-            "directed_edges": 556,
-            "financial_slots": 98,
-            "hop_bytes": 28708408,
-            "max_edge": 2,
-            "max_port": 4,
-            "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-            "p9_checks": 14,
-            "peers": 64,
-            "rejected": 14,
-            "serialized_duplicate_reject": 14,
-            "serialized_durable_reopen": 64,
-            "serialized_fragment_receive": 14994,
-            "serialized_local_accept": 896,
-            "serialized_missing_parent_control": 14,
-            "serialized_negative_reject": 42,
-            "system_hops": 20412,
-            "ticks": 4545,
-            "user_hops": 332
-          },
-          "metrics": {
-            "accepted": 28,
-            "block_hops": 14994,
-            "blocks": 14,
-            "cpu_peak": 8000,
-            "cpu_used": 179905600,
-            "directed_edges": 556,
-            "financial_slots": 98,
-            "healed_actors": 3,
-            "hop_bytes": 27311218,
-            "max_edge": 2,
-            "max_port": 4,
-            "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-            "p9_checks": 14,
-            "paused_edge_slots": 36,
-            "peers": 64,
-            "rejected": 14,
-            "replayed_certificates": 21,
-            "serialized_duplicate_reject": 14,
-            "serialized_durable_reopen": 64,
-            "serialized_fragment_receive": 14994,
-            "serialized_local_accept": 896,
-            "serialized_missing_parent_control": 14,
-            "serialized_negative_reject": 42,
-            "system_hops": 18630,
-            "ticks": 4653,
-            "unavailable_replies": 162,
-            "user_hops": 332
-          },
-          "variant": "r2_v2"
-        },
-        {
-          "checkpoint": "1445e6ec96be9c47d4ca4685a138f9c62d3be31c43e4faa3d37b2ccc75afb57b",
-          "clean_checkpoint": "34d6b6456545d4a3a3526bebd7d28e0cb9d95b19cef6122cda0e1109cb1eefe5",
-          "clean_metrics": {
-            "accepted": 28,
-            "block_hops": 14994,
-            "blocks": 14,
-            "cpu_peak": 8000,
-            "cpu_used": 326579360,
-            "directed_edges": 536,
-            "financial_slots": 98,
-            "hop_bytes": 54168148,
-            "max_edge": 2,
-            "max_port": 4,
-            "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-            "p9_checks": 0,
-            "peers": 64,
-            "rejected": 14,
-            "serialized_duplicate_reject": 14,
-            "serialized_durable_reopen": 64,
-            "serialized_fragment_receive": 14994,
-            "serialized_local_accept": 896,
-            "serialized_missing_parent_control": 14,
-            "serialized_negative_reject": 42,
-            "system_hops": 54432,
-            "ticks": 8866,
-            "user_hops": 332
-          },
-          "metrics": {
-            "accepted": 28,
-            "block_hops": 14994,
-            "blocks": 14,
-            "cpu_peak": 8000,
-            "cpu_used": 304031360,
-            "directed_edges": 536,
-            "financial_slots": 98,
-            "healed_actors": 3,
-            "hop_bytes": 50427098,
-            "max_edge": 2,
-            "max_port": 4,
-            "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-            "p9_checks": 0,
-            "paused_edge_slots": 36,
-            "peers": 64,
-            "rejected": 14,
-            "replayed_certificates": 21,
-            "serialized_duplicate_reject": 14,
-            "serialized_durable_reopen": 64,
-            "serialized_fragment_receive": 14994,
-            "serialized_local_accept": 896,
-            "serialized_missing_parent_control": 14,
-            "serialized_negative_reject": 42,
-            "system_hops": 49662,
-            "ticks": 9056,
-            "unavailable_replies": 162,
-            "user_hops": 332
-          },
-          "variant": "dag2"
-        }
-      ],
-      "scenario": "61303af0ac073b9e472a1923d4acb6ea56d73dfc5f76a9ba53d4b84389e32cec",
-      "supply_cap": 3000000000000000,
-      "tail": {
-        "activity": [
-          53091907,
-          107792659
-        ],
-        "charged": 1050,
-        "circulating": 72522382161,
-        "closed": [
-          [
-            1050,
-            1050,
-            0
-          ]
-        ],
-        "coverage": {
-          "cost": [
-            1000000,
-            1
-          ],
-          "covered": true,
-          "ratio": [
-            5053094287,
-            1000000
-          ],
-          "revenue": [
-            5053094287,
-            1
-          ]
-        },
-        "credited": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "eligible": [
-          1,
-          4
-        ],
-        "height": 14,
-        "index": [
-          145,
-          1
-        ],
-        "net": {
-          "1": -191000,
-          "2": 200000,
-          "4": -10050
-        },
-        "normal": 5000000000,
-        "opening_fee": 0,
-        "paid": {
-          "0": 21558532,
-          "1": 21558533,
-          "2": 21558531,
-          "3": 43117063,
-          "4": 21558533
-        },
-        "pending": 1,
-        "remint": [
-          2380,
-          0
-        ],
-        "renewable": 1750,
-        "state": "29ed4d469094c72deb37924da1da25ddc6b8a3723d98384d4fea8c1db6c26098",
-        "time": 13824000
-      }
-    },
-    {
-      "balances": [
         25676469615,
         25676734826,
         20623001992,
@@ -602,14 +302,309 @@
     },
     {
       "balances": [
-        328569155,
-        377505615,
-        269788329,
-        23224074,
-        911077
+        886558423262892,
+        903308423132599,
+        831683423180192,
+        87100000079994,
+        103850000342572
       ],
-      "economic_root": "4cb34bf9668b0b7fd449538076875a77d1ed280c739f3eef961c44a2fbcd3b08",
-      "miner_percent": 50,
+      "economic_root": "81ff6613badef35338e6d446e0228d8c45de97a13dbfce118b187b4a4d91e3a7",
+      "miner_percent": 33,
+      "months": [
+        [
+          [
+            1000,
+            330,
+            670
+          ]
+        ],
+        [
+          [
+            1100,
+            363,
+            737
+          ]
+        ],
+        [
+          [
+            1209,
+            1209,
+            0
+          ]
+        ],
+        [
+          [
+            2100,
+            693,
+            1407
+          ]
+        ],
+        [
+          [
+            1050,
+            1050,
+            0
+          ]
+        ]
+      ],
+      "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
+      "paid": 536000000002813,
+      "profile": "threshold",
+      "runs": [
+        {
+          "checkpoint": "29cfdf2be5cf530576101e83980a31f401be33778fb8b63efc09a895b8154d61",
+          "clean_checkpoint": "58c2b5da990d68eed3ade4cdcef5d4898f8f3a2d62cfed4192ae5508a062a108",
+          "clean_metrics": {
+            "accepted": 28,
+            "block_hops": 14994,
+            "blocks": 14,
+            "cpu_peak": 8000,
+            "cpu_used": 326581600,
+            "directed_edges": 536,
+            "financial_slots": 98,
+            "hop_bytes": 54168580,
+            "max_edge": 2,
+            "max_port": 4,
+            "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
+            "p9_checks": 14,
+            "peers": 64,
+            "rejected": 14,
+            "serialized_duplicate_reject": 14,
+            "serialized_durable_reopen": 64,
+            "serialized_fragment_receive": 14994,
+            "serialized_local_accept": 896,
+            "serialized_missing_parent_control": 14,
+            "serialized_negative_reject": 42,
+            "system_hops": 54432,
+            "ticks": 8866,
+            "user_hops": 332
+          },
+          "metrics": {
+            "accepted": 28,
+            "block_hops": 14994,
+            "blocks": 14,
+            "cpu_peak": 8000,
+            "cpu_used": 304033600,
+            "directed_edges": 536,
+            "financial_slots": 98,
+            "healed_actors": 3,
+            "hop_bytes": 50431914,
+            "max_edge": 2,
+            "max_port": 4,
+            "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
+            "p9_checks": 14,
+            "paused_edge_slots": 36,
+            "peers": 64,
+            "rejected": 14,
+            "replayed_certificates": 21,
+            "serialized_duplicate_reject": 14,
+            "serialized_durable_reopen": 64,
+            "serialized_fragment_receive": 14994,
+            "serialized_local_accept": 896,
+            "serialized_missing_parent_control": 14,
+            "serialized_negative_reject": 42,
+            "system_hops": 49662,
+            "ticks": 9056,
+            "unavailable_replies": 162,
+            "user_hops": 332
+          },
+          "variant": "r2_v1"
+        },
+        {
+          "checkpoint": "24b147011e072e773a439808b25c51be48e1c1598080fc89402b06f50e4eb191",
+          "clean_checkpoint": "c2d77c61d5f7f02af38590bf6ede3fe0b6bf7a3979f58a35a97749cb6546d702",
+          "clean_metrics": {
+            "accepted": 28,
+            "block_hops": 14994,
+            "blocks": 14,
+            "cpu_peak": 8000,
+            "cpu_used": 190501600,
+            "directed_edges": 556,
+            "financial_slots": 98,
+            "hop_bytes": 28661776,
+            "max_edge": 2,
+            "max_port": 4,
+            "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
+            "p9_checks": 14,
+            "peers": 64,
+            "rejected": 14,
+            "serialized_duplicate_reject": 14,
+            "serialized_durable_reopen": 64,
+            "serialized_fragment_receive": 14994,
+            "serialized_local_accept": 896,
+            "serialized_missing_parent_control": 14,
+            "serialized_negative_reject": 42,
+            "system_hops": 20412,
+            "ticks": 4545,
+            "user_hops": 332
+          },
+          "metrics": {
+            "accepted": 28,
+            "block_hops": 14994,
+            "blocks": 14,
+            "cpu_peak": 8000,
+            "cpu_used": 179905600,
+            "directed_edges": 556,
+            "financial_slots": 98,
+            "healed_actors": 3,
+            "hop_bytes": 27266062,
+            "max_edge": 2,
+            "max_port": 4,
+            "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
+            "p9_checks": 14,
+            "paused_edge_slots": 36,
+            "peers": 64,
+            "rejected": 14,
+            "replayed_certificates": 21,
+            "serialized_duplicate_reject": 14,
+            "serialized_durable_reopen": 64,
+            "serialized_fragment_receive": 14994,
+            "serialized_local_accept": 896,
+            "serialized_missing_parent_control": 14,
+            "serialized_negative_reject": 42,
+            "system_hops": 18630,
+            "ticks": 4653,
+            "unavailable_replies": 162,
+            "user_hops": 332
+          },
+          "variant": "r2_v2"
+        },
+        {
+          "checkpoint": "7f4f4861ec4c70c9790f2e85e88f50ad843ef50db9732642a1db7588c5404661",
+          "clean_checkpoint": "0f808d644c9c5a9dd48c358213c3b265866b0aaea6b1b52f4dc6b0183dbcae64",
+          "clean_metrics": {
+            "accepted": 28,
+            "block_hops": 14994,
+            "blocks": 14,
+            "cpu_peak": 8000,
+            "cpu_used": 326579360,
+            "directed_edges": 536,
+            "financial_slots": 98,
+            "hop_bytes": 54084160,
+            "max_edge": 2,
+            "max_port": 4,
+            "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
+            "p9_checks": 0,
+            "peers": 64,
+            "rejected": 14,
+            "serialized_duplicate_reject": 14,
+            "serialized_durable_reopen": 64,
+            "serialized_fragment_receive": 14994,
+            "serialized_local_accept": 896,
+            "serialized_missing_parent_control": 14,
+            "serialized_negative_reject": 42,
+            "system_hops": 54432,
+            "ticks": 8866,
+            "user_hops": 332
+          },
+          "metrics": {
+            "accepted": 28,
+            "block_hops": 14994,
+            "blocks": 14,
+            "cpu_peak": 8000,
+            "cpu_used": 304031360,
+            "directed_edges": 536,
+            "financial_slots": 98,
+            "healed_actors": 3,
+            "hop_bytes": 50347746,
+            "max_edge": 2,
+            "max_port": 4,
+            "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
+            "p9_checks": 0,
+            "paused_edge_slots": 36,
+            "peers": 64,
+            "rejected": 14,
+            "replayed_certificates": 21,
+            "serialized_duplicate_reject": 14,
+            "serialized_durable_reopen": 64,
+            "serialized_fragment_receive": 14994,
+            "serialized_local_accept": 896,
+            "serialized_missing_parent_control": 14,
+            "serialized_negative_reject": 42,
+            "system_hops": 49662,
+            "ticks": 9056,
+            "unavailable_replies": 162,
+            "user_hops": 332
+          },
+          "variant": "dag2"
+        }
+      ],
+      "scenario": "398417c55299fdb081fdd5ddca1541c9307d457118b2c89afa5d77ae1f3c810a",
+      "supply_cap": 3000000000000000,
+      "tail": {
+        "activity": [
+          33000000000000,
+          67000000000000
+        ],
+        "charged": 1050,
+        "circulating": 2812500269998249,
+        "closed": [
+          [
+            1050,
+            1050,
+            0
+          ]
+        ],
+        "coverage": {
+          "cost": [
+            1000000,
+            1
+          ],
+          "covered": true,
+          "ratio": [
+            2743750000051,
+            50000
+          ],
+          "revenue": [
+            54875000001020,
+            1
+          ]
+        },
+        "credited": [
+          1,
+          4
+        ],
+        "eligible": [
+          1,
+          4
+        ],
+        "height": 14,
+        "index": [
+          145,
+          1
+        ],
+        "net": {
+          "1": -191000,
+          "2": 200000,
+          "4": -10050
+        },
+        "normal": 21875000000000,
+        "opening_fee": 0,
+        "paid": {
+          "1": 33500000000680,
+          "3": 16750000000012,
+          "4": 33500000000680
+        },
+        "pending": 1,
+        "remint": [
+          1020,
+          1361
+        ],
+        "renewable": 1750,
+        "state": "81ff6613badef35338e6d446e0228d8c45de97a13dbfce118b187b4a4d91e3a7",
+        "time": 13824000
+      }
+    },
+    {
+      "balances": [
+        335130061,
+        372818862,
+        265101524,
+        26036401,
+        911402
+      ],
+      "economic_root": "34ab1ffd6af6a5caad38f587b85d23e80bc9bbd3cd697f7fca80d8f5740d201c",
+      "miner_percent": 33,
       "months": [
         [
           [
@@ -621,8 +616,8 @@
         [
           [
             9049,
-            4524,
-            4525
+            2986,
+            6063
           ]
         ],
         [
@@ -648,11 +643,11 @@
         ]
       ],
       "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-      "paid": 178510107,
+      "paid": 201007656,
       "profile": "compressed",
       "runs": [
         {
-          "checkpoint": "8fccd586a296493c59f51031e8ffa731489ec9d361defafd53af4d46b0edd330",
+          "checkpoint": "efc4be3ee49fdb88acd580033240bbeae374d3a6c3882e57cabf247a86e253e5",
           "metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -662,7 +657,7 @@
             "directed_edges": 536,
             "financial_slots": 98,
             "healed_actors": 3,
-            "hop_bytes": 50510510,
+            "hop_bytes": 50510258,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
@@ -685,7 +680,7 @@
           "variant": "r2_v1"
         },
         {
-          "checkpoint": "cd1fec52206282a2a8f7cb1135ba2fe5417dacd59de0c418a1734f7cdc184065",
+          "checkpoint": "1278d623d207ffc3e20a92e5f655f686acc53575923324e8a2c5609ee72b2cdd",
           "metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -718,7 +713,7 @@
           "variant": "r2_v2"
         },
         {
-          "checkpoint": "01c952cb66ee7a397e339f32ef746c950a7346a18712b718f5b97264fcd22ef1",
+          "checkpoint": "179177e814cd9b7b6f28583bb2312265e4ff91813a882fffdbbacbbf8770b39c",
           "metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -751,7 +746,7 @@
           "variant": "dag2"
         }
       ],
-      "scenario": "7c7c875b92a3027bda620f1f1bb28b63149e19e0457cb05c9e93296d6ef195fa",
+      "scenario": "fcd64a101fff1cada8e1de044f2c332a400e9a491b356757a9838e69ce65b228",
       "supply_cap": 1000000000,
       "tail": {
         "activity": [
@@ -812,7 +807,7 @@
           0
         ],
         "renewable": 1750,
-        "state": "4cb34bf9668b0b7fd449538076875a77d1ed280c739f3eef961c44a2fbcd3b08",
+        "state": "34ab1ffd6af6a5caad38f587b85d23e80bc9bbd3cd697f7fca80d8f5740d201c",
         "time": 13824000
       }
     }

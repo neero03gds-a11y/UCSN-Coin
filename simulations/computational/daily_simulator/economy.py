@@ -4,6 +4,7 @@ from fractions import Fraction
 
 from history import ATOMS
 
+MINER_PERCENT = 33
 DAY = 86400
 PERIOD = 30 * DAY
 
@@ -24,8 +25,8 @@ def growth(current, previous):
     return previous is not None and current > previous and 10 * current >= 11 * previous
 
 
-def opening_split(total):
-    miner = total * 33 // 100
+def reward_split(total):
+    miner = total * MINER_PERCENT // 100
     return miner, total - miner
 
 
@@ -44,7 +45,7 @@ def share(budget, start, count, width):
 class Config:
     name: str
     normal_percent: int = 70
-    miner_percent: int = 50
+    miner_percent: int = MINER_PERCENT
     fee_bps: int = 50
     gap_factor: str = "1"
     activity_ratio: str = "1.33"
@@ -57,7 +58,7 @@ class Config:
 
     def __post_init__(self):
         if not (self.name and 0 <= self.normal_percent <= 100
-                and 0 <= self.miner_percent <= 100 and 0 <= self.fee_bps <= 10_000
+                and self.miner_percent == MINER_PERCENT and 0 <= self.fee_bps <= 10_000
                 and 1 <= self.activity_steps <= 64 and self.block_cycle > 0
                 and self.total_atoms > 0 and Fraction(self.gap_factor) > 0
                 and Fraction(self.activity_ratio) > 0
@@ -117,14 +118,12 @@ class Ledger:
             raise ArithmeticError("R1 allocation identity violated")
         return renewable
 
-    def calendar_boundary(self, timestamp, percent):
+    def calendar_boundary(self, timestamp):
         total = self.calendar_fee
         first = self.calendar_previous is None
-        if first:
-            miner, _ = opening_split(total)
-        else:
-            miner = total * percent // 100 if growth(total, self.calendar_previous) else total
-        self.batches.append(Batch(timestamp, miner, total - miner, opening=first))
+        miner, community = (reward_split(total) if first or growth(total, self.calendar_previous)
+                            else (total, 0))
+        self.batches.append(Batch(timestamp, miner, community, opening=first))
         self.calendar_previous, self.calendar_fee = total, 0
         return total, miner, total - miner
 
@@ -132,14 +131,14 @@ class Ledger:
         grew = growth(self.block_fee, self.block_previous)
         closed = self.block_fee
         self.block_previous, self.block_fee = closed, 0
-        self.activity_miner = self.activity_community = 0
+        # M09 keeps the existing stage count. Split the whole successful
+        # cycle once, including a final singleton, without reusing any stage.
         remaining = len(schedule) - self.next_step
-        if not self.normal and remaining and (remaining > 1 or not grew):
-            self.activity_miner = schedule[self.next_step]
-            self.next_step += 1
-        if grew and self.next_step < len(schedule):
-            self.activity_community = schedule[self.next_step]
-            self.next_step += 1
+        count = min(remaining, int(not self.normal) + int(grew))
+        budget = sum(schedule[self.next_step:self.next_step + count])
+        self.next_step += count
+        self.activity_miner, self.activity_community = (reward_split(budget) if grew
+                                                       else (budget, 0))
         return closed, grew
 
     def remint(self, timestamp):
@@ -166,7 +165,7 @@ class Economy:
         self.ledger = ledger or Ledger.open(config)
         if ledger is None:
             # Reserve A1 once. Its block-by-block release debits the finite pot.
-            self.ledger.activity_miner, self.ledger.activity_community = opening_split(self.schedule[0])
+            self.ledger.activity_miner, self.ledger.activity_community = reward_split(self.schedule[0])
             self.ledger.next_step = 1
 
     def activity_reward(self, offset, blocks):
@@ -199,7 +198,7 @@ class Economy:
 
     def advance(self, day_index, day, volume, origin):
         cfg, ledger = self.config, self.ledger
-        boundary = ledger.calendar_boundary(day_index * DAY, cfg.miner_percent) if (
+        boundary = ledger.calendar_boundary(day_index * DAY) if (
             day_index and day_index % 30 == 0) else None
         if cfg.normalization == "stock_ratio":
             volume = volume * cfg.total_atoms // (21_000_000 * ATOMS)

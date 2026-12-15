@@ -7,8 +7,8 @@
 ```bash
 python -m pip install -r simulations/computational/system_lab/requirements.txt
 python ucsn.py test
-python ucsn.py run --out ucsn-run --both-splits
-python ucsn.py verify ucsn-run/50
+python ucsn.py run --out ucsn-run
+python ucsn.py verify ucsn-run/33
 ```
 
 ## Magyar

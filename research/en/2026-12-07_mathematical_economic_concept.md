@@ -1,6 +1,6 @@
 # UCSN Coin – Mathematical and economic concept study
 
-**2026-12-15** · [M06 and M08 amendment](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) · Both opening cycles allocate 33% to miners and 67% to the community even without prior activity. Later activation requires at least 10% levy growth.
+**2026-12-15** · [M06 and M08 decision](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) · Both sources allocate 33% to miners and 67% to the community at launch and in every subsequent successful cycle. Only the opening cycle waives the activity requirement. Later activation requires at least 10% levy growth.
 
 **Version:** 0.1 · **Date:** 7 December 2026 · **ID:** M01–M10  
 **Status:** synthesis of accepted principles, pre-simulation research baseline; not INTEGRATED.  
@@ -251,15 +251,14 @@ $$
 
 | Condition / model | Miners | Eligible users |
 |---|---:|---:|
-| Growth, A (baseline) | 50% | 50% |
-| Growth, B (alternative) | 33% | 67% |
+| Later successful cycle | 33% | 67% |
 | First cycle | 33% | 67% |
 | Later cycle below threshold | 100% | 0% |
 
-The final ratio for later successful cycles is a simulation decision. Let $p$ be the mining share during successful cycles, and $B_n$ and $C_n$ the mining and community reserves assigned to that collection cycle.
+The miner share is $B_n$ and the community share is $C_n$. The opening split is unconditional.
 
 $$
-p\in\{0.50,0.33\},\quad
+p=0.33,\quad
 B_n=\begin{cases}0.33J_n,&n=1\\pJ_n,&n\ge2,\ G_n=1\\J_n,&n\ge2,\ G_n=0\end{cases}
 $$
 
@@ -315,17 +314,17 @@ $$
 | 100,000 | 23.1481 |
 | 1,000,000 | 231.4815 |
 
-The following example uses the 50/50 variant, assumes continuous block production and full release, and illustrates how the collection cycle's evaluation governs the reserve re-mined during the next cycle.
+The following example uses the 33/67 variant, assumes continuous block production and full release, and illustrates how the collection cycle's evaluation governs the reserve re-mined during the next cycle.
 
 | Cycle | Collected | Re-mined | Miners | Community |
 | --- | --- | --- | --- | --- |
 | 1 | 1,000 | 0 | 0 | 0 |
 | 2 | 1,200 | 1,000 | 330 | 670 |
-| 3 | 900 | 1,200 | 600 | 600 |
+| 3 | 900 | 1,200 | 396 | 804 |
 | 4 | 1,100 | 900 | 900 | 0 |
-| 5 | 1,300 | 1,100 | 550 | 550 |
-| 6 | 1,500 | 1,300 | 650 | 650 |
-| 7 | 1,400 | 1,500 | 750 | 750 |
+| 5 | 1,300 | 1,100 | 363 | 737 |
+| 6 | 1,500 | 1,300 | 429 | 871 |
+| 7 | 1,400 | 1,500 | 495 | 1,005 |
 | 8 | 1,600 | 1,400 | 1,400 | 0 |
 
 ```mermaid
@@ -333,8 +332,8 @@ xychart-beta
     title "Renewable levy allocation"
     x-axis [1, 2, 3, 4, 5, 6, 7, 8]
     y-axis "UCSN" 0 --> 1500
-    bar [0, 330, 600, 900, 550, 650, 750, 1400]
-    bar [0, 670, 600, 0, 550, 650, 750, 0]
+    bar [0, 330, 396, 900, 363, 429, 495, 1400]
+    bar [0, 670, 804, 0, 737, 871, 1005, 0]
 ```
 
 The first bar series shows mining shares, the second community shares.
@@ -492,7 +491,7 @@ $$
 j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1},\qquad a_b=\frac{A_k}{210000}
 $$
 
-Here $W_j$ is the total levy collected in the completed block-count cycle. After the opening stage, conditional activity issuance is a shared reward for all individually eligible economic participants, including eligible miners. The original activity reserve's 210,000-block evaluation cycle remains separate from the renewable reserve's 30-day economic cycle. Actual settlement must align with M06 community accounting requirements.
+Here $W_j$ denotes total levies in a completed block-count cycle. Miners receive 33% of each activated stage. All wallets share the opening 67%, then eligible wallets including eligible miners share subsequent community amounts. This 210,000-block clock is independent of the M06 30-day clock.
 
 ## 10. M09 – Issuance cycle transitions
 
@@ -515,18 +514,18 @@ $$
 
 ### 10.2. Depletion of normal block rewards
 
-Ending normal rewards does not end block production. When multiple unused activity stages remain, the next stage can be allocated exclusively to miners without the collective condition. If the collective condition is also met, the subsequent available stage becomes the common reward of all eligible users, including eligible miners. The two reserves are distinct stages of the same finite reserve and are issued proportionally over 210,000 blocks without double counting.
+After normal issuance ends, the prototype retains the M09 stage count. It splits the entire activated budget once at 33/67 in a successful cycle. On failure the next available stage goes to miners.
 
 | Remaining stages | Collective condition | Mining issuance | Community issuance |
 |---|---|---|---|
 | A6, A7, A8 | Not met | A6 | – |
-| A6, A7, A8 | Met | A6 | A7 |
+| A6, A7, A8 | Met | 33% × (A6 + A7) | 67% × (A6 + A7) |
 | A7, A8 | Not met | A7 | – |
-| A7, A8 | Met | A7 | A8 |
+| A7, A8 | Met | 33% × (A7 + A8) | 67% × (A7 + A8) |
 | A8 | Not met | A8 | – |
-| A8 | Met | – | A8, all eligible users |
+| A8 | Met | 33% × A8 | 67% × A8 |
 
-If only one stage remains, successful collective activation gives priority to community issuance; otherwise miners receive it. This earlier accepted rule remains unchanged, although its economic implications must also be simulated after introduction of the renewable reserve. Technical alignment of normal depletion and cycle boundaries remains open.
+Each stage is counted once. The exact normal depletion point remains a simulation question.
 
 ### 10.3. Depletion of the full original supply
 
@@ -568,29 +567,18 @@ $$
 
 Actual income accrues upon re-mining through valid block production. These formulas refer to the mining and community portions of the renewable reserve, not to any separate community eligibility income of miners.
 
-### 11.2. Comparing allocation ratios
+### 11.2. Fixed allocation
 
 The table assumes a 0.5% effective levy, successful collective activation and full re-mining.
 
-| 30-day turnover | Total levy | Miners 50% | Miners 33% |
+| 30-day turnover | Total levy | Miners 33% | Community 67% |
 | --- | --- | --- | --- |
-| 100,000 | 500 | 250 | 165 |
-| 1,000,000 | 5,000 | 2,500 | 1,650 |
-| 10,000,000 | 50,000 | 25,000 | 16,500 |
-| 100,000,000 | 500,000 | 250,000 | 165,000 |
+| 100,000 | 500 | 165 | 335 |
+| 1,000,000 | 5,000 | 1,650 | 3,350 |
+| 10,000,000 | 50,000 | 16,500 | 33,500 |
+| 100,000,000 | 500,000 | 165,000 | 335,000 |
 
-With 50,000 UCSN in levies, the 50/50 variant assigns 25,000 UCSN to each group, while the 33/67 variant assigns 16,500 UCSN to miners and 33,500 UCSN to the community. The latter reduces the mining share by 34% and increases the community share by 34% compared with the former.
-
-```mermaid
-xychart-beta
-    title "Allocation of 50,000 UCSN"
-    x-axis [50-50, 33-67]
-    y-axis "UCSN" 0 --> 35000
-    bar [25000, 16500]
-    bar [25000, 33500]
-```
-
-The first bar series represents miners and the second the community.
+Of 50,000 UCSN in levies, miners receive 16,500 UCSN and the community receives 33,500 UCSN.
 
 ### 11.3. Sustainability condition
 
@@ -606,7 +594,7 @@ $$
 V_{\min}=\frac{C_H}{r_{\mathrm{eff}}p_{\mathrm{eff}}P_{\mathrm{UCSN}}}
 $$
 
-Here $p_{\mathrm{eff}}$ is 0.33 for the opening cycle, 0.50 or 0.33 after a successful cycle, otherwise 1. This is necessary but not sufficient for network security and decentralization. Operating costs, value and turnover are not validated forecasts. Illustrative calculator defaults: 10 million UCSN turnover, 0.5% rate, 10,000 eligible users, assumed HUF 100/UCSN and HUF 2 million in costs. [Interactive sustainability calculator](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
+Here $p_{\mathrm{eff}}$ is 0.33 for opening and successful cycles, otherwise 1. This is necessary but not sufficient for network security and decentralization. Operating costs, value and turnover are not validated forecasts. Illustrative calculator defaults: 10 million UCSN turnover, 0.5% rate, 10,000 eligible users, assumed HUF 100/UCSN and HUF 2 million in costs. [Interactive sustainability calculator](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
 
 ### 11.4. Fixed and dynamic levy rates
 
@@ -614,12 +602,10 @@ Fixed rates provide predictability, while dynamic rates may adapt to economic co
 
 | Model | Levy rate | Miners on growth | Community on growth |
 |---|---|---:|---:|
-| A1 | Fixed | 50% | 50% |
 | A2 | Fixed | 33% | 67% |
-| B1 | Dynamic | 50% | 50% |
 | B2 | Dynamic | 33% | 67% |
 
-The four variants must be compared under identical economic paths. Final rate and allocation ratio selection follows simulation.
+Compare the two rate policies on identical economic paths at a fixed 33/67 split.
 
 ## 12. Monetary supply conservation
 
@@ -661,7 +647,7 @@ The objective is to investigate economic consequences of alternatives, not prove
 | Economic development | Slow, steady and rapid growth |
 | Economic decline | Temporary, persistent, stagnant paths |
 | Levy rates | Fixed and dynamic |
-| Renewable levy | 50/50, 33/67 |
+| Renewable levy | 33/67 in opening and successful cycles |
 | Users | Different populations and eligibility ratios |
 | Discounted transactions | Different shares of turnover |
 | Mining | During issuance and after depletion |
@@ -705,7 +691,7 @@ Final technology selection follows economic simulation and model correction. The
 | M03 | Time-proportional formula accepted; technical time resolution open |
 | M04 | Baseline accepted; empty filtered list case open |
 | M05 | Activity eligibility accepted; qualifying events open |
-| M06 | Renewable mechanism accepted; final ratio, rounding and settlement open |
+| M06 | 33/67 accepted for opening and successful cycles, rounding and settlement details open |
 | M07 | Halving and baseline interval accepted; final supply parameters open |
 | M08 | Activation, deferral and 1.33 multiplier accepted; stage count to be studied |
 | M09 | Basic transitions accepted; exact boundary cases to be examined |
@@ -735,7 +721,7 @@ The UCSN Coin mathematical and economic concept lays the theoretical foundation 
 
 The renewable reserve connects economic turnover directly with network maintenance and community value distribution. The monetary supply remains finite, while previously issued value can return to the mineable reserve and then to participants through new block production. Community rewards are based on active economic participation rather than ownership of wealth; individual eligibility is governed by activity and the consequences of choosing discounted levies.
 
-The next stage is economic simulation to compare supply ratios, stage counts, levy rates, allocation ratios and sustainability conditions. Technological research can then seek infrastructure capable of implementing the accepted mathematical rules efficiently and autonomously.
+The next stage is economic simulation to compare supply ratios, stage counts, levy rates and sustainability conditions. Technological research can then seek infrastructure capable of implementing the accepted mathematical rules efficiently and autonomously.
 
 **The system aims not to increase the monetary supply continuously, but to sustain the economic circulation of existing value, community participation and network self-maintenance.**
 

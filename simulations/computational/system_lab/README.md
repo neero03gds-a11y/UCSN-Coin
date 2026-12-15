@@ -13,13 +13,12 @@ python -m pip install -r simulations/computational/system_lab/requirements.txt
 python ucsn.py suite --out ucsn-meres
 ```
 
-A suite először négy tesztcsomagot futtat. Utána mindhárom hálózaton lefuttatja a két elosztási arányt kieséssel és anélkül, végül a rövidített kibocsátási próbát is. Újranyitja a tartós naplókat, visszajátssza a döntéseket, ellenőrzi a kifizetéseket és a teljes készletet. Csak az összes ellenőrzés után írja ki a summary.json összesítést. Az egyes lépések külön is használhatók.
+A suite először négy tesztcsomagot futtat. Utána mindhárom hálózaton lefuttatja az alapesetet és a [10%-os határérték vizsgálatát](threshold.json) kieséssel és anélkül, végül a rövidített kibocsátási próbát is. Újranyitja a tartós naplókat, visszajátssza a döntéseket, ellenőrzi a kifizetéseket és a teljes készletet. Csak az összes ellenőrzés után írja ki a summary.json összesítést. Az egyes lépések külön is használhatók.
 
 ```bash
 python ucsn.py test
-python ucsn.py run --out proba --both-splits
-python ucsn.py run --out kontroll --clean --both-splits
-python ucsn.py verify proba/50 --control kontroll/50
+python ucsn.py run --out proba
+python ucsn.py run --out kontroll --clean
 python ucsn.py verify proba/33 --control kontroll/33
 python ucsn.py regression --out i4b2a.jsonl
 ```
@@ -43,8 +42,8 @@ A [konszenzusjegyzék](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.m
 |---|---|
 | M01–M03 | Normál, kedvezményes vagy önkéntesen magasabb jutalék. Az egydíjas M06 próbában U = 0. Az igazolt T összeg számít a kimenő forgalomba. A 365 napos gördülő referencia és az összeadódó kizárás tört idővel számol. |
 | M04–M05 | Tárcánként egy adat ciklusonként, mediánszűrés és továbbvitt index. A jogosultságot tulajdonosi aktivitás és kizárás határozza meg. Automatikus kifizetés önmagában nem aktivál. A jogosultság egyenlegfüggetlen. |
-| M06 | Az első 30 nap jutaléka 33/67 arányban oszlik meg. Később legalább 10% jutaléknövekedéskor 50/50 és 33/67 bányász/közösség változat. A következő ciklusban időarányos felszabadítás, szünet után felzárkózás. Az induló közösségi részeket a jóváíráskor létező összes tárca kapja. A maradék alapegységeket forrásonként körben osztjuk. A későbbi részekhez rendes jogosultság kell. A megszerzett részeket a létrehozástól számított 30 napos esedékesség elérésekor az első rendelkezésre álló blokkban írjuk jóvá. |
-| M07–M09 | Az első aktivitási lépcső nulla forgalomnál is indul 33/67 arányban. A második ciklus végén az elsővel összevetett legalább 10% jutaléknövekedés a harmadik ciklusra aktiválja a következő lépcsőt. A normál jutalom felezése, a külön aktiválható lépcsők, a kimaradó lépcső eltolása, az utolsó közösségi lépcső elsőbbsége és a készletek kifutása utáni működés. |
+| M06 | Az első 30 nap jutaléka 33/67 arányban oszlik meg. Később legalább 10% jutaléknövekedéskor szintén 33% a bányászoké és 67% a közösségé. A küszöb alatt 100% a bányászoké. A következő ciklusban időarányos felszabadítás, szünet után felzárkózás. Az induló közösségi részeket a jóváíráskor létező összes tárca kapja. A maradék alapegységeket forrásonként körben osztjuk. A későbbi részekhez rendes jogosultság kell. A megszerzett részeket a létrehozástól számított 30 napos esedékesség elérésekor az első rendelkezésre álló blokkban írjuk jóvá. |
+| M07–M09 | Az első aktivitási lépcső nulla forgalomnál is indul 33/67 arányban. A második ciklus végén az elsővel összevetett legalább 10% jutaléknövekedés a harmadik ciklusra aktiválja a következő lépcsőt. Minden sikeres ciklus aktivitási keretére a 33/67 arány érvényes. A normál jutalom kifutása után siker esetén a következő két lépcső együttes összegét vagy az utolsó lépcsőt osztjuk fel. Sikertelenség esetén ekkor egy lépcső a bányászoké. |
 | M10 | A bányász bevételét a forgatókönyv költségfeltételezésével vetjük össze. Ebből valós fenntarthatóság nem következik. A végleges dinamikus díjképlet továbbra is nyitott. |
 
 A normál 210 000 blokkos ciklus és az 1,33-as szorzó a kutatási alap. A 30 milliós keret, 70/30 felosztás, nyolc lépcső, 10⁻⁸ egység, lefelé kerekített jutalék, a megújuló bányászbevétel beszámítása és a jóváírás pontos módja szimulációs választás. A már kiosztott nyitóegyenlegeket levonjuk a normál tartalékból. A [gyorsított próba](accelerated.json) kétblokkos ciklusokkal és kicsinyített tesztkészlettel vizsgálja a szélső eseteket. Ezzel nem módosulnak a protokoll döntései.

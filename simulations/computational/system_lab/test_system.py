@@ -20,7 +20,7 @@ def simple(i, amount=10000, rate=50):
 
 class Economics(unittest.TestCase):
     def setUp(self):
-        self.e = EconomyState(dict(miner_percent=50), [[0, 10**8], [0, 0], [0, 0]])
+        self.e = EconomyState(dict(miner_percent=33), [[0, 10**8], [0, 0], [0, 0]])
 
     def apply(self, i, amount=10000):
         return self.e.apply(simple(i, amount), [3*i], {3*i: True})
@@ -30,9 +30,9 @@ class Economics(unittest.TestCase):
         self.apply(1)
         self.assertEqual(self.apply(30, 20000)["closed"], [[50, 16, 34]])
         result = self.apply(91)
-        self.assertEqual(result["closed"], [[100, 50, 50], [0, 0, 0]])
-        self.assertEqual(result["remint"], [66, 84])
-        self.assertEqual(result["paid"], {"0": 62, "1": 11, "2": 11})
+        self.assertEqual(result["closed"], [[100, 33, 67], [0, 0, 0]])
+        self.assertEqual(result["remint"], [49, 101])
+        self.assertEqual(result["paid"], {"0": 79, "1": 11, "2": 11})
         self.assertEqual(result["pending"], 0)
 
     def test_strict_growth(self):
@@ -76,7 +76,9 @@ class Economics(unittest.TestCase):
         self.assertEqual(values[0]["normal"], 175000)
         self.assertEqual(values[2]["normal"], 87500)
         self.assertEqual(values[3]["activity"], [0, 0])
-        self.assertGreater(values[4]["activity"][1], 0)
+        step = self.e.engine.schedule[1]
+        split = [sum(x["activity"][i] for x in values[4:6]) for i in (0, 1)]
+        self.assertEqual(split, [step * 33 // 100, step - step * 33 // 100])
         self.assertEqual(values[6]["activity"], [0, 0])
         self.assertTrue(any(x["activity"][0] > 0 for x in values))
         self.assertEqual(self.e.book.normal + self.e.book.activity, 0)

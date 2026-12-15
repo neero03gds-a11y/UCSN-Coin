@@ -94,23 +94,21 @@ def main():
     p.add_argument("--scenario", type=Path, default=HERE / "scenario.json")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--clean", action="store_true", help="omit fault injections")
-    p.add_argument("--both-splits", action="store_true", help="compare M06 50/50 and 33/67")
     a = p.parse_args()
     scenario = json.loads(a.scenario.read_text(encoding="utf-8"))
     a.out.mkdir(parents=True, exist_ok=False)
-    for split in ([50, 33] if a.both_splits else [scenario["policy"]["miner_percent"]]):
-        scenario["policy"]["miner_percent"] = split
-        root = a.out / str(split)
-        root.mkdir()
-        (root / "input.json").write_bytes(encode(scenario))
-        summaries = []
-        for v in VARIANTS:
-            row = execute(scenario, v, root / v, not a.clean)
-            summaries.append(row)
-            (root / (v + ".json")).write_text(json.dumps(row, indent=2, sort_keys=True) + "\n")
-            print(v, row["metrics"]["accepted"], row["metrics"]["rejected"], row["replay"]["state"], flush=True)
-        compare(summaries)
-        print("PARITY PASS", split, flush=True)
+    split = scenario["policy"]["miner_percent"]
+    root = a.out / str(split)
+    root.mkdir()
+    (root / "input.json").write_bytes(encode(scenario))
+    summaries = []
+    for v in VARIANTS:
+        row = execute(scenario, v, root / v, not a.clean)
+        summaries.append(row)
+        (root / (v + ".json")).write_text(json.dumps(row, indent=2, sort_keys=True) + "\n")
+        print(v, row["metrics"]["accepted"], row["metrics"]["rejected"], row["replay"]["state"], flush=True)
+    compare(summaries)
+    print("PARITY PASS", split, flush=True)
 
 
 if __name__ == "__main__":
