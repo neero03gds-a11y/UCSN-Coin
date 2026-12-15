@@ -70,6 +70,13 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Tíz sprint és azonos összkapacitás / Ten sprints and equal aggregate capacity
+
+- [S01–S10](SPRINTS.md) · [English](SPRINTS.en.md) · [Q01–Q60](QUESTIONS.md) · [English](QUESTIONS.en.md). A sorrend elfogadva, a lezárási feltételek munkatervként szerepelnek. / Sequence approved, completion criteria proposed.
+- [S03 előzetes mérés / preliminary comparison](../../experiments/equal_capacity/README.md) · [kód / code](../../experiments/equal_capacity/compare.py) · [adatok / evidence](../../experiments/equal_capacity/short.json). 56/56. DAG8, hibamentes / clean, 1 072 kerethely / frame opportunities. R2-P9 v1 8 866, R2-P9 v2 4 566, DAG-2 8 866. Azonos sorrend és gazdasági állapot. / Matching order and economic state.
+- A [korábbi C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) lezárult. A [módosított C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) külön vizsgálat. / Original C6 completed. The matched C6 is a separate experiment.
+- Következő ellenőrzés az S01–S02 közös terhelése alatt, hardverköltség az S06–S07 során. / Repeat with S01–S02 integrated traffic, measure hardware cost during S06–S07.
+
 ### 2026-12-15 · Nyugta és tartalékút / Acknowledgement and failover
 
 A [49f81cde](https://github.com/neero03gds-a11y/UCSN-Coin/commit/49f81cde37b32945976d000e5e55936351a053e9) verzió foglalási kísérletét a [nyugtázott kézbesítéssel](../../experiments/hold_notice/FALLBACK.md) bővítettük. R2-P9 v1 **12/12**, R2-P9 v2 **12/12**, DAG-2 **12/12** eset teljesítette a várt feltételeket, a szándékos kézbesítési hibákkal együtt. Két futtatás [összesítése](../../experiments/hold_notice/fallback.json) bájtra azonos. A korábbi 21 mérés változatlan. Következő kérdés a valós kapcsolatvesztés és a változó terhelés hatása.

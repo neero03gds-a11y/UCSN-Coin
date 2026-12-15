@@ -1,5 +1,7 @@
 # UCSN-Coin · A három prototípus működése
 
+[Tíz sprint a teszthálózatig](SPRINTS.md) · [Döntési és mérési feladatok](QUESTIONS.md) · [Új összevetés azonos összkapacitással](../../experiments/equal_capacity/README.md)
+
 [English](README.en.md) · [Forráságak és változáskövetés](SOURCES.md) · [Futtatási útmutató](../../simulations/computational/system_lab/README.md) · [Döntéstérkép](../hu/09_AKTUALIS_FORRASOK.md)
 
 **Megtartja-e ugyanazt a pénzügyi eredményt a hálózat, ha megváltozik a blokk felépítése vagy az üzenetek útvonala?** Ezt vizsgáljuk három összeállítással. Mindegyik ugyanazt a tárcakezelést és gazdasági motort használja. A rövid próbában azonos bemenetből kiesés után is azonos tranzakciós sorrend és egyenleg jött ki.

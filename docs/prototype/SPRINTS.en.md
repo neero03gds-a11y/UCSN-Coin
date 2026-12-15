@@ -1,0 +1,114 @@
+# UCSN-Coin · Development plan through public testnet preparation
+
+15 December 2026 · [Magyar](SPRINTS.md) · [Open questions](QUESTIONS.en.md) · [System guide](README.en.md) · [Source branches](SOURCES.md)
+
+**The project owner approved the sequence of ten steps below.** The split into sprints, completion criteria and measurement procedures are a working plan. Duration depends on evidence and results. The intended outcome of S10 is an installable test release for external participants and a documented launch rehearsal. Mainnet requires a separate decision.
+
+## Starting point
+
+- [Three prototypes](README.en.md) share a single-process lab. I1–I2 results apply to the model tested. Completing I3–I6 requires simultaneous load, full failure testing, hardware costs and scaling data. [Original I1–I7 plan](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
+- [Original C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) passed all three arms, comparison and I4b2a regression. Each variant processed 720 requests with 649 successes and 71 rejections. C5 ordering and C6 execution are separate stages. The [24 short economic trials](../../simulations/computational/system_lab/evidence/comparison.md) use a different load.
+- The [21 notice trials](../../experiments/hold_notice/README.md) and [36 fallback trials](../../experiments/hold_notice/FALLBACK.md) are separate experiments. S01 integrates them. The [equal aggregate capacity comparison](../../experiments/equal_capacity/README.md) covers part of S03 early. Repeat with the continuous S02 workload to complete S03.
+- [Economic decisions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) and [open items](QUESTIONS.en.md) are separate. A trial alone cannot amend a decision.
+
+## Ten sprints
+
+Test every new capability on R2-P9 v1, R2-P9 v2 and DAG-2 with the same inputs. Record failures, skipped runs and resource differences alongside performance. Preserve previous revisions and evidence.
+
+<a id="s01"></a>
+### S01 · Integrated payment notices
+
+**Status** – separate experiments verified, integration open. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01)
+
+Add switches to the common runner for direct notice after verified reservation, durable acknowledgement, edge-disjoint fallback and proof readback from the receiver. Show held, pending and spendable balances separately.
+
+**Completion.** With features off, reproduce the short control. Test each variant with lost notices, lost receipts, both paths down, delays, duplicates, restart and competing repairs. The same order yields the same final state. Prevent duplicate credit and unproven release. The interface describes exactly what a storage receipt proves.
+
+<a id="s02"></a>
+### S02 · Continuous concurrent processing
+
+**Status** – planned. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06)
+
+Run ordering, holds, settlement, proof handling and block propagation together while requests keep arriving. Retain staged C6 as the control. Include persistent queues, retries, catch-up after partition and conflicting requests.
+
+**Completion.** A timestamped trace demonstrates overlap. Account for every request in the 720 workload, idle periods, overload, outage and rejoin. Separate active load from queue drain time. Measure queues, throughput and median, 95th and 99th percentile latency.
+
+<a id="s03"></a>
+### S03 · Equal resource comparison
+
+**Status** – preliminary simulation, sustained comparison pending. Preparation for I4 and I6. [Q11–Q14](QUESTIONS.en.md#q11)
+
+Match requests, arrival times, economic profile, CPU, port and aggregate link budgets. Publish network geometry and differences in faults separately. Repeat after S02 with multiple topologies, growing load, matched failures and varied initial states.
+
+**Completion.** Retain inputs, final state, order and costs per run. Demonstrate enforcement with saturation tests. Compare traffic, queueing, processing, storage and recovery. Report conditions behind each difference for matching outcomes. Retain all three variants.
+
+<a id="s04"></a>
+### S04 · Mining and block eligibility
+
+**Status** – planned. [Q15–Q19](QUESTIONS.en.md#q15)
+
+Specify work, proof, target, difficulty adjustment, independent work ranges, block acceptance and reward rules. Provide shared test vectors and a reference miner. Evaluate CPU, GPU and combined execution.
+
+**Completion.** All nodes verify the same proof identically. Handling invalid, late and repeated work is deterministic. Verify eligible block count, issuance, remainders and total payouts under competing blocks. Hardware selection also depends on S07.
+
+<a id="s05"></a>
+### S05 · Standalone node
+
+**Status** – planned. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20)
+
+Provide a data directory, network ID, initial state, networking, peer discovery, keys, CLI, wallet interface, status and full resync. Start each architecture under its own test configuration. Prevent accidental cross-protocol traffic.
+
+**Completion.** Separate processes with independent keys and databases start, connect, transfer, verify blocks and recover after interruption. A new node converges from an empty directory. Each node works without reading another database or relying on shared test credentials.
+
+<a id="s06"></a>
+### S06 · Private physical testnet
+
+**Status** – requires hardware. [Q26–Q28](QUESTIONS.en.md#q26)
+
+Use Windows, Lubuntu and MacBook with separate processes, keys and valueless test funds. Record assignments, clock skew, bandwidth, versions and logs. Rotate roles to isolate hardware effects.
+
+**Completion.** For all three architectures test installation, connection, two-way payment, cable or radio loss, partition, rejoin, host restart and catch-up. Logs establish matching state, receipt outcome and single posting. Three machines test functionality. Large-scale behaviour requires additional evidence.
+
+<a id="s07"></a>
+### S07 · Hardware and operating cost
+
+**Status** – requires physical measurements. [Q29–Q31](QUESTIONS.en.md#q29)
+
+Separate idle, node-only, mining and combined consumption. Record instruments, temperature, CPU/GPU time, memory, storage growth, traffic by direction, useful work, rejections and failures.
+
+**Completion.** Repeated matched workloads yield Wh per successful transfer, Wh per accepted block, traffic and storage. Separate miner costs from node costs. Record unit prices, uncertainty and idle correction.
+
+<a id="s08"></a>
+### S08 · M01–M10 and economic sustainability
+
+**Status** – engine partly operational, final review after S07. I5–I6, SIM-013. [Q32–Q45](QUESTIONS.en.md#q32)
+
+Reconcile the decision log, code and outcomes item by item. Test low and high volume, extended inactivity, the 10% boundary, postponement, separate and joint exhaustion of both reserves and subsequent operation.
+
+**Completion.** Account for every atom. Reconcile reserves, pending payouts, entitlements and fees with the ledger. Calculate coverage and shortfalls from measured costs. Link decisions to sources, tests and versions. Re-evaluate parameters if coverage is insufficient, keeping the community pool separate from operations.
+
+<a id="s09"></a>
+### S09 · Simplification and optimization
+
+**Status** – after full T10 baseline. I7. [Q46–Q48](QUESTIONS.en.md#q46)
+
+Identify costly or overlapping mechanisms. Disable each separately, then test combinations. Retain unchanged controls, sources and rollback instructions.
+
+**Completion.** Adopt only measured improvements that preserve accounting, recovery and single execution. Keep all variants runnable alongside the chosen default.
+
+<a id="s10"></a>
+### S10 · Public testnet preparation
+
+**Status** – planned. [Q49–Q56](QUESTIONS.en.md#q49)
+
+Prepare release candidates for node, miner and unified test wallet. Include isolated test coins, installers, bootstrap peers, versioning, logs, recovery guide, issue reporting and an upgrade drill. The [wallet repository](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main) tracks its own development.
+
+**Completion.** An external tester follows published instructions on a clean machine to install, sync, receive, send, recover and upgrade. Publish supported platforms and limitations. Decide separately whether to open the testnet after launch and recovery rehearsals.
+
+## Release milestones
+
+S05 targets a developer-run node. S06 targets a functional private network. S10 targets an installable public test build with entry criteria. **Before mainnet**, evaluate public testing, freeze protocol and genesis parameters, obtain independent review, verify release and recovery procedures and record a launch decision. See [Q57–Q60](QUESTIONS.en.md#q57). User messaging and external financial integrations remain later research under [POST-R001](../../research/en/2026-12-14_post_working_version_integrations.md).
+
+## Maintaining this plan
+
+Record the commit, command, variants, inputs, outputs, discrepancies and regression check for each completed sprint. Update the [shared log](SOURCES.md#updates) and both language guides with actual capabilities. Track adoption and implementation separately in the [register](QUESTIONS.en.md).

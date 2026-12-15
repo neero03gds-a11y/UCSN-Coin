@@ -1,5 +1,7 @@
 # Erőforrás és adatforgalom · Resource use and traffic
 
+[Azonos összkapacitású összevetés / Equal capacity comparison](../../experiments/equal_capacity/README.md) · [S03](SPRINTS.md#s03) · [S07](SPRINTS.md#s07)
+
 [Magyar](README.md) · [English](README.en.md) · [Rögzített adatok / Pinned data](https://github.com/neero03gds-a11y/UCSN-Coin/blob/d46a60ade471e9ab73e466417a640d65d461b889/simulations/computational/system_lab/evidence/comparison.json) · [Mérés / Counters](../../simulations/computational/system_lab/network.py)
 
 [Gyors értesítés és helyreállítás költsége külön kontrollal / Hold notice and recovery with a separate baseline](../../experiments/hold_notice/README.md)

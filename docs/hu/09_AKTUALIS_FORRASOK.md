@@ -1,5 +1,7 @@
 # Aktuális forrástérkép és dokumentációs rend
 
+[A prototípus fejlesztési terve](../prototype/SPRINTS.md) · [Nyitott kérdések és mérési feladatok](../prototype/QUESTIONS.md)
+
 [Díjválasztás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m01-fee) · [Referenciaforgalom](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m02-reference) · [Időarányos kizárás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m03-exclusion) · [Létfenntartási index](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m04-index) · [Egyenlegtől független jogosultság](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m05-eligibility)
 
 [Felezés és aktivitási szorzó](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m07-m08) · [Fenntarthatósági vizsgálat](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-coverage)

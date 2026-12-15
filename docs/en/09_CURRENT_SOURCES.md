@@ -1,5 +1,7 @@
 # Current source map and documentation policy
 
+[Prototype development plan](../prototype/SPRINTS.en.md) · [Open questions and verification tasks](../prototype/QUESTIONS.en.md)
+
 [Fee options](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m01-fee) · [Reference turnover](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m02-reference) · [Proportional exclusion](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m03-exclusion) · [Cost-of-living index](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m04-index) · [Eligibility independent of wealth](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility)
 
 [Halving and activity multiplier](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m07-m08) · [Sustainability study](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-coverage)

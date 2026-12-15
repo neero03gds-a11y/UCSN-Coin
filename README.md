@@ -2,6 +2,8 @@
 
 **`prototype` · R2-P9 v1 · R2-P9 v2 · DAG-2**
 
+[Tíz sprint](docs/prototype/SPRINTS.md) · [Nyitott kérdések](docs/prototype/QUESTIONS.md) · [Azonos összkapacitás / Equal capacity](experiments/equal_capacity/README.md) · [Ten sprints](docs/prototype/SPRINTS.en.md) · [Open questions](docs/prototype/QUESTIONS.en.md)
+
 [A három prototípus működése](docs/prototype/README.md) · [How the prototypes work](docs/prototype/README.en.md) · [Forráságak és változásnapló / Sources and changes](docs/prototype/SOURCES.md)
 
 A három rendszer közös fejlesztési és összehasonlítási ága. A teljes tesztcsomag mindhárom változaton ugyanazokat a gazdasági forgatókönyveket futtatja.
