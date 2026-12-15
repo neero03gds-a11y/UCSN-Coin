@@ -286,3 +286,7 @@ The goal at this revision was to preserve financial outcomes across routing and 
 ### 2026-12-15 · Q17 · Szomszédfigyelés / Neighbor monitoring
 
 [H3-próba és ismétlési parancs / H3 monitor trial and reproduction](../../experiments/mining/Q17_NEIGHBOR_PROBE.md) · [Adatok / Results](../../experiments/mining/q17_neighbor_probe.json). Három véletlenmag, kilenc párosított eset és egyetlen, gyanúra indított kérés epizódonként. Three seeds, nine paired cases and at most one alternate-path query per episode.
+
+### 2026-12-16 · Q17 · V2 rendszerútvonal / V2 system route
+
+[A kétirányú Q17 bekötése és terhelése / Q17 round trip and load](../../experiments/mining/Q17_V2_LOAD.md) · [Adatok / Results](../../experiments/mining/q17_v2_load.json). Azonos észlelések, három változat, öt forgalmi profil, 180 futás. Paired H3 queries across three variants and five traffic profiles, including competing payment-protocol messages.

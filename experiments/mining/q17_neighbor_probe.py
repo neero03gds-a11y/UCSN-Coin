@@ -84,7 +84,8 @@ def trace(seed, trial):
     return phase, shares
 
 
-def episode(case, phase, shares, trial_id):
+def episode(case, phase, shares, trial_id, *, send_query=None):
+    """An optional transport takes over at the first actual suspicion."""
     jobs = deque()
     monitor = PassiveMonitorServices([9, 0], [0, 0], {0: [0, 1, 2]}, [0, 0, 0],
                                      [(0, 0, 1, 1, 0, 0, 0)], None,
@@ -199,6 +200,9 @@ def episode(case, phase, shares, trial_id):
             first_cause = "neighbor" if suspicion else "scarce_work"
             sent = t
             request = REQUEST.pack(1, POOL_ID, trial_id, epoch + 1)
+            if send_query is not None:
+                monitor.tmp.cleanup()
+                return send_query(t, request)
             events[t + HOP].append(("query", request))
             wire_bytes += len(request)
     assert not jobs and monitor.mon_stats["cpu_completed"] == monitor.mon_stats["cpu_jobs"]
