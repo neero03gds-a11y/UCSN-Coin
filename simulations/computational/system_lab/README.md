@@ -1,5 +1,7 @@
 # UCSN-Coin • integrált kutatási prototípus
 
+[A három prototípus működése](../../../docs/prototype/README.md) · [Forráságak és változásnapló](../../../docs/prototype/SOURCES.md)
+
 [8 tizedesjegy](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
 
 Ez az ág egy ismételhető helyi futásban kapcsolja össze az L2 sorrendi konszenzust, a tárcareplikákat, az eredeti blokkválasztókat és a SIM-013 gazdasági számításait. A hálózatot egy Python-folyamat szimulálja. A tesztkulcsok nyilvánosak, a tesztegyenlegeknek nincs pénzértékük. A program nem kapcsolódik külső hálózathoz.

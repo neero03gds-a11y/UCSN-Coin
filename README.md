@@ -2,6 +2,8 @@
 
 **`prototype` · R2-P9 v1 · R2-P9 v2 · DAG-2**
 
+[A három prototípus működése](docs/prototype/README.md) · [How the prototypes work](docs/prototype/README.en.md) · [Forráságak és változásnapló / Sources and changes](docs/prototype/SOURCES.md)
+
 A három rendszer közös fejlesztési és összehasonlítási ága. A teljes tesztcsomag mindhárom változaton ugyanazokat a gazdasági forgatókönyveket futtatja.
 
 This branch keeps all three prototypes together and runs the same economic scenarios on each system.

@@ -1,5 +1,7 @@
 # UCSN-Coin integrated research prototype
 
+[How the three prototypes work](../../../docs/prototype/README.en.md) · [Source branches and change log](../../../docs/prototype/SOURCES.md)
+
 [8 decimal places](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
 
 [Magyar](README.md) · [Three-system results](evidence/comparison.md) · [Previous results](evidence/summary.json) · [Decision map](../../../docs/en/09_CURRENT_SOURCES.md) · [Integration plan](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)

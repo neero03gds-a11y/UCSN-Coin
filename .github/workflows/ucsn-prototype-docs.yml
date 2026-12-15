@@ -1,0 +1,21 @@
+name: UCSN prototype documentation
+on:
+  push:
+    branches: [prototype]
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test source tracking
+        run: python3 -m unittest discover -s docs/prototype -v
+      - name: Compare source branches with recorded revisions
+        run: python3 docs/prototype/check_sources.py

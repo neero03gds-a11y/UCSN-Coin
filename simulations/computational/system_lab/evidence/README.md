@@ -1,5 +1,7 @@
 # Mérési jegyzőkönyv · 2026. december 15.
 
+> **Korábbi mérés.** Az itt szereplő 182 teszt és 15 futás az akkori összeállításhoz tartozik. A [24 futásos összevetés](comparison.md), a [rendszerleírás](../../../../docs/prototype/README.md) és a [720 kéréses C6](../../block_geometry/T05_integrated_scheduling/C6_RETRY.md) külön követhető.
+
 A [mért eredmények](summary.json) a megújuló jutalékot és az aktivitási kibocsátást külön kezelő modellre vonatkoznak. A [korábbi futás](https://github.com/neero03gds-a11y/UCSN-Coin/tree/603e1b17039e9dbc3c9383201bde1dc1b44e3df2/simulations/computational/system_lab/evidence) eltérő szabályt használt.
 
 ## Gazdasági és hálózati ellenőrzés

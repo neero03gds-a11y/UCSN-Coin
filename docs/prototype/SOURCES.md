@@ -1,0 +1,77 @@
+# Forráságak és változásnapló · Source branches and change log
+
+[Magyar rendszerleírás](README.md) · [English guide](README.en.md) · [Ellenőrzőprogram / Checker](check_sources.py)
+
+Az első oszlop mindig az ág aktuális állapotára mutat. A második az összehasonlítás rögzített alapja. A program ebből a táblázatból olvassa ki a verziókat. A kiinduló állapot rögzítése nem jelenti minden korábbi tanulmány jóváhagyását.
+
+The first column follows each branch. The second pins the baseline used by the checker. Recording a baseline does not endorse every historical study.
+
+| Élő ág / Live branch | Alap / Baseline | Szerep / Purpose |
+|---|---|---|
+| [main](https://github.com/neero03gds-a11y/UCSN-Coin/tree/main) | [2aa7818e](https://github.com/neero03gds-a11y/UCSN-Coin/tree/2aa7818e4b805bcde523235fba59c41424ff4c2e) | Elfogadott elvek és aktuális döntések / Accepted rules and decisions |
+| [research/t05-integrated-scheduling](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/t05-integrated-scheduling) | [549ea843](https://github.com/neero03gds-a11y/UCSN-Coin/tree/549ea8431b0d9026f9d0ff62cff482d083e3c8b7) | Integráció és hálózati mérések / Integration and network experiments |
+| [sim-013/daily-simulator-v0](https://github.com/neero03gds-a11y/UCSN-Coin/tree/sim-013/daily-simulator-v0) | [32f7fb8f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/32f7fb8f210ff706e622390860e6e5b651e2e299) | A napi modell eredete / Daily model methodology |
+| [research/ucsn-system-lab](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/ucsn-system-lab) | [6d8decba](https://github.com/neero03gds-a11y/UCSN-Coin/tree/6d8decba541307b9a78e9daaa7940d3a073dbbe9) | Az integrált labor előzménye / Earlier integrated lab |
+
+## Hol keresd az indoklást? · Where to find the rationale
+
+| Kérdés / Question | Élő dokumentumok / Live documents |
+|---|---|
+| Melyik döntés érvényes? / Which decision applies? | [Forrástérkép](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/09_AKTUALIS_FORRASOK.md) · [Source map](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/09_CURRENT_SOURCES.md) · [Gazdasági konszenzusok](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md) · [Economic consensus](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md) |
+| Készlet, kerekítés és ösztönzők / Supply, rounding and incentives | [Matematikai koncepció](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) · [Kaspa](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/kaspa-tech/README.md) · [DAG méretezés / Scaling](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/simulations/computational/block_geometry/DAG_ECONOMIC_SCALING.md) · [8 tizedesjegy](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [Latest allocation](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) |
+| Miért ez a blokkszerkezet? / Why these blocks? | [Fejlődési sorrend / Sequence](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/simulations/computational/block_geometry/DEVELOPMENT_SEQUENCE.md) · [R2](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/simulations/computational/block_geometry/R2_SELECTION.md) · [P9](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/simulations/computational/block_geometry/I04_1_exact_P9/README.md) · [R2 / DAG-2](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/simulations/computational/block_geometry/I01_R2_DAG2_integrated/COMPARISON_DECISION.md) |
+| Mit veszünk át a hálózati ágból? / Integration scope | [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md) · [Állapot / Checkpoint](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md) · [Újrahasznosítás / Reuse](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/REUSE_REGISTER.md) · [Hangolás / Tuning](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/TUNING_REGISTER.md) · [C6](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/C6_RETRY.md) |
+| Miből indult a gazdasági modell? / Economic model origins | [SIM-013](https://github.com/neero03gds-a11y/UCSN-Coin/blob/sim-013/daily-simulator-v0/simulations/computational/daily_simulator/README.md) · [Terv / Plan](https://github.com/neero03gds-a11y/UCSN-Coin/blob/sim-013/daily-simulator-v0/simulations/computational/daily_simulator/PLAN.md) · [P01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/sim-013/daily-simulator-v0/simulations/computational/daily_simulator/P01_WARMUP_REPORT.md) · [Jelenlegi kód / Current implementation](../../simulations/computational/daily_simulator/economy.py) |
+| Melyik laborverziót mérjük? / Which lab version? | [Korábbi ág / Predecessor](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/ucsn-system-lab/simulations/computational/system_lab/README.md) · [Korábbi összevetés / Earlier comparison](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/ucsn-system-lab/simulations/computational/system_lab/evidence/comparison.md) · [Jelenlegi teszt / Current suite](../../simulations/computational/system_lab/suite.py) · [24 futás / Trials](../../simulations/computational/system_lab/evidence/comparison.md) |
+
+## Eltérések kezelése · Reconciling differences
+
+- A `main` legfrissebb, az adott kérdésre vonatkozó elfogadott döntése az irányadó. Az eredeti tanulmány feltételezéseit a korábbi mérés reprodukálásához őrizzük meg. Az új kód tényleges működését a `prototype` forrása és az azonos verzióhoz tartozó teszt igazolja. Ha eltérnek, rögzítsd külön az elvárt és a tapasztalt viselkedést.
+- Use the latest applicable accepted decision on `main`. Preserve historical assumptions for replay. Describe observed behaviour using `prototype` code and tests for the same version. Record any gap between expected and observed behaviour.
+
+| Forrás / Source | Alkalmazás / Interpretation |
+|---|---|
+| [Korai pontosság / Early precision](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/kaspa-tech/README.md) | Az egytizedes kiindulást felülírta a nyolc tizedesjegy. A 180 milliárd kutatási referencia. / Eight decimals supersede the earlier single decimal. 180 billion is a research reference. |
+| [M06–M09](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) | A 10%-os feltétel a későbbi aktivitási lépcsőkre vonatkozik. A jutalékot újra elosztjuk. / The 10% gate applies to later activity stages. The levy redistributes existing funds. |
+| [P01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/sim-013/daily-simulator-v0/simulations/computational/daily_simulator/P01_WARMUP_REPORT.md) | A két véletlenmaggal mért bemelegítés nem igazolt konvergenciát. / Warm-up with two seeds did not establish convergence. |
+| [15](../../simulations/computational/system_lab/evidence/README.md) · [24](../../simulations/computational/system_lab/evidence/comparison.md) · [720](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/C6_RETRY.md) | A 15 és a 24 külön mérés futásszáma. A 720 a C6 kérelmeinek száma. / 15 and 24 count runs in separate suites. 720 counts requests in C6. |
+
+## Ellenőrzés · Check
+
+A [GitHub-ellenőrzés](../../.github/workflows/ucsn-prototype-docs.yml) minden `prototype` ágra érkező feltöltéskor lefut. Két feltöltés között helyben is indítható teljes klónból, a repó gyökeréből.
+
+The [GitHub check](../../.github/workflows/ucsn-prototype-docs.yml) runs on pushes to `prototype`. Between pushes run it locally from the root of a full clone.
+
+```bash
+git fetch origin --prune
+python docs/prototype/check_sources.py
+```
+
+A program a `docs/` és `decisions/` teljes tartalmánál és az [ismert dokumentumkiterjesztéseknél](check_sources.py) mind a négy ágon jelzi a hozzáadást, módosítást és törlést. A forráság önálló módosítása a következő ellenőrzéskor jelenik meg. Az eltérés figyelmeztetés, a hiányzó ág vagy olvashatatlan verzió hiba. A program nem másol át fájlokat, és nem fogad el döntéseket.
+
+The checker reports added, modified and deleted documents on all four branches. It covers all of `docs/` and `decisions/` plus [recognized document extensions](check_sources.py) anywhere. A change confined to a source branch appears at the next check. Differences produce a warning. A missing branch or unreadable revision fails the check. The checker neither copies files nor approves decisions.
+
+<a id="updates"></a>
+
+## Bővítés és napló · Updates and log
+
+1. A változáskor frissítsd a két rendszerleírás érintett részét, és az alábbi minta szerint tegyél felülre új bejegyzést. / Update both guides and prepend an entry using the template below.
+2. Közös funkciót ugyanazon bemenettel mérj mindhárom változaton. A kihagyott vagy hibás futást is jelöld. / Exercise shared features on the same input across all variants. Record skipped and failed trials too.
+3. Forrásváltozásnál vizsgáld meg a különbséget. Csak az értékelés és az esetleges eltérés rögzítése után frissítsd az érintett sor nyolcjegyű címkéjét és a linkben a teljes commitazonosítót. / Review source changes and document any gaps before updating the affected row's eight-character label and full commit ID in its link.
+
+```text
+Dátum, funkció, állapot / Date, feature, status
+Cél és döntés forrása / Purpose and decision link
+Érintett modul, verzió / Module and revision
+Bemenet, parancs, bizonyíték / Input, command and evidence
+R2-P9 v1  …
+R2-P9 v2  …
+DAG-2     …
+Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
+```
+
+### 2026-12-15 · Közös kiindulópont / Shared baseline
+
+A [d125989a](https://github.com/neero03gds-a11y/UCSN-Coin/commit/d125989a4d322e729c0ecd1526e980746ed57bfd) verzió [közös tesztjében](../../simulations/computational/system_lab/suite.py) a cél a pénzügyi eredmény megőrzése útvonal- és blokkválasztás mellett. A `python ucsn.py suite --out ucsn-check` négy profilt vizsgál két üzemmódban. R2-P9 v1 **8/8**, R2-P9 v2 **8/8**, DAG-2 **8/8**. A [mérési adatok](../../simulations/computational/system_lab/evidence/comparison.json) profilon belüli egyezést igazolnak. Azonos fizikai kapacitású mérés még szükséges.
+
+The goal at this revision was to preserve financial outcomes across routing and parent selection changes. All three variants passed eight trials each across four profiles and two modes. [Results](../../simulations/computational/system_lab/evidence/comparison.md) establish agreement within each profile. Matched physical capacity remains to be tested.
