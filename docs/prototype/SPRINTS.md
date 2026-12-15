@@ -9,13 +9,14 @@
 <a id="sprint-status"></a>
 ## Hol tartunk? · 2026. december 15.
 
-**Aktív sprint: [S01 – fizetési értesítés](#s01).** A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
+**Most az [S02 párhuzamos feldolgozási próbáin](#s02) dolgozunk.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
-| S01 | Jelenlegi állás |
+| Sprint | Jelenlegi állás |
 |---|---|
-| Igazolt a közös futtatóban | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
-| Elfogadva és tesztelve | A visszatérő címzett a végleges jóváírást kapja. A korábbi foglalási értesítés újraküldése nyugta nélkül is lezárul. A bizonyíték megőrzése külön kérdés. |
-| W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. Következik az új fizetések folyamatos fogadása az előző köteg elszámolása közben. |
+| S01 · Közös futtató | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
+| S01 · Elfogadva és tesztelve | A visszatérő címzett a végleges jóváírást kapja. A korábbi foglalási értesítés újraküldése nyugta nélkül is lezárul. A bizonyíték megőrzése külön kérdés. |
+| W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
+| S02 · Q06, Q07, Q62 | [36 próba](PAYMENT_OVERLAP.md) során mértük a befogadást és az elszámolást. Mindhárom replika tartósan rögzítette a következő köteget az elszámolás alatt. Sűrű terhelésnél a helyi ütemezés mindkét jóváírást előrehozta. Az olvasó felzárkózása a szakaszos kontrollhoz képest 19 időréssel hosszabb lett. Következik a blokk közzététele és a sorrendképzés mérése a lekérdezések befejezése előtt. |
 
 ## Kiinduló állapot
 
@@ -52,7 +53,7 @@ A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követ�
 <a id="s02"></a>
 ### S02 · Folyamatos, párhuzamos feldolgozás
 
-**Állapot** – a [Q62 olvasói felzárkózási részmérés](READ_REPLICA_CATCHUP.md) elkészült. A fizetések folyamatos befogadása nyitott. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
+**Állapot** – a [Q62 olvasói felzárkózási részmérés](READ_REPLICA_CATCHUP.md) elkészült. Az [elszámolás alatti befogadást](PAYMENT_OVERLAP.md) két egymást követő köteggel vizsgáltuk. A tartós terhelés, a párhuzamos sorrendképzés és a hibák utáni helyreállás még nyitott. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
 
 **Q09 · Korábbi bizonyítékok.** Az [L2.1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48991686759) 88 tárcapróbája és az [L2.3b](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964) 56 önálló sorrendképzési próbája sikerült. Utóbbi külön vizsgálta mindhárom replika egyenkénti kiesését. Az [I4a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49161227574) alatt a többi résztvevő a pénzügyi folyamat szünetelése közben is haladt. A [rövid tesztsor](../../simulations/computational/system_lab/evidence/comparison.json) mind a 12 hibás körülmények között végzett futásában három replikafelzárkózás és 21 tanúsítványismétlés történt a három változat négy profilján. A [futtató](../../simulations/computational/system_lab/network.py#L218-L250) váltogatja a kieső replikát és ellenőrzi az állapot változatlanságát az ismételt kézbesítés után. Ezek a kontrollok megmaradnak. A [rögzített értesítésküldő](../../experiments/hold_notice/notice.py#L22) a külön kísérlet része. A Q09 ennek kiesését vizsgálja az S02 egyidejű forgalma mellett. Egy útvonal kiesése önmagában ezt nem modellezi.
 

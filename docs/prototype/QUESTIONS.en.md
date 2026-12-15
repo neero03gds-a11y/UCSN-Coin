@@ -40,12 +40,12 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 
 | ID | Type | Open item |
 |---|---|---|
-| <a id="q06"></a>Q06 | M | How can ingress, ordering, settlement and block building overlap? Include dependent, empty and all-rejected batches. |
-| <a id="q07"></a>Q07 | M | Which batch, queue, frame and fragment bounds work? Test incomplete-message expiry, backpressure and USER, SYSTEM and BLOCK shares. |
+| <a id="q06"></a>Q06 | M | How can ingress, ordering, settlement and block building overlap? Include dependent, empty and all-rejected batches. [Overlapping admission](PAYMENT_OVERLAP.md) tested. Ordering still waits for the previous publication. |
+| <a id="q07"></a>Q07 | M | Which batch, queue, frame and fragment bounds work? Test incomplete-message expiry, backpressure and USER, SYSTEM and BLOCK shares. [Measured queue delays](PAYMENT_OVERLAP.md) for settlement messages. Queue limits remain open. |
 | <a id="q08"></a>Q08 | M | How should competing reservations, overlapping transfers, late decisions and stale work resolve through final posting? Identify one valid outcome. |
 | <a id="q09"></a>Q09 | M | [Leaderless recovery](SPRINTS.en.md#s02) already passed in the tested scenarios. Under continuous load, if the fixed test notifier disappears after a certified hold, can surviving replicas deliver the same notice and converge after rejoin with concurrent retries, one debit and one credit? No leader election. |
 | <a id="q10"></a>Q10 | M | What happens after interrupted writes, lost journals, partitions, reordering, duplicates and restart? Define safe pause and resume conditions. |
-| <a id="q62"></a>Q62 | M | How do concurrent requests, profile reads and votes affect payments? W03.11: measure encoded size, transmission, verification, storage and offline lookup for publication/updates to determine publisher data costs. Measure offline catch-up, repeats, reordering and payment progress under overload. [Measured on three variants](READ_REPLICA_CATCHUP.md). Continuous payment admission remains open. |
+| <a id="q62"></a>Q62 | M | How do concurrent requests, profile reads and votes affect payments? W03.11: measure encoded size, transmission, verification, storage and offline lookup for publication/updates to determine publisher data costs. Measure offline catch-up, repeats, reordering and payment progress under overload. [Measured on three variants](READ_REPLICA_CATCHUP.md). [36 new trials](PAYMENT_OVERLAP.md) isolated the wait for all queues to empty. Sustained payment load remains open. |
 
 ## [S03 · Equal resource comparison](SPRINTS.en.md#s03)
 

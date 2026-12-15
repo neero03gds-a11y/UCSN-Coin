@@ -40,12 +40,12 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 
 | ID | Típus | Nyitott tétel |
 |---|---|---|
-| <a id="q06"></a>Q06 | M | Hogyan fussanak egyszerre a beérkezés, a sorrendképzés, az elszámolás és a blokképítés? Vizsgáljuk tételek közötti függőségekkel, üres és teljesen elutasított köteggel is. |
-| <a id="q07"></a>Q07 | M | Mekkora köteg, várólista, keret és töredék használható? Mérjük a hiányos üzenetek lejáratát, a torlódáskezelést és a USER, SYSTEM, BLOCK osztályok közös keretének elosztását. |
+| <a id="q06"></a>Q06 | M | Hogyan fussanak egyszerre a beérkezés, a sorrendképzés, az elszámolás és a blokképítés? Vizsgáljuk tételek közötti függőségekkel, üres és teljesen elutasított köteggel is. [Átfedő befogadás](PAYMENT_OVERLAP.md) kipróbálva. A sorrendképzés még megvárja az előző blokk közzétételét. |
+| <a id="q07"></a>Q07 | M | Mekkora köteg, várólista, keret és töredék használható? Mérjük a hiányos üzenetek lejáratát, a torlódáskezelést és a USER, SYSTEM, BLOCK osztályok közös keretének elosztását. [Megmértük az elszámolási üzenetek várakozását](PAYMENT_OVERLAP.md). A sorok mérethatára még nyitott. |
 | <a id="q08"></a>Q08 | M | Mi történik versengő foglalással, részben átfedő tranzakcióval, késői döntéssel és elavult munkával a teljes könyvelésig? Azonosítsuk a döntési pontot és az egyetlen érvényes végállapotot. |
 | <a id="q09"></a>Q09 | M | A [vezető nélküli helyreállítás](SPRINTS.md#s02) a vizsgált esetekben sikerült. Folyamatos terhelésnél, ha az igazolt foglalás után kiesik a tesztben rögzített értesítésküldő, a többi replika eljuttatja-e ugyanazt az értesítést? Versengő ismétlések és visszatérés után is egyezzen az állapot, egyetlen terheléssel és jóváírással. Nincs vezetőválasztás. |
 | <a id="q10"></a>Q10 | M | Mi történik megszakított naplóírás, elveszett helyi napló, hálózati szakadás, sorrendcsere, duplikáció és újraindítás esetén? Határozzuk meg a biztonságos leállás és újraindulás feltételeit. |
-| <a id="q62"></a>Q62 | M | Mit okoz a kérelmek, profilolvasás és szavazatok egyidejű terhelése a fizetések sorában? W03.11: mérjük a közzététel/frissítés tényleges kódolt méretét, továbbítását, ellenőrzését, tárolását és offline lekérdezését a közzétevői adatköltség meghatározásához. Vizsgáljuk az offline visszatérést, ismétlést, hibás sorrendet és a fizetés előrehaladását túlterheléskor is. [Eredmények a három változaton](READ_REPLICA_CATCHUP.md). A folyamatos fizetésbefogadás még mérendő. |
+| <a id="q62"></a>Q62 | M | Mit okoz a kérelmek, profilolvasás és szavazatok egyidejű terhelése a fizetések sorában? W03.11: mérjük a közzététel/frissítés tényleges kódolt méretét, továbbítását, ellenőrzését, tárolását és offline lekérdezését a közzétevői adatköltség meghatározásához. Vizsgáljuk az offline visszatérést, ismétlést, hibás sorrendet és a fizetés előrehaladását túlterheléskor is. [Eredmények a három változaton](READ_REPLICA_CATCHUP.md). [36 új próba](PAYMENT_OVERLAP.md) elkülönítette a teljes sorürítésre várás idejét. A tartós fizetési terhelés még mérendő. |
 
 ## [S03 · Összevetés azonos erőforrásokkal](SPRINTS.md#s03)
 

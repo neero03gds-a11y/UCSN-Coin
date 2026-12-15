@@ -38,7 +38,7 @@ def workload(variant):
     return data
 
 
-def trial(path, variant, offline, load):
+def trial(path, variant, offline, load, *, probe=None):
     data = workload(variant)
     per_tick, interval = LOADS[load]
     count = QUERIES if per_tick else 0
@@ -47,7 +47,9 @@ def trial(path, variant, offline, load):
     finished = set()
     queue_peak = 0
 
-    class Observed(NoticeProtocol):
+    base = NoticeProtocol if probe is None else probe.instrument(data)
+
+    class Observed(base):
         def __init__(self, stack, work, *args, **kwargs):
             super().__init__(stack, work, *args, **kwargs)
             mode = self.blocks.mode
@@ -56,6 +58,7 @@ def trial(path, variant, offline, load):
             self.reader.check_system = lambda k, pkt: verify_graph_data(
                 self.reader, k, pkt, identity_value, old.OWNERS)
             self.revision = 0
+            self.profile = None
             self.pulling = False
             self.height = self.reader.initial - 1
             base_tick = self.mesh.cpu.tick
@@ -73,11 +76,7 @@ def trial(path, variant, offline, load):
 
         def answer(self, request):
             seq = request["query"]
-            # The fixture has one profile update per block. Answer only from locally accepted bytes.
-            profile = None
-            if self.revision:
-                packet = decode(self.reader.raw(self.height))["system"]
-                profile = next(m["value"] for m in packet["messages"] if m["kind"] == "profile")
+            profile = self.profile
             self.mesh.message(USER, READER, CLIENT, dict(query=seq, profile=profile), self.complete)
 
         def complete(self, reply):
@@ -98,6 +97,11 @@ def trial(path, variant, offline, load):
             def install(packet):
                 require(packet["k"] == k and self.reader.accept(encode(packet)) == "accepted",
                         "reader failed to validate block")
+                # A payment-only block does not overwrite the last accepted profile.
+                stored = decode(self.reader.raw(k))
+                for message in stored.get("system", {}).get("messages", []):
+                    if message["kind"] == "profile" and message["subject"] == 0:
+                        self.profile = message["value"]
                 self.height = k
                 self.revision += 1
                 installs.append(self.mesh.t)
@@ -122,7 +126,7 @@ def trial(path, variant, offline, load):
             payload = super().publish(producer, results)
             self.available = payload["k"] - self.reader.initial + 1
             finished.update(tx for tx, ok in results.items() if ok)
-            if not offline or self.available == 3:
+            if not offline or self.available >= 3:
                 self.pull()
                 self.mesh.drain()
             return payload
@@ -134,7 +138,7 @@ def trial(path, variant, offline, load):
                 self.mesh.t += 1
                 self.mesh.cpu.tick(self.mesh.t, subticks=1)
                 self.mesh.drain()
-            require(len(sent) == len(received) == count and self.revision == 3, "incomplete run")
+            require(len(sent) == len(received) == count and self.revision == len(data["blocks"]), "incomplete run")
             for k in range(self.reader.initial, self.height+1):
                 require(self.reader.raw(k) == self.blocks.peers[SOURCE].raw(k), "reader bytes mismatch")
             return super().audit()
@@ -157,6 +161,8 @@ def trial(path, variant, offline, load):
     path.mkdir()
     with patch.object(hold_notices, "NoticeProtocol", Observed), patch.object(NoticeActor, "process", observe_credit):
         row = execute(data, variant, path / "audit", False, notice_state=path / "state")
+    if probe is not None:
+        probe.check(row, timing["start"], credits)
     start = timing["start"]
     require(len(credits) == 2 and set(credits) <= finished, "missing concurrent payment evidence")
     last_offer = max(sent.values(), default=start)

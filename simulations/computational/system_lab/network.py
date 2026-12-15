@@ -200,6 +200,9 @@ class Protocol:
                 self.mesh.message(USER, (32 + r["source"]) % len(self.mesh.base), n, body,
                                   lambda p, n=n: self.dispatch(self.replicas, self.replicas[n].ingest(p)))
         self.mesh.drain()
+        return self.vote_order(epoch, requests)
+
+    def vote_order(self, epoch, requests):
         for n, node in self.replicas.items():
             self.mesh.cpu.add(n, "poll", POLL,
                               lambda node=node: self.dispatch(self.replicas, node.tick(50 * epoch)))

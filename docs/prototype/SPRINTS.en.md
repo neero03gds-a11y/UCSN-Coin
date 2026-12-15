@@ -9,13 +9,14 @@
 <a id="sprint-status"></a>
 ## Current sprint · 15 December 2026
 
-**Active sprint: [S01 – payment notices](#s01).** The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
+**Current work · [S02 parallel processing trials](#s02).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
 
-| S01 | Current position |
+| Sprint | Current position |
 |---|---|
-| Verified in the shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |
-| Accepted and tested | Final credit is available by recipient ID. An unacknowledged hold notice is retired. Proof retention is separate. |
-| W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). [18 additional trials](READ_REPLICA_CATCHUP.md) measured reader catch-up with profile queries during settlement. Next: admit new payments while an earlier batch is settling. |
+| S01 · Shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |
+| S01 · Accepted and tested | Final credit is available by recipient ID. An unacknowledged hold notice is retired. Proof retention is separate. |
+| W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). [18 additional trials](READ_REPLICA_CATCHUP.md) measured reader catch-up with profile queries during settlement. |
+| S02 · Q06, Q07, Q62 | [36 trials](PAYMENT_OVERLAP.md) measured admission and settlement. Three replicas persisted the next batch during settlement. Local scheduling advanced both credits under burst load. Reader catch-up took 19 extra ticks versus staged. Next, measure block publication and ordering while queries are still in flight. |
 
 ## Starting point
 
@@ -52,7 +53,7 @@ Add switches to the common runner for direct notice after verified reservation, 
 <a id="s02"></a>
 ### S02 · Continuous concurrent processing
 
-**Status** – [Q62 read replica catch-up](READ_REPLICA_CATCHUP.md) measured. Continuous payment admission remains open. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06) · [Q62](QUESTIONS.en.md#q62)
+**Status** – [Q62 read replica catch-up](READ_REPLICA_CATCHUP.md) measured. [Admission during settlement](PAYMENT_OVERLAP.md) tested for one pair of batches. Sustained arrivals, concurrent ordering and fault recovery remain open. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06) · [Q62](QUESTIONS.en.md#q62)
 
 **Q09 · Existing evidence.** [L2.1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48991686759) passed 88 wallet cases. [L2.3b](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964) passed 56 autonomous ordering cases including each single-replica crash. [I4a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49161227574) showed peer progress during financial actor pauses. In the [short suite](../../simulations/computational/system_lab/evidence/comparison.json), all 12 fault runs across three variants and four profiles recorded three replica catch-ups and 21 certificate replays each. [The runner](../../simulations/computational/system_lab/network.py#L218-L250) rotates the paused replica and checks unchanged state after repeated delivery. These remain controls. The [fixed notice sender](../../experiments/hold_notice/notice.py#L22) belongs to a separate experiment. Q09 targets its outage under simultaneous S02 traffic. An unavailable route alone does not reproduce this combination.
 
