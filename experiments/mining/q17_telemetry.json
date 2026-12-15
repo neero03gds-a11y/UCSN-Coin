@@ -1,0 +1,408 @@
+{
+  "model": "q17-telemetry-v1",
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.16",
+  "seeds": [
+    402,
+    403,
+    404
+  ],
+  "trials_per_seed": 20000,
+  "window_T": 0.5,
+  "windows": 5,
+  "threshold": 5,
+  "planned_notice_T": -0.5,
+  "delay_release_T": 1,
+  "direct_rate": 4,
+  "external_rate": 36,
+  "observations_by_seed": {
+    "aligned": {
+      "402": {
+        "planned_notice_received_T": -0.5,
+        "unannounced_or_delay_notice_received_T": null,
+        "both_nodes_flag_same_bin_by_one_T_exit": 0.9996,
+        "both_nodes_flag_same_bin_by_one_T_delay": 0.00015,
+        "planned_exit_work_signal": {
+          "flagged_bins_fraction": 0.98353,
+          "first_window_probability": 0.98235,
+          "by_half_T": 0.98235,
+          "by_one_T": 0.9996,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.94835
+        },
+        "sudden_exit_work_signal": {
+          "flagged_bins_fraction": 0.98353,
+          "first_window_probability": 0.98235,
+          "by_half_T": 0.98235,
+          "by_one_T": 0.9996,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.94835
+        },
+        "healthy": {
+          "flagged_bins_fraction": 6e-05,
+          "first_window_probability": 5e-05,
+          "by_half_T": 5e-05,
+          "by_one_T": 0.00015,
+          "any_in_observation": 0.0003,
+          "p50_T_among_detected": 1.25,
+          "before_next_block_in_observation": 0.00015
+        },
+        "delivery_delay_A": {
+          "flagged_bins_fraction": 0.39339,
+          "first_window_probability": 0.98235,
+          "by_half_T": 0.98235,
+          "by_one_T": 0.9996,
+          "any_in_observation": 0.9996,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.6019
+        },
+        "delivery_delay_B": {
+          "flagged_bins_fraction": 6e-05,
+          "first_window_probability": 5e-05,
+          "by_half_T": 5e-05,
+          "by_one_T": 0.00015,
+          "any_in_observation": 0.0003,
+          "p50_T_among_detected": 1.25,
+          "before_next_block_in_observation": 0.00015
+        },
+        "both_nodes_flag_same_bin_delay": 0.00025,
+        "wire_proxy": {
+          "healthy_bytes_per_link_per_T": 21444.57608,
+          "exit_bytes_per_link_first_full_post_event_bin_per_T": 461.1615,
+          "delay_peak_bytes_per_link_in_release_bin_mean": 31724.2567
+        }
+      },
+      "403": {
+        "planned_notice_received_T": -0.5,
+        "unannounced_or_delay_notice_received_T": null,
+        "both_nodes_flag_same_bin_by_one_T_exit": 0.99995,
+        "both_nodes_flag_same_bin_by_one_T_delay": 0.0001,
+        "planned_exit_work_signal": {
+          "flagged_bins_fraction": 0.9836,
+          "first_window_probability": 0.98385,
+          "by_half_T": 0.98385,
+          "by_one_T": 0.99995,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.9508
+        },
+        "sudden_exit_work_signal": {
+          "flagged_bins_fraction": 0.9836,
+          "first_window_probability": 0.98385,
+          "by_half_T": 0.98385,
+          "by_one_T": 0.99995,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.9508
+        },
+        "healthy": {
+          "flagged_bins_fraction": 5e-05,
+          "first_window_probability": 5e-05,
+          "by_half_T": 5e-05,
+          "by_one_T": 0.0001,
+          "any_in_observation": 0.00025,
+          "p50_T_among_detected": 1.5,
+          "before_next_block_in_observation": 0.00015
+        },
+        "delivery_delay_A": {
+          "flagged_bins_fraction": 0.3935,
+          "first_window_probability": 0.98385,
+          "by_half_T": 0.98385,
+          "by_one_T": 0.99995,
+          "any_in_observation": 0.99995,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.5986
+        },
+        "delivery_delay_B": {
+          "flagged_bins_fraction": 5e-05,
+          "first_window_probability": 5e-05,
+          "by_half_T": 5e-05,
+          "by_one_T": 0.0001,
+          "any_in_observation": 0.00025,
+          "p50_T_among_detected": 1.5,
+          "before_next_block_in_observation": 0.00015
+        },
+        "both_nodes_flag_same_bin_delay": 0.0002,
+        "wire_proxy": {
+          "healthy_bytes_per_link_per_T": 21457.6682,
+          "exit_bytes_per_link_first_full_post_event_bin_per_T": 460.69,
+          "delay_peak_bytes_per_link_in_release_bin_mean": 31705.96435
+        }
+      },
+      "404": {
+        "planned_notice_received_T": -0.5,
+        "unannounced_or_delay_notice_received_T": null,
+        "both_nodes_flag_same_bin_by_one_T_exit": 0.99955,
+        "both_nodes_flag_same_bin_by_one_T_delay": 0.0002,
+        "planned_exit_work_signal": {
+          "flagged_bins_fraction": 0.98336,
+          "first_window_probability": 0.98425,
+          "by_half_T": 0.98425,
+          "by_one_T": 0.99955,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.9518
+        },
+        "sudden_exit_work_signal": {
+          "flagged_bins_fraction": 0.98336,
+          "first_window_probability": 0.98425,
+          "by_half_T": 0.98425,
+          "by_one_T": 0.99955,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.9518
+        },
+        "healthy": {
+          "flagged_bins_fraction": 9e-05,
+          "first_window_probability": 0.0,
+          "by_half_T": 0.0,
+          "by_one_T": 0.0002,
+          "any_in_observation": 0.00045,
+          "p50_T_among_detected": 1.5,
+          "before_next_block_in_observation": 5e-05
+        },
+        "delivery_delay_A": {
+          "flagged_bins_fraction": 0.39336,
+          "first_window_probability": 0.98425,
+          "by_half_T": 0.98425,
+          "by_one_T": 0.99955,
+          "any_in_observation": 0.99955,
+          "p50_T_among_detected": 0.5,
+          "before_next_block_in_observation": 0.6069
+        },
+        "delivery_delay_B": {
+          "flagged_bins_fraction": 9e-05,
+          "first_window_probability": 0.0,
+          "by_half_T": 0.0,
+          "by_one_T": 0.0002,
+          "any_in_observation": 0.00045,
+          "p50_T_among_detected": 1.5,
+          "before_next_block_in_observation": 5e-05
+        },
+        "both_nodes_flag_same_bin_delay": 0.00035,
+        "wire_proxy": {
+          "healthy_bytes_per_link_per_T": 21422.85576,
+          "exit_bytes_per_link_first_full_post_event_bin_per_T": 461.794,
+          "delay_peak_bytes_per_link_in_release_bin_mean": 31688.51975
+        }
+      }
+    },
+    "random_phase": {
+      "402": {
+        "planned_notice_received_T": -0.5,
+        "unannounced_or_delay_notice_received_T": null,
+        "both_nodes_flag_same_bin_by_one_T_exit": 0.98725,
+        "both_nodes_flag_same_bin_by_one_T_delay": 0.0003,
+        "planned_exit_work_signal": {
+          "flagged_bins_fraction": 0.82987,
+          "first_window_probability": 0.2198,
+          "by_half_T": 0.2198,
+          "by_one_T": 0.98725,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.639497,
+          "before_next_block_in_observation": 0.93645
+        },
+        "sudden_exit_work_signal": {
+          "flagged_bins_fraction": 0.82987,
+          "first_window_probability": 0.2198,
+          "by_half_T": 0.2198,
+          "by_one_T": 0.98725,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.639497,
+          "before_next_block_in_observation": 0.93645
+        },
+        "healthy": {
+          "flagged_bins_fraction": 0.00011,
+          "first_window_probability": 0.0002,
+          "by_half_T": 0.0002,
+          "by_one_T": 0.0003,
+          "any_in_observation": 0.00055,
+          "p50_T_among_detected": 0.906023,
+          "before_next_block_in_observation": 0.0002
+        },
+        "delivery_delay_A": {
+          "flagged_bins_fraction": 0.24048,
+          "first_window_probability": 0.2198,
+          "by_half_T": 0.2198,
+          "by_one_T": 0.98725,
+          "any_in_observation": 0.98725,
+          "p50_T_among_detected": 0.636655,
+          "before_next_block_in_observation": 0.5276
+        },
+        "delivery_delay_B": {
+          "flagged_bins_fraction": 0.00011,
+          "first_window_probability": 0.0002,
+          "by_half_T": 0.0002,
+          "by_one_T": 0.0003,
+          "any_in_observation": 0.00055,
+          "p50_T_among_detected": 0.906023,
+          "before_next_block_in_observation": 0.0002
+        },
+        "both_nodes_flag_same_bin_delay": 0.0005,
+        "wire_proxy": {
+          "healthy_bytes_per_link_per_T": 21456.28728,
+          "exit_bytes_per_link_first_full_post_event_bin_per_T": 463.2545,
+          "delay_peak_bytes_per_link_in_release_bin_mean": 26442.3029
+        }
+      },
+      "403": {
+        "planned_notice_received_T": -0.5,
+        "unannounced_or_delay_notice_received_T": null,
+        "both_nodes_flag_same_bin_by_one_T_exit": 0.9873,
+        "both_nodes_flag_same_bin_by_one_T_delay": 0.00015,
+        "planned_exit_work_signal": {
+          "flagged_bins_fraction": 0.83093,
+          "first_window_probability": 0.22045,
+          "by_half_T": 0.22045,
+          "by_one_T": 0.9873,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.641539,
+          "before_next_block_in_observation": 0.9376
+        },
+        "sudden_exit_work_signal": {
+          "flagged_bins_fraction": 0.83093,
+          "first_window_probability": 0.22045,
+          "by_half_T": 0.22045,
+          "by_one_T": 0.9873,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.641539,
+          "before_next_block_in_observation": 0.9376
+        },
+        "healthy": {
+          "flagged_bins_fraction": 7e-05,
+          "first_window_probability": 0.00015,
+          "by_half_T": 0.00015,
+          "by_one_T": 0.00015,
+          "any_in_observation": 0.00035,
+          "p50_T_among_detected": 1.280617,
+          "before_next_block_in_observation": 0.0002
+        },
+        "delivery_delay_A": {
+          "flagged_bins_fraction": 0.24093,
+          "first_window_probability": 0.22045,
+          "by_half_T": 0.22045,
+          "by_one_T": 0.9873,
+          "any_in_observation": 0.9873,
+          "p50_T_among_detected": 0.638463,
+          "before_next_block_in_observation": 0.5249
+        },
+        "delivery_delay_B": {
+          "flagged_bins_fraction": 7e-05,
+          "first_window_probability": 0.00015,
+          "by_half_T": 0.00015,
+          "by_one_T": 0.00015,
+          "any_in_observation": 0.00035,
+          "p50_T_among_detected": 1.280617,
+          "before_next_block_in_observation": 0.0002
+        },
+        "both_nodes_flag_same_bin_delay": 0.0003,
+        "wire_proxy": {
+          "healthy_bytes_per_link_per_T": 21434.56938,
+          "exit_bytes_per_link_first_full_post_event_bin_per_T": 459.954,
+          "delay_peak_bytes_per_link_in_release_bin_mean": 26440.29815
+        }
+      },
+      "404": {
+        "planned_notice_received_T": -0.5,
+        "unannounced_or_delay_notice_received_T": null,
+        "both_nodes_flag_same_bin_by_one_T_exit": 0.9874,
+        "both_nodes_flag_same_bin_by_one_T_delay": 0.00015,
+        "planned_exit_work_signal": {
+          "flagged_bins_fraction": 0.83101,
+          "first_window_probability": 0.22085,
+          "by_half_T": 0.22085,
+          "by_one_T": 0.9874,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.63915,
+          "before_next_block_in_observation": 0.93875
+        },
+        "sudden_exit_work_signal": {
+          "flagged_bins_fraction": 0.83101,
+          "first_window_probability": 0.22085,
+          "by_half_T": 0.22085,
+          "by_one_T": 0.9874,
+          "any_in_observation": 1.0,
+          "p50_T_among_detected": 0.63915,
+          "before_next_block_in_observation": 0.93875
+        },
+        "healthy": {
+          "flagged_bins_fraction": 0.00011,
+          "first_window_probability": 0.0001,
+          "by_half_T": 0.0001,
+          "by_one_T": 0.00015,
+          "any_in_observation": 0.00055,
+          "p50_T_among_detected": 1.105711,
+          "before_next_block_in_observation": 0.00025
+        },
+        "delivery_delay_A": {
+          "flagged_bins_fraction": 0.24083,
+          "first_window_probability": 0.22085,
+          "by_half_T": 0.22085,
+          "by_one_T": 0.9874,
+          "any_in_observation": 0.9874,
+          "p50_T_among_detected": 0.636273,
+          "before_next_block_in_observation": 0.53285
+        },
+        "delivery_delay_B": {
+          "flagged_bins_fraction": 0.00011,
+          "first_window_probability": 0.0001,
+          "by_half_T": 0.0001,
+          "by_one_T": 0.00015,
+          "any_in_observation": 0.00055,
+          "p50_T_among_detected": 1.105711,
+          "before_next_block_in_observation": 0.00025
+        },
+        "both_nodes_flag_same_bin_delay": 0.00035,
+        "wire_proxy": {
+          "healthy_bytes_per_link_per_T": 21460.34614,
+          "exit_bytes_per_link_first_full_post_event_bin_per_T": 464.1285,
+          "delay_peak_bytes_per_link_in_release_bin_mean": 26500.3502
+        }
+      }
+    }
+  },
+  "block_only": {
+    "normal_or_telemetry_delay": {
+      "fixed": {
+        "first_mean_T": 0.999794,
+        "first_p95_T": 2.996958,
+        "blocks_2_to_8_mean_T": 1.00143,
+        "blocks_33_to_64_mean_T": 0.999018
+      },
+      "asert_like_8T": {
+        "first_mean_T": 0.999794,
+        "first_p95_T": 2.996958,
+        "blocks_2_to_8_mean_T": 1.010253,
+        "blocks_33_to_64_mean_T": 1.000703
+      },
+      "asert_like_32T": {
+        "first_mean_T": 0.999794,
+        "first_p95_T": 2.996958,
+        "blocks_2_to_8_mean_T": 1.002123,
+        "blocks_33_to_64_mean_T": 1.001898
+      }
+    },
+    "planned_or_sudden_exit": {
+      "fixed": {
+        "first_mean_T": 9.997938,
+        "first_p95_T": 29.969576,
+        "blocks_2_to_8_mean_T": 10.0143,
+        "blocks_33_to_64_mean_T": 9.990184
+      },
+      "asert_like_8T": {
+        "first_mean_T": 9.997938,
+        "first_p95_T": 29.969576,
+        "blocks_2_to_8_mean_T": 2.972754,
+        "blocks_33_to_64_mean_T": 1.00573
+      },
+      "asert_like_32T": {
+        "first_mean_T": 9.997938,
+        "first_p95_T": 29.969576,
+        "blocks_2_to_8_mean_T": 5.970928,
+        "blocks_33_to_64_mean_T": 1.468277
+      }
+    }
+  }
+}

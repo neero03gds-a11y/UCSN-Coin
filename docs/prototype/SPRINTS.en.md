@@ -137,7 +137,7 @@ Match requests, arrival times, economic profile, CPU, port and aggregate link bu
 
 **Status** – in progress. [Q15–Q19](QUESTIONS.en.md#q15)
 
-**[Q15 · Approved joint trial](../../experiments/mining/DUAL.md#english).** The first [ranked option](../../experiments/mining/README.md#ranking) passed standalone SHA-256d, synthetic Bitcoin AuxPoW and both mixed orders on all three prototypes. Work is checked before block storage and on replay in the opt-in lab. Live pools, ASICs and competing block eligibility remain open. After a simulated 90% capacity loss the mean interval rose to 10.10 baseline units until manual correction. Next, compare automatic responses under [Q17](QUESTIONS.en.md#q17) without fixing a production interval.
+**[Q15 · Approved joint trial](../../experiments/mining/DUAL.md#english).** The first [ranked option](../../experiments/mining/README.md#ranking) passed standalone SHA-256d, synthetic Bitcoin AuxPoW and both mixed orders on all three prototypes. Work is checked before block storage and on replay in the opt-in lab. Live pools, ASICs and competing block eligibility remain open. After a simulated 90% capacity loss the mean interval rose to 10.10 baseline units until manual correction. [Q17 receiver-side measurement and block-only adaptation](../../experiments/mining/Q17_TELEMETRY.md#english) compared announced exit, sudden exit and delayed samples. An isolated observer confused delayed delivery with loss. Wire cost, shared delays and restart remain open.
 
 Specify work, proof, target, difficulty adjustment, independent work ranges, block acceptance and reward rules. Provide shared test vectors and a reference miner. Evaluate CPU, GPU and combined execution.
 

@@ -278,3 +278,7 @@ The [24-trial breakdown](RESOURCES.md) compares link traffic and modelled CPU wo
 A [d125989a](https://github.com/neero03gds-a11y/UCSN-Coin/commit/d125989a4d322e729c0ecd1526e980746ed57bfd) verzió [közös tesztjében](../../simulations/computational/system_lab/suite.py) a cél a pénzügyi eredmény megőrzése útvonal- és blokkválasztás mellett. A `python ucsn.py suite --out ucsn-check` négy profilt vizsgál két üzemmódban. R2-P9 v1 **8/8**, R2-P9 v2 **8/8**, DAG-2 **8/8**. A [mérési adatok](../../simulations/computational/system_lab/evidence/comparison.json) profilon belüli egyezést igazolnak. Azonos fizikai kapacitású mérés még szükséges.
 
 The goal at this revision was to preserve financial outcomes across routing and parent selection changes. All three variants passed eight trials each across four profiles and two modes. [Results](../../simulations/computational/system_lab/evidence/comparison.md) establish agreement within each profile. Matched physical capacity remains to be tested.
+
+### 2026-12-15 · Q17 · Poolkapacitás / Pool capacity
+
+[A hárommagos mérés és ismétlési parancs / Three-seed trial and reproduction](../../experiments/mining/Q17_TELEMETRY.md) · [JSON](../../experiments/mining/q17_telemetry.json). Az elkülönített modell a korai jelzés idejét és forgalmát, a késés okozta téves jelzést és a blokkalapú igazítást méri. Standalone model of warning latency, traffic, delivery delays and block-only retargeting.
