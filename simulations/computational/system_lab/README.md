@@ -1,8 +1,22 @@
 # UCSN-Coin • integrált kutatási prototípus
 
+[8 tizedesjegy](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+
 Ez az ág egy ismételhető helyi futásban kapcsolja össze az L2 sorrendi konszenzust, a tárcareplikákat, az eredeti blokkválasztókat és a SIM-013 gazdasági számításait. A hálózatot egy Python-folyamat szimulálja. A tesztkulcsok nyilvánosak, a tesztegyenlegeknek nincs pénzértékük. A program nem kapcsolódik külső hálózathoz.
 
 [English](README.en.md) · [Mért eredmények](evidence/summary.json) · [Források és döntések](../../../docs/hu/09_AKTUALIS_FORRASOK.md) · [Integrációs terv](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
+
+## DAG-referencia nyolc tizedesjeggyel
+
+A repó gyökeréből futtatható próba a meglévő 14 blokkos tesztet használja 180 milliárd UCSN kerettel és ciklusonként 1 260 000 000 jogosító blokkal. Az alapértelmezett futás megőrzi a korábbi 30 milliós összehasonlítást. Mindkét modell egész atomokkal számol, 1 UCSN = 100 000 000 atom.
+
+```bash
+python ucsn.py run --dag8 --out dag8-fault
+python ucsn.py run --dag8 --clean --out dag8-clean
+python ucsn.py verify dag8-fault/33 --control dag8-clean/33
+```
+
+Az új SQLite-naplók a tárcaegyenleget 8 bájton, előjel nélkül, a legnagyobb helyi értékű bájttal kezdve tárolják. A régi nemnegatív egész egyenlegek is olvashatók. A JSON-összegeket pontos egész számként kell beolvasni. A [tesztek](test_precision.py) ellenőrzik egy atom átutalását, a jutalékot, a teljes normál keretet ciklusonként összesítve és az előjeles 64 bites tartomány feletti egyenleg visszaolvasását. A jelenlegi maradványelszámolás az utolsó ciklusban még megemelheti a jutalmat.
 
 ## Indítás
 
@@ -46,7 +60,7 @@ A [konszenzusjegyzék](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.m
 | M07–M09 | Az első aktivitási lépcső előzetes aktivitás nélkül indul. Minden aktivált lépcső 33/67. A második ciklus végétől legalább 10% jutaléknövekedés esetén a következő ciklusra egy lépcső indul. Egyébként a lépcső eltolódik, a normál keret kimerülése után is. |
 | M10 | A bányász bevételét a forgatókönyv költségfeltételezésével vetjük össze. Ebből valós fenntarthatóság nem következik. A végleges dinamikus díjképlet továbbra is nyitott. |
 
-A normál 210 000 blokkos ciklus és az 1,33-as szorzó a kutatási alap. A 30 milliós keret, 70/30 felosztás, nyolc lépcső, 10⁻⁸ egység, lefelé kerekített jutalék, a megújuló bányászbevétel beszámítása és a jóváírás pontos módja szimulációs választás. A már kiosztott nyitóegyenlegeket levonjuk a normál tartalékból. A [gyorsított próba](accelerated.json) kétblokkos ciklusokkal és kicsinyített tesztkészlettel vizsgálja a szélső eseteket. Ezzel nem módosulnak a protokoll döntései.
+A régi BTC-időalap 210 000 blokkos ciklust használ. Az aktivitási szorzó 1,33. A 30 milliós keret, 70/30 felosztás, nyolc lépcső, lefelé kerekített jutalék, a megújuló bányászbevétel beszámítása és a jóváírás pontos módja szimulációs választás. A már kiosztott nyitóegyenlegeket levonjuk a normál tartalékból. A [gyorsított próba](accelerated.json) kétblokkos ciklusokkal és kicsinyített tesztkészlettel vizsgálja a szélső eseteket. Ezzel nem módosulnak a protokoll döntései.
 
 A naplóban a remint az új blokkba visszakerülő jutalék, az activity az új aktivitási kibocsátás. A paid_fees a ténylegesen kifizetett felhasználói összeg jutalékból származó részét mutatja. A season_over a blokk utáni állapot. A szezon utolsó kibocsátó blokkjának jutalékai még a szezonhoz tartoznak.
 

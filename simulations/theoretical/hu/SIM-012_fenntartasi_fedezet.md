@@ -1,5 +1,7 @@
 # SIM-012 – Hálózati önfenntartás
 
+> **Irányadó döntések** · [Fenntarthatósági vizsgálat](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-coverage) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+
 Dátum: 2026-12-04–05
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: RESEARCHING.

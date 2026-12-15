@@ -1,5 +1,7 @@
 # Gazdasági modell
 
+[8 tizedesjegy](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference)
+
 **2026-12-15 · [A jutalék és az aktivitási kibocsátás szétválasztása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)**
 
 A jutalék a normál és az aktivitási keret együttes kifutásáig teljes egészében a jogosult felhasználóké. A kifutás után 33% a bányászoké és 67% a jogosultaké. Az aktivitási kibocsátás az első lépcsőtől 33/67 arányú. A 10%-os feltétel és az eltolás csak az aktivitási lépcsőkre vonatkozik.

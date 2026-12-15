@@ -2,7 +2,7 @@
 from dataclasses import dataclass, field
 from fractions import Fraction
 
-from history import ATOMS
+from ucsn_units import ATOMS
 
 MINER_PERCENT = 33
 DAY = 86400

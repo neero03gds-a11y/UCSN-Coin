@@ -1,5 +1,7 @@
 # SIM-003 – Fordított aktivitási kibocsátás
 
+> **Irányadó döntések** · [Jutalék, aktivitási kibocsátás és szezonhatár](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · [Felezés és aktivitási szorzó](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m07-m08)
+
 Dátum: 2026-12-04
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: RESEARCHING.

@@ -1,5 +1,9 @@
 # UCSN Coin – T03: Bitcoin-alapú technológiai alapok és fejlesztési követelmények
 
+> **Aktuális szabályok** · [8 tizedesjegy](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+>
+> Az alábbi egytizedes példák az eredeti tanulmányt őrzik. Új számításoknál 1 UCSN = 100 000 000 atom.
+
 **T03 · v0.1 · 2026. december 8. · RESEARCHING / elméleti alternatívák, nem ACCEPTED vagy INTEGRATED**  
 [English mirror](README.en.md)
 
@@ -83,6 +87,8 @@ P0 = alap és forrástérkép, P1 = gazdasági motor, P2 = integráció/benchmar
 **Ellenőrzött kapcsolódási pontok / technológia:** T01 KT02–KT03, KT08 és T02 AT01; Bitcoin Core GetBlockSubsidy, CAmount, consensus halving parameters. Új gazdasági óra és reserve state.
 
 **Fejlesztendő:** Paraméteres SB=normál, SA=aktivitási, SR=megújuló készlet, SP=közösségi fedezet, SF=szabad/foglalt tulajdon. A számviteli invariáns Smax=SB+SA+SR+SP+SF; követelés és fedezet nem adódik kétszer. T01 összehasonlítási modell: 180 Mrd, 70/30 (alternatíva 80/20), 1 UCSN=10 atom, 126 M másodperc névleges felezés, 1,33-as aktivitási szorzó és 8 lépcső kutatási konfiguráció. Rögzített epochkeret; kumulatív különbségképzés, ellenőrzött int64/128 vagy pontos aritmetika; nincs float. 0,25% és 0,5% alatti tört atomi díjak: rounding/remnant finanszírozás döntési kapu, nem változtatás. Normál kifutás, M08 eltolódás, M09 egy maradó lépcső, M06 30 napos gyűjtés és újrabányászás, blokkhiány, korábbi ciklusarány megőrzése. MTP vagy más konszenzusidő, monotón kanonikus idő, 30/365 nap és határponti sorrend. A signed 32 bites height 10 BPS-nél kb. 6,8 év alatt elérné a felső határát; ha ilyen sűrű teljes blokkokat választunk, height, index, szerializáció, locktime, RPC, DAA és mining típusok 64 bites/megfelelő tartományának auditja kötelező. Tailstorm részblokkszám külön counter, nem block height.
+
+> [A példa aktuális alapegysége · 0,00000001 UCSN](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8)
 
 **Elfogadási feltétel:** Határérték-, hosszú idő-, epoch- és blokkszünet tesztek; nulla készleteltérés; pontos első/utolsó atom; azonos névleges kibocsátási görbe eltérő blokksebességnél a választott szabály szerint.
 

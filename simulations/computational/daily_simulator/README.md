@@ -1,5 +1,11 @@
 # SIM-013 napi szimulátor
 
+[8 tizedesjegy](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+
+[8 decimal places](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+
+A BTC-adatsor visszajátszása megtartja az eredeti ciklushosszt. A [nyolctizedes DAG-próba](../system_lab/README.md) külön futtatható.
+
 ## V0 · R1
 
 Python 3.10+ standard library. Run from this directory. The source manifest is pinned by default. For a replacement with the same schema and genesis convention, pass its SHA-256 through `--manifest-sha256`.

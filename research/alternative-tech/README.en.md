@@ -1,5 +1,9 @@
 # UCSN Coin – T02: alternative technological foundations and development requirements
 
+> **Current rules** · [8 decimal places](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+>
+> The one-decimal examples below reproduce the original study. Use 100,000,000 atoms per UCSN for new calculations.
+
 **T02 v0.1 · 8 December 2026 · RESEARCHING / theoretical alternatives, not ACCEPTED or INTEGRATED**  
 [Hungarian primary version](README.md)
 
@@ -63,6 +67,8 @@ This is a logical interface, not one running multi-chain network; no bridge or c
 **Purpose and rationale:** Raw BPS and per-block subsidy are misleading comparisons. Different epoch/cut/chain/finality models mean supply cannot simply scale with block count.
 
 **Reuse / development tasks:** Shared research configuration: 180bn UCSN, 70/30, 0.1 UCSN, same nominal 126m-second halving, 1.33 and eight activity steps, 30/365 days; 80/20 and other M01–M10 parameters separate. SB/SA epoch budget and exact cumulative arithmetic; do not require 50 UCSN per block on other foundations. Separate M06 30-day J growth from long M08 epoch. Kaspa 10 BPS, Alephium 2 BPS and CKB variable BPS are starting network parameters only. Specify consensus time, block pauses and reward events per platform; equal economic time and budget do not imply equal block reward.
+
+> [Updated unit for this example · 0.00000001 UCSN](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8)
 
 **Acceptance criteria:** Same time-proportional cumulative budget and oracle; zero supply discrepancy; block-parameter change does not automatically change supply.
 

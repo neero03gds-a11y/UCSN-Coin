@@ -1,5 +1,7 @@
 # SIM-009 – Gördülő referenciaforgalom
 
+> **Irányadó döntések** · [Referenciaforgalom](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m02-reference)
+
 Dátum: 2026-12-05
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: ACCEPTED.

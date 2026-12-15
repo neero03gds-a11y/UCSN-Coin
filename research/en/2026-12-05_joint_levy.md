@@ -1,4 +1,7 @@
 # ECO-R004 – Jointly funded community levy
+
+[Fee options](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m01-fee) · [Eligibility independent of wealth](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility) · [Levies, activity issuance and season boundary](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+
 Date: 2026-12-05. Status: PROPOSED – deferred for theoretical research; integration not approved.
 
 ## Proposal

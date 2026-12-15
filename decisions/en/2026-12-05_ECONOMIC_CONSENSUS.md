@@ -1,5 +1,36 @@
 # Economic consensus register – 2026-12-05
 
+[Magyar](../hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8)
+
+[8 decimal places](#ucsn-8) · [180 billion DAG reference](#dag-reference) · [Levies, activity issuance and season boundary](#m06-m08-20261215)
+
+[Fee options](#m01-fee) · [Reference turnover](#m02-reference) · [Proportional exclusion](#m03-exclusion) · [Cost-of-living index](#m04-index) · [Eligibility independent of wealth](#m05-eligibility) · [Halving and activity multiplier](#m07-m08) · [Sustainability study](#m10-coverage)
+
+<a id="ucsn-8"></a>
+
+## 2026-12-15 · UCSN precision (ACCEPTED)
+
+**1 UCSN = 100,000,000 atoms.** The smallest transferable amount is **0.00000001 UCSN**. This supersedes the one-decimal assumption in the Kaspa, alternative technology, Bitcoin and DAG studies. Earlier simulations keep their original units for reproducibility. Increasing precision leaves amounts in UCSN and the rules for fees and issuance unchanged.
+
+<a id="dag-reference"></a>
+
+### Supply and timing used in comparisons
+
+| Parameter | Historical BTC baseline | DAG research reference |
+|---|---:|---:|
+| Total UCSN | 30,000,000 | 180,000,000,000 |
+| Normal / activity UCSN | 21,000,000 / 9,000,000 | 126,000,000,000 / 54,000,000,000 |
+| Reward-bearing block rate | 1 every 600 s | 10 per second |
+| Blocks per halving period | 210,000 | 1,260,000,000 |
+
+Both models start at 50 UCSN per reward-bearing block. The [DAG study](../../simulations/computational/block_geometry/DAG_ECONOMIC_SCALING.md#dag-en) explains the 6,000× scaling. Supply and block rate remain research parameters. The 30-day levy cycle stays separate.
+
+The DAG reference has 18,000,000,000,000,000,000 atoms. Use exact integers throughout. Signed 64-bit storage cannot hold this amount. Multiplication may need more than 64 bits. Fee fractions and the final halving remainder still require explicit handling.
+
+**Precision check in the prototype.** With 180 billion UCSN, a 70/30 split, 1,260,000,000 blocks per period and rewards starting at height zero, the current calculation preserves the 126 billion normal cap. When the remaining amount is distributed in period 34, the average rises from 1 to 11 atoms per block. The test checks the cap. A monotone final reward schedule is still unresolved. With per-transfer rounding down, the first whole atom of levy appears at 200 atoms sent at 0.50% or 400 at 0.25%. These are rounding thresholds, not minimum transfer amounts.
+
+[Calculation](../../simulations/computational/daily_simulator/economy.py) · [Tests](../../simulations/computational/system_lab/test_precision.py)
+
 <a id="m06-m08-20261215"></a>
 
 ## 2026-12-15 – Levies, activity issuance and the end of the mining season (ACCEPTED)
@@ -29,17 +60,17 @@ Sources: available December 3–5 project conversation extracts, especially expl
 | ID | Status | Recorded principle |
 |---|---|---|
 | G01 | ACCEPTED | Free ownership and exclusive owner control; no holding fee, wallet cap or cross-border surcharge. |
-| G02 | ACCEPTED | Standard total fee 0.50%, including maintenance. |
-| G03 | ACCEPTED | Verified legal entity discount: 0.25% community levy plus technical fee; sender chooses per transaction, no payment request or minimum amount. |
-| G04 | ACCEPTED | Discounted sender exclusion T=K*N/F days; outstanding exclusions accumulate; no clawback. |
-| G05 | ACCEPTED | Actual 1–365 days from first credit, then trailing 365 days; incoming turnover primary, outgoing including current spending as fallback; when both expire a new transaction restarts reference. |
-| G06 | ACCEPTED | Zero or below-minimum balance and owner inactivity together continuously for 30 days suspend eligibility; ownership intact; reactivation possible. |
-| G07 | ACCEPTED | Daily basic food in UCSN, voluntary equally weighted wallet input; 30-day median ±50% filtering and retained mean as accepted research baseline; no mandatory external FX feed. |
-| G08 | ACCEPTED | Equal, time-proportional, fee-free redistribution; buffer does not fund maintenance. |
-| G09 | ACCEPTED | Each wallet's own 30-day due dates start at creation, staggered to reduce load. Payment requires available value to be proportionally distributable among users eligible at that time. No separate arbitrary or food-value payout threshold. Supersedes earlier first-of-month timing. Undistributable remainder accumulates. |
-| G10 | PARTIAL | Finite supply and normal halving accepted; earlier accepted historical 30m = 21m + 4.5m + 4.5m model; later 21m+9m, 42m, 70/30 and 80/20 variants mean current exact cap and split are not closed. |
-| G11 | PARTIAL | Activity issuance increases inversely to normal issuance within finite cap; first cycle sets baseline; next cycle must exceed preceding levy total; failure shifts entire activity schedule, no double activation. Precise curve, cycle and ratio open. |
-| G12 | PARTIAL | Separate maintenance fee, sustainability after mining; validator transition a research direction, only if safety demonstrated. Exact fee and coverage open. |
+| G02 | SUPERSEDED | Standard total fee 0.50%, including maintenance. [Update](#m01-fee) |
+| G03 | SUPERSEDED | Verified legal entity discount: 0.25% community levy plus technical fee; sender chooses per transaction, no payment request or minimum amount. [Update](#m01-fee) |
+| G04 | ACCEPTED | Discounted sender exclusion T=K*N/F days; outstanding exclusions accumulate; no clawback. [Update](#m03-exclusion) |
+| G05 | ACCEPTED | Actual 1–365 days from first credit, then trailing 365 days; incoming turnover primary, outgoing including current spending as fallback; when both expire a new transaction restarts reference. [Update](#m02-reference) |
+| G06 | SUPERSEDED | Zero or below-minimum balance and owner inactivity together continuously for 30 days suspend eligibility; ownership intact; reactivation possible. [Current eligibility rule](#m05-eligibility) |
+| G07 | ACCEPTED | Daily basic food in UCSN, voluntary equally weighted wallet input; 30-day median ±50% filtering and retained mean as accepted research baseline; no mandatory external FX feed. [Update](#m04-index) |
+| G08 | ACCEPTED | Equal, time-proportional, fee-free redistribution; buffer does not fund maintenance. [Update](#m06-m08-20261215) |
+| G09 | ACCEPTED | Each wallet's own 30-day due dates start at creation, staggered to reduce load. Payment requires available value to be proportionally distributable among users eligible at that time. No separate arbitrary or food-value payout threshold. Supersedes earlier first-of-month timing. Undistributable remainder accumulates. [Update](#m06-m08-20261215) |
+| G10 | PARTIAL | Finite supply and normal halving accepted; earlier accepted historical 30m = 21m + 4.5m + 4.5m model; later 21m+9m, 42m, 70/30 and 80/20 variants mean current exact cap and split are not closed. [Update](#dag-reference) |
+| G11 | PARTIAL | Activity issuance increases inversely to normal issuance within finite cap; first cycle sets baseline; next cycle must exceed preceding levy total; failure shifts entire activity schedule, no double activation. Precise curve, cycle and ratio open. [Update](#m06-m08-20261215) |
+| G12 | PARTIAL | Separate maintenance fee, sustainability after mining; validator transition a research direction, only if safety demonstrated. Exact fee and coverage open. [Update](#m10-coverage) |
 | G13–15 | REVIEW | Earlier donation, aid and state participation principles to be retrieved and reconciled with reform; absence of earlier consensus not asserted, no guessed approvals. |
 
 ## G09 implementation boundary
@@ -62,11 +93,15 @@ Integration: HU and EN documents 01–08 and related SIM-001/SIM-004 records. Th
 Sources are not a complete raw archive; uncertain historical decisions are not marked ACCEPTED. 70/30 and 80/20, technical fee and issuance curve are not new approvals.
 
 ## 2026-12-05 – G11: continuous activity issuance (ACCEPTED)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 Owner-approved: meeting the economic condition in the completed cycle (exceeding the preceding cycle's community levy total) activates the next 210,000-block cycle's activity allocation. The allocation is issued proportionally per block alongside normal mining rewards. Normal rewards belong to the miner; extra activity issuance is a shared reward for all eligible economic participants and miners, not exclusive income of the block producer. If the condition fails, the activity stage is deferred without combining stages. The first cycle sets the reference. Issuance and distribution are distinct processes; alignment with G09 timing and precise accounting remain to be specified.
 Mathematics: for stage allocation A_k, activity issuance per block in the activated cycle is A_k/210000, otherwise zero. Rounding remainder, exact beneficiary shares and block maintenance after normal subsidy ends remain open. The 70/30 ratio and 1.3 multiplier are preferred research directions; eight stages and four-year duration are simulation assumptions, not part of this decision.
 First study reconciliation: preserve and extend collective issuance with continuous scheduling; preserve redistribution and equality principles (sections 15–17), reconcile accounting of distinct sources; extend sustainability with smoother rewards over time. Status: ACCEPTED, not INTEGRATED.
 
 ## 2026-12-05 – G11/G12: mining after normal block subsidy exhaustion (ACCEPTED)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 The end of the normal block subsidy does not mean the end of mining or block production. Miners continue producing blocks and validating transactions, allowing any remaining activity allocation to be issued per block when economic conditions are met. Miner revenue then comes from the separate network-maintenance transaction fee and, when eligible, their share of collective activity rewards. Continuous block production remains necessary during unsuccessful activity cycles and after the entire supply is exhausted; its economic funding is a G12 research question, not demonstrated self-sustainability. Any future change to validation technology is outside this decision.
 First study reconciliation: preserve finite issuance, collective rewards and autonomous sustainability; extend with continuity of block production after normal issuance ends. ACCEPTED, not INTEGRATED.
 
@@ -80,6 +115,8 @@ A donation is a standard economic transaction. Both the technical fee and standa
 Verified aid organizations may choose between standard and discounted transactions, subject to the general time-proportional exclusion consequences. The technical fee applies under uniform rules. Organizations themselves decide between immediate aid and longer-term community contributions; no special aid-organization privilege. First study reconciliation: preserve and extend voluntariness, free disposition, equality and collective responsibility. ACCEPTED, not INTEGRATED.
 Related G03/G04 research question (PROPOSED): extend the discount and identical consequences to all ordinary users, with voluntary additional levy available to everyone; universal extension has not yet been finalized. G13's absence of special donation discounts remains unchanged.
 
+<a id="m01-fee"></a>
+
 ## 2026-12-05 – G02/G03/G04/G12/G14: universal fee choice and separate fees (ACCEPTED)
 Every economic participant (individual, business, aid organization and other user) may choose per transaction on equal terms: standard 0.50% community levy + dynamic operating fee; discounted 0.25% community levy + dynamic operating fee; voluntarily increased community levy above the standard rate + dynamic operating fee. The accepted G04 time-proportional eligibility exclusion remains applicable to discounts; extra contributions confer no special eligibility or reward. The earlier legal-entity restriction and the standard 0.50% total fee inclusive of maintenance are SUPERSEDED by this decision. The separate operating fee varies with supply and demand and maintenance needs; its exact technology-dependent algorithm remains open. Under G13, donating itself grants no special discount; the general freedom of choice applies equally to everyone. Combined affordability of both fees remains subject to research. First study reconciliation: sections 11 free disposition, 12 community levy, 14–17 redistribution and equality; reinforce universal choice, amend fee model, preserve sustainability. ACCEPTED, not INTEGRATED.
 
@@ -90,14 +127,20 @@ A state is an economic participant on the same terms as every other user. Partic
 With owner approval, new section 36 in Part VI of the [philosophical study](../../docs/en/01_PHILOSOPHY.md): verifiable public aid-seeker identity, voluntary example of companies and states, free individual identity disclosure and moving beyond money as a taboo as a civilizational possibility. Preserves equality, trust, freedom and privacy principles in sections 3, 4, 6, 7, 20–22 and 35. No general identification requirement or privilege introduced. Only this philosophical addition is integrated; other decisions retain their statuses.
 
 ## 2026-12-05 – G11/G12: dual role of the remaining activity allocation (ACCEPTED)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 After normal block subsidy exhaustion, the next unused activity stage may be used as an exclusive mining reward without the economic activation condition. If the collective economic condition is also met, the next available stage may be activated as a community reward shared by all eligible participants, including miners. Example: if stages 6, 7 and 8 remain, stage 6 funds mining rewards and stage 7 funds collective rewards only if the economic condition is met. Both components are issued proportionally over 210,000 blocks from the same finite activity allocation, without double counting. If no further unallocated stage exists, further collective issuance is unavailable. This special post-subsidy rule supplements the prior G11/G12 decision; levy-funded community redistribution remains unchanged. Exact state transitions across successive cycles and distribution mathematics remain to be specified. First study reconciliation: sections 9 finite supply, 10 network maintenance, 23 collective performance; preserve and extend by separating the unconditional maintenance component from conditional collective issuance. ACCEPTED, not INTEGRATED.
 
 ## 2026-12-05 – G11/G12: priority rule for the final activity stage (ACCEPTED)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 After normal block subsidy exhaustion, if only one unused activity stage remains and the economic activation condition is met, miners issue that stage for all eligible participants, including their own community share. If the condition is not met, the final stage is issued exclusively as a mining reward. Proportional issuance over 210,000 blocks, the separate operating fee and the finite supply cap remain unchanged. This supersedes exclusive mining priority under the preceding G11/G12 decision in the single-stage boundary case; the earlier dual-use rule remains applicable when multiple stages remain. First study reconciliation: sections 9 finite supply, 10 network maintenance, 23 collective performance; preserve and extend with conditional priority for the community purpose of the final stage. ACCEPTED, not INTEGRATED.
 
 ## 2026-12-05 – M01–M10 mathematical research order and M01 fee accounting (ACCEPTED)
 Accepted order: M01 transaction fees and community levy; M02 rolling reference turnover; M03 time-proportional exclusion; M04 community subsistence index; M05 dynamic minimum balance and eligibility; M06 buffer and time-proportional redistribution; M07 normal mining issuance; M08 collective activity issuance; M09 issuance cycle transitions; M10 economic self-sustainability.
 M01: T is the amount intended for the recipient, r the selected levy rate (standard 0.005; discounted 0.0025; voluntarily increased >0.005), U the dynamic operating fee in UCSN. J=T*r; D=J+U; total sender debit T+D=T*(1+r)+U; recipient credit T. Fees are paid by the sender on top of the intended amount, not deducted from it. The community levy goes to the buffer and U funds network maintenance. The accepted fee-free protocol redistribution is an exception, not an ordinary user transaction. Rounding and the exact U algorithm remain open. First study reconciliation: sections 11 free disposition, 12 levy, 14–17 community value and fee-free redistribution, 25–26 owner control: preserve and specify mathematically. ACCEPTED, not INTEGRATED.
+
+<a id="m02-reference"></a>
 
 ## 2026-12-05 – M02: excluding community redistribution from reference turnover (ACCEPTED)
 Community levy-funded redistribution is excluded from incoming reference turnover. G05 rolling reference principles remain unchanged: up to 365 days, incoming turnover as primary reference, outgoing turnover as fallback, actual reference duration for new wallets. Redistribution credits increase wallet balance but do not themselves increase incoming reference turnover. Treatment of collective activity issuance and other special credits is outside this decision. First study reconciliation: sections 15–16 community redistribution and equal shares preserved; separation of economic reference turnover from redistribution is a mathematical extension. ACCEPTED, not INTEGRATED.
@@ -111,8 +154,12 @@ Ordinary mining rewards and network-maintainer income from operating fees count 
 ## 2026-12-05 – M02: outgoing reference turnover basis (ACCEPTED)
 Only the amount T transferred to the recipient counts toward outgoing reference turnover. The community levy (J) and dynamic operating fee (U) are excluded. Outgoing reference turnover is the sum of T amounts of owner-initiated transfers completed within the applicable rolling period, including the current transfer when the outgoing reference applies. The M01 total debit T+J+U remains unchanged. G05 incoming-reference priority and preceding M02 credit rules remain unchanged. First study reconciliation: sections 11 free disposition, 12 levy, 14–16 community value; preserve and mathematically distinguish economic value transfers from fees. ACCEPTED, not INTEGRATED.
 
+<a id="m03-exclusion"></a>
+
 ## 2026-12-05 – M03: precise time-proportional eligibility exclusion (ACCEPTED)
 The exclusion duration is D=K/F*N days, where K is the discounted transfer amount, F is reference turnover as defined in M02, and N is the number of days in the reference period (at most 365). Fractional days are accounted for proportionally without rounding to whole days. Each new discounted transaction adds its exclusion duration to the remaining exclusion time. Elapsed exclusion time is not charged again. Exact protocol-level time resolution and deterministic timekeeping remain for technological specification. First study reconciliation: sections 3 equality, 11 free disposition, 12 levy, 15–16 redistribution; preserve and mathematically specify proportional consequences. ACCEPTED, not INTEGRATED.
+
+<a id="m04-index"></a>
 
 ## 2026-12-05 – M04: continuity of the community reference (ACCEPTED)
 If no new subsistence data arrives during a 30-day cycle, the last valid community reference remains in force unchanged until a new reference can be established. Filtering within ±50% of the median and arithmetic averaging of retained values remain unchanged. The initial reference and minimum sample size remain separate open questions. First study reconciliation: sections 16 equal shares and 29 autonomous, predictable operation; preserve and extend mathematically with continuity of the community reference. ACCEPTED, not INTEGRATED.
@@ -123,19 +170,27 @@ Until the first valid community subsistence reference is established, the eligib
 ## 2026-12-05 – M04: sample size and public participation count (ACCEPTED)
 No mandatory minimum sample size greater than one: a community reference may be established from a single valid submission. With one submission, the median and filtered arithmetic mean equal the submitted value. The number of valid contributors in the relevant cycle must be displayed publicly alongside the reference; this contextualizes representativeness and is not an eligibility or validity threshold. With no submissions, the last valid reference remains in force; if none exists, the M04/M05 startup rule applies. The 30-day cycle, equal weighting and filtering within ±50% of the median remain unchanged. First study reconciliation: sections 4 trust, 7 transparency, 16 equality, 29 autonomous operation; preserve and extend participation transparency. ACCEPTED, not INTEGRATED.
 
+<a id="m05-eligibility"></a>
+
 ## 2026-12-05 – M05/G06: activity eligibility independent of wealth (ACCEPTED)
 Activity-based eligibility for community distributions depends solely on economic activity, not wallet balance. Eligibility is suspended after 30 continuous days of economic inactivity and restored when owner-initiated economic activity resumes, subject to any outstanding M03 time-proportional exclusion. Automatic community credits alone do not constitute owner activity. The former G06 combined minimum-balance and inactivity condition and the M04/M05 startup balance condition are SUPERSEDED. The M04 community subsistence index remains an independent economic and purchasing-power indicator, not an eligibility threshold. The precise qualifying activity event definition and timekeeping may be specified separately. First study reconciliation: sections 3 equality, 11 freedom of ownership, 15–16 redistribution; preserve and reinforce eligibility independent of wealth. Suspension is not confiscation. ACCEPTED, not INTEGRATED.
 
 ## 2026-12-06 – M06: renewable mineable levy reserve (accepted model direction)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 The levy on economic circulation returns previously issued UCSN to a mineable reserve without increasing the total supply cap. This renewable reserve is not subject to halving. Removing the separate operating transaction fee is part of the model direction: a single levy would fund network maintenance and community participation. If community eligibility conditions are satisfied in a given cycle, 50% of the re-mined levy belongs to miners and 50% to eligible users. Otherwise, 100% of that cycle's re-mined levy belongs to miners; no user share is carried forward. Cycle length, exact collective activation condition, individual eligibility and intra-group allocation mathematics, and per-block release remain open. Sustainability requires simulation. Final supersession of the earlier M01/G12 separate-fee and M06 direct-buffer models may occur upon detailed closure of the new model. First study reconciliation: sections 9 finite supply, 10 network maintenance, 12–16 levy and redistribution, 23 collective performance; preserve and amend mechanism. Accepted model direction, not INTEGRATED.
 
 ## 2026-12-06 – M06: collective activation of community share (ACCEPTED)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 The community share of the renewable mineable levy reserve uses the same strict growth condition as activity issuance: J_n > J_(n-1), where J_n is the total levy collected in the relevant completed cycle. If satisfied, 50% belongs to miners and 50% to individually eligible users; if equal or lower, 100% belongs to miners. No user share carries forward. Cycle duration, allocation in the first cycle without a reference, and release timing after cycle closure remain to be defined. First study reconciliation: sections 10 network maintenance, 12–16 levy and redistribution, 23 collective performance; extend the collective growth principle. ACCEPTED, not INTEGRATED.
 
 ## 2026-12-06 – M06: uniform 30-day economic cycle (ACCEPTED)
 The collective activation condition of the renewable mineable levy reserve is evaluated using total levies in successive completed, uniform 30-day network-wide economic cycles. This cycle is independent of normal mining halving cycles and does not change the original activity reserve issuance cycle. Staggered individual wallet payout dates are handled separately. Allocation in the initial cycle without a comparison baseline, technical anchoring of cycle boundaries and release scheduling remain open. First study reconciliation: sections 14–16 buffer and redistribution, 23 collective performance, 29 autonomous operation; specify timing of accepted principles. ACCEPTED, not INTEGRATED.
 
 ## 2026-12-07 – M06: initial economic cycle (ACCEPTED)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 The entire levy (100%) of the first 30-day economic cycle belongs to miners because no preceding cycle comparison baseline exists. The first completed cycle's total levy J_1 becomes the reference for the second cycle. From the second cycle onward the accepted J_n > J_(n-1) condition applies; no user share carries forward from the initial cycle. Release timing and per-block scheduling remain open. First study reconciliation: sections 10 network maintenance, 14–16 redistribution, 23 collective performance; specify startup state. ACCEPTED, not INTEGRATED.
 
 ## 2026-12-07 – M06: uniform re-mining during the following cycle (ACCEPTED)
@@ -145,6 +200,8 @@ The entire levy collected during economic cycle n (30 days) becomes available fo
 The release schedule of the renewable mineable levy reserve is governed by elapsed time rather than the number of blocks produced. During the following 30-day cycle, the theoretical cumulative amount available for release is F(t)=J_n*t/D, where D=30 days and 0<=t<=D. This is a ceiling on available funds, not an automatic payout: actual release requires block production. Consensus time, rounding to atomic monetary units, and treatment of accrued amounts during block production gaps remain open. First study reconciliation: sections 9 finite supply, 10 network maintenance, 14–16 redistribution, 29 autonomous operation; specify the time-proportional mechanism. ACCEPTED, not INTEGRATED.
 
 ## 2026-12-07 – M06: comparative simulation of allocation ratios (ACCEPTED research task)
+
+> Later rules take precedence for allocation and activation. [Levies, activity issuance and season boundary](#m06-m08-20261215)
 When the collective growth condition is met, compare two variants: A: 50% miners, 50% eligible users; B: 33% miners, 67% eligible users. In both variants, miners receive 100% when the condition is not met or during the initial cycle. Simulations shall compare mining revenue, community redistribution and network sustainability under identical economic circulation paths, especially after depletion of the normal mining reserve. The final ratio will be decided only after simulation and evaluation. The 50/50 ratio remains the accepted baseline, not a final choice. The 33/67 ratio is a research alternative, not an integrated rule. First study reconciliation: sections 10 network maintenance, 15–16 redistribution, 23 collective performance; comparative research, principles unchanged.
 
 ## 2026-12-07 – M06: accrued levy release after a block production gap (ACCEPTED)
@@ -156,10 +213,18 @@ Economic objective: the community reward associated with a block accrues simulta
 ## 2026-12-07 – M07: retain normal mining halvings (ACCEPTED)
 The halving mechanism is retained for issuance from the finite original normal mining reserve. Halving does not apply to the renewable mineable levy reserve, whose purpose is economic circulation and continuous network maintenance. The exact unit and length of the halving cycle are not newly finalized by this decision; the previous block-count-based baseline remains unchanged. First study reconciliation: sections 9 finite supply, 10 network maintenance, 29 autonomous operation; preserve the distinct reserve functions. ACCEPTED, not INTEGRATED.
 
+<a id="m07-m08"></a>
+
 ## 2026-12-07 – M07/M08: halving interval and activity multiplier (ACCEPTED baseline)
+
+> [Cycle length by block rate](#dag-reference). The 210,000-block example uses the historical BTC clock.
 Normal mining retains the 210,000-block halving interval for now. Successive issuance stages of the conditional additional activity reserve increase by a factor of 1.33 (A_(k+1)=1.33*A_k), in the opposite direction to the declining normal mining reward. This supersedes the earlier 1.3 simulation baseline. Growth applies to successive activity stages, not the number of unsuccessful cycles; previously accepted deferral and activation rules remain unchanged. Normalization to the finite activity reserve and the number of stages remain to be determined; the renewable levy reserve is a separate mechanism without halving. First study reconciliation: sections 9 finite supply, 10 network maintenance, 23 collective performance; specify issuance parameters. ACCEPTED baseline, not INTEGRATED.
 
+<a id="m10-coverage"></a>
+
 ## 2026-12-07 – M10: fixed and dynamic levy rates (ACCEPTED research task)
+
+> [Current M06 allocation](#m06-m08-20261215). Earlier split comparisons are historical.
 Final levy rate determination remains open. Sustainability simulations shall compare the fixed baseline of 0.50% standard and 0.25% discounted rates with a dynamic levy rate adapting to economic conditions. The dynamic formula, inputs, bounds and relationship to the discounted rate are not yet agreed. Evaluate both variants under identical circulation scenarios and both M06 allocation ratios, especially after depletion of the entire original reserve. Examine the proposed removal of the separate operating fee together with coverage of network costs. Final selection follows simulation. First study reconciliation: sections 10 network maintenance, 12–13 levy, 29 autonomous operation; preserve principles, leave parameter selection open. ACCEPTED research task, not INTEGRATED.
 
 ## 2026-12-09 – M06: continuous liability-based community settlement (PROPOSED refinement)

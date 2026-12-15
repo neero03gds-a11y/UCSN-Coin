@@ -1,5 +1,9 @@
 # UCSN Coin – T02: alternatív technológiai alapok és fejlesztési követelmények
 
+> **Aktuális szabályok** · [8 tizedesjegy](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+>
+> Az alábbi egytizedes példák az eredeti tanulmányt őrzik. Új számításoknál 1 UCSN = 100 000 000 atom.
+
 **T02 v0.1 · 2026. december 8. · RESEARCHING / elméleti alternatívák, nem ACCEPTED vagy INTEGRATED**  
 [English](README.en.md)
 
@@ -63,6 +67,8 @@ Ez logikai interfész, nem egyetlen futó többblokkláncos rendszer; nincs brid
 **Cél és indok:** A nyers BPS és a blokkonkénti jutalom összehasonlítása félrevezető. A több alap eltérő epoch/cut/chain/finality rendszere miatt nem skálázhatjuk a kínálatot egyszerűen blokkszámmal.
 
 **Átvétel és fejlesztendő:** Közös kutatási konfiguráció 180 Mrd UCSN, 70/30, 0,1 UCSN, azonos névleges 126 M másodperc felezési idő, 1,33 és nyolc aktivitási lépcső, 30/365 nap; 80/20 és többi M01–M10 paraméter külön. SB/SA epoch budget és pontos kumulatív aritmetika; ne a 50 UCSN minden blokkon legyen kötelező a többi alapnál. M06 30 napos J growth és M08 hosszú epoch külön kezelése. 10 BPS Kaspa, 2 BPS Alephium és CKB változó BPS csak kiinduló hálózati paraméter. Konszenzusidő és blokkszünet/jutalom esemény pontosítása platformonként; az azonos gazdasági idő és keret nem garantál azonos blokkjutalmat.
+
+> [A példa aktuális alapegysége · 0,00000001 UCSN](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8)
 
 **Elfogadási feltétel:** Azonos időarányos kumulált keret és oracle; nulla készleteltérés; a blokkparaméter változása nem változtatja meg automatikusan a készletet.
 

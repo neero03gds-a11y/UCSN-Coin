@@ -1,5 +1,9 @@
 # UCSN Coin – Kaspa Tech: technology requirements and development study
 
+> **Current rules** · [8 decimal places](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+>
+> The one-decimal examples below reproduce the original study. Use 100,000,000 atoms per UCSN for new calculations.
+
 **T01 / T01.10 · v0.2 · 8 December 2026 · RESEARCHING (theoretical option; not ACCEPTED/INTEGRATED)**  
 [Hungarian primary version](README.md)
 
@@ -10,6 +14,8 @@ T01 is a separate research track investigating feasibility of a possible Rusty K
 Internal sources: [philosophy](../../docs/en/01_PHILOSOPHY.md), [original technological study](../../docs/en/05_TECHNOLOGICAL_CONCEPT.md), [K01–K12](../../docs/en/06_COMPATIBILITY_RESEARCH.md), [M01–M10, 2026-12-07](../en/2026-12-07_mathematical_economic_concept.md), [SIM-013 requirements](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md). M01–M10 is the mapping baseline, not a final integrated specification.
 
 Research assumptions: 10 BPS, 180bn UCSN at 70/30%, one decimal, initial nominal subsidy 50 UCSN, nominal halving period 126,000,000 seconds, 1.33 activity multiplier and eight studied activity steps. The 80/20% variant and alternative supply and levy rates remain parameterized comparisons. Supply, rounding, time basis and practical divisibility remain to be verified. No value amends the original economic study.
+
+> [Updated unit for this example · 0.00000001 UCSN](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8)
 
 ## 2. Technology selection: reuse, adaptation, custom development
 

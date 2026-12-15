@@ -9,7 +9,7 @@ from contextlib import closing
 from model import require
 from network import VARIANTS
 from h3_wallet_replica import digest
-from checkpoint import recover
+from checkpoint import recover, read_balances
 from run import compare
 
 
@@ -31,7 +31,7 @@ def verify_split(folder):
             restored = recover(logs, scenario, v, dest)
             require(restored == row["replay"], "summary mismatch")
             with closing(sqlite3.connect(dest / "recovered.db")) as db:
-                postings = [x[0] for x in db.execute("SELECT balance FROM accounts ORDER BY wallet")]
+                postings = read_balances(db)
                 events = [json.loads(x[0])["body"] for x in
                           db.execute("SELECT body FROM commits ORDER BY height")]
             require(row["balances"] == postings and [x["result"] for x in events] == row["results"],

@@ -1,5 +1,7 @@
 # SIM-004 – Collective issuance triggers
 
+> **Applicable decisions** · [Levies, activity issuance and season boundary](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+
 Date: 2026-12-03–04
 Research status: THEORETICAL – no executed simulation.
 Concept status: RESEARCHING; korábbi változat meghaladott jelölt / earlier candidate superseded in direction.

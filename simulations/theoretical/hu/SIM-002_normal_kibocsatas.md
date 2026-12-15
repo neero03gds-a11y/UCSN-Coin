@@ -1,5 +1,7 @@
 # SIM-002 – Normál bányászati kibocsátás
 
+> **Irányadó döntések** · [180 milliárdos DAG-referencia](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Felezés és aktivitási szorzó](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m07-m08)
+
 Dátum: 2026-12-03–04
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: ACCEPTED (felezés elve / halving principle); készlet nyitott / supply open.

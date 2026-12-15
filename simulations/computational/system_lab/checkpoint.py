@@ -78,6 +78,18 @@ def validate_transfers(balances, requests, bodies, payload, rejected):
     return results, states
 
 
+def read_balances(db):
+    """New journals use big-endian uint64. Historical journals used signed INTEGER."""
+    result = []
+    for (value,) in db.execute("SELECT balance FROM accounts ORDER BY wallet"):
+        if isinstance(value, bytes):
+            require(len(value) == 8, "bad balance width")
+            value = int.from_bytes(value, "big")
+        require(type(value) is int and value >= 0, "invalid wallet balance")
+        result.append(value)
+    return result
+
+
 class Journal:
     def __init__(self, path):
         self.db = sqlite3.connect(path)
@@ -86,7 +98,7 @@ class Journal:
             CREATE TABLE IF NOT EXISTS commits(
              height INTEGER PRIMARY KEY, root TEXT UNIQUE, body BLOB NOT NULL);
             CREATE TABLE IF NOT EXISTS accounts(
-             wallet INTEGER PRIMARY KEY, balance INTEGER NOT NULL CHECK(balance >= 0));
+             wallet INTEGER PRIMARY KEY, balance BLOB NOT NULL CHECK(typeof(balance)='blob' AND length(balance)=8));
         """)
 
     def close(self):
@@ -109,13 +121,13 @@ class Journal:
             for wallet in snapshot["wallets"]:
                 self.db.execute("""INSERT INTO accounts VALUES(?,?) ON CONFLICT(wallet)
                  DO UPDATE SET balance=excluded.balance WHERE balance<>excluded.balance""",
-                                (wallet["identifier"], wallet["balance"]))
+                                (wallet["identifier"], wallet["balance"].to_bytes(8, "big")))
                 if fail:
                     raise InterruptedError("simulated failure before atomic commit")
         return root
 
     def balances(self):
-        return [r[0] for r in self.db.execute("SELECT balance FROM accounts ORDER BY wallet")]
+        return read_balances(self.db)
 
 
 def recover(journals, scenario, variant, dest):

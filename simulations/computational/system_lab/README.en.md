@@ -1,8 +1,22 @@
 # UCSN-Coin integrated research prototype
 
+[8 decimal places](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+
 [Magyar](README.md) · [Measured results](evidence/summary.json) · [Decision map](../../../docs/en/09_CURRENT_SOURCES.md) · [Integration plan](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 
 The lab runs a local, single-process network simulation. Public fixture keys authenticate simulated messages. Use test balances only. No public payment network, real mining, exchange service or multi-machine deployment is involved.
+
+## DAG reference with eight decimal places
+
+Run from the repository root. The optional profile reuses the 14-block script with a supply of 180 billion UCSN and 1,260,000,000 reward-bearing blocks per period. The default script retains the historical 30 million comparison. Both use integer atoms at 100,000,000 atoms per UCSN.
+
+```bash
+python ucsn.py run --dag8 --out dag8-fault
+python ucsn.py run --dag8 --clean --out dag8-clean
+python ucsn.py verify dag8-fault/33 --control dag8-clean/33
+```
+
+New SQLite journals store each balance as eight unsigned big-endian bytes. The reader also accepts legacy nonnegative integer balances. Parse JSON amounts as exact integers. [Tests](test_precision.py) cover a one-atom payment, fees, the full normal reserve in cycle batches and reopening a balance above signed 64-bit range. The existing final remainder can still raise the last reward.
 
 ## Run from the repository root
 
@@ -36,7 +50,7 @@ The stable FCC profile uses 536 directed edges for R2-P9 v1 and DAG-2. R2-P9 v2 
 
 The [decision register](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md) takes precedence over earlier descriptions. M01–M05 use the single-commission M06 profile with U = 0, rolling 365-day volume, additive fractional exclusions, a filtered food index and owner activity independent of balance. Automatic rewards do not activate eligibility. M06 recycles all levies through blocks for eligible users until both original reserves run out. Levies collected thereafter split 33/67 regardless of growth. The final issuing block still belongs to the season. The user share remains reserved when there are no eligible wallets. The remint and activity fields distinguish recycled levies from new issuance. The paid_fees field isolates actual user levy payouts. The season_over flag describes the state after the block.
 
-M08 alone waives eligibility at launch. Every activated stage splits 33/67. From the second assessment period onward, at least 10% levy growth activates a single stage for the following cycle. A miss defers it even after normal depletion. M10 compares mining revenue against synthetic costs. The final dynamic fee formula remains open. The 210,000-block interval and 1.33 factor follow the research baseline. The 30 million cap, 70/30 split, eight steps, 10⁻⁸ unit, fee floor, treatment of renewable miner income and precise payout ordering are experimental. Opening balances are charged against the normal reserve. [Compressed issuance](accelerated.json) uses two-block intervals and a small supply to reach terminal cases.
+M08 alone waives eligibility at launch. Every activated stage splits 33/67. From the second assessment period onward, at least 10% levy growth activates a single stage for the following cycle. A miss defers it even after normal depletion. M10 compares mining revenue against synthetic costs. The final dynamic fee formula remains open. The historical BTC profile uses a 210,000-block interval and a 1.33 multiplier. The 30 million cap, 70/30 split, eight steps, fee floor, treatment of renewable miner income and precise payout ordering are experimental. Opening balances are charged against the normal reserve. [Compressed issuance](accelerated.json) uses two-block intervals and a small supply to reach terminal cases.
 
 For custom inputs pass a copy of [scenario.json](scenario.json) with --scenario to run. The opening list gives creation seconds and initial atoms by wallet index. Future wallets start at zero. The first three wallets are test producers. Each payment lists unique ID, sender, recipient, amount and basis points (25, 50 or above 50). Each batch holds 1–3 requests with ID modulo 3 equal to the producer, including at least one successful transfer. Clock entries are three simulated second counts. Reports are wallet/value pairs.
 

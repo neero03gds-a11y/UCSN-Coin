@@ -11,7 +11,8 @@ from fractions import Fraction
 from pathlib import Path
 from statistics import median
 
-ATOMS = 100_000_000
+from ucsn_units import ATOMS
+
 DAY = timedelta(days=1)
 COLUMNS = ("time", "BlkCnt", "IssTotNtv", "SplyCur", "AdrBalCnt", "AdrActCnt",
            "TxCnt", "TxTfrCnt", "FeeTotNtv", "estimated_transaction_volume_btc",

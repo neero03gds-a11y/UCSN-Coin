@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 from contextlib import ExitStack
 from model import HERE, require, plain
+from ucsn_units import ATOMS
 from network import Protocol, VARIANTS, old
 from h3_wallet_replica import encode, decode, digest
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
@@ -87,15 +88,24 @@ def compare(summaries):
         require(m["serialized_local_accept"] == m["blocks"] * m["peers"], "peer count")
 
 
+def dag_reference():
+    """Replay the standard workload using the 10 reward-bearing blocks/s reference."""
+    scenario = json.loads((HERE / "scenario.json").read_text(encoding="utf-8"))
+    scenario["policy"].update(total_atoms=180_000_000_000 * ATOMS, block_cycle=1_260_000_000)
+    return scenario
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O. Upstream code requires assertions.")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--scenario", type=Path, default=HERE / "scenario.json")
+    profile = p.add_mutually_exclusive_group()
+    profile.add_argument("--scenario", type=Path, default=HERE / "scenario.json")
+    profile.add_argument("--dag8", action="store_true", help="180 billion UCSN DAG reference, 8 decimals")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--clean", action="store_true", help="omit fault injections")
     a = p.parse_args()
-    scenario = json.loads(a.scenario.read_text(encoding="utf-8"))
+    scenario = dag_reference() if a.dag8 else json.loads(a.scenario.read_text(encoding="utf-8"))
     a.out.mkdir(parents=True, exist_ok=False)
     split = scenario["policy"]["miner_percent"]
     root = a.out / str(split)
