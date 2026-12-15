@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S02.4 · Q06–Q10 · Tartós terhelés / Sustained load
+
+[Alap / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/4c10ead20c5fc52c0713e8cdb9849e802ef3c98a) · [Kód, mérések és reprodukció / Code, results and reproduction](SUSTAINED.md) · [Sprint](SPRINTS.md#s02-4)
+
+Az R2-P9 v1, az R2-P9 v2 és a DAG-2 futtatón háromféle ütemezés mellett azonos volt a 720 kérelem sorrendje és eredménye. Az alapértelmezett futtató díjai és a háromtagú kör szavazási szabálya megmaradtak. A sorok méretkorlátját külön kell mérni. / The same 720 requests produced identical orders and outcomes on each variant across three schedules. Fee policy and quorum rules are unchanged. Bounded queues remain to be tested.
+
 ### 2026-12-15 · S02.3 · Q10 · Elszámolás hálózatszakadás alatt / Settlement during isolation
 
 [Kiindulás / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/9626192dc564c208c93719ccb68d64d12dedbf93) · [Kód, bemenet, parancs és adatok / Code, workload, commands and evidence](PARTITION_SETTLEMENT.md) · [Q10](QUESTIONS.md#q10)

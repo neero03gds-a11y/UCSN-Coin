@@ -1,0 +1,569 @@
+[
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 3.0066,
+    "concurrent_admissions": 0,
+    "contests": 120,
+    "drain_ticks": 86548,
+    "end_tick": 159650,
+    "first_certificate_during_publish": 0,
+    "hops_bytes": 964543842,
+    "isolation_ticks": {},
+    "max_edge_wait": 34,
+    "mode": "staged",
+    "offers": {
+      "idle_ticks": 6785,
+      "offers_clock": 16,
+      "offers_order": 204,
+      "offers_publish": 49,
+      "offers_settle": 451
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 205,
+    "peak_port": 4,
+    "peak_unposted": 411,
+    "posted_by_last_offer": 309,
+    "posted_per_1000": 4.5099,
+    "posting_latency": [
+      47421,
+      82833,
+      85998
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 0,
+    "repeated": 0,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      47371,
+      82716,
+      85838
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 0
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 5.4063,
+    "concurrent_admissions": 0,
+    "contests": 120,
+    "drain_ticks": 15683,
+    "end_tick": 88785,
+    "first_certificate_during_publish": 0,
+    "hops_bytes": 524346396,
+    "isolation_ticks": {},
+    "max_edge_wait": 34,
+    "mode": "staged",
+    "offers": {
+      "idle_ticks": 9286,
+      "offers_clock": 6,
+      "offers_order": 214,
+      "offers_publish": 99,
+      "offers_settle": 401
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 203,
+    "peak_port": 4,
+    "peak_unposted": 146,
+    "posted_by_last_offer": 576,
+    "posted_per_1000": 8.1095,
+    "posting_latency": [
+      12946,
+      15539,
+      15770
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 0,
+    "repeated": 0,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      12830,
+      15440,
+      15649
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 0
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 3.0066,
+    "concurrent_admissions": 0,
+    "contests": 120,
+    "drain_ticks": 86548,
+    "end_tick": 159650,
+    "first_certificate_during_publish": 0,
+    "hops_bytes": 963029826,
+    "isolation_ticks": {},
+    "max_edge_wait": 34,
+    "mode": "staged",
+    "offers": {
+      "idle_ticks": 6785,
+      "offers_clock": 16,
+      "offers_order": 204,
+      "offers_publish": 49,
+      "offers_settle": 451
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 205,
+    "peak_port": 4,
+    "peak_unposted": 411,
+    "posted_by_last_offer": 309,
+    "posted_per_1000": 4.5099,
+    "posting_latency": [
+      47421,
+      82833,
+      85998
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 0,
+    "repeated": 0,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      47371,
+      82716,
+      85838
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 0
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 3.2259,
+    "concurrent_admissions": 237,
+    "contests": 120,
+    "drain_ticks": 75694,
+    "end_tick": 148796,
+    "first_certificate_during_publish": 0,
+    "hops_bytes": 964536786,
+    "isolation_ticks": {},
+    "max_edge_wait": 38,
+    "mode": "overlap",
+    "offers": {
+      "idle_ticks": 7072,
+      "offers_clock": 1,
+      "offers_order": 107,
+      "offers_publish": 115,
+      "offers_settle": 497
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 200,
+    "peak_port": 4,
+    "peak_unposted": 389,
+    "posted_by_last_offer": 333,
+    "posted_per_1000": 4.8388,
+    "posting_latency": [
+      42138,
+      72616,
+      75323
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 0,
+    "repeated": 0,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      41962,
+      72402,
+      75096
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 230
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 6.0887,
+    "concurrent_admissions": 237,
+    "contests": 120,
+    "drain_ticks": 5732,
+    "end_tick": 78834,
+    "first_certificate_during_publish": 109,
+    "hops_bytes": 524345892,
+    "isolation_ticks": {},
+    "max_edge_wait": 38,
+    "mode": "overlap",
+    "offers": {
+      "idle_ticks": 9551,
+      "offers_clock": 1,
+      "offers_order": 105,
+      "offers_publish": 139,
+      "offers_settle": 475
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 192,
+    "peak_port": 4,
+    "peak_unposted": 101,
+    "posted_by_last_offer": 657,
+    "posted_per_1000": 9.1331,
+    "posting_latency": [
+      7528,
+      9377,
+      9566
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 0,
+    "repeated": 0,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      7372,
+      9222,
+      9472
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 230
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 3.2259,
+    "concurrent_admissions": 237,
+    "contests": 120,
+    "drain_ticks": 75694,
+    "end_tick": 148796,
+    "first_certificate_during_publish": 0,
+    "hops_bytes": 963028566,
+    "isolation_ticks": {},
+    "max_edge_wait": 38,
+    "mode": "overlap",
+    "offers": {
+      "idle_ticks": 7072,
+      "offers_clock": 1,
+      "offers_order": 107,
+      "offers_publish": 115,
+      "offers_settle": 497
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 200,
+    "peak_port": 4,
+    "peak_unposted": 389,
+    "posted_by_last_offer": 333,
+    "posted_per_1000": 4.8388,
+    "posting_latency": [
+      42138,
+      72616,
+      75323
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 0,
+    "repeated": 0,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      41962,
+      72402,
+      75096
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 230
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 3.2121,
+    "concurrent_admissions": 231,
+    "contests": 120,
+    "drain_ticks": 76333,
+    "end_tick": 149435,
+    "first_certificate_during_publish": 0,
+    "hops_bytes": 955922030,
+    "isolation_ticks": {
+      "15": 438,
+      "41": 472,
+      "81": 513
+    },
+    "max_edge_wait": 39,
+    "mode": "outage",
+    "offers": {
+      "idle_ticks": 6645,
+      "offers_clock": 1,
+      "offers_isolation": 14,
+      "offers_order": 112,
+      "offers_publish": 112,
+      "offers_settle": 481,
+      "retried_copies": 14
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 197,
+    "peak_port": 4,
+    "peak_unposted": 392,
+    "posted_by_last_offer": 330,
+    "posted_per_1000": 4.8181,
+    "posting_latency": [
+      42780,
+      73255,
+      75962
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 21,
+    "repeated": 21,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      42604,
+      73041,
+      75735
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 224
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 6.053,
+    "concurrent_admissions": 231,
+    "contests": 120,
+    "drain_ticks": 6197,
+    "end_tick": 79299,
+    "first_certificate_during_publish": 113,
+    "hops_bytes": 521170750,
+    "isolation_ticks": {
+      "15": 221,
+      "41": 222,
+      "81": 222
+    },
+    "max_edge_wait": 38,
+    "mode": "outage",
+    "offers": {
+      "idle_ticks": 9259,
+      "offers_clock": 1,
+      "offers_isolation": 6,
+      "offers_order": 110,
+      "offers_publish": 143,
+      "offers_settle": 460,
+      "retried_copies": 6
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 203,
+    "peak_port": 4,
+    "peak_unposted": 101,
+    "posted_by_last_offer": 654,
+    "posted_per_1000": 9.0796,
+    "posting_latency": [
+      7955,
+      9647,
+      9857
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 21,
+    "repeated": 21,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      7802,
+      9502,
+      9760
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 224
+  },
+  {
+    "accepted": 480,
+    "active_span": 73102,
+    "balances": [
+      404332536281,
+      404339057521,
+      404339149522,
+      100000,
+      1200000
+    ],
+    "completed_per_1000": 3.2121,
+    "concurrent_admissions": 231,
+    "contests": 120,
+    "drain_ticks": 76333,
+    "end_tick": 149435,
+    "first_certificate_during_publish": 0,
+    "hops_bytes": 954409022,
+    "isolation_ticks": {
+      "15": 438,
+      "41": 472,
+      "81": 513
+    },
+    "max_edge_wait": 39,
+    "mode": "outage",
+    "offers": {
+      "idle_ticks": 6645,
+      "offers_clock": 1,
+      "offers_isolation": 14,
+      "offers_order": 112,
+      "offers_publish": 112,
+      "offers_settle": 481,
+      "retried_copies": 14
+    },
+    "order": "d3491a8dbeac90b2f619fb0b666fc5baf2ef0919491c467f2ddd9f86d5267397",
+    "peak_edge": 2,
+    "peak_frames": 197,
+    "peak_port": 4,
+    "peak_unposted": 392,
+    "posted_by_last_offer": 330,
+    "posted_per_1000": 4.8181,
+    "posting_latency": [
+      42780,
+      73255,
+      75962
+    ],
+    "profile_latency": [
+      2,
+      110,
+      125
+    ],
+    "profile_queries": 720,
+    "rejected": 240,
+    "repaired": 21,
+    "repeated": 21,
+    "results": "8872da4b0fdbe79cfaef80793677c7dcb891b2fcdd3da525c0e003bc1506408c",
+    "side_receipts": 80,
+    "state": "756eb9dd638fce813eacb7854e984db1a504e4c1a43818701fc8c9f626895a1f",
+    "stored_notices": 480,
+    "terminal_ids": "5a654f7170f7d0bc17adc20b65fb0e0141b3989cbc40d2a7419851b29241aa62",
+    "terminal_latency": [
+      42604,
+      73041,
+      75735
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 224
+  }
+]

@@ -8,6 +8,8 @@
 
 The lab runs a local, single-process network simulation. Public fixture keys authenticate simulated messages. Use test balances only. No public payment network, real mining, exchange service or multi-machine deployment is involved.
 
+**[S02.4 · Sustained load](../../../docs/prototype/SUSTAINED.md#english)** A dedicated experiment uses the shared economic and financial implementation. Persistent ingress queues and archiving of completed voting rounds are enabled only in the experiment. Default execution is unchanged.
+
 **[S02.3 · Settlement during isolation](../../../docs/prototype/PARTITION_SETTLEMENT.md#english)** The dedicated experiment isolates one ordering and wallet endpoint after clock agreement. The shared runner uses saved signed requests. Block publication follows verified certificate replay and returnee catch-up.
 
 **[S02.2 time, state and allocation](../../../docs/prototype/S02_2.md#english)** Top-level `"time_unit": "ms"` selects integer milliseconds for every `clock` sample and wallet creation time in `opening`. Integer seconds remain the default. The unit is bound to genesis. The shared runner uses cumulative allocation and replay checks it with the original model. Each block database retains accepted system-message state.

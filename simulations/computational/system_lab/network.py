@@ -109,6 +109,7 @@ class Mesh:
 
 class Protocol:
     time_unit = "s"
+    order_type = batch.Node
 
     def __init__(self, stack, path, variant, epochs, fault, wallet_count, *, settlement_path=None):
         require(variant in VARIANTS, "unknown variant")
@@ -123,7 +124,7 @@ class Protocol:
         self.verify = self.runtime
         self.replicas = {}
         for n in old.MEMBERS:
-            replica = batch.Node(n, self.path / f"agreement{n}.db", old.MEMBERS, old.KEYS, self.verify)
+            replica = self.order_type(n, self.path / f"agreement{n}.db", old.MEMBERS, old.KEYS, self.verify)
             self.replicas[n] = replica
             stack.callback(replica.close)
         mode = "dag2" if variant == "dag2" else "r2"

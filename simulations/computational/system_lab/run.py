@@ -15,8 +15,9 @@ from system_index import SystemIndex
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
 
 
-def execute(scenario, variant, directory, faults=True, *, notice_state=None, partitions=None):
+def execute(scenario, variant, directory, faults=True, *, notice_state=None, partitions=None, notice_factory=None):
     require(bool(scenario["blocks"]), "empty script")
+    require(notice_factory is None or notice_state is not None, "custom notice driver needs durable state")
     require(not partitions or (notice_state is not None and
             all(type(h) is int and 1 <= h <= len(scenario["blocks"]) for h in partitions)),
             "partition trial needs a durable admission run and valid epochs")
@@ -36,7 +37,8 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
         else:
             from hold_notices import NoticeProtocol, lock_run
             lock_run(stack, notice_state, digest(scenario), variant)
-            protocol = NoticeProtocol(*args, settlement_path=notice_state)
+            factory = NoticeProtocol if notice_factory is None else notice_factory
+            protocol = factory(*args, settlement_path=notice_state)
         protocol.time_unit = engines[0].unit
         peers = scenario.get("peer_networks")
         advertised = manifest if peers is None else peers[variant]
