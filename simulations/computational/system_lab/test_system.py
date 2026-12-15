@@ -1,0 +1,161 @@
+import json
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+
+from model import HERE, DAY, clock, EconomyState
+from checkpoint import Journal, recover, quorum, attest, digest, encode, decode
+from run import execute, compare, VARIANTS
+from competition import trial
+
+
+def sample():
+    return json.loads((HERE / "scenario.json").read_text())
+
+
+def simple(i, amount=10000, rate=50):
+    return dict(clock=[i*DAY+1]*3, miner=0, payments=[[3*i, 0, 1, amount, rate]])
+
+
+class Economics(unittest.TestCase):
+    def setUp(self):
+        self.e = EconomyState(dict(miner_percent=50), [[0, 10**8], [0, 0], [0, 0]])
+
+    def apply(self, i, amount=10000):
+        return self.e.apply(simple(i, amount), [3*i], {3*i: True})
+
+    def test_calendar_and_pause(self):
+        self.apply(1)
+        self.assertEqual(self.apply(30, 20000)["closed"], [[50, 50, 0]])
+        result = self.apply(91)
+        self.assertEqual(result["closed"], [[100, 50, 50], [0, 0, 0]])
+        self.assertEqual(result["remint"], [100, 50])
+        self.assertEqual(result["paid"], {"0": 50})
+        self.assertEqual(result["pending"], 0)
+
+    def test_strict_growth(self):
+        for i in [1, 31]:
+            self.apply(i)
+        self.assertEqual(self.apply(61)["closed"], [[50, 50, 0]])
+
+    def test_discount_and_price(self):
+        b = simple(1, rate=25)
+        b["reports"] = [[0, 100], [1, 120], [2, 1000]]
+        r = self.e.apply(b, [3], {3: True})
+        self.assertNotIn(0, r["eligible"])
+        self.assertEqual(r["charged"], 25)
+        self.assertEqual(self.apply(31)["index"], [110, 1])
+        self.assertEqual(self.apply(61)["index"], [110, 1])
+
+    def test_no_repeat(self):
+        self.apply(1)
+        with self.assertRaises(ValueError):
+            self.e.requests(simple(1), 2*DAY)
+
+    def test_reject_does_not_activate(self):
+        b = simple(1, 10**18)
+        r = self.e.apply(b, [3], {3: False})
+        self.assertEqual((r["charged"], r["eligible"]), (0, []))
+
+    def test_reject_invalid_fees_times_and_signers(self):
+        for rate in [0, 26, 49, 10001, True]:
+            with self.assertRaises(ValueError):
+                self.e.requests(simple(1, rate=rate), DAY)
+        self.assertEqual(clock(2, [10, 11, 9999999]), 11)
+        with self.assertRaises(ValueError):
+            clock(9, [8, 9, 10])
+        with self.assertRaises(ValueError):
+            quorum("x", [attest(0, "x")] * 2)
+
+    def test_halving_delay_and_end_of_supply(self):
+        self.e = EconomyState(dict(total_atoms=1000000, normal_percent=70, block_cycle=2,
+                                   activity_steps=3), [[0, 5000], [0, 0], [0, 0]])
+        values = [self.apply(i, 1000 if i < 2 else 2000) for i in range(50)]
+        self.assertEqual(values[0]["normal"], 175000)
+        self.assertEqual(values[2]["normal"], 87500)
+        self.assertEqual(values[3]["activity"], [0, 0])
+        self.assertGreater(values[4]["activity"][1], 0)
+        self.assertEqual(values[6]["activity"], [0, 0])
+        self.assertTrue(any(x["activity"][0] > 0 for x in values))
+        self.assertEqual(self.e.book.normal + self.e.book.activity, 0)
+        self.assertEqual(values[-1]["normal"], 0)
+        self.e.verify()
+
+    def test_last_activity_step_priority(self):
+        self.e = EconomyState(dict(total_atoms=1000000, normal_percent=70,
+                                   activity_steps=1, block_cycle=1),
+                              [[0, 300000], [0, 0], [0, 0]])
+        self.apply(0, 1000)
+        self.apply(1, 2000)
+        self.assertEqual(self.apply(2)["activity"], [0, 300000])
+
+
+class Integration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.base = Path(cls.tmp.name)
+        cls.data = sample()
+        cls.data["blocks"] = cls.data["blocks"][:2]
+        cls.rows = [execute(cls.data, v, cls.base/v) for v in VARIANTS]
+        cls.logs = []
+        for n in range(3):
+            j = Journal(cls.base / "dag2" / f"replica{n}.db")
+            try:
+                cls.logs.append(j.records())
+            finally:
+                j.close()
+
+    def test_variant_agreement(self):
+        compare(self.rows)
+        for row in self.rows:
+            m = row["metrics"]
+            self.assertEqual((m["accepted"], m["rejected"], m["serialized_durable_reopen"]), (4, 2, 64))
+            self.assertGreater(m["paused_edge_slots"], 0)
+
+            self.assertEqual(m["healed_actors"], 2)
+            self.assertEqual(m["replayed_certificates"], 14)
+
+    def test_same_slot_with_missed_messages_and_restart(self):
+        for missing in (None, 0, 1, 2):
+            with self.subTest(missing=missing):
+                trials = [trial(v, missing) for v in VARIANTS]
+                self.assertEqual(len({t["decision"] for t in trials}), 1)
+
+    def test_one_missing_copy(self):
+        logs = deepcopy(self.logs)
+        logs[0].pop()
+        restored = recover(logs, self.data, "dag2", self.base/"heal")
+        self.assertEqual(restored, self.rows[-1]["replay"])
+
+    def test_lost_quorum(self):
+        with self.assertRaises(ValueError):
+            recover([self.logs[0], self.logs[1][:-1]], self.data, "dag2", self.base/"lost")
+
+    def test_rewritten_history_is_rejected(self):
+        logs = deepcopy(self.logs)
+        for log in logs:
+            h, _, raw = log[-1]
+            record = decode(raw)
+            record["body"]["result"]["charged"] += 1
+            log[-1] = (h, digest(record["body"]), encode(record))
+        with self.assertRaisesRegex(ValueError, "attestation"):
+            recover(logs, self.data, "dag2", self.base/"tampered")
+
+    def test_even_resigned_wrong_certificate_is_rejected(self):
+        logs = deepcopy(self.logs)
+        for log in logs:
+            h, _, raw = log[-1]
+            record = decode(raw)
+            record["body"]["batch"]["responses"][0]["sig"] = "0"*64
+            root = digest(record["body"])
+            record["votes"] = [attest(n, root) for n in range(3)]
+            log[-1] = (h, root, encode(record))
+        with self.assertRaisesRegex(ValueError, "order certificate"):
+            recover(logs, self.data, "dag2", self.base/"badcert")
+
+
+if __name__ == "__main__":
+    unittest.main()

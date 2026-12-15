@@ -1,0 +1,41 @@
+[
+  {
+    "variant": "r2_v1",
+    "order": "d85d731b6d7f2fd7222756b82ef6b3b4d4372fe53f947f402587dd18bb5b79a3",
+    "wallets": "72aa47acea863b444e6ace4c1f5cd4d8b90f1294b355822713941c9ab35dd810",
+    "requests": 720,
+    "successful": 649,
+    "fees": 653250,
+    "operations": 506000,
+    "balance": 1482600750,
+    "certificates": 735,
+    "root": "9cce7dbb51a4ce0f252cf62c4b0c8471ac115417f3b3818734dd9d27a8d9d296",
+    "witness": "9b6af0d36e207e25e5e79a9d3bae628fdd96388ed629e4ca1ab60faf773140af"
+  },
+  {
+    "variant": "r2_v2",
+    "order": "d85d731b6d7f2fd7222756b82ef6b3b4d4372fe53f947f402587dd18bb5b79a3",
+    "wallets": "72aa47acea863b444e6ace4c1f5cd4d8b90f1294b355822713941c9ab35dd810",
+    "requests": 720,
+    "successful": 649,
+    "fees": 653250,
+    "operations": 506000,
+    "balance": 1482600750,
+    "certificates": 735,
+    "root": "9cce7dbb51a4ce0f252cf62c4b0c8471ac115417f3b3818734dd9d27a8d9d296",
+    "witness": "75a56c8db478260ab5d109899c948ed5b2143c5d627a7824e8e361bf670a1a3f"
+  },
+  {
+    "variant": "dag2",
+    "order": "d85d731b6d7f2fd7222756b82ef6b3b4d4372fe53f947f402587dd18bb5b79a3",
+    "wallets": "72aa47acea863b444e6ace4c1f5cd4d8b90f1294b355822713941c9ab35dd810",
+    "requests": 720,
+    "successful": 649,
+    "fees": 653250,
+    "operations": 506000,
+    "balance": 1482600750,
+    "certificates": 735,
+    "root": "9cce7dbb51a4ce0f252cf62c4b0c8471ac115417f3b3818734dd9d27a8d9d296",
+    "witness": "9b6af0d36e207e25e5e79a9d3bae628fdd96388ed629e4ca1ab60faf773140af"
+  }
+]

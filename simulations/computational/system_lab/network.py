@@ -1,0 +1,302 @@
+"""Small, deterministic common workload using the repository's L2 and M1 code."""
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+from functools import partial
+from unittest.mock import patch
+import networkx as nx
+
+from model import require, clock
+import run_h3_l2_integrated_i1 as i1
+import h3_l2_batch_agreement as batch
+from h3_i2c2b_address_wire import AddressWire
+from h3_i3a2a_endpoint_cpu import EndpointCPU, POLL, RECEIVE
+from h3_i3b3_serialized_stage import SerializedLedger
+from h3_i3b1_certified_blocks import topology, SELECTION, BLOCK_RECEIVE
+from h3_message_adapter import fragment, reassemble
+from h3_wallet_replica import encode, decode
+from h3_l2_replica import signed, valid_wire
+from h3_transfer_proofs import request_proof, ProofVerifier
+from h3_l2_canonical import request_ref, decision_ref
+from three_modes import ClassQueue, serve_classes, USER, SYSTEM, BLOCK
+from t01_multipath import NODE_CAP, EDGE_CAP, PACKET_BYTES
+
+old = i1.old
+SEED = 402
+VARIANTS = ("r2_v1", "r2_v2", "dag2")
+
+
+class Mesh:
+    def __init__(self, variant, fault):
+        self.base = topology(SEED, "fcc")[0]
+        self.extra = AddressWire("neighbor", "normal", SEED, Counter()).edges
+        self.separate = variant == "r2_v2"
+        self.cpu = EndpointCPU()
+        self.queues = defaultdict(lambda: ClassQueue(lambda kind: kind))
+        self.stats = Counter()
+        self.t = 0
+        self.fault = fault
+        self.stats["directed_edges"] = 2 * len(self.base.edges) + (len(self.extra) if self.separate else 0)
+        require(len(self.extra) == 20 and not any(self.base.has_edge(*e) for e in self.extra),
+                "unexpected physical registry")
+
+    def packet(self, kind, path, raw, deliver):
+        require(0 < len(raw) <= PACKET_BYTES, "frame size")
+        if len(path) == 1:
+            self.cpu.add(path[0], "receive", RECEIVE, partial(deliver, raw))
+        else:
+            edge = tuple(path[:2])
+            require(self.base.has_edge(*edge) or (self.separate and kind == SYSTEM and
+                    edge in self.extra), "unregistered edge")
+            self.queues[edge].append((kind, path, raw, deliver))
+
+    def message(self, kind, s, d, body, deliver):
+        if s == d:
+            path = [s]
+        elif kind == SYSTEM:
+            # Same logical relay stages. V1 maps each leg onto FCC, V2 has direct legs.
+            legs = [s, 10 + s, 20 + (s + d) % 2, d]
+            path = legs if self.separate else [s] + [
+                v for a, b in zip(legs, legs[1:]) for v in nx.shortest_path(self.base, a, b)[1:]]
+        else:
+            path = nx.shortest_path(self.base, s, d)
+        pieces = fragment(body)
+        received = []
+
+        def accept(raw):
+            received.append(raw)
+            if len(received) == len(pieces):
+                decoded = reassemble(received)
+                require(decoded == body, "reassembly")
+                deliver(decoded)
+        for raw in pieces:
+            self.cpu.add(s, "poll", POLL, partial(self.packet, kind, path, raw, accept))
+
+    def drain(self):
+        def send(edge, item, kind):
+            _, path, raw, deliver = item
+            self.stats[("user", "system", "block")[kind] + "_hops"] += 1
+            self.stats["hop_bytes"] += len(raw)
+            if len(path) == 2:
+                cost = BLOCK_RECEIVE if kind == BLOCK else RECEIVE
+                self.cpu.add(edge[1], "receive", cost, partial(deliver, raw))
+            else:
+                self.cpu.add(edge[1], "receive", RECEIVE,
+                             partial(self.packet, kind, path[1:], raw, deliver))
+
+        start = self.t
+        while self.cpu.pending() or any(self.queues.values()):
+            self.t += 1
+            require(self.t - start < 100000, "transport timeout")
+            self.cpu.tick(self.t, subticks=1)
+            active = sorted(e for e, q in self.queues.items() if q)
+            if not active:
+                continue
+            if self.fault and self.t <= 12:
+                self.stats["paused_edge_slots"] += len(active)
+                continue
+            tx, rx, ec, _, _ = serve_classes(self.queues, active, NODE_CAP, EDGE_CAP, self.t, send)
+            self.stats["max_port"] = max(self.stats["max_port"], max(tx), max(rx))
+            self.stats["max_edge"] = max(self.stats["max_edge"], max(ec.values(), default=0))
+
+    def audit(self):
+        cpu = self.cpu.report()
+        require(self.stats["max_port"] <= NODE_CAP and self.stats["max_edge"] <= EDGE_CAP,
+                "physical limit")
+        return dict(self.stats, ticks=self.t, cpu_peak=cpu["cpu_max_node_slot_msu"],
+                    cpu_used=cpu["cpu_used_msu"])
+
+
+def configure(stack, count):
+    require(count >= 3, "at least three wallets, including the producers")
+    owners = {w: f"l2-test-owner-{w}".encode() for w in range(count)}
+    stack.enter_context(patch.object(old, "OWNERS", owners))
+    stack.enter_context(patch.object(old, "ROSTER", {w: old.MEMBERS for w in owners}))
+
+
+class Protocol:
+    def __init__(self, stack, path, variant, epochs, fault, wallet_count):
+        require(variant in VARIANTS, "unknown variant")
+        configure(stack, wallet_count)
+        self.mesh = Mesh(variant, fault)
+        self.path = path
+        self.requests = {}
+        self.records, self.proofs = {}, {}
+        self.success = []
+        self.root = batch.GENESIS
+        self.slots = 0
+        stack.enter_context(patch.object(batch, "EPOCHS", epochs))
+        stack.enter_context(patch.object(i1.batch, "REQUESTS", self.requests))
+        v = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, i1.fee_policy)
+        self.verify = lambda body: v.request(encode(body).decode())
+        stack.enter_context(patch.object(i1.batch, "verify", self.verify))
+        self.replicas = {}
+        for n in old.MEMBERS:
+            replica = batch.Node(n, path / f"agreement{n}.db", old.MEMBERS, old.KEYS, self.verify)
+            self.replicas[n] = replica
+            stack.callback(replica.close)
+        mode = "dag2" if variant == "dag2" else "r2"
+        self.blocks = SerializedLedger(mode, SEED, self.mesh.base, self.records,
+                                       self.block_send, path, self.proofs, self.mesh.stats)
+        stack.callback(self.blocks.close)
+
+    def block_send(self, s, d, raw):
+        self.blocks.block_messages += 1
+        self.mesh.packet(BLOCK, [s, d], raw,
+                         lambda r: self.blocks.receive_bytes(d, r, self.mesh.t))
+
+    def dispatch(self, nodes, messages):
+        for m in messages:
+            dst = m["dst"]
+            if dst not in nodes:
+                self.mesh.stats["unavailable_replies"] += 1
+                continue
+            self.mesh.message(SYSTEM, m["src"], dst, m,
+                              lambda msg, d=dst: self.dispatch(nodes, nodes[d].receive(msg)))
+
+    def synchronize(self, epoch, previous, votes):
+        """Exchange three signed logical time samples and use the local median."""
+        views = {n: {} for n in old.MEMBERS}
+
+        def receive(msg, dst):
+            require(valid_wire(old.KEYS, old.MEMBERS, msg) and msg["dst"] == dst and
+                    msg["epoch"] == epoch and msg["parent"] == self.root and
+                    msg["src"] not in views[dst], "invalid clock message")
+            views[dst][msg["src"]] = msg["time"]
+
+        for n in old.MEMBERS:
+            for d in old.MEMBERS:
+                body = dict(protocol="system-lab-time-v1", epoch=epoch, parent=self.root,
+                            time=votes[n], src=n, dst=d)
+                self.mesh.message(SYSTEM, n, d, signed(old.KEYS, n, body),
+                                  lambda msg, d=d: receive(msg, d))
+        self.mesh.drain()
+        times = [clock(previous, list(view.values())) for view in views.values()]
+        require(len(set(times)) == 1, "clock divergence")
+        return times
+
+    def agree(self, epoch, requests):
+        self.requests.update(requests)
+        for j, r in requests.items():
+            body = decode(request_proof(old.OWNERS[r["source"]], r))
+            for n in old.MEMBERS:
+                self.mesh.message(USER, (32 + r["source"]) % len(self.mesh.base), n, body,
+                                  lambda p, n=n: self.dispatch(self.replicas, self.replicas[n].ingest(p)))
+        self.mesh.drain()
+        for n, node in self.replicas.items():
+            self.mesh.cpu.add(n, "poll", POLL,
+                              lambda node=node: self.dispatch(self.replicas, node.tick(50 * epoch)))
+        self.mesh.drain()
+        certs = []
+        for node in self.replicas.values():
+            state = node.load()
+            cert = state["certs"][str(epoch)]
+            require(batch.verify_cert(cert, old.MEMBERS, old.KEYS, self.verify) and
+                    cert["prev"] == self.root and cert["epoch"] == epoch and
+                    not state["pending"] and state["epoch"] == epoch, "batch certificate")
+            require(batch.batch_ids(cert["value"], self.verify) ==
+                    sorted(map(request_ref, requests.values())), "batch membership")
+            certs.append(cert)
+        require(len({c["value"] for c in certs}) == 1, "conflicting orders")
+        self.root = batch.batch_root(self.root, epoch, certs[0]["value"], self.verify)
+        return certs
+
+    def settle(self, epoch, balances, certs):
+        directory = self.path / f"window{epoch}"
+        directory.mkdir()
+        # Each financial window starts from the preceding quorum checkpoint.
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(old, "INITIAL", dict(enumerate(balances))))
+            nodes = {}
+            for n, cert in zip(old.MEMBERS, certs):
+                node = nodes[n] = i1.Local(n, directory, dict(epoch=0, root=batch.GENESIS, done=[]))
+                stack.callback(node.close)
+                node.order = [node.v.insert_request(p) for p in decode(cert["value"])]
+                require(all(node.order), "unverified order")
+                node.root = self.root
+            # Lose one wallet actor after order certification, process with a
+            # majority, then deliver certified dependencies in canonical order.
+            missing = (epoch - 1) % 3 if self.mesh.fault and epoch in (1, 2, 5) else None
+            active = {n: node for n, node in nodes.items() if n != missing}
+            for _ in range(32):
+                for n, node in active.items():
+                    self.mesh.cpu.add(n, "poll", POLL, lambda node=node: self.dispatch(active, node.tick()))
+                self.mesh.drain()
+                if all(node.planned() is None and not node.inbox for node in active.values()):
+                    break
+            else:
+                raise RuntimeError("unsettled transfer")
+            if missing is not None:
+                saved = nodes[missing]
+                require(all(s["height"] == 0 for s in saved.states().values()), "paused actor ran")
+                for _ in range(10):
+                    planned = saved.planned()
+                    if planned is None:
+                        break
+                    wallet, command = planned
+                    sender = next(iter(active))
+                    cert = active[sender].find_cert(wallet, command["tx"], command["kind"])
+                    require(cert and cert["command"] == command, "no matching catch-up")
+                    msg = signed(old.KEYS, sender, dict(protocol=i1.DOMAIN, src=sender,
+                                 dst=missing, kind="wallet_cert", cert=cert))
+                    self.mesh.message(SYSTEM, sender, missing, msg, saved.receive)
+                    self.mesh.drain()
+                    before = saved.states()
+                    self.mesh.message(SYSTEM, sender, missing, msg, saved.receive)
+                    self.mesh.drain()
+                    require(saved.states() == before and not saved.inbox, "replay changed wallets")
+                    self.mesh.stats["replayed_certificates"] += 1
+                require(saved.planned() is None and saved.stats["network_catchup"] > 0,
+                        "incomplete catch-up")
+                self.mesh.stats["healed_actors"] += 1
+            states = [node.states() for node in nodes.values()]
+            require(all(x == states[0] for x in states), "wallet divergence")
+            require(not any(x["holds"] for x in states[0].values()), "open hold")
+            self.slots += sum(x["height"] for x in states[0].values())
+            results, rejections = {}, {}
+            for body in decode(certs[0]["value"]):
+                r = self.verify(body)
+                j, s, d = r["tx"], r["source"], r["destination"]
+                origin = j % 3
+                node = nodes[origin]
+                good = states[0][s]["terminal"][str(j)] == "debit"
+                require(good == (str(j) in states[0][d]["credits"]), "partial settlement")
+                results[j] = good
+                if not good:
+                    reject = node.find_cert(s, j, "reject")
+                    require(node.v.valid_decision(reject), "unauthorized rejection")
+                    rejections[j] = reject
+                    continue
+                proof = dict(request=body)
+                for phase in ("hold", "debit", "credit"):
+                    cert = node.find_cert(d if phase == "credit" else s, j, phase)
+                    require(node.v.valid_decision(cert), "invalid transfer proof")
+                    proof[phase] = cert
+                self.proofs[j] = proof
+                self.records[j] = (self.mesh.t, s, d, r["amount"], r["fee"], r["ops"],
+                                   origin, decision_ref(proof["credit"]))
+                self.blocks.settled(j, self.mesh.t)
+                self.success.append(j)
+            return results, rejections, states[0]
+
+    def publish(self, producer, results):
+        require(any(results.values()), "test block requires one accepted transfer")
+        require(all(j % 3 == producer for j in results), "mixed block producers")
+        ledger = self.blocks
+        k = len(ledger.blocks)
+        self.mesh.cpu.add(producer, "poll", SELECTION[ledger.mode],
+                          lambda: require(ledger.propose_node(producer, self.mesh.t), "selection"))
+        self.mesh.drain()
+        require(ledger.finished() and len(ledger.blocks) == k + 1 and
+                list(ledger.blocks[k].tx) == [j for j in results if results[j]], "publication")
+        return decode(ledger.payloads[k])
+
+    def audit(self):
+        ledger = self.blocks
+        ledger.audit_durable(self.success)
+        require(ledger.block_messages == self.mesh.stats["block_hops"] ==
+                ledger.block_fragments * (len(ledger.peers) - 1), "multicast audit")
+        require(ledger.exact_audits == (len(ledger.payloads) if ledger.mode == "r2" else 0),
+                "P9 differential")
+        return dict(self.mesh.audit(), financial_slots=self.slots, accepted=len(self.success),
+                    rejected=len(self.requests) - len(self.success), p9_checks=ledger.exact_audits,
+                    blocks=len(ledger.payloads), peers=len(ledger.peers), order_root=self.root)

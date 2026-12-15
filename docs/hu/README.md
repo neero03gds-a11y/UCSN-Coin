@@ -1,6 +1,13 @@
 # Dokumentáció
 
+> **Dokumentációs aktualitás – 2026-12-14.** Az alábbi eredeti szöveg történeti koncepció; a későbbi elfogadott döntések és az igazolt megvalósítások nem olvashatók ki kizárólag ebből. Lásd: [Aktuális forrástérkép](09_AKTUALIS_FORRASOK.md). Az eltérések jelölése nem új gazdasági vagy technológiai döntés.
+
 A magyar változat az elsődleges. Csak közösen jóváhagyott döntések kerülhetnek a végleges specifikációba. Az angol fordítás tartalmilag egyező. A javaslatok a nyitott kérdések között maradnak. Először technológiai váz, majd kompatibilitási kutatás, végül prototípus. Az adóztatás kívül esik a jelenlegi fejlesztési körön.
+
+
+## Aktualitási és eltérési megjegyzések – 2026-12-14
+
+A sorrendi és állapotállítások a korai projektfázist írják le. A dokumentumok mellett a döntési, kutatási és implementációs források aktuális térképe: [Aktuális forrástérkép](09_AKTUALIS_FORRASOK.md).
 
 - [Működési filozófia](01_FILOZOFIA.md)
 - [Gazdasági modell](02_GAZDASAGI_MODELL.md)

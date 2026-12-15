@@ -1,0 +1,117 @@
+"""One-command research assembly. No real funds, sockets, or private credentials."""
+import argparse
+import json
+import tempfile
+from pathlib import Path
+from contextlib import ExitStack
+from model import HERE, require, plain
+from network import Protocol, VARIANTS, old
+from h3_wallet_replica import encode, decode, digest
+from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
+
+
+def execute(scenario, variant, directory, faults=True):
+    require(bool(scenario["blocks"]), "empty script")
+    directory.mkdir()
+    engines = [opening(scenario) for _ in old.MEMBERS]
+    prev = anchor(scenario, variant)
+    results = []
+    with tempfile.TemporaryDirectory() as work, ExitStack() as stack:
+        journals = [Journal(directory / f"replica{i}.db") for i in old.MEMBERS]
+        for journal in journals:
+            stack.callback(journal.close)
+        protocol = Protocol(stack, Path(work), variant, len(scenario["blocks"]), faults, len(scenario["opening"]))
+        for h, block in enumerate(scenario["blocks"], 1):
+            times = protocol.synchronize(h, engines[0].last, block["clock"])
+            requests = [e.requests(block, t) for e, t in zip(engines, times)]
+            require(requests[0] == requests[1] == requests[2], "fee mismatch")
+            certs = protocol.agree(h, requests[0])
+            balances = engines[0].balances()
+            outcomes, rejected, states = protocol.settle(h, balances, certs)
+            payload = protocol.publish(block["miner"], outcomes)
+            votes = []
+            for i, e in enumerate(engines):
+                # Read only bytes accepted by this replica's block validator.
+                local = decode(protocol.blocks.peers[i].raw(payload["k"]))
+                verified, accounts = validate_transfers(e.balances(), requests[i],
+                    decode(certs[i]["value"]), local, plain(rejected))
+                require(verified == outcomes and accounts == states, "local proof disagreement")
+                result = e.apply(block, list(verified), verified)
+                require(all(accounts[k]["balance"] == b + result["net"].get(str(k), 0)
+                            for k, b in enumerate(balances)), "L2 vs net posting")
+                body = dict(height=h, prev=prev, input=block, payload=local, batch=certs[0],
+                            rejected=plain(rejected), transfer_root=digest(plain(accounts)), result=result)
+                votes.append(attest(i, digest(body)))
+            record = dict(body=body, votes=votes)
+            if faults and h == 2:
+                db = journals[2]
+                before = db.records(), db.balances()
+                try:
+                    db.commit(record, engines[2].snapshot(), fail=True)
+                except InterruptedError:
+                    require(before == (db.records(), db.balances()), "rollback failed")
+                else:
+                    raise AssertionError("fault did not fire")
+            for e, journal in zip(engines, journals):
+                prev = journal.commit(record, e.snapshot())
+                require(journal.balances() == e.balances(), "postings")
+            results.append(result)
+        metrics = protocol.audit()
+    logs = []
+    for i in old.MEMBERS:
+        j = Journal(directory / f"replica{i}.db")
+        try:
+            require(j.balances() == engines[i].balances(), "durability")
+            logs.append(j.records())
+        finally:
+            j.close()
+    require(logs[0] == logs[1] == logs[2], "durable journal divergence")
+    restored = recover(logs[:2] if faults else logs, scenario, variant, directory / "rebuild")
+    require(restored["checkpoint"] == prev and restored["state"] == results[-1]["state"]
+            and restored["order"] == metrics["order_root"], "recovered state mismatch")
+    return dict(variant=variant, metrics=metrics, replay=restored, results=results,
+                balances=engines[0].balances(), supply_cap=engines[0].cfg.total_atoms,
+                faults=faults, scenario_hash=digest(scenario))
+
+
+def compare(summaries):
+    require([r["variant"] for r in summaries] == list(VARIANTS), "missing variant")
+    for r in summaries:
+        require(r["results"] == summaries[0]["results"] and
+                r["balances"] == summaries[0]["balances"] and
+                r["scenario_hash"] == summaries[0]["scenario_hash"], "economic divergence")
+        for key in ("financial_slots", "accepted", "rejected", "blocks", "order_root"):
+            require(r["metrics"][key] == summaries[0]["metrics"][key], key)
+        m = r["metrics"]
+        require(m["financial_slots"] == 3*m["accepted"] + m["rejected"], "slot count")
+        require(m["serialized_local_accept"] == m["blocks"] * m["peers"], "peer count")
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O. Upstream code requires assertions.")
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--scenario", type=Path, default=HERE / "scenario.json")
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--clean", action="store_true", help="omit fault injections")
+    p.add_argument("--both-splits", action="store_true", help="compare M06 50/50 and 33/67")
+    a = p.parse_args()
+    scenario = json.loads(a.scenario.read_text(encoding="utf-8"))
+    a.out.mkdir(parents=True, exist_ok=False)
+    for split in ([50, 33] if a.both_splits else [scenario["policy"]["miner_percent"]]):
+        scenario["policy"]["miner_percent"] = split
+        root = a.out / str(split)
+        root.mkdir()
+        (root / "input.json").write_bytes(encode(scenario))
+        summaries = []
+        for v in VARIANTS:
+            row = execute(scenario, v, root / v, not a.clean)
+            summaries.append(row)
+            (root / (v + ".json")).write_text(json.dumps(row, indent=2, sort_keys=True) + "\n")
+            print(v, row["metrics"]["accepted"], row["metrics"]["rejected"], row["replay"]["state"], flush=True)
+        compare(summaries)
+        print("PARITY PASS", split, flush=True)
+
+
+if __name__ == "__main__":
+    main()

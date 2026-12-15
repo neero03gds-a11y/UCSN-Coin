@@ -1,0 +1,27 @@
+{
+  "actors": {
+    "maximum_wallets": 16,
+    "addresses_per_wallet": 100000,
+    "max_requests": 24,
+    "distribution": "equal",
+    "settlement": "offset",
+    "seed": 13013,
+    "discount_share_bps": 2500
+  },
+  "calibration": {
+    "window": 90,
+    "early_samples": 30,
+    "causal": false
+  },
+  "scenarios": [
+    {
+      "name": "funded-70-30",
+      "normal_percent": 70
+    },
+    {
+      "name": "funded-80-20",
+      "normal_percent": 80
+    }
+  ],
+  "external": {}
+}

@@ -1,5 +1,7 @@
 # PHILOSOPHICAL CONCEPT STUDY
 
+> **Documentation currency — 2026-12-14.** The original text below is a historical concept; later approved decisions and verified implementations cannot be inferred from it alone. See [Current source map](09_CURRENT_SOURCES.md). Reconciliation notes do not establish new economic or technical rules.
+
 UCSN-Coin
 United Civilization of Sovereign Nations
 UCSN – ESZNC (Hungarian acronym)
@@ -142,6 +144,9 @@ framework for the community.
 Under predetermined rules, verifiable collective performance may influence the issuance rate of the finite supply, but must not increase its upper limit.
 
 ### 10. Participation in Maintaining the Network
+
+> **Currency note:** M06 renewable mineable commission reserve is the approved model direction; removal of the separate operating fee is under study, not finalized. Normal issuance exhaustion does not itself stop block production; community validation is a separate research variant requiring verification. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+
 The operation of the decentralized economic system is based on cooperation among those who
 participate in maintaining it.
 Mining enables network members to contribute their own resources to the operation of the
@@ -154,6 +159,9 @@ maintain it continue to have an economic incentive to do so.
 After issuance ends, consensus based on computational competition may be replaced by energy-efficient validation based on community trust, provided security and decentralization can be demonstrated. Compensation for maintaining the network comes from transaction fees distinct from the system usage fee; the purpose of the community buffer remains unchanged.
 
 ### 11. Freedom to Hold and Save
+
+> **Currency note:** G01 and M05: no wallet cap, minimum balance or holding fee. Thirty days of owner inactivity suspends community eligibility, not ownership. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+
 UCSN-Coin does not penalize the holding or accumulation of economic value.
 Participants are free to decide whether to use, save or retain their available assets for future
 purposes.
@@ -163,6 +171,9 @@ Economic activity should be encouraged through positive incentives, not through 
 losing assets already held.
 
 ### 12. System Usage Fee
+
+> **Currency note:** G14/M01: every participant may choose normal, discounted or voluntarily increased commission; discounts incur M03 exclusion. Unified/dynamic fees are M06/M10 research directions, with no final rate. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+
 One of the central elements of the UCSN-Coin economic model is the system usage fee.
 A specified portion of the transfers of economic value conducted on the network serves the
 interests of the community as a whole.
@@ -187,6 +198,9 @@ itself.
 
 ## III. Philosophy of the Circulation of Community Value
 ### 14. The Shared Purpose of Community Value
+
+> **Currency note:** The exclusively community-buffer model is historical; M06 renewable re-mining, conditional community shares and segregated backing are the later model direction. [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md), [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md).
+
 System usage fees accumulate in a common pool of economic value known as the community
 buffer.
 
@@ -198,6 +212,9 @@ or the decisions of an institution at any given moment.
 Value created by the community must serve the community.
 
 ### 15. Redistribution Linked to Economic Activity
+
+> **Currency note:** The pure value threshold is historical; G09 staggered 30-day baseline and M06 A/B/C research follow it. The 2026-12-09 continuous debt-based, partial, creation-order and time-windowed distribution is PROPOSED, not a final supersession. Entitlement accrual and payment are distinct. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md), [SIM-013](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md).
+
 Value accumulated in the community buffer must not remain outside economic circulation for
 unnecessarily long periods.
 Redistribution is determined not by a fixed calendar date, but by the amount of value actually
@@ -210,6 +227,9 @@ The community's economic activity thus determines not only the amount of value a
 redistribution, but also its circulation.
 
 ### 16. Equal Community Shares
+
+> **Currency note:** M05/M06: activity and exclusion determine eligibility, not wealth; equal shares for equal eligibility are preserved. [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+
 The fundamental principle of redistribution from the community buffer is an equal share for each
 eligible participant.
 A participant's share of community value must not depend on wealth, economic performance or
@@ -222,6 +242,9 @@ They provide equal access to shared value for those who belong to the community 
 mutually accepted conditions.
 
 ### 17. Fee-Free Community Redistribution
+
+> **Currency note:** Payment of the designated community share remains fee-free; not all collected commission belongs to users in the new M06 model. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+
 All value accumulated in the community buffer is returned to eligible participants.
 Redistribution must be subject to neither transaction fees nor system usage fees.
 Distributions from the buffer are the only fee-free form of value transfer in the system.
@@ -256,6 +279,9 @@ which their activities can become more transparent, more verifiable and more dir
 supported.
 
 ### 20. Community Verification and Authentication
+
+> **Currency note:** General identification is not mandatory; role verification and wallet privacy mechanisms require research. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [operational model](03_OPERATIONAL_MODEL.md).
+
 To build trust, network members must be able to verify the individuals and organizations they
 wish to support.
 Publicly accessible and verifiable information about companies, organizations and individuals that
@@ -274,6 +300,9 @@ the individuals concerned.
 The identity, authorization and service activity of those undertaking network validation must be verifiable. This is a role-specific requirement, not a general user identification requirement.
 
 ### 21. Equal Opportunities for Participation
+
+> **Currency note:** G14/G15: common economic rules and fee choices; a role confers no privilege. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md).
+
 UCSN-Coin provides the same fundamental economic access to every participant.
 Individuals, entrepreneurs, companies, relief organizations and nations do not join the system
 through wallets of different value or rank.
@@ -298,6 +327,9 @@ value verifiable and credible aid.
 Over time, this approach may also encourage organizations operating outside the network.
 
 ### 23. Collective Performance and Incentives for Participation
+
+> **Currency note:** M06/M08 have distinct cycles and reserves; strict growth condition, a 1.33 baseline multiplier for original activity tranches, and delay without bundling. [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md).
+
 
 Under predetermined rules, issuance from the finite mineable supply of UCSN-Coin may be linked to the network's collective economic and community performance. Conditional additional issuance must not increase total supply and is distinct from the community buffer funded by system usage fees.
 
@@ -363,6 +395,9 @@ Simplicity is not a restriction for its own sake, but a potential foundation for
 community trust.
 
 ### 29. Autonomous and Predictable Operation
+
+> **Currency note:** See the I1–I7 plan and checkpoint for deterministic execution research implementations and limits; these do not demonstrate production operation. [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [Development checkpoint](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md).
+
 The system's community functions must operate according to predetermined, publicly accessible
 and consistently applied rules.
 The collection and redistribution of community value and conditional issuance must
@@ -412,6 +447,9 @@ In the long term, this experience may foster public understanding of the concept
 income and basic income.
 
 ### 33. Cooperation Among Nations and National Participation
+
+> **Currency note:** G15: no mandatory GDP-proportional contribution or separate state economic rights; verified status serves transparency. [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md).
+
 UCSN-Coin is not tied to any particular nation, state or political ideology.
 Alongside individuals, companies and organizations, the system supports the voluntary
 participation of nations in a verified capacity.

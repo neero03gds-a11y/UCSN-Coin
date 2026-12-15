@@ -1,5 +1,16 @@
 # UCSN-Coin
 
+## Futtatható kutatási rendszer / Runnable research system
+
+[Magyar útmutató](simulations/computational/system_lab/README.md) · [English guide](simulations/computational/system_lab/README.en.md) · [Eredmények / Results](simulations/computational/system_lab/evidence/summary.json)
+
+```bash
+python -m pip install -r simulations/computational/system_lab/requirements.txt
+python ucsn.py test
+python ucsn.py run --out ucsn-run --both-splits
+python ucsn.py verify ucsn-run/50
+```
+
 ## Magyar
 
 Autonóm, decentralizált digitális fizetőeszköz és segélyezési hálózat kutatási projektje. A projekt dokumentációt, kutatási kódot és kísérleti szimulációkat tartalmaz; éles fizetési hálózat még nem működik.

@@ -1,6 +1,13 @@
 # Documentation
 
+> **Documentation currency — 2026-12-14.** The original text below is a historical concept; later approved decisions and verified implementations cannot be inferred from it alone. See [Current source map](09_CURRENT_SOURCES.md). Reconciliation notes do not establish new economic or technical rules.
+
 Hungarian is authoritative. Only jointly approved decisions may enter the final specification. The English translation must match its content. Proposals remain in open questions. First the technology outline, then compatibility research, then the prototype. Taxation is outside the current development scope.
+
+
+## Currency and reconciliation notes — 2026-12-14
+
+The sequence and status statements reflect the early project phase. Current decision, research and implementation sources: [Current source map](09_CURRENT_SOURCES.md).
 
 - [Operational philosophy](01_PHILOSOPHY.md)
 - [Economic model](02_ECONOMIC_MODEL.md)

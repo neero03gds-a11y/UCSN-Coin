@@ -1,0 +1,120 @@
+import sqlite3
+import unittest
+from datetime import timedelta
+from decimal import Decimal
+from fractions import Fraction
+
+from economy import ATOMS, PERIOD, Config, Economy, Ledger, block_time, fee, share, steps
+from history import Day, Flow, GENESIS
+from simulate import replay
+
+
+def day(index, blocks, volume=None, tx=1):
+    return Day(GENESIS + timedelta(days=index), blocks, None, Decimal(1), 2, 1, tx,
+               tx, Decimal(0), volume, "partial", "observed" if volume is not None else "source_gap")
+
+
+class TestP00(unittest.TestCase):
+    def test_m01_amount_and_rate(self):
+        self.assertEqual(fee(10_000, 25), 25)
+        self.assertEqual(fee(10_000, 50), 50)
+        self.assertEqual(fee(999, 25), 2)
+        for amount, rate in [(-1, 50), (100, -1), (100, 10001)]:
+            with self.assertRaises(ValueError):
+                fee(amount, rate)
+
+    def test_m06_strict_growth_and_split(self):
+        for percent, expected in [(50, 2500), (33, 1650)]:
+            ledger = Ledger(0, 0)
+            for i, total in enumerate([4000, 5000, 5000, 3000]):
+                ledger.calendar_fee = total
+                _, miner, community = ledger.calendar_boundary(i * PERIOD, percent)
+                self.assertEqual(miner, expected if i == 1 else total)
+                self.assertEqual(miner + community, total)
+
+    def test_m06_pause_and_remainders(self):
+        ledger = Ledger(0, 0, calendar_previous=0, calendar_fee=11)
+        ledger.calendar_boundary(PERIOD, 50)
+        self.assertEqual(ledger.remint(PERIOD + PERIOD // 2), (2, 3))
+        ledger.calendar_fee = 12
+        ledger.calendar_boundary(2 * PERIOD, 33)
+        self.assertEqual(ledger.remint(3 * PERIOD), (6, 12))
+        self.assertEqual(ledger.remint(4 * PERIOD), (0, 0))
+
+    def test_m07_halving_and_crossing_mid_day(self):
+        cfg = Config("test", normal_percent=100, block_cycle=2, total_atoms=200)
+        economy = Economy(cfg)
+        row = economy.advance(0, day(0, 3), 0, "source_estimate")
+        self.assertEqual(row["normal_issued"], 100)
+        self.assertEqual([item["height"] for item in row["block_closed"]], [1, 3])
+        for i in range(1, 12):
+            economy.advance(i, day(i, 2), 0, "source_estimate")
+        self.assertEqual(economy.ledger.normal, 0)
+        self.assertEqual(economy.ledger.circulating, 200)
+
+    def test_m08_normalization_and_rounding(self):
+        schedule = steps(9_000_000 * ATOMS, Fraction("1.33"), 8)
+        self.assertEqual(sum(schedule), 9_000_000 * ATOMS)
+        self.assertEqual(schedule, sorted(schedule))
+        self.assertEqual(sum(share(schedule[0], i, 1, 11) for i in range(11)), schedule[0])
+
+    def test_m08_first_growth_issues_in_cycle_three_and_shift(self):
+        ledger = Ledger(1, 500)
+        schedule = [100, 200, 200]
+        for total, expected in zip([100, 101, 101, 5, 6], [0, 100, 0, 0, 200]):
+            ledger.block_fee = total
+            ledger.block_boundary(schedule)
+            self.assertEqual(ledger.activity_community, expected)
+
+    def test_m09_post_normal_and_final_step(self):
+        for prior, current, expected in [
+            (1, 2, (10, 20)), (2, 2, (10, 0)), (3, 2, (10, 0))
+        ]:
+            ledger = Ledger(0, 30, block_fee=current, block_previous=prior)
+            ledger.block_boundary([10, 20])
+            self.assertEqual((ledger.activity_miner, ledger.activity_community), expected)
+        for current, expected in [(2, (0, 10)), (1, (10, 0))]:
+            ledger = Ledger(0, 10, block_fee=current, block_previous=1)
+            ledger.block_boundary([10])
+            self.assertEqual((ledger.activity_miner, ledger.activity_community), expected)
+            ledger.block_boundary([10])
+            self.assertEqual((ledger.activity_miner, ledger.activity_community), (0, 0))
+
+    def test_clock_is_monotonic_and_bounded(self):
+        for timing in ("interior", "end_aligned"):
+            self.assertEqual(sorted(set(block_time(i, 144, timing) for i in range(1, 145))),
+                             [block_time(i, 144, timing) for i in range(1, 145)])
+            self.assertLess(block_time(144, 144, timing), 86400)
+
+    def test_flow_labels_bounds_and_causality(self):
+        missing = day(0, 0)
+        observed = day(1, 2, Decimal("10"))
+        measure = Flow([missing, observed])
+        self.assertEqual(measure.value(observed, 2), (10 * ATOMS, "source_estimate"))
+        self.assertEqual(measure.value(missing, Fraction(1, 2)), (5 * ATOMS, "imputed"))
+        self.assertEqual(measure.value(day(2, 2, tx=0), 2), (0, "derived_zero_tx"))
+        with self.assertRaises(ValueError):
+            Flow([missing, observed], causal=True).value(missing, 1)
+
+    def test_restore_determinism_and_isolation(self):
+        days = tuple(day(i, int(i != 0), Decimal("0.001") * i) for i in range(68))
+        configs = [Config("a", block_cycle=3), Config("b", block_cycle=3, miner_percent=33,
+                                                     normal_percent=80, fee_bps=25)]
+        flow = Flow(days)
+        identity = {"version": 1}
+        full = sqlite3.connect(":memory:")
+        partial = sqlite3.connect(":memory:")
+        self.addCleanup(full.close)
+        self.addCleanup(partial.close)
+        replay(full, days, configs, flow, identity)
+        replay(partial, days, configs, flow, identity, limit=33)
+        with self.assertRaises(ValueError):
+            replay(partial, days, configs, flow, {"version": 2})
+        replay(partial, days, configs, flow, identity)
+        first = list(full.execute("SELECT * FROM daily"))
+        self.assertEqual(first, list(partial.execute("SELECT * FROM daily")))
+        self.assertEqual(list(full.execute("SELECT * FROM checkpoint")),
+                         list(partial.execute("SELECT * FROM checkpoint")))
+        self.assertIn('"a"', first[-1][2])
+        self.assertIn('"b"', first[-1][2])
+        self.assertNotEqual(Economy(configs[0]).ledger.normal, Economy(configs[1]).ledger.normal)

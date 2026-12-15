@@ -1,0 +1,9 @@
+# SIM-013 V0 futtatási jelentés
+
+A `SIM013-V0-20261208-R1B` futtatás a `61c40f03617ee3d996747b673a4d70c98c5f6230` commitból készült. A manifest és a 29 CSV-rész SHA-256 ellenőrzése sikerült. 6 548 egymást követő UTC napból az első 6 350 napon futott 24 R1 konfiguráció. Mind a 10 V0 teszt és a futás utáni hat fájlhash-ellenőrzés sikerült. A futás 169,299 s faliórát, 108,656 s processzoridőt, 92 697 624 bájt követett Python csúcsmemóriát és 123 430 459 bájt tárhelyet használt.
+
+A rekonstruált zárómagasság 950 755. A 210 000., 420 000. és 630 000. blokkok naptári napja egyezik. A 840 000. az input alapján április 19., a fejléc szerint április 20. 00:09:27 UTC. A forrás április 19-i és 20-i napi kibocsátása egyaránt egyezik a forrásbeli blokkszámból levezetett támogatással. A napi idősor saját dátumozását megőrizzük, és a fejléceltérést jelentjük. [Blokkfejléc](https://www.blockchain.com/explorer/blocks/btc/840000) [A napi besorolás független leírása](https://bigcapital.org/series/btc-blocks/)
+
+A kezdőidőszak 624 hiányzó forgalmi napján 258 levezetett nulla és 366 becslés szerepel. A Coin Metrics TxCnt UTXO-hálózatoknál kihagyja a coinbase tranzakciókat. Az elfedett 337 megfigyelésből 287 került a szélső sávok közé. Az abszolút hiba összege az elfedett forgalom arányában alacsony/közepes/magas sorrendben 54,64%, 29,90%, 96,16%. A próba az elérhető megfigyelések közti hibát méri. [TxCnt definíció](https://github.com/coinmetrics/docs-website/blob/master/asset-metrics/transactions/txcnt.md)
+
+A 70/30, 50/50, 0,5%-os középső forgatókönyv 20 033 562,5 UCSN normál és körülbelül 337 857,59 UCSN aktivitási kibocsátást számolt. Az újrabányászott jutalék megközelítőleg 5 113 332,68 UCSN már kibocsátott egység. A közösségi rész függő aggregált allokáció. A történelmi és egyéni fedezeti kérdések külön R2 vizsgálatba tartoznak.

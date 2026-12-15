@@ -8,3 +8,5 @@ Státusz: PROPOSED, RESEARCHING, ACCEPTED, INTEGRATED, SUPERSEDED, REJECTED.
 - ECO-R004 (PROPOSED) [HU](hu/2026-12-05_kozos_jutalek.md) | [EN](en/2026-12-05_joint_levy.md)
 
 - M01–M10 (v0.1, pre-simulation synthesis / szimuláció előtti szintézis; not INTEGRATED) [HU](hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) | [EN](en/2026-12-07_mathematical_economic_concept.md) | [Kalkulátorok / Calculators (offline HTML)](tools/2026-12-07_M01-M10_calculators.html)
+
+- POST-R001 (PROPOSED, deferred until working version / működőképes verzió után): [HU](hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md) | [EN](en/2026-12-14_post_working_version_integrations.md)

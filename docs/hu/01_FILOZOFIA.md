@@ -1,5 +1,7 @@
 # FILOZÓFIAI KONCEPCIÓTANULMÁNY
 
+> **Dokumentációs aktualitás – 2026-12-14.** Az alábbi eredeti szöveg történeti koncepció; a későbbi elfogadott döntések és az igazolt megvalósítások nem olvashatók ki kizárólag ebből. Lásd: [Aktuális forrástérkép](09_AKTUALIS_FORRASOK.md). Az eltérések jelölése nem új gazdasági vagy technológiai döntés.
+
 UCSN-Coin
 United Civilization of Sovereign Nations
 Egyesült Szuverén Nemzetek Civilizációja – ESZNC
@@ -146,6 +148,9 @@ közösség számára.
 A közösség igazolható teljesítménye az előre meghatározott szabályok szerint befolyásolhatja a véges készlet kibocsátásának ütemét, de nem növelheti annak felső határát.
 
 ### 10. A hálózat fenntartásában való részvétel
+
+> **Aktualitási megjegyzés:** M06: a jutalékból megújuló bányászható készlet az elfogadott modellirány; a külön üzemeltetési díj elhagyása vizsgálandó, nem lezárt. A normál kibocsátás kifutása önmagában nem szünteti meg a blokktermelést; közösségi hitelesítés csak külön igazolt kutatási változat. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+
 A decentralizált gazdasági rendszer működése a fenntartásában részt vevő szereplők
 együttműködésére épül.
 A bányászat lehetőséget biztosít arra, hogy a hálózat tagjai saját erőforrásaikkal hozzájáruljanak a
@@ -157,6 +162,9 @@ fenntartásában részt vevők gazdasági érdekeltségének fennmaradását.
 A pénzkibocsátás lezárását követően a számítási versenyen alapuló konszenzust közösségi bizalmon alapuló, energiahatékony hitelesítés válthatja fel, amennyiben a biztonság és a decentralizáció igazolható. A hálózatfenntartás ellenszolgáltatásának forrása a rendszerhasználati jutaléktól elkülönülő tranzakciós díj; a közösségi puffer rendeltetése változatlan.
 
 ### 11. A birtoklás és megtakarítás szabadsága
+
+> **Aktualitási megjegyzés:** G01 és M05: nincs tárcaplafon, minimális egyenleg vagy tartási díj. A 30 napos tulajdonosi inaktivitás a közösségi jogosultságot szünetelteti, nem a vagyont. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+
 Az UCSN-Coin nem bünteti a gazdasági érték birtoklását vagy felhalmozását.
 A résztvevők szabadon dönthetnek arról, hogy rendelkezésre álló értékeiket felhasználják,
 megtakarítják vagy későbbi céljaik megvalósítására megőrzik.
@@ -166,6 +174,9 @@ A gazdasági aktivitást pozitív érdekeltség megteremtésével kell ösztön�
 elvesztésének kilátásba helyezésével.
 
 ### 12. Rendszerhasználati jutalék
+
+> **Aktualitási megjegyzés:** G14/M01: valamennyi szereplő választhat normál, kedvezményes vagy önkéntesen emelt jutalékot; a kedvezményhez M03 kizárás társul. Az egységes/dinamikus díj M06/M10 kutatási irány, végleges kulcs nincs. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+
 Az UCSN-Coin gazdasági modelljének egyik központi eleme a rendszerhasználati jutalék.
 A hálózaton lebonyolított gazdasági értékátadások egy meghatározott része a teljes közösség
 javát szolgálja.
@@ -191,6 +202,9 @@ vállalt hozzájárulásban rejlik.
 
 ## III. A közösségi értékkörforgás filozófiája
 ### 14. A közösségi érték közös rendeltetése
+
+> **Aktualitási megjegyzés:** A kizárólag közösségi pufferes modell történeti; M06 megújuló újrabányászható készlet, feltételes közösségi hányad és elkülönített fedezet a későbbi modellirány. [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md), [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md).
+
 A rendszerhasználati jutalékok egy közös gazdasági készletben, a közösségi pufferben
 halmozódnak fel.
 
@@ -202,6 +216,9 @@ intézmény pillanatnyi döntésétől.
 A közösség által létrehozott értéknek a közösséget kell szolgálnia.
 
 ### 15. A gazdasági aktivitáshoz kapcsolódó visszaosztás
+
+> **Aktualitási megjegyzés:** A puszta értékküszöb történeti; G09 eltolt 30 napos alapváltozat, M06 A/B/C kutatás. A 2026-12-09-i folyamatos, tartozásalapú, részleges, tárcalétrehozási sorrendű és időablakos kiosztás PROPOSED; nem végleges felülírás. A jogosultságszerzés és a tényleges kifizetés külön fogalom. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md), [SIM-013](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md).
+
 A közösségi pufferben felhalmozódó érték nem maradhat szükségtelenül hosszú ideig a gazdasági
 körforgáson kívül.
 A visszaosztást nem egy meghatározott naptári időpont, hanem a pufferben ténylegesen
@@ -214,6 +231,9 @@ A közösség gazdasági tevékenysége így nemcsak a visszaosztható érték n
 körforgását is meghatározza.
 
 ### 16. Egyenlő közösségi részesedés
+
+> **Aktualitási megjegyzés:** M05/M06: egyéni aktivitás és kizárás határozza meg a jogosultságot, az összeg nem vagyonarányos; az azonos jogosultságúak azonos részesedése megőrzendő. [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+
 A közösségi pufferből történő visszaosztás alapelve az egyenlő részesedés.
 A közösségi értékből való részesedés nem függhet a felhasználó vagyonától, gazdasági
 teljesítményétől vagy társadalmi helyzetétől.
@@ -226,6 +246,9 @@ egyenlősítését jelenti. A közös értékből biztosít egyenlő hozzáfér�
 közösséghez tartoznak és megfelelnek a közösen elfogadott feltételeknek.
 
 ### 17. A közösségi visszaosztás díjmentessége
+
+> **Aktualitási megjegyzés:** A már közösségi célra elkülönített hányad kifizetése díjmentes marad; nem az összes begyűjtött jutalék a felhasználóké az új M06 modellben. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+
 A közösségi pufferben felhalmozódott érték teljes egészében visszakerül a jogosult
 résztvevőkhöz.
 A visszaosztást sem tranzakciós díj, sem rendszerhasználati jutalék nem terhelheti.
@@ -263,6 +286,9 @@ kialakítása, amelyben működésük átláthatóbbá, ellenőrizhetőbbé és 
 támogathatóvá válhat.
 
 ### 20. Közösségi ellenőrizhetőség és hitelesítés
+
+> **Aktualitási megjegyzés:** Az általános azonosítás nem kötelező; a szerepköri hitelesítés és a tárcaadatvédelem pontos megoldása kutatandó. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [működési modell](03_MUKODESI_MODELL.md).
+
 A bizalom kialakításához a hálózat tagjainak lehetőséget kell biztosítani arra, hogy ellenőrizzék a
 támogatni kívánt személyeket és szervezeteket.
 A tárcákhoz kapcsolható nyilvánosan elérhető, ellenőrizhető vállalati, szervezeti és személyes
@@ -281,6 +307,9 @@ magánélethez való jogát.
 A hálózat hitelesítői szolgálatát vállaló személyek azonosságának, felhatalmazásának és szolgálati tevékenységének ellenőrizhetőnek kell lennie. Ez szerepköri követelmény, nem általános felhasználói azonosítási kötelezettség.
 
 ### 21. Egységes részvételi lehetőség
+
+> **Aktualitási megjegyzés:** G14/G15: egységes gazdasági szabályok és díjválasztás; a szerepkör nem kiváltság. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md).
+
 Az UCSN-Coin minden résztvevő számára azonos alapvető gazdasági hozzáférést biztosít.
 A magánszemélyek, vállalkozók, vállalatok, segélyezési szervezetek és nemzetek nem eltérő
 értékű vagy rangú tárcákon keresztül kapcsolódnak a rendszerhez.
@@ -305,6 +334,9 @@ amelyben a támogatók egyre inkább értékelik az ellenőrizhető és hiteles 
 Ez a szemlélet idővel a hálózaton kívül működő szervezetekre is ösztönző hatást gyakorolhat.
 
 ### 23. Kollektív teljesítmény és a részvétel ösztönzése
+
+> **Aktualitási megjegyzés:** M06/M08 két elkülönített ciklus és készlet; szigorú növekedési feltétel, az eredeti aktivitási lépcsőknél 1,33 kiinduló szorzó és eltolás összevonás nélkül. [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+
 
 Az UCSN-Coin véges, bányászható készletének kibocsátása előre meghatározott szabályok szerint kapcsolódhat a hálózat kollektív gazdasági és közösségi teljesítményéhez. A feltételes többletkibocsátás nem növelheti a teljes készletet, és nem azonos a rendszerhasználati jutalékból képződő közösségi pufferrel.
 
@@ -373,6 +405,9 @@ Az egyszerűség nem öncélú korlátozás, hanem a biztonság és a közössé
 lehetséges alapja.
 
 ### 29. Autonóm és kiszámítható működés
+
+> **Aktualitási megjegyzés:** A determinisztikus végrehajtás kutatási implementációit és korlátait az I1–I7 terv és a fejlesztési állapot tartalmazza; ezek nem éles működés igazolásai. [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [Fejlesztési állapot](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/DEVELOPMENT_CHECKPOINT.md).
+
 A rendszer közösségi funkcióinak előre meghatározott, nyilvánosan megismerhető és
 következetesen alkalmazott szabályok szerint kell működniük.
 A közösségi érték összegyűjtése, visszaosztása és a feltételes pénzkibocsátás nem
@@ -423,6 +458,9 @@ Hosszú távon ez a tapasztalat elősegítheti a közösségi jövedelem és az 
 gondolatának társadalmi megértését.
 
 ### 33. Nemzetek közötti együttműködés és nemzeti részvétel
+
+> **Aktualitási megjegyzés:** G15: nincs kötelező GDP-arányos hozzájárulás vagy külön állami gazdasági jog; hitelesített státusz az átláthatóságot szolgálja. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md).
+
 Az UCSN-Coin nem kötődik egyetlen nemzethez, államhoz vagy politikai ideológiához.
 A rendszer a magánszemélyek, vállalatok és szervezetek mellett a nemzetek hitelesített formában
 történő, önkéntes csatlakozását is támogatja.
