@@ -6,7 +6,7 @@
 
 **Módszer** — A közös gazdasági motor, a tranzakciókezelés, a konszenzus, a helyreállítás és a kapcsolódó tesztek statikus kódvizsgálata, valamint a GitHubon tárolt mérési eredmények összevetése. Az értékeléshez külön programot vagy tesztet nem indítottam. A megállapítások a fenti verzióra vonatkoznak. A javaslatok projektgazdai döntésre várnak.
 
-> **Fejlesztési napló · 2026. december 15.** A kiemelt jegyzetek és az 5. rész állapotoszlopa Codi értékeléséhez utólag kerültek ide. A [vizsgált kód](https://github.com/neero03gds-a11y/UCSN-Coin/tree/197cb2cccd2717b863a50c42e286138680c95dff) azonos Codi kiindulópontjával. A mostani ellenőrzésben a dokumentáció és a [sprintnapló](SPRINTS.md#s02) változott. A protokoll, a gazdasági szabályok és a prioritások változatlanok. A „korábban” a már elkészült fejlesztést, a „most” az értékelés utáni ellenőrzést jelöli.
+> **Fejlesztési napló · 2026. december 15.** Codi megállapításai a fent hivatkozott változatra vonatkoznak. A kiemelt jegyzetek és az 5. rész állapotoszlopa későbbi kiegészítések. Az [első ellenőrzés](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c4902a8a0835cf3a70e216dec4c35dae30e7e376) után az [S02.1 javításait](SPRINTS.md#s02-1) a 2.1., 2.2. és 2.5. pontnál jelöltem. A többi megjegyzés az első ellenőrzés állapotát rögzíti.
 
 ## 1. Szakmai összértékelés
 
@@ -51,9 +51,9 @@ Azonos összegű terhelés eltérő gazdasági következménnyel járhat. A kül
 
 [Tranzakciók összeállítása és elszámolása](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/model.py#L86-L136) · [Aláírt mezők](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/block_geometry/T05_integrated_scheduling/h3_transfer_proofs.py#L10-L39) · [Tárcaszabály](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/daily_simulator/wallet.py#L92-L111)
 
-> **Megerősítve · A javítás nyitott.** A korábbi [gazdasági adapter](../../simulations/computational/system_lab/model.py) kiszámolja a jutalékot és ellenőrzi az elszámolást. Most az alapforgatókönyv első blokkjában egyetlen 100 atomos utalást hagytam, azonos küldővel, címzettel és azonosítóval. Csak a kulcsot változtattam. A 25 és az 50 bázispontos változat aláírt kérelme, kérelemazonosítója és sorrendlenyomata megegyezett, a gazdasági állapotuk eltért. A példában a kedvezmény egy napra kizárta a küldőt a rendes visszaosztásból. A normál kulcs mellett jogosult maradt. Mindhárom prototípuson ezt kaptam.
+> **S02.1 · Javítva és tesztelve.** A korábbi kódban az azonos küldővel, címzettel és azonosítóval indított 100 atomos utalás 25 és 50 bázisponttal azonos aláírt kérelmet adott, eltérő jogosultsággal. Az [aláírás](../../simulations/computational/block_geometry/T05_integrated_scheduling/h3_transfer_proofs.py) most a választott kulcsot is tartalmazza. Minden replika ellenőrzi a díjat. Az [elszámolás](../../simulations/computational/system_lab/model.py) ugyanabból az ellenőrzött kérelemből veszi a kulcsot.
 >
-> A [napló](../../simulations/computational/system_lab/checkpoint.py) ellenőrzi a külön bemenetet, de a küldő választását az aláírt összegből nem lehet visszaállítani. A kulcs felvétele az aláírt adatok közé és az állandó regressziós teszt még hátravan.
+> A [100 atomos regressziós próbában](../../simulations/computational/system_lab/test_s021.py) mindhárom prototípuson nulla maradt a jutalék, az egyenlegek egyeztek. A kérelemazonosító, a sorrendlenyomat és a jogosultság eltért. A kedvezményes küldő a példában egy napra kiesett a rendes visszaosztásból, a normál kulcsot választó jogosult maradt. A módosított kulcsú kérelmet és a hibásan megadott díjat az ellenőrzés elutasította.
 
 ### 2.2. A pénzügyi aláírások kötődjenek az adott hálózathoz
 
@@ -63,7 +63,7 @@ Az aláírt tartalomban szerepeljen a hálózatazonosító, a genezislenyomat, a
 
 [Rendszercím és genezis](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/system_address.py#L17-L35) · [Kérelem- és döntéshivatkozások](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/block_geometry/T05_integrated_scheduling/h3_l2_canonical.py#L10-L19)
 
-> **Részben elkészült · [Q20](QUESTIONS.md#q20) és [Q21](QUESTIONS.md#q21).** Korábban a [genezishez kötött rendszercímet](GENESIS_SYSTEM_ADDRESS.md), a csatlakozás ellenőrzését és a rendszerüzenetek címvizsgálatát valósítottam meg. Most három különböző genezisazonosítót kaptam. Ugyanaz a fizetési kérelem ugyanazzal a tesztkulccsal mindhárom esetben azonos aláírt tartalmat adott. A pénzügyi aláírásban szerepel egy H3-verziójelölés és a tranzakció azonosítója. A konkrét hálózat és genezis kötése még hiányzik. Az érvényességi idő szabálya nyitott.
+> **S02.1 · A hálózati kötés elkészült a laborban.** Az azonos tesztkulcs és kérelem korábban mindhárom hálózaton azonos aláírást adott. A közös futtató és a [helyreállítás](../../simulations/computational/system_lab/checkpoint.py) a [genezishez kötött hálózati adatokat](GENESIS_SYSTEM_ADDRESS.md) használja. Az aláírás a hálózatot, a verziót, a változatot és a genezislenyomatot is lefedi. A három aláírás különbözik, a gazdasági azonosító azonos feltételek mellett közös. A másik két változat elutasította az idegen foglalási, terhelési és jóváírási igazolásokat. Az érvényességi idő és az éles kulcskezelés nyitott. [Q20](QUESTIONS.md#q20) · [Q21](QUESTIONS.md#q21)
 
 ### 2.3. A jelenlegi konszenzus biztonsági határa
 
@@ -100,13 +100,13 @@ Az üres vagy kizárólag adatot tartalmazó blokk kibocsátási jogosultságát
 
 [Helyreállítás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/hold_notices.py#L324-L337) · [Publikálás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/network.py#L330-L341) · [Profilblokk tesztje](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/test_system_address.py#L96-L111)
 
-> **Futtatással megerősítve · [Q06](QUESTIONS.md#q06), [Q10](QUESTIONS.md#q10), [Q33](QUESTIONS.md#q33).** Korábban elkészült a profilüzenetek önálló közzététele és a pénzügyi szavazások folytatása. Most az értesítéses futtatóban, a [tesztforgatókönyv](../../simulations/computational/system_lab/scenario.json) első blokkjával ugyanazt az eredményt kaptam mindhárom prototípuson.
+> **Javítás előtti mérés · [Q06](QUESTIONS.md#q06), [Q10](QUESTIONS.md#q10), [Q33](QUESTIONS.md#q33).** Az értesítéses futtatóban a [tesztforgatókönyv](../../simulations/computational/system_lab/scenario.json) első blokkjával az alábbiakat kaptam mindhárom prototípuson.
 >
 > - Csak profilüzenettel a blokk elkészült, a labor 50 UCSN normál blokkjutalmat számolt el. Az első helyi szavazási kör mentése után megszakított futást ugyanabból az állapotból újraindítva a feldolgozás az `unexpected unfinished financial window` hibával megállt.
 > - Teljesen üres köteggel és egyetlen fedezethiány miatt elutasított utalással, rendszerüzenet nélkül a publikálás mindkét esetben megállt.
 > - Ugyanez az elutasított utalás egy profilüzenettel együtt rendesen lezárult, és a megszakítás után is helyreállt.
 >
-> A mostani ellenőrzés feltárta a különbséget. A helyreállítás javítása és az elutasítások lezárása még nyitott. Az 50 UCSN a laborban megfigyelt eredmény. Az adatblokk kibocsátási jogosultságáról külön döntés szükséges.
+> **S02.1 · A helyreállítás és a lezárás javítva.** Az [első mentett szavazási kör megszakítása](../../simulations/computational/system_lab/test_s021.py) után mind a 12 esetben egyezett a sorrend, a pénzügyi eredmény és a végállapot a megszakítás nélküli futással. A két rendszerüzenet nélküli esetben a napló lezárja a kört, blokk és jutalom nélkül. A hiányzó elutasítási bizonyítékkal a visszajátszás megállt. A névjegyes blokk korábbi 50 UCSN jutalma a labor kontrollértéke. Az adatblokkok kibocsátási jogosultsága továbbra is nyitott. [Mérési jegyzőkönyv](S02_1.md)
 
 ## 3. Egyszerűsítés és teljesítmény
 
@@ -190,8 +190,8 @@ Mindhárom változatot megtartanám. Az R2-P9 v2 lenne a fejlesztés fő jelölt
 
 | Prioritás | Feladat | Ellenőrzött állapot · 2026. december 15. |
 |---:|---|---|
-| 1. | A tranzakciós aláírás teljes gazdasági adattartalma és hálózathoz kötése | Azonos aláírás és eltérő jogosultság reprodukálva. A pénzügyi aláírás bővítése nyitott. |
-| 2. | Üres és elutasított kötegek, megszakított helyreállítás | A határesetek mindhárom prototípuson ellenőrizve. Javítás és kibocsátási döntés szükséges. |
+| 1. | A tranzakciós aláírás teljes gazdasági adattartalma és hálózathoz kötése | S02.1 · A kulcs és a hálózati kötés tesztelve mindhárom változaton. Az érvényességi idő nyitott. |
+| 2. | Üres és elutasított kötegek, megszakított helyreállítás | S02.1 · 12 sikeres helyreállítás. A kibocsátási jogosultság külön döntés maradt (Q33). |
 | 3. | Milliszekundumos konszenzusidő | Az időhatár próbája elkészült. A felbontásról még nincs döntés. |
 | 4. | A rendszerállapot frissítése a változásokból | A visszaolvasások száma megmérve. A gyorsítás nyitott. |
 | 5. | Kumulatív közösségi elszámolás | A jelenlegi bejárás és a maradékok ellenőrizve. Az alternatíva kutatási feladat. |

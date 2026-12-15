@@ -5,13 +5,35 @@ trusted inputs in this crash-fault test, not production key management.
 All monetary units are integer; fee_policy validates the signed amount.
 """
 import hmac
+from contextlib import contextmanager
+from contextvars import ContextVar
 from h3_wallet_replica import encode,decode
 
 COMMAND_KEYS={"wallet","tx","kind","amount","fee","ops","prev","proof"}
 REQUEST_KEYS={"tx","source","destination","amount","fee","ops"}
 
+# Historical H3 experiments have no manifest. The common runner always
+# installs a domain for admission, financial votes, notices and replay.
+PAYMENT_DOMAIN = ContextVar("payment_domain", default=None)
+
+@contextmanager
+def payment_network(manifest):
+    domain = tuple(manifest[k] for k in ("network", "version", "variant", "genesis"))
+    token = PAYMENT_DOMAIN.set(domain)
+    try:
+        yield
+    finally:
+        PAYMENT_DOMAIN.reset(token)
+
 def request_signature(key,request):
-    return hmac.digest(key,encode(["H3-transfer-request-v1",request]),"sha256").hex()
+    domain = PAYMENT_DOMAIN.get()
+    if domain is None:
+        if "bps" in request:
+            raise ValueError("payment network required")
+        body = ["H3-transfer-request-v1", request]
+    else:
+        body = ["UCSN-payment-v2", domain, request]
+    return hmac.digest(key,encode(body),"sha256").hex()
 
 def request_proof(key,request):
     return encode(dict(request=request,signature=request_signature(key,request))).decode()
@@ -30,7 +52,13 @@ class ProofVerifier:
         p=decode(proof)
         if set(p)!={"request","signature"}:return None
         r=p["request"]
-        if set(r)!=REQUEST_KEYS or any(type(r[k]) is not int for k in REQUEST_KEYS):return None
+        bound = PAYMENT_DOMAIN.get() is not None
+        fields = REQUEST_KEYS | {"bps"} if bound else REQUEST_KEYS
+        if type(r) is not dict or set(r)!=fields or any(type(r[k]) is not int for k in fields):return None
+        if bound:
+            rate = r["bps"]
+            if not (rate == 25 or 50 <= rate <= 10000):return None
+            if r["fee"] != r["amount"] * rate // 10000:return None
         if min(r["tx"],r["source"],r["destination"],r["fee"],r["ops"])<0 or r["amount"]<=0:return None
         if r["source"] not in self.members or r["destination"] not in self.members:return None
         if r["source"] not in self.owner_keys:return None

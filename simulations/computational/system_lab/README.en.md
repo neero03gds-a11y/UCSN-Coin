@@ -8,6 +8,8 @@
 
 The lab runs a local, single-process network simulation. Public fixture keys authenticate simulated messages. Use test balances only. No public payment network, real mining, exchange service or multi-machine deployment is involved.
 
+**[S02.1 compatibility](../../../docs/prototype/S02_1.md#english)** Payment signatures now cover network identity and the commission rate. Scenario input is unchanged. Use a fresh notice state directory for new runs. Retain the matching code revision to verify historical journals and signatures. Journal sequence numbers can advance without a graph block for empty or fully rejected batches.
+
 <a id="three-systems"></a>
 
 ## Three-system comparison

@@ -73,7 +73,7 @@ def audit(folder):
     summary = []
     for v in VARIANTS:
         base = rows[v, "off"]
-        negative_controls(folder / v / "healthy")
+        negative_controls(folder / v / "healthy", v)
         for case in CASES:
             row = rows[v, case]
             require(row["case"] == case and row["variant"] == v

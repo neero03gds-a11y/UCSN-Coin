@@ -7,9 +7,13 @@ OFT-Archipelago algorithm 5 / appendix A: carry adopted value to next rank.
 import hmac
 import sqlite3
 from h3_wallet_replica import encode, decode, initial_state, transition
-from h3_transfer_proofs import ProofVerifier, COMMAND_KEYS
+from h3_transfer_proofs import ProofVerifier, COMMAND_KEYS, PAYMENT_DOMAIN
 
 def wire_sign(keys, member, body):
+    domain = PAYMENT_DOMAIN.get()
+    if domain is not None and isinstance(body, dict) and (
+            "protocol" in body or ("wallet" in body and "slot" in body)):
+        return hmac.digest(keys[member], encode(["UCSN-L2-wire-v2", domain, body]), "sha256").hex()
     return hmac.digest(keys[member], encode(["UCSN-L2-wire-v1",body]), "sha256").hex()
 
 def signed(keys, member, body):

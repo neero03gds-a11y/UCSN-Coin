@@ -8,6 +8,8 @@ from unittest.mock import patch
 from admission_recovery import NoticeProtocol, no_sign, scenario
 from checkpoint import opening
 from network import decode, old, request_proof, request_ref
+from system_address import identity
+from h3_transfer_proofs import payment_network
 
 
 class AdmissionCase(unittest.TestCase):
@@ -18,6 +20,7 @@ class AdmissionCase(unittest.TestCase):
         self.addCleanup(stack.close)
         root = Path(stack.enter_context(TemporaryDirectory()))
         data = scenario(self.variant)
+        stack.enter_context(payment_network(identity(data, self.variant)))
         self.protocol = NoticeProtocol(stack, root, self.variant, 1, False, len(data["opening"]),
                                        settlement_path=root)
         block = data["blocks"][0]

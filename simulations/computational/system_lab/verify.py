@@ -38,7 +38,7 @@ def verify_split(folder):
                           db.execute("SELECT body FROM commits ORDER BY height")]
             require(row["balances"] == postings and [x["result"] for x in events] == row["results"],
                     "incorrect balance or event report")
-            require(row["metrics"]["accepted"] == sum(len(x["payload"]["tx"]) for x in events)
+            require(row["metrics"]["accepted"] == sum(len(x["payload"]["tx"]) for x in events if x["payload"] is not None)
                     and row["metrics"]["rejected"] == sum(len(x["rejected"]) for x in events),
                     "incorrect reported transfer counts")
         rows.append(row)

@@ -99,8 +99,27 @@ class EconomyState:
             # SerializedLedger requires the submitting node to be tx % 3.
             require(miner < 3 and n % 3 == miner, "producer mismatch")
             result[n] = dict(tx=n, source=s, destination=d, amount=amount,
-                             fee=fee(amount, bps), ops=0)
+                             bps=bps, fee=fee(amount, bps), ops=0)
         return result
+
+    def apply_step(self, block, outcomes, published):
+        """One certified epoch may finish without a graph block."""
+        require(published == (any(outcomes.values()) or "system_messages" in block),
+                "publication disagrees with certified outcomes")
+        if published:
+            return self.apply(block, list(outcomes), outcomes)
+        now = clock(self.last, block["clock"])
+        requests = self.requests(block, now)
+        require(requests.keys() == outcomes.keys() and all(v is False for v in outcomes.values()),
+                "incomplete rejection set")
+        # Only the clock and consumed IDs advance. Block inputs (including
+        # reports), calendar processing and rewards require a published block.
+        self.seen.update(requests)
+        self.last = now
+        self.verify()
+        return plain(dict(height=self.book.height, time=now, published=False,
+                          normal=0, activity=[0, 0], remint=[0, 0], charged=0,
+                          net={}, paid={}, state=digest(self.snapshot())))
 
     def apply(self, block, order, outcomes):
         now = clock(self.last, block["clock"])
@@ -108,7 +127,6 @@ class EconomyState:
         require(sorted(order) == sorted(requests) == sorted(outcomes), "incomplete order")
         miner = block["miner"]
         b, cfg = self.book, self.cfg
-        rates = {p[0]: p[-1] for p in block["payments"]}
         closed = []
         while self.boundary <= now:
             closed.append(b.calendar_boundary(self.boundary))
@@ -127,7 +145,7 @@ class EconomyState:
         for n in order:
             r = requests[n]
             s, d, a = r["source"], r["destination"], r["amount"]
-            event = transfer(self.wallets, s, d, miner, now, a, rates[n])
+            event = transfer(self.wallets, s, d, miner, now, a, r["bps"])
             require(event.fulfilled is outcomes[n] and event.commission == r["fee"],
                     "certified result disagrees with economy")
             if event.fulfilled:

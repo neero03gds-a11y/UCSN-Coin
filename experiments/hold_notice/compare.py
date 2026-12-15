@@ -13,6 +13,8 @@ from unittest.mock import patch
 from notice import (MODES, REPAIRS, VARIANTS, COLLECTOR, trial, run, encode, decode,
                     valid, persist, old, i1, signed, require, workload)
 from network import configure
+from system_address import identity
+from h3_transfer_proofs import payment_network
 from h3_wallet_replica import digest
 
 FIELDS = ("ticks", "hop_bytes", "cpu_used")
@@ -32,11 +34,12 @@ def check_receipts(directory, events):
     require(seen == {tx for tx, t in events.items() if "notice" in t}, "durable receipts")
 
 
-def negative_controls(directory):
+def negative_controls(directory, variant):
     with closing(sqlite3.connect(directory / "wallet-1.db")) as db:
         packet = next(p for (b,) in db.execute("SELECT packet FROM receipts")
                       if (p := decode(b))["owner"]["request"]["tx"] == 0)
     with ExitStack() as stack:
+        stack.enter_context(payment_network(identity(workload(), variant)))
         configure(stack, 5)
         r = packet["owner"]["request"]
         require(r["amount"] == 5 * run.ATOMS and r["fee"] == 2_500_000, "5 UCSN case")
@@ -79,7 +82,7 @@ def compare(parent):
     summary = []
     for v in VARIANTS:
         base = rows[v, "off"]
-        negative_controls(parent / v / "system")
+        negative_controls(parent / v / "system", v)
         for mode in MODES:
             r = rows[v, mode]
             require(r["variant"] == v and r["scenario_hash"] == digest(workload()), "wrong input")

@@ -5,6 +5,7 @@ import hmac
 import networkx as nx
 
 from model import require
+from h3_transfer_proofs import PAYMENT_DOMAIN
 from network import POLL, fragment, reassemble, encode
 
 
@@ -46,7 +47,9 @@ def transmit(mesh, kind, path, body, callback):
 
 def receipt_ack(key, dest, root, ref):
     fields = dict(domain="hold-stored-v1", recipient=dest, batch=root, decision=ref)
-    return dict(fields, sig=hmac.digest(key, encode(fields), hashlib.sha256).hex())
+    domain = PAYMENT_DOMAIN.get()
+    body = fields if domain is None else ["UCSN-receipt-v2", domain, fields]
+    return dict(fields, sig=hmac.digest(key, encode(body), hashlib.sha256).hex())
 
 
 def authentic(message, key, dest, root, ref):

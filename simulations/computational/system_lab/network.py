@@ -347,6 +347,7 @@ class Protocol:
                 ledger.block_fragments * (len(ledger.peers) - 1), "multicast audit")
         require(ledger.exact_audits == (len(ledger.payloads) if ledger.mode == "r2" else 0),
                 "P9 differential")
+        self.mesh.stats.setdefault("serialized_local_accept", 0)
         return dict(self.mesh.audit(), financial_slots=self.slots, accepted=len(self.success),
                     rejected=len(self.requests) - len(self.success), p9_checks=ledger.exact_audits,
                     blocks=len(ledger.payloads), peers=len(ledger.peers), order_root=self.root)

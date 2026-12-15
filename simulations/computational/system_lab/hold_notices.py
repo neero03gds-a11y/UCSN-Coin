@@ -17,7 +17,7 @@ def lock_run(stack, folder, scenario, variant):
     folder.mkdir(parents=True, exist_ok=True)
     db = stack.enter_context(closing(sqlite3.connect(folder / "run.db", timeout=0)))
     db.execute("CREATE TABLE IF NOT EXISTS identity(id INTEGER PRIMARY KEY, value BLOB NOT NULL)")
-    identity = encode(["S01-v1", scenario, variant])
+    identity = encode(["S01-payments-v2", scenario, variant])
     with db:
         db.execute("INSERT OR IGNORE INTO identity VALUES(1,?)", (identity,))
     db.execute("BEGIN IMMEDIATE")  # Single simulation writer until all replica stores close.
@@ -162,6 +162,8 @@ class NoticeProtocol(Protocol):
 
     def remember_final_credit(self, record):
         body = record["body"]
+        if body["payload"] is None:
+            return
         block_hash = digest(body)
         quorum(block_hash, record["votes"])
         raw = encode(record)
@@ -326,7 +328,7 @@ class NoticeProtocol(Protocol):
         key = str(epoch)
         ids = sorted(map(request_ref, requests.values()))
         previous = sorted(request_ref(r) for tx, r in self.requests.items() if tx not in requests)
-        require(ids and len(ids) <= batch.CAP and not (self.path / f"window{epoch}").exists(),
+        require(len(ids) <= batch.CAP and not (self.path / f"window{epoch}").exists(),
                 "unexpected unfinished financial window")
         # Validate all stores before scheduling even the first retransmission.
         for n, state in states.items():

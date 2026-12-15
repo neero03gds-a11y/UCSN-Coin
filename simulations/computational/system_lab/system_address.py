@@ -101,7 +101,7 @@ def block_messages(block, variant):
     require(type(by_variant) is dict and set(by_variant) <= set(VARIANTS)
             and variant in by_variant, "missing or unknown system-message network")
     messages = by_variant[variant]
-    require(type(messages) is list, "system messages must be a list")
+    require(type(messages) is list and messages, "expected non-empty system messages")
     return messages
 
 

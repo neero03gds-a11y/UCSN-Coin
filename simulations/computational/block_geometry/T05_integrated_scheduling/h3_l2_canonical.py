@@ -10,6 +10,12 @@ from h3_l2_replica import verify_certificate
 PREFIX="l2ref:v1:"
 
 def request_ref(request):
+    if "bps" in request:
+        # Keep the existing sort order. Distinguish rates even when fees round
+        # to the same atom. Network-specific witnesses stay outside this key.
+        terms = dict(request)
+        rate = terms.pop("bps")
+        return request_ref(terms) + ":" + str(rate)
     return PREFIX+digest(["UCSN-L2-request-v1",request])
 
 def decision_ref(cert):

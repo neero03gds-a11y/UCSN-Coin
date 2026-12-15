@@ -13,6 +13,8 @@ from unittest.mock import patch
 from notice import workload, run, VARIANTS, require, i1, old, encode, decode
 from hold_notices import NoticeProtocol, NoticeActor, verify_notice, final_credit, confirmed_credits
 from network import batch, configure
+from system_address import identity
+from h3_transfer_proofs import payment_network
 from h3_l2_canonical import decision_ref
 
 CUTS = ("hold", "launch", "ack", "credit", "publish")
@@ -76,6 +78,7 @@ def receipts(folder, row):
     root, ref, raw = records[0]
     packet = decode(raw)
     with ExitStack() as stack:
+        stack.enter_context(payment_network(identity(sample(), row["variant"])))
         configure(stack, len(sample()["opening"]))
         stack.enter_context(patch.object(batch, "EPOCHS", 1))
         def check(p, dest=1, parent=batch.GENESIS, current=root):
@@ -83,6 +86,10 @@ def receipts(folder, row):
         require(root == row["replay"]["order"] and check(packet) == ref, "invalid saved evidence")
         require(not check(packet, dest=2) and not check(packet, parent="wrong")
                 and not check(packet, current="wrong"), "unbound notice")
+        for other in VARIANTS:
+            if other != row["variant"]:
+                with payment_network(identity(sample(), other)):
+                    require(not check(packet), "foreign network notice")
         for field in ("hold", "batch"):
             bad = deepcopy(packet)
             bad[field]["responses"] = [bad[field]["responses"][0]] * 2

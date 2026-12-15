@@ -8,6 +8,8 @@ Ez az ág egy ismételhető helyi futásban kapcsolja össze az L2 sorrendi kons
 
 [English](README.en.md) · [Három rendszer eredményei](evidence/comparison.md) · [Korábbi mérés](evidence/summary.json) · [Források és döntések](../../../docs/hu/09_AKTUALIS_FORRASOK.md) · [Integrációs terv](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 
+**[S02.1 · Kompatibilitás](../../../docs/prototype/S02_1.md)** A fizetési aláírás a hálózati adatokat és a jutalékkulcsot is lefedi. A forgatókönyv formátuma változatlan. Új méréshez üres értesítési állapotkönyvtárat használj. A korábbi naplók és aláírások ellenőrzéséhez tartsd meg a hozzájuk tartozó kódverziót. A napló sorszáma üres vagy teljesen elutasított kör esetén blokk nélkül is nőhet.
+
 <a id="three-systems"></a>
 
 ## A három rendszer összehasonlítása

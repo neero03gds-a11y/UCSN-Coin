@@ -8,6 +8,7 @@ from contextlib import ExitStack
 from model import HERE, require, plain
 from ucsn_units import ATOMS
 from network import Protocol, VARIANTS, old
+from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest
 from system_address import identity, join, SystemState, block_messages, verify_graph_data
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
@@ -20,6 +21,8 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
     prev = anchor(scenario, variant)
     results = []
     with tempfile.TemporaryDirectory() as work, ExitStack() as stack:
+        manifest = identity(scenario, variant)
+        stack.enter_context(payment_network(manifest))
         journals = [Journal(directory / f"replica{i}.db") for i in old.MEMBERS]
         for journal in journals:
             stack.callback(journal.close)
@@ -30,7 +33,6 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
             from hold_notices import NoticeProtocol, lock_run
             lock_run(stack, notice_state, digest(scenario), variant)
             protocol = NoticeProtocol(*args, settlement_path=notice_state)
-        manifest = identity(scenario, variant)
         peers = scenario.get("peer_networks")
         advertised = manifest if peers is None else peers[variant]
         for replica in protocol.replicas.values():
@@ -56,15 +58,16 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
             certs = protocol.agree(h, requests[0])
             balances = engines[0].balances()
             outcomes, rejected, states = protocol.settle(h, balances, certs)
-            payload = protocol.publish(block["miner"], outcomes)
+            publish = any(outcomes.values()) or system_roots is not None
+            payload = protocol.publish(block["miner"], outcomes) if publish else None
             votes = []
             for i, e in enumerate(engines):
                 # Read only bytes accepted by this replica's block validator.
-                local = decode(protocol.blocks.peers[i].raw(payload["k"]))
+                local = decode(protocol.blocks.peers[i].raw(payload["k"])) if publish else None
                 verified, accounts = validate_transfers(e.balances(), requests[i],
                     decode(certs[i]["value"]), local, plain(rejected))
                 require(verified == outcomes and accounts == states, "local proof disagreement")
-                result = e.apply(block, list(verified), verified)
+                result = e.apply_step(block, verified, local is not None)
                 require(all(accounts[k]["balance"] == b + result["net"].get(str(k), 0)
                             for k, b in enumerate(balances)), "L2 vs net posting")
                 body = dict(height=h, prev=prev, input=block, payload=local, batch=certs[0],
@@ -124,7 +127,8 @@ def compare(summaries):
                 "unexpected network for variant")
         require(m["p9_checks"] == (0 if r["variant"] == "dag2" else m["blocks"]),
                 "unexpected block selector")
-        require(m["peers"] == 64 and len(r["results"]) == m["blocks"] > 0,
+        published = sum(event.get("published", True) for event in r["results"])
+        require(m["peers"] == 64 and r["results"] and published == m["blocks"],
                 "incomplete block run")
         require(r["replay"]["order"] == m["order_root"] and
                 r["replay"]["state"] == r["results"][-1]["state"], "replay divergence")

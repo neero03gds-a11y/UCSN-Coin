@@ -7,6 +7,7 @@ from unittest.mock import patch
 from model import EconomyState, clock, require, plain
 from system_address import SystemState, identity, block_messages, verify_graph_data
 from network import old, i1, batch, SEED, VARIANTS, configure
+from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest, initial_state, transition
 from h3_l2_replica import wire_sign
 from h3_l2_canonical import RefVerifier, request_ref
@@ -48,6 +49,8 @@ def validate_transfers(balances, requests, bodies, payload, rejected):
     verifier = RefVerifier(old.ROSTER, old.KEYS, old.OWNERS,
                            lambda r: requests.get(r["tx"]) == r, ProofObjects())
     states = {w: initial_state(w, b) for w, b in enumerate(balances)}
+    if payload is None:
+        payload = dict(tx=[], proofs=[])
     proofs = dict(zip(payload["tx"], payload["proofs"], strict=True))
     results = {}
     for body in bodies:
@@ -143,6 +146,7 @@ def recover(journals, scenario, variant, dest):
     def verify(p):
         return verifier.request(encode(p).decode())
     with ExitStack() as stack:
+        stack.enter_context(payment_network(identity(scenario, variant)))
         configure(stack, len(scenario["opening"]))
         verifier = ProofVerifier(old.ROSTER, old.KEYS, old.OWNERS, lambda r: requests.get(r["tx"]) == r)
         stack.enter_context(patch.object(batch, "EPOCHS", len(scenario["blocks"])))
@@ -167,11 +171,11 @@ def recover(journals, scenario, variant, dest):
             if "system_messages" in block:
                 messages = block_messages(block, variant)
                 expected = dict(address=system_state.address, messages=messages, state=system_state.apply(messages))
-                require(body["payload"].get("system") == expected and expected["state"] == body.get("system_root"),
+                require(isinstance(body["payload"], dict) and body["payload"].get("system") == expected and expected["state"] == body.get("system_root"),
                         "unverified system state")
                 system_seen = True
             else:
-                require("system_root" not in body and "system" not in body["payload"], "unexpected system state")
+                require("system_root" not in body and "system" not in (body["payload"] or {}), "unexpected system state")
             now = clock(engine.last, block["clock"])
             req = engine.requests(block, now)
             requests.update(req)
@@ -182,13 +186,14 @@ def recover(journals, scenario, variant, dest):
                     "invalid order certificate")
             order_root = batch.batch_root(order_root, h, cert["value"], verify)
             payload = body["payload"]
-            require(payload["root"] == block["miner"] and peer.accept(encode(payload)) == "accepted",
-                    "invalid serialized block")
+            if payload is not None:
+                require(payload["root"] == block["miner"] and peer.accept(encode(payload)) == "accepted",
+                        "invalid serialized block")
             start = engine.balances()
             results, states = validate_transfers(start, req, decode(cert["value"]),
                                                  payload, body["rejected"])
             require(digest(plain(states)) == body["transfer_root"], "wallet root mismatch")
-            require(body["result"] == engine.apply(block, list(results), results), "replay mismatch")
+            require(body["result"] == engine.apply_step(block, results, payload is not None), "replay mismatch")
             require(all(states[k]["balance"] == b + body["result"]["net"].get(str(k), 0)
                         for k, b in enumerate(start)), "recovered net mismatch")
             prev = target.commit(record, engine.snapshot())
