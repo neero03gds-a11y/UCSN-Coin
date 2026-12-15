@@ -1,0 +1,1981 @@
+{
+  "extra_delay": 40,
+  "first_timeout": 16,
+  "intervals": [
+    "min",
+    "median",
+    "max"
+  ],
+  "order": "2594077ef7907dde5f6756b031b921fa3f56d26b6cb1ce4285e086b74e8135d3",
+  "scenario": "430852e7a33c16b79c19ed0cf0d1e89a7c7f122d4cc0f7ad5fc26e00951ab99a",
+  "second_timeout": 44,
+  "seed": 402,
+  "state": "0aa88715257bfed914afa8bdfe5eaa0890184e8b51e57c7d7c49715c73c95d73",
+  "trials": [
+    {
+      "ack_count": 0,
+      "case": "off",
+      "duplicates": 0,
+      "example": {
+        "block": 509,
+        "credit": 390,
+        "hold": 256,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 0,
+      "total": {
+        "cpu_used": 326581600,
+        "hop_bytes": 54270532,
+        "ticks": 8866
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": -2000000,
+        "hop_bytes": -252044,
+        "ticks": -118
+      },
+      "vs_healthy": {
+        "cpu_used": -2696000,
+        "hop_bytes": -293714,
+        "ticks": -236
+      },
+      "vs_off": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "direct",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 0,
+      "example": {
+        "block": 516,
+        "credit": 397,
+        "hold": 259,
+        "notice": 264,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead_vs_off": [
+        123,
+        126.5,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 0,
+      "total": {
+        "cpu_used": 328581600,
+        "hop_bytes": 54522576,
+        "ticks": 8984
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      },
+      "vs_healthy": {
+        "cpu_used": -696000,
+        "hop_bytes": -41670,
+        "ticks": -118
+      },
+      "vs_off": {
+        "cpu_used": 2000000,
+        "hop_bytes": 252044,
+        "ticks": 118
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "healthy",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 271,
+        "acks": 1,
+        "attempts": 1,
+        "block": 523,
+        "credit": 404,
+        "duplicates": 0,
+        "hold": 262,
+        "notice": 267,
+        "payload": 1833,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        118,
+        125.0,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 0,
+      "round_trip": [
+        7,
+        9.0,
+        13
+      ],
+      "total": {
+        "cpu_used": 329277600,
+        "hop_bytes": 54564246,
+        "ticks": 9102
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 696000,
+        "hop_bytes": 41670,
+        "ticks": 118
+      },
+      "vs_healthy": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      },
+      "vs_off": {
+        "cpu_used": 2696000,
+        "hop_bytes": 293714,
+        "ticks": 236
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "short",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 289,
+        "acks": 2,
+        "attempts": 2,
+        "block": 558,
+        "credit": 439,
+        "duplicates": 1,
+        "hold": 280,
+        "notice": 285,
+        "payload": 1833,
+        "retry": 286,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        102,
+        116.0,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        9,
+        9.0,
+        13
+      ],
+      "total": {
+        "cpu_used": 335889600,
+        "hop_bytes": 55461793,
+        "ticks": 9576
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 7308000,
+        "hop_bytes": 939217,
+        "ticks": 592
+      },
+      "vs_healthy": {
+        "cpu_used": 6612000,
+        "hop_bytes": 897547,
+        "ticks": 474
+      },
+      "vs_off": {
+        "cpu_used": 9308000,
+        "hop_bytes": 1191261,
+        "ticks": 710
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "drop",
+      "delivery": [
+        35,
+        38.0,
+        40
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 302,
+        "acks": 1,
+        "attempts": 2,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 0,
+        "hold": 259,
+        "notice": 297,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        86,
+        93.5,
+        99
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        43.0,
+        47
+      ],
+      "total": {
+        "cpu_used": 335081600,
+        "hop_bytes": 55419871,
+        "ticks": 9039
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 6500000,
+        "hop_bytes": 897295,
+        "ticks": 55
+      },
+      "vs_healthy": {
+        "cpu_used": 5804000,
+        "hop_bytes": 855625,
+        "ticks": -63
+      },
+      "vs_off": {
+        "cpu_used": 8500000,
+        "hop_bytes": 1149339,
+        "ticks": 173
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "late",
+      "delivery": [
+        35,
+        38.0,
+        40
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 302,
+        "acks": 2,
+        "attempts": 2,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 1,
+        "hold": 259,
+        "notice": 297,
+        "payload": 1833,
+        "retry": 275,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        86,
+        93.5,
+        99
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        43.0,
+        47
+      ],
+      "total": {
+        "cpu_used": 335889600,
+        "hop_bytes": 55462045,
+        "ticks": 9052
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 7308000,
+        "hop_bytes": 939469,
+        "ticks": 68
+      },
+      "vs_healthy": {
+        "cpu_used": 6612000,
+        "hop_bytes": 897799,
+        "ticks": -50
+      },
+      "vs_off": {
+        "cpu_used": 9308000,
+        "hop_bytes": 1191513,
+        "ticks": 186
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "ack_loss",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 311,
+        "ack_dropped": 271,
+        "acks": 1,
+        "attempts": 2,
+        "block": 527,
+        "credit": 408,
+        "duplicates": 1,
+        "hold": 262,
+        "notice": 267,
+        "payload": 1833,
+        "retry": 278,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        111,
+        125.0,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        43,
+        49.0,
+        54
+      ],
+      "total": {
+        "cpu_used": 335777600,
+        "hop_bytes": 55461793,
+        "ticks": 9197
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 7196000,
+        "hop_bytes": 939217,
+        "ticks": 213
+      },
+      "vs_healthy": {
+        "cpu_used": 6500000,
+        "hop_bytes": 897547,
+        "ticks": 95
+      },
+      "vs_off": {
+        "cpu_used": 9196000,
+        "hop_bytes": 1191261,
+        "ticks": 331
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "both",
+      "duplicates": 0,
+      "example": {
+        "acks": 0,
+        "attempts": 2,
+        "backup_lost": 297,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 0,
+        "hold": 259,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "unconfirmed": 319,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 28,
+      "total": {
+        "cpu_used": 334245600,
+        "hop_bytes": 55375212,
+        "ticks": 9038
+      },
+      "unconfirmed_count": 28,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 5664000,
+        "hop_bytes": 852636,
+        "ticks": 54
+      },
+      "vs_healthy": {
+        "cpu_used": 4968000,
+        "hop_bytes": 810966,
+        "ticks": -64
+      },
+      "vs_off": {
+        "cpu_used": 7664000,
+        "hop_bytes": 1104680,
+        "ticks": 172
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "shared",
+      "duplicates": 0,
+      "example": {
+        "acks": 0,
+        "attempts": 2,
+        "backup_lost": 295,
+        "block": 517,
+        "credit": 398,
+        "duplicates": 0,
+        "hold": 259,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "unconfirmed": 319,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 28,
+      "total": {
+        "cpu_used": 334117600,
+        "hop_bytes": 55352832,
+        "ticks": 8996
+      },
+      "unconfirmed_count": 28,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 5536000,
+        "hop_bytes": 830256,
+        "ticks": 12
+      },
+      "vs_healthy": {
+        "cpu_used": 4840000,
+        "hop_bytes": 788586,
+        "ticks": -106
+      },
+      "vs_off": {
+        "cpu_used": 7536000,
+        "hop_bytes": 1082300,
+        "ticks": 130
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "bypass",
+      "delivery": [
+        35,
+        38.0,
+        40
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 302,
+        "acks": 1,
+        "attempts": 2,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 0,
+        "hold": 259,
+        "notice": 297,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        86,
+        93.5,
+        99
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        43.0,
+        47
+      ],
+      "total": {
+        "cpu_used": 335081600,
+        "hop_bytes": 55419871,
+        "ticks": 9039
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": 6500000,
+        "hop_bytes": 897295,
+        "ticks": 55
+      },
+      "vs_healthy": {
+        "cpu_used": 5804000,
+        "hop_bytes": 855625,
+        "ticks": -63
+      },
+      "vs_off": {
+        "cpu_used": 8500000,
+        "hop_bytes": 1149339,
+        "ticks": 173
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "repair",
+      "delivery": [
+        34,
+        37.0,
+        41
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 309,
+        "acks": 1,
+        "attempts": 2,
+        "b_reply_lost": false,
+        "block": 551,
+        "credit": 406,
+        "duplicates": 0,
+        "hold": 262,
+        "notice": 302,
+        "payload": 1833,
+        "peer_filtered": false,
+        "primary_lost": 267,
+        "proof_checked": 308,
+        "repair": 283,
+        "repair_source": "peer",
+        "retry": 278,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        84,
+        92.5,
+        100
+      ],
+      "lost_vote_rounds": 14,
+      "notice_count": 28,
+      "repairs": {
+        "peer": 28,
+        "recipient": 0
+      },
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        44.0,
+        50
+      ],
+      "total": {
+        "cpu_used": 318993600,
+        "hop_bytes": 52984675,
+        "ticks": 9467
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": -9588000,
+        "hop_bytes": -1537901,
+        "ticks": 483
+      },
+      "vs_healthy": {
+        "cpu_used": -10284000,
+        "hop_bytes": -1579571,
+        "ticks": 365
+      },
+      "vs_off": {
+        "cpu_used": -7588000,
+        "hop_bytes": -1285857,
+        "ticks": 601
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "isolated",
+      "delivery": [
+        34,
+        37.0,
+        41
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 309,
+        "acks": 1,
+        "attempts": 2,
+        "b_reply_lost": false,
+        "block": 552,
+        "credit": 407,
+        "duplicates": 0,
+        "hold": 262,
+        "notice": 302,
+        "payload": 1833,
+        "peer_filtered": true,
+        "primary_lost": 267,
+        "repair": 309,
+        "repair_source": "recipient",
+        "retry": 278,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        84,
+        92.5,
+        100
+      ],
+      "lost_vote_rounds": 14,
+      "notice_count": 28,
+      "repairs": {
+        "peer": 0,
+        "recipient": 28
+      },
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        44.0,
+        50
+      ],
+      "total": {
+        "cpu_used": 321177600,
+        "hop_bytes": 53319117,
+        "ticks": 9472
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v1",
+      "vs_direct": {
+        "cpu_used": -7404000,
+        "hop_bytes": -1203459,
+        "ticks": 488
+      },
+      "vs_healthy": {
+        "cpu_used": -8100000,
+        "hop_bytes": -1245129,
+        "ticks": 370
+      },
+      "vs_off": {
+        "cpu_used": -5404000,
+        "hop_bytes": -951415,
+        "ticks": 606
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "off",
+      "duplicates": 0,
+      "example": {
+        "block": 255,
+        "credit": 172,
+        "hold": 112,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 0,
+      "total": {
+        "cpu_used": 190501600,
+        "hop_bytes": 28719112,
+        "ticks": 4545
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": -2000000,
+        "hop_bytes": -252044,
+        "ticks": -107
+      },
+      "vs_healthy": {
+        "cpu_used": -2696000,
+        "hop_bytes": -293210,
+        "ticks": -225
+      },
+      "vs_off": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "direct",
+      "delivery": [
+        4,
+        6.0,
+        8
+      ],
+      "duplicates": 0,
+      "example": {
+        "block": 261,
+        "credit": 178,
+        "hold": 114,
+        "notice": 120,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead_vs_off": [
+        48,
+        52.0,
+        56
+      ],
+      "notice_count": 28,
+      "retry_count": 0,
+      "total": {
+        "cpu_used": 192501600,
+        "hop_bytes": 28971156,
+        "ticks": 4652
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      },
+      "vs_healthy": {
+        "cpu_used": -696000,
+        "hop_bytes": -41166,
+        "ticks": -118
+      },
+      "vs_off": {
+        "cpu_used": 2000000,
+        "hop_bytes": 252044,
+        "ticks": 107
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "healthy",
+      "delivery": [
+        4,
+        6.0,
+        8
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 127,
+        "acks": 1,
+        "attempts": 1,
+        "block": 268,
+        "credit": 185,
+        "duplicates": 0,
+        "hold": 117,
+        "notice": 123,
+        "payload": 1833,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        44,
+        50.5,
+        56
+      ],
+      "notice_count": 28,
+      "retry_count": 0,
+      "round_trip": [
+        7,
+        10.0,
+        14
+      ],
+      "total": {
+        "cpu_used": 193197600,
+        "hop_bytes": 29012322,
+        "ticks": 4770
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 696000,
+        "hop_bytes": 41166,
+        "ticks": 118
+      },
+      "vs_healthy": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      },
+      "vs_off": {
+        "cpu_used": 2696000,
+        "hop_bytes": 293210,
+        "ticks": 225
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "short",
+      "delivery": [
+        4,
+        6.0,
+        8
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 140,
+        "acks": 2,
+        "attempts": 2,
+        "block": 292,
+        "credit": 209,
+        "duplicates": 1,
+        "hold": 130,
+        "notice": 136,
+        "payload": 1833,
+        "retry": 136,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        33,
+        44.5,
+        56
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        9,
+        10.0,
+        15
+      ],
+      "total": {
+        "cpu_used": 197569600,
+        "hop_bytes": 29517873,
+        "ticks": 5087
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 5068000,
+        "hop_bytes": 546717,
+        "ticks": 435
+      },
+      "vs_healthy": {
+        "cpu_used": 4372000,
+        "hop_bytes": 505551,
+        "ticks": 317
+      },
+      "vs_off": {
+        "cpu_used": 7068000,
+        "hop_bytes": 798761,
+        "ticks": 542
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "drop",
+      "delivery": [
+        30,
+        32.0,
+        33
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 155,
+        "acks": 1,
+        "attempts": 2,
+        "block": 267,
+        "credit": 184,
+        "duplicates": 0,
+        "hold": 118,
+        "notice": 151,
+        "payload": 1833,
+        "primary_lost": 123,
+        "retry": 134,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        20,
+        25.5,
+        30
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        36,
+        37.0,
+        39
+      ],
+      "total": {
+        "cpu_used": 196761600,
+        "hop_bytes": 29476707,
+        "ticks": 4730
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 4260000,
+        "hop_bytes": 505551,
+        "ticks": 78
+      },
+      "vs_healthy": {
+        "cpu_used": 3564000,
+        "hop_bytes": 464385,
+        "ticks": -40
+      },
+      "vs_off": {
+        "cpu_used": 6260000,
+        "hop_bytes": 757595,
+        "ticks": 185
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "late",
+      "delivery": [
+        30,
+        32.0,
+        33
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 155,
+        "acks": 2,
+        "attempts": 2,
+        "block": 267,
+        "credit": 184,
+        "duplicates": 1,
+        "hold": 118,
+        "notice": 151,
+        "payload": 1833,
+        "retry": 134,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        19,
+        25.5,
+        30
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        36,
+        37.0,
+        39
+      ],
+      "total": {
+        "cpu_used": 197569600,
+        "hop_bytes": 29518125,
+        "ticks": 4739
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 5068000,
+        "hop_bytes": 546969,
+        "ticks": 87
+      },
+      "vs_healthy": {
+        "cpu_used": 4372000,
+        "hop_bytes": 505803,
+        "ticks": -31
+      },
+      "vs_off": {
+        "cpu_used": 7068000,
+        "hop_bytes": 799013,
+        "ticks": 194
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "ack_loss",
+      "delivery": [
+        4,
+        6.0,
+        8
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 159,
+        "ack_dropped": 130,
+        "acks": 1,
+        "attempts": 2,
+        "block": 274,
+        "credit": 191,
+        "duplicates": 1,
+        "hold": 120,
+        "notice": 126,
+        "payload": 1833,
+        "retry": 136,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        41,
+        49.0,
+        56
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        36,
+        38.0,
+        42
+      ],
+      "total": {
+        "cpu_used": 197457600,
+        "hop_bytes": 29517621,
+        "ticks": 4841
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 4956000,
+        "hop_bytes": 546465,
+        "ticks": 189
+      },
+      "vs_healthy": {
+        "cpu_used": 4260000,
+        "hop_bytes": 505299,
+        "ticks": 71
+      },
+      "vs_off": {
+        "cpu_used": 6956000,
+        "hop_bytes": 798509,
+        "ticks": 296
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "both",
+      "duplicates": 0,
+      "example": {
+        "acks": 0,
+        "attempts": 2,
+        "backup_lost": 150,
+        "block": 267,
+        "credit": 184,
+        "duplicates": 0,
+        "hold": 118,
+        "payload": 1833,
+        "primary_lost": 123,
+        "retry": 134,
+        "unconfirmed": 178,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 28,
+      "total": {
+        "cpu_used": 195925600,
+        "hop_bytes": 29431796,
+        "ticks": 4730
+      },
+      "unconfirmed_count": 28,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 3424000,
+        "hop_bytes": 460640,
+        "ticks": 78
+      },
+      "vs_healthy": {
+        "cpu_used": 2728000,
+        "hop_bytes": 419474,
+        "ticks": -40
+      },
+      "vs_off": {
+        "cpu_used": 5424000,
+        "hop_bytes": 712684,
+        "ticks": 185
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "shared",
+      "duplicates": 0,
+      "example": {
+        "acks": 0,
+        "attempts": 2,
+        "backup_lost": 148,
+        "block": 267,
+        "credit": 184,
+        "duplicates": 0,
+        "hold": 118,
+        "payload": 1833,
+        "primary_lost": 123,
+        "retry": 134,
+        "unconfirmed": 178,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 28,
+      "total": {
+        "cpu_used": 195797600,
+        "hop_bytes": 29409416,
+        "ticks": 4722
+      },
+      "unconfirmed_count": 28,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 3296000,
+        "hop_bytes": 438260,
+        "ticks": 70
+      },
+      "vs_healthy": {
+        "cpu_used": 2600000,
+        "hop_bytes": 397094,
+        "ticks": -48
+      },
+      "vs_off": {
+        "cpu_used": 5296000,
+        "hop_bytes": 690304,
+        "ticks": 177
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "bypass",
+      "delivery": [
+        30,
+        32.0,
+        33
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 155,
+        "acks": 1,
+        "attempts": 2,
+        "block": 267,
+        "credit": 184,
+        "duplicates": 0,
+        "hold": 118,
+        "notice": 151,
+        "payload": 1833,
+        "primary_lost": 123,
+        "retry": 134,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        20,
+        25.5,
+        30
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        36,
+        37.0,
+        39
+      ],
+      "total": {
+        "cpu_used": 196761600,
+        "hop_bytes": 29476707,
+        "ticks": 4730
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": 4260000,
+        "hop_bytes": 505551,
+        "ticks": 78
+      },
+      "vs_healthy": {
+        "cpu_used": 3564000,
+        "hop_bytes": 464385,
+        "ticks": -40
+      },
+      "vs_off": {
+        "cpu_used": 6260000,
+        "hop_bytes": 757595,
+        "ticks": 185
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "repair",
+      "delivery": [
+        27,
+        29.0,
+        31
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 154,
+        "acks": 1,
+        "attempts": 2,
+        "b_reply_lost": false,
+        "block": 280,
+        "credit": 185,
+        "duplicates": 0,
+        "hold": 116,
+        "notice": 147,
+        "payload": 1833,
+        "peer_filtered": false,
+        "primary_lost": 121,
+        "proof_checked": 153,
+        "repair": 132,
+        "repair_source": "peer",
+        "retry": 132,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        22,
+        28.5,
+        33
+      ],
+      "lost_vote_rounds": 14,
+      "notice_count": 28,
+      "repairs": {
+        "peer": 28,
+        "recipient": 0
+      },
+      "retry_count": 28,
+      "round_trip": [
+        34,
+        36.5,
+        39
+      ],
+      "total": {
+        "cpu_used": 188833600,
+        "hop_bytes": 28604327,
+        "ticks": 4925
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": -3668000,
+        "hop_bytes": -366829,
+        "ticks": 273
+      },
+      "vs_healthy": {
+        "cpu_used": -4364000,
+        "hop_bytes": -407995,
+        "ticks": 155
+      },
+      "vs_off": {
+        "cpu_used": -1668000,
+        "hop_bytes": -114785,
+        "ticks": 380
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "isolated",
+      "delivery": [
+        27,
+        29.5,
+        33
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 157,
+        "acks": 1,
+        "attempts": 2,
+        "b_reply_lost": true,
+        "block": 282,
+        "credit": 187,
+        "duplicates": 0,
+        "hold": 116,
+        "notice": 149,
+        "payload": 1833,
+        "peer_filtered": true,
+        "primary_lost": 121,
+        "repair": 155,
+        "repair_source": "recipient",
+        "retry": 132,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        20,
+        28.5,
+        33
+      ],
+      "lost_vote_rounds": 28,
+      "notice_count": 28,
+      "repairs": {
+        "peer": 0,
+        "recipient": 28
+      },
+      "retry_count": 28,
+      "round_trip": [
+        34,
+        37.0,
+        41
+      ],
+      "total": {
+        "cpu_used": 191073600,
+        "hop_bytes": 28865867,
+        "ticks": 4939
+      },
+      "unconfirmed_count": 0,
+      "variant": "r2_v2",
+      "vs_direct": {
+        "cpu_used": -1428000,
+        "hop_bytes": -105289,
+        "ticks": 287
+      },
+      "vs_healthy": {
+        "cpu_used": -2124000,
+        "hop_bytes": -146455,
+        "ticks": 169
+      },
+      "vs_off": {
+        "cpu_used": 572000,
+        "hop_bytes": 146755,
+        "ticks": 394
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "off",
+      "duplicates": 0,
+      "example": {
+        "block": 509,
+        "credit": 390,
+        "hold": 256,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 0,
+      "total": {
+        "cpu_used": 326579360,
+        "hop_bytes": 54187120,
+        "ticks": 8866
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": -2000000,
+        "hop_bytes": -251540,
+        "ticks": -118
+      },
+      "vs_healthy": {
+        "cpu_used": -2696000,
+        "hop_bytes": -293714,
+        "ticks": -236
+      },
+      "vs_off": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "direct",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 0,
+      "example": {
+        "block": 516,
+        "credit": 397,
+        "hold": 259,
+        "notice": 264,
+        "payload": 1833,
+        "window": 1
+      },
+      "lead_vs_off": [
+        123,
+        126.5,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 0,
+      "total": {
+        "cpu_used": 328579360,
+        "hop_bytes": 54438660,
+        "ticks": 8984
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      },
+      "vs_healthy": {
+        "cpu_used": -696000,
+        "hop_bytes": -42174,
+        "ticks": -118
+      },
+      "vs_off": {
+        "cpu_used": 2000000,
+        "hop_bytes": 251540,
+        "ticks": 118
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "healthy",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 271,
+        "acks": 1,
+        "attempts": 1,
+        "block": 523,
+        "credit": 404,
+        "duplicates": 0,
+        "hold": 262,
+        "notice": 267,
+        "payload": 1833,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        118,
+        125.0,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 0,
+      "round_trip": [
+        7,
+        9.0,
+        13
+      ],
+      "total": {
+        "cpu_used": 329275360,
+        "hop_bytes": 54480834,
+        "ticks": 9102
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 696000,
+        "hop_bytes": 42174,
+        "ticks": 118
+      },
+      "vs_healthy": {
+        "cpu_used": 0,
+        "hop_bytes": 0,
+        "ticks": 0
+      },
+      "vs_off": {
+        "cpu_used": 2696000,
+        "hop_bytes": 293714,
+        "ticks": 236
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "short",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 289,
+        "acks": 2,
+        "attempts": 2,
+        "block": 558,
+        "credit": 439,
+        "duplicates": 1,
+        "hold": 280,
+        "notice": 285,
+        "payload": 1833,
+        "retry": 286,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        102,
+        116.0,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        9,
+        9.0,
+        13
+      ],
+      "total": {
+        "cpu_used": 335887360,
+        "hop_bytes": 55377877,
+        "ticks": 9576
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 7308000,
+        "hop_bytes": 939217,
+        "ticks": 592
+      },
+      "vs_healthy": {
+        "cpu_used": 6612000,
+        "hop_bytes": 897043,
+        "ticks": 474
+      },
+      "vs_off": {
+        "cpu_used": 9308000,
+        "hop_bytes": 1190757,
+        "ticks": 710
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "drop",
+      "delivery": [
+        35,
+        38.0,
+        40
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 302,
+        "acks": 1,
+        "attempts": 2,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 0,
+        "hold": 259,
+        "notice": 297,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        86,
+        93.5,
+        99
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        43.0,
+        47
+      ],
+      "total": {
+        "cpu_used": 335079360,
+        "hop_bytes": 55335955,
+        "ticks": 9039
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 6500000,
+        "hop_bytes": 897295,
+        "ticks": 55
+      },
+      "vs_healthy": {
+        "cpu_used": 5804000,
+        "hop_bytes": 855121,
+        "ticks": -63
+      },
+      "vs_off": {
+        "cpu_used": 8500000,
+        "hop_bytes": 1148835,
+        "ticks": 173
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "late",
+      "delivery": [
+        35,
+        38.0,
+        40
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 302,
+        "acks": 2,
+        "attempts": 2,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 1,
+        "hold": 259,
+        "notice": 297,
+        "payload": 1833,
+        "retry": 275,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        86,
+        93.5,
+        99
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        43.0,
+        47
+      ],
+      "total": {
+        "cpu_used": 335887360,
+        "hop_bytes": 55377877,
+        "ticks": 9052
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 7308000,
+        "hop_bytes": 939217,
+        "ticks": 68
+      },
+      "vs_healthy": {
+        "cpu_used": 6612000,
+        "hop_bytes": 897043,
+        "ticks": -50
+      },
+      "vs_off": {
+        "cpu_used": 9308000,
+        "hop_bytes": 1190757,
+        "ticks": 186
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "ack_loss",
+      "delivery": [
+        4,
+        5.0,
+        7
+      ],
+      "duplicates": 28,
+      "example": {
+        "ack": 311,
+        "ack_dropped": 271,
+        "acks": 1,
+        "attempts": 2,
+        "block": 527,
+        "credit": 408,
+        "duplicates": 1,
+        "hold": 262,
+        "notice": 267,
+        "payload": 1833,
+        "retry": 278,
+        "route": "direct",
+        "window": 1
+      },
+      "lead_vs_off": [
+        111,
+        125.0,
+        130
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        43,
+        49.0,
+        54
+      ],
+      "total": {
+        "cpu_used": 335775360,
+        "hop_bytes": 55377877,
+        "ticks": 9197
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 7196000,
+        "hop_bytes": 939217,
+        "ticks": 213
+      },
+      "vs_healthy": {
+        "cpu_used": 6500000,
+        "hop_bytes": 897043,
+        "ticks": 95
+      },
+      "vs_off": {
+        "cpu_used": 9196000,
+        "hop_bytes": 1190757,
+        "ticks": 331
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "both",
+      "duplicates": 0,
+      "example": {
+        "acks": 0,
+        "attempts": 2,
+        "backup_lost": 297,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 0,
+        "hold": 259,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "unconfirmed": 319,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 28,
+      "total": {
+        "cpu_used": 334243360,
+        "hop_bytes": 55291044,
+        "ticks": 9038
+      },
+      "unconfirmed_count": 28,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 5664000,
+        "hop_bytes": 852384,
+        "ticks": 54
+      },
+      "vs_healthy": {
+        "cpu_used": 4968000,
+        "hop_bytes": 810210,
+        "ticks": -64
+      },
+      "vs_off": {
+        "cpu_used": 7664000,
+        "hop_bytes": 1103924,
+        "ticks": 172
+      }
+    },
+    {
+      "ack_count": 0,
+      "case": "shared",
+      "duplicates": 0,
+      "example": {
+        "acks": 0,
+        "attempts": 2,
+        "backup_lost": 295,
+        "block": 517,
+        "credit": 398,
+        "duplicates": 0,
+        "hold": 259,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "unconfirmed": 319,
+        "window": 1
+      },
+      "notice_count": 0,
+      "retry_count": 28,
+      "total": {
+        "cpu_used": 334115360,
+        "hop_bytes": 55268664,
+        "ticks": 8996
+      },
+      "unconfirmed_count": 28,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 5536000,
+        "hop_bytes": 830004,
+        "ticks": 12
+      },
+      "vs_healthy": {
+        "cpu_used": 4840000,
+        "hop_bytes": 787830,
+        "ticks": -106
+      },
+      "vs_off": {
+        "cpu_used": 7536000,
+        "hop_bytes": 1081544,
+        "ticks": 130
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "bypass",
+      "delivery": [
+        35,
+        38.0,
+        40
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 302,
+        "acks": 1,
+        "attempts": 2,
+        "block": 520,
+        "credit": 401,
+        "duplicates": 0,
+        "hold": 259,
+        "notice": 297,
+        "payload": 1833,
+        "primary_lost": 264,
+        "retry": 275,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        86,
+        93.5,
+        99
+      ],
+      "notice_count": 28,
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        43.0,
+        47
+      ],
+      "total": {
+        "cpu_used": 335079360,
+        "hop_bytes": 55335955,
+        "ticks": 9039
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": 6500000,
+        "hop_bytes": 897295,
+        "ticks": 55
+      },
+      "vs_healthy": {
+        "cpu_used": 5804000,
+        "hop_bytes": 855121,
+        "ticks": -63
+      },
+      "vs_off": {
+        "cpu_used": 8500000,
+        "hop_bytes": 1148835,
+        "ticks": 173
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "repair",
+      "delivery": [
+        34,
+        37.0,
+        41
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 309,
+        "acks": 1,
+        "attempts": 2,
+        "b_reply_lost": false,
+        "block": 551,
+        "credit": 406,
+        "duplicates": 0,
+        "hold": 262,
+        "notice": 302,
+        "payload": 1833,
+        "peer_filtered": false,
+        "primary_lost": 267,
+        "proof_checked": 308,
+        "repair": 283,
+        "repair_source": "peer",
+        "retry": 278,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        84,
+        92.5,
+        100
+      ],
+      "lost_vote_rounds": 14,
+      "notice_count": 28,
+      "repairs": {
+        "peer": 28,
+        "recipient": 0
+      },
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        44.0,
+        50
+      ],
+      "total": {
+        "cpu_used": 318991360,
+        "hop_bytes": 52900507,
+        "ticks": 9467
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": -9588000,
+        "hop_bytes": -1538153,
+        "ticks": 483
+      },
+      "vs_healthy": {
+        "cpu_used": -10284000,
+        "hop_bytes": -1580327,
+        "ticks": 365
+      },
+      "vs_off": {
+        "cpu_used": -7588000,
+        "hop_bytes": -1286613,
+        "ticks": 601
+      }
+    },
+    {
+      "ack_count": 28,
+      "case": "isolated",
+      "delivery": [
+        34,
+        37.0,
+        41
+      ],
+      "duplicates": 0,
+      "example": {
+        "ack": 309,
+        "acks": 1,
+        "attempts": 2,
+        "b_reply_lost": false,
+        "block": 552,
+        "credit": 407,
+        "duplicates": 0,
+        "hold": 262,
+        "notice": 302,
+        "payload": 1833,
+        "peer_filtered": true,
+        "primary_lost": 267,
+        "repair": 309,
+        "repair_source": "recipient",
+        "retry": 278,
+        "route": "backup",
+        "window": 1
+      },
+      "lead_vs_off": [
+        84,
+        92.5,
+        100
+      ],
+      "lost_vote_rounds": 14,
+      "notice_count": 28,
+      "repairs": {
+        "peer": 0,
+        "recipient": 28
+      },
+      "retry_count": 28,
+      "round_trip": [
+        40,
+        44.0,
+        50
+      ],
+      "total": {
+        "cpu_used": 321175360,
+        "hop_bytes": 53234949,
+        "ticks": 9472
+      },
+      "unconfirmed_count": 0,
+      "variant": "dag2",
+      "vs_direct": {
+        "cpu_used": -7404000,
+        "hop_bytes": -1203711,
+        "ticks": 488
+      },
+      "vs_healthy": {
+        "cpu_used": -8100000,
+        "hop_bytes": -1245885,
+        "ticks": 370
+      },
+      "vs_off": {
+        "cpu_used": -5404000,
+        "hop_bytes": -952171,
+        "ticks": 606
+      }
+    }
+  ]
+}

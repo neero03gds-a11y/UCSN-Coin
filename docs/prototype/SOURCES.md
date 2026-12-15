@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Nyugta és tartalékút / Acknowledgement and failover
+
+A [49f81cde](https://github.com/neero03gds-a11y/UCSN-Coin/commit/49f81cde37b32945976d000e5e55936351a053e9) verzió foglalási kísérletét a [nyugtázott kézbesítéssel](../../experiments/hold_notice/FALLBACK.md) bővítettük. R2-P9 v1 **12/12**, R2-P9 v2 **12/12**, DAG-2 **12/12** eset teljesítette a várt feltételeket, a szándékos kézbesítési hibákkal együtt. Két futtatás [összesítése](../../experiments/hold_notice/fallback.json) bájtra azonos. A korábbi 21 mérés változatlan. Következő kérdés a valós kapcsolatvesztés és a változó terhelés hatása.
+
+[Replay and audit](../../experiments/hold_notice/compare_fallback.py) covered 12 cases on each variant, including expected delivery failures. Both runs produced identical summaries. The earlier 21 trials also reproduced. Actual link outages and variable loads remain open.
+
 ### 2026-12-15 · Foglalási értesítés / Hold notice
 
 A [külön kísérlet](../../experiments/hold_notice/README.md) azt méri, hogy a fogadó korábban értesülhet-e az igazolt foglalásról, és az üzenete helyreállíthatja-e egy lemaradt replika állapotát. R2-P9 v1 **7/7**, R2-P9 v2 **7/7**, DAG-2 **7/7**. Két független futtatás [eredménye](../../experiments/hold_notice/summary.json) bájtra azonos volt. A javasolt garancia nincs elfogadva véglegességi szabályként.

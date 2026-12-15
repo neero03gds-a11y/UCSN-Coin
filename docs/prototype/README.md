@@ -71,6 +71,8 @@ python ucsn.py verify ucsn-check/fault/dag8/33 --control ucsn-check/clean/dag8/3
 
 A [külön foglalási kísérlet](../../experiments/hold_notice/README.md) a fogadónál ellenőrzi az eredeti kérelmet és a két szavazattal igazolt foglalást. A függő utalás már a jóváírás előtt megjeleníthető. A közvetlen kézbesítés mediánja v1 / v2 / DAG-2 sorrendben 5 / 6 / 5 időrés. A 21 futásban az eltárolt igazolás visszaküldése mind a 168 vizsgált hiányt pótolta. Az összeget a rendes jóváírás után lehet elkölteni. A kísérlet külön fut, az alapprogram és a C6 változatlan.
 
+A [nyugtázott közvetlen értesítés és tartalékút](../../experiments/hold_notice/FALLBACK.md) külön próbájában a közös utolsó kapcsolaton szűrt értesítésekből 0/84, a közvetlen út minden élét elkerülve 84/84 jutott célba. A 16 időréses nyugtahatár a tesztben bevált. A nyugta a mentést igazolja. A fizetési garancia kérdése nyitott.
+
 ## Hol tart a fejlesztés?
 
 - **Külön terhelés** a [720 kéréses C6](../../simulations/computational/block_geometry/T05_integrated_scheduling/C6_RETRY.md). A korábbi 300 helyett a 165. időrésben áll helyre az 1 → 2 él, így a közös útvonalakon előáll a vizsgált versenyhelyzet. A [futás és az összehasonlító lépés](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) saját eredménye alapján értékelhető. A történeti díjak és a soros végrehajtási szakaszok miatt a rövid próbától elkülönítve kezeljük.

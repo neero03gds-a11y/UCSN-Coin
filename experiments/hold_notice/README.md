@@ -2,6 +2,8 @@
 
 2026-12-15 · [Prototípusok](../../docs/prototype/README.md) · [English guide](../../docs/prototype/README.en.md) · [Kísérlet / Experiment](notice.py) · [Ellenőrzés / Audit](compare.py) · [Adatok / Results](summary.json)
 
+[Következő kísérlet · Nyugta, tartalékút és 36 mérés / Next experiment · Acknowledgements and failover](FALLBACK.md)
+
 **A fogadó már a jóváírás előtt ellenőrizheti és megőrizheti a foglalás igazolását.** A három hálózaton a közvetlen kézbesítés bizonyult a leggyorsabbnak. A v2 elkülönített útvonala a többi rendszer azonos útvonalánál gyorsabb volt, de az átjáró és a fogadó közötti utolsó szakasz megmaradt.
 
 **The recipient can verify and retain the reservation proof before credit.** Direct delivery was fastest on all three meshes. The dedicated v2 system path beat the other systems' relay routes but still required a final hop sequence from gateway to wallet.

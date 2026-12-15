@@ -59,10 +59,12 @@ def reload(path, ref):
         return decode(db.execute("SELECT packet FROM receipts WHERE ref=?", (ref,)).fetchone()[0])
 
 
-def experiment(mode, output, traces):
+def experiment(mode, output, traces, transport=None):
     # This factory wraps only this process's test run. No change to production paths.
     class Observed(Protocol):
         def settle(self, epoch, balances, certs):
+            if transport is not None and not hasattr(self, "delivery"):
+                self.delivery = transport(self, output)
             exp = self
             actors = {}
             self.window = epoch
@@ -76,6 +78,19 @@ def experiment(mode, output, traces):
                     actors[self.node] = self
 
                 def process(self, msg):
+                    if (transport is not None and self.node == LAGGING
+                            and msg["kind"] == "wallet_cert" and msg["cert"]["command"]["kind"] == "hold"):
+                        proof = msg["cert"]
+                        tx = proof["command"]["tx"]
+                        if exp.delivery.drop_peer(tx):
+                            exp.blocked.add(tx)
+                            return []
+                        replica = self.wallets[proof["wallet"]]
+                        missing = replica.certificate(proof["slot"]) is None
+                        result = super().process(msg)
+                        if missing and replica.certificate(proof["slot"]) is not None:
+                            exp.peer_time[tx] = exp.mesh.t - exp.start
+                        return result
                     if msg["kind"] != "resp" or msg["phase"] != "B":
                         return super().process(msg)
                     w, slot = msg["wallet"], msg["slot"]
@@ -93,17 +108,24 @@ def experiment(mode, output, traces):
                             exp.observe(self, cert)
                     return out
 
-            self.dropped = set()
+            self.dropped, self.blocked, self.peer_time = set(), set(), {}
             with patch.object(i1, "Local", Local):
                 result = super().settle(epoch, balances, certs)
             expected = {tx for tx, ok in result[0].items() if ok}
-            require(self.dropped == (expected if mode in REPAIRS + ("peer",) else set()),
-                    "lost replies not exercised")
+            repairing = mode in REPAIRS + ("peer",)
+            if transport is None or not repairing:
+                require(self.dropped == (expected if repairing else set()), "lost replies not exercised")
+            else:
+                # A lagging actor can miss the whole voting round for the next transfer.
+                require(self.dropped <= expected and self.blocked <= expected, "unexpected drop")
             for tx in expected:
                 t = traces[tx]
-                require(("repair" in t) == (tx in self.dropped), "unproven repair")
-                require(("notice" in t) == (mode in ("system", "direct") + REPAIRS),
-                        "missing or spurious notification")
+                require(("repair" in t) == repairing, "unproven repair")
+                if transport is not None and repairing:
+                    t.update(b_reply_lost=tx in self.dropped, peer_filtered=tx in self.blocked)
+                if transport is None:
+                    require(("notice" in t) == (mode in ("system", "direct") + REPAIRS),
+                            "missing or spurious notification")
                 require(("lost" in t) == (mode == "lost"), "lost receipt control")
                 require(t["hold"] < t["credit"], "out of order")
             return result
@@ -129,6 +151,9 @@ def experiment(mode, output, traces):
                             dst=GATEWAY, root=self.root, owner=body, hold=cert))
             t["payload"] = len(encode(packet))
             endpoint = 32 + dest
+            if transport is not None:
+                self.delivery.start(packet, dest, endpoint, t)
+                return
             def deliver(p):
                 if mode == "lost":
                     t["lost"] = self.mesh.t - self.start
@@ -166,6 +191,18 @@ def experiment(mode, output, traces):
                 actor = self.actors[LAGGING]
                 w, cmd = cert["wallet"], cert["command"]
                 wallet = actor.wallets[w]
+                if transport is not None:
+                    # A peer may have already repaired this slot during the ACK timeout.
+                    existing = wallet.certificate(cert["slot"])
+                    if existing:
+                        require(actor.v.valid_decision(cert) and decision_ref(existing) == decision_ref(cert),
+                                "mismatched late proof")
+                        before = wallet.state()
+                        require(not wallet.catch_up(cert) and wallet.state() == before, "double repair")
+                        t.update(repair_source="peer", repair=self.peer_time[cmd["tx"]],
+                                 proof_checked=self.mesh.t - self.start)
+                        return
+                    t["repair_source"] = "recipient"
                 require(actor.planned() == (w, cmd) and actor.v.valid_decision(cert),
                         "wrong local dependency or invalid proof")
                 require(wallet.catch_up(cert), "repair did not install missing hold")
