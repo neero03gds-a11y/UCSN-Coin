@@ -1,5 +1,7 @@
 # Current source map and documentation policy
 
+**2026-12-15** · [M06 and M08 amendment](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) · Both opening cycles allocate 33% to miners and 67% to the community even without prior activity. Later activation requires at least 10% levy growth.
+
 2026-12-14 · Owner direction, not a new protocol rule.
 
 Preserve historical studies. Approved economic decisions are normative; research documents are interpreted by their own status; implemented code and its documentation establish implementation state, while tests establish only the measured scope. Flag discrepancies, link the relevant evidence and reconcile them; code must not silently override an approved decision. PROPOSED ≠ ACCEPTED ≠ IMPLEMENTED ≠ VERIFIED. Read earlier ACCEPTED records together with later explicit supersessions.

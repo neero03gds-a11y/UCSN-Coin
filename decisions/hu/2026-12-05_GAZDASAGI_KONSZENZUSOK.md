@@ -1,4 +1,20 @@
 # Gazdasági konszenzusok – 2026-12-05
+
+<a id="m06-m08-20261215"></a>
+
+## 2026-12-15 – M06 és M08 induló részesedése és a 10%-os küszöb (ACCEPTED)
+
+A projektgazda döntése felülírja a korábbi első ciklusra vonatkozó 100/0 elosztást, a kizárólag referenciaként kezelt első aktivitási ciklust és a bármilyen pozitív növekedést elfogadó feltételt.
+
+- **M06.** Az első 30 nap ténylegesen beszedett jutalékának 33%-a a bányászoké és 67%-a a közösségé. A következő 30 nap időarányos felszabadítása megmarad. Nulla beszedett jutalékból mindkét rész nulla.
+- **M08.** Az első blokkszámciklusban a véges aktivitási keret első lépcsője gazdasági forgalom nélkül is jár, 33% bányászati és 67% közösségi résszel. Az első lépcsőt egyszer számoljuk el. Az első ciklus egyúttal összehasonlítási alap. A második végén lehet először feltételes lépcsőt aktiválni a harmadikra.
+- **Közösségi rész.** Az induló 67%-ból minden tárca egyenlő súllyal részesülhet, a bányászok tárcáit is beleértve. Nincs előzetes tranzakció- vagy egyenlegfeltétel. Az automatikus jóváírás nem minősül tulajdonosi aktivitásnak.
+- **Későbbi ciklusok.** A közvetlenül előző azonos típusú időszak tényleges jutalékát legalább 10%-kal kell meghaladni. A 30 napos és a 210 000 blokkos összegeket külön mérjük. 1000 után 1099 kevés, 1100 elegendő. A későbbi M06 arányvizsgálat, az M08 eltolása, az M09 kifutási szabályai és a normál bányászat változatlanok.
+
+A szimulációban a nulla bázist külön kezeljük. Nulla után nulla nem növekedés, pozitív jutalék teljesíti a feltételt. Az induló részeknél a felszabadításkor már létező tárcák számítanak. A maradék alapegységeket körben, forrásonként külön osztjuk ki. Ezek a határesetek a prototípus számítási választásai.
+
+## Korábbi bejegyzések
+
 Állapot: elfogadott elvek, integrálásra várnak. Ez a nyilvántartás az újabb egyeztetéseket követi; nem módosítja automatikusan a docs/ alapállapotát.
 Forrás: december 3–5. projektbeszélgetések elérhető részletei, különösen a december 5-i kifejezett jóváhagyások; [ECO-R002](../../research/hu/2026-12-05_gazdasagi_reform.md), [ECO-R003](../../research/hu/2026-12-05_kozossegi_referencia.md).
 
