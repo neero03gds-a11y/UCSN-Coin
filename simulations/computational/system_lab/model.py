@@ -79,7 +79,7 @@ class EconomyState:
         renewable = b.verify(self.cfg.total_atoms)
         require(min(self.balances()) >= 0 and sum(self.balances()) == b.circulating,
                 "circulation differs from wallet balances")
-        require(b.pending == self.buffer + sum(w.pending for w in self.wallets.values())
+        require(b.pending == self.buffer + b.fee_carry + sum(w.pending for w in self.wallets.values())
                 and self.buffer >= 0, "unbacked distribution")
         return renewable
 
@@ -138,8 +138,7 @@ class EconomyState:
         require([v + delta[i] for i, v in enumerate(opening)] == self.balances()
                 and sum(delta.values()) == -charged, "netting disagreement")
         b.circulating -= charged
-        b.calendar_fee += charged
-        b.block_fee += charged
+        b.collect(charged)
         # Calendar time and logical mining height are independent.
         cycle, offset = divmod(b.height, cfg.block_cycle)
         normal = self.engine.normal_reward(cycle, offset, 1)
@@ -157,7 +156,7 @@ class EconomyState:
         b.height += 1
         if b.height % cfg.block_cycle == 0:
             b.block_boundary(self.engine.schedule)
-        paid = {}
+        paid, paid_fees = {}, {}
         for k, w in self.wallets.items():
             w.reference.expire(now)
             due = (w.paid_at if w.paid_at is not None else w.created) + PERIOD
@@ -165,16 +164,18 @@ class EconomyState:
                 w.paid_at = due + (now - due) // PERIOD * PERIOD
                 if w.pending:
                     paid[k] = w.pending
+                    paid_fees[k] = w.fee_pending
                     b.pending -= w.pending
                     b.circulating += w.pending
                     w.receive(now, w.pending, "distribution")
-                    w.pending = 0
+                    w.pending = w.fee_pending = 0
         self.last = now
         renewable = self.verify()
         coverage = maintenance(normal + am + rm, 1, block.get("cost_atoms"))
         return plain(dict(height=b.height, time=now, closed=closed, charged=charged,
                           net=dict(delta), normal=normal, activity=[am, ac], remint=[rm, rc],
-                          eligible=eligible, credited=credited, opening_fee=b.opening_remint,
+                          eligible=eligible, credited=credited, season_over=b.season_over,
+                          paid_fees=paid_fees, fee_carry=b.fee_carry,
                           paid=paid, index=self.index,
                           coverage=coverage, renewable=renewable, circulating=b.circulating,
                           pending=b.pending, state=digest(self.snapshot())))

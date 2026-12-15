@@ -73,7 +73,6 @@ class Batch:
     start: int
     miner: int
     community: int
-    opening: bool = False
     miner_taken: int = 0
     community_taken: int = 0
 
@@ -93,16 +92,15 @@ class Ledger:
     circulating: int = 0
     pending: int = 0
     calendar_fee: int = 0
-    calendar_previous: int | None = None
+    post_season_fee: int = 0
     block_fee: int = 0
     block_previous: int | None = None
     height: int = 0
     next_step: int = 0
     activity_miner: int = 0
     activity_community: int = 0
-    opening_remint: int = 0
     opening_activity_cursor: int = 0
-    opening_fee_cursor: int = 0
+    fee_carry: int = 0
     batches: list[Batch] = field(default_factory=list)
 
     @classmethod
@@ -111,6 +109,8 @@ class Ledger:
         return cls(normal, config.total_atoms - normal)
 
     def verify(self, cap):
+        if not 0 <= self.post_season_fee <= self.calendar_fee or not 0 <= self.fee_carry <= self.pending:
+            raise ArithmeticError("Invalid levy accounting")
         renewable = self.calendar_fee + sum(b.miner + b.community - b.miner_taken
                                              - b.community_taken for b in self.batches)
         categories = (self.normal, self.activity, self.circulating, self.pending, renewable)
@@ -118,36 +118,44 @@ class Ledger:
             raise ArithmeticError("R1 allocation identity violated")
         return renewable
 
+    @property
+    def season_over(self):
+        return self.normal == 0 and self.activity == 0
+
+    def collect(self, amount):
+        # Capture entitlement before this block issues any remaining subsidy.
+        # The block counter measures volume only, it is not another reserve.
+        if amount < 0:
+            raise ValueError("Negative levy")
+        self.calendar_fee += amount
+        self.block_fee += amount
+        if self.season_over:
+            self.post_season_fee += amount
+
     def calendar_boundary(self, timestamp):
         total = self.calendar_fee
-        first = self.calendar_previous is None
-        miner, community = (reward_split(total) if first or growth(total, self.calendar_previous)
-                            else (total, 0))
-        self.batches.append(Batch(timestamp, miner, community, opening=first))
-        self.calendar_previous, self.calendar_fee = total, 0
+        miner, _ = reward_split(self.post_season_fee)
+        self.batches.append(Batch(timestamp, miner, total - miner))
+        self.calendar_fee = self.post_season_fee = 0
         return total, miner, total - miner
 
     def block_boundary(self, schedule):
         grew = growth(self.block_fee, self.block_previous)
         closed = self.block_fee
         self.block_previous, self.block_fee = closed, 0
-        # M09 keeps the existing stage count. Split the whole successful
-        # cycle once, including a final singleton, without reusing any stage.
-        remaining = len(schedule) - self.next_step
-        count = min(remaining, int(not self.normal) + int(grew))
-        budget = sum(schedule[self.next_step:self.next_step + count])
-        self.next_step += count
-        self.activity_miner, self.activity_community = (reward_split(budget) if grew
-                                                       else (budget, 0))
+        # A miss defers the next whole stage, even after normal depletion.
+        # A success unlocks exactly one unused stage.
+        budget = 0
+        if grew and self.next_step < len(schedule):
+            budget = schedule[self.next_step]
+            self.next_step += 1
+        self.activity_miner, self.activity_community = reward_split(budget)
         return closed, grew
 
     def remint(self, timestamp):
         miner = community = 0
-        self.opening_remint = 0
         for batch in self.batches:
             first, second = batch.remint(timestamp)
-            if batch.opening:
-                self.opening_remint += second
             miner += first
             community += second
         self.batches = [batch for batch in self.batches if timestamp < batch.start + PERIOD]
@@ -204,7 +212,6 @@ class Economy:
             volume = volume * cfg.total_atoms // (21_000_000 * ATOMS)
         collected = fee(volume, cfg.fee_bps)
         ledger.circulating -= collected
-        ledger.calendar_fee += collected
         remaining = day.blocks
         processed = normal = activity_miner = activity_community = 0
         closed = []
@@ -213,6 +220,7 @@ class Economy:
         # so the first post-genesis cycle contains heights 1 through width-1.
         if genesis:
             normal += self.normal_reward(0, 0, 1)
+            ledger.normal -= normal
             activity_miner, activity_community = self.activity_reward(0, 1)
             ledger.activity -= activity_miner + activity_community
             if cfg.block_cycle == 1:
@@ -222,12 +230,10 @@ class Economy:
             cycle, offset = divmod(height, cfg.block_cycle)
             count = min(remaining, cfg.block_cycle - offset)
             segment_fee = share(collected, processed, count, day.blocks)
-            ledger.block_fee += segment_fee
+            ledger.collect(segment_fee)
             subsidy = self.normal_reward(cycle, offset, count)
-            if processed == 0:
-                subsidy = min(subsidy, ledger.normal - normal)
             normal += subsidy
-            ledger.normal -= normal if processed == 0 else subsidy
+            ledger.normal -= subsidy
             miner, community = self.activity_reward(offset, count)
             activity_miner += miner
             activity_community += community
@@ -240,8 +246,7 @@ class Economy:
                 closed.append(dict(cycle=cycle + 1, height=ledger.height, fees=closing,
                                    growth=grew, next_step=ledger.next_step))
         if not day.blocks:
-            ledger.normal -= normal
-            ledger.block_fee += collected
+            ledger.collect(collected)
         ledger.circulating += normal + activity_miner
         ledger.pending += activity_community
         miner, community = ledger.remint(day_index * DAY + block_time(

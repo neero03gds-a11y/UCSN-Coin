@@ -2,58 +2,59 @@
   "comparisons": [
     {
       "balances": [
-        25676469615,
-        25676734826,
-        20623001992,
-        286561946,
-        259613782
+        25676466239,
+        25676733710,
+        20623001985,
+        286563749,
+        259616479
       ],
-      "economic_root": "7610fcb8fca82efa55c388ef42cd63137aa45955d5748147064ef33f65ad9c77",
+      "economic_root": "2d958de6f6afed8031c2cdb719bf097ed4329532f7f2d796ac032538529b407b",
+      "fees_paid": 18274,
       "miner_percent": 33,
       "months": [
         [
           [
             2375,
-            783,
-            1592
+            0,
+            2375
           ]
         ],
         [
           [
             9049,
-            2986,
-            6063
+            0,
+            9049
           ]
         ],
         [
           [
             4400,
-            4400,
-            0
+            0,
+            4400
           ]
         ],
         [
           [
             2100,
-            2100,
-            0
+            0,
+            2100
           ]
         ],
         [
           [
             1050,
-            1050,
-            0
+            0,
+            1050
           ]
         ]
       ],
       "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-      "paid": 1509104875,
+      "paid": 1509115495,
       "profile": "standard",
       "runs": [
         {
-          "checkpoint": "7715ef3376df11f2dd5f4e67ed23c066894006e6e1fe87127a4063085fb21a18",
-          "clean_checkpoint": "890c8c15f2de801e185b884e6a69a1f6f73802e44b81da93d07389626d2f86fa",
+          "checkpoint": "da27572fdbb2e9ed9d21c654ffbb3ca3fddf35de4cb04742481a65ae7d2e3334",
+          "clean_checkpoint": "7661aee01d63a5436c651c2ed7d5001441002e1382afd927494949595418482d",
           "clean_metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -62,7 +63,7 @@
             "cpu_used": 326581600,
             "directed_edges": 536,
             "financial_slots": 98,
-            "hop_bytes": 54251812,
+            "hop_bytes": 54252064,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
@@ -88,7 +89,7 @@
             "directed_edges": 536,
             "financial_slots": 98,
             "healed_actors": 3,
-            "hop_bytes": 50510006,
+            "hop_bytes": 50510258,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
@@ -111,8 +112,8 @@
           "variant": "r2_v1"
         },
         {
-          "checkpoint": "e4121547cb6ae74853f96a21e1fb7ef72603374d6ab6ca2944a0242c89f3fb8d",
-          "clean_checkpoint": "080426db267693dc9a94740b0acd2a7e412ce3aa75f9cda5de0878e38e30f4bc",
+          "checkpoint": "882df57367b58198fc145de566296a41abf1dcb6fc1c81f6fcc8059fd00caa91",
+          "clean_checkpoint": "1e05f27fd21281e637d4d21b0d88743720b0967a2628a7e709c924a0a59ba838",
           "clean_metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -121,7 +122,7 @@
             "cpu_used": 190501600,
             "directed_edges": 556,
             "financial_slots": 98,
-            "hop_bytes": 28708408,
+            "hop_bytes": 28708156,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
@@ -147,7 +148,7 @@
             "directed_edges": 556,
             "financial_slots": 98,
             "healed_actors": 3,
-            "hop_bytes": 27310714,
+            "hop_bytes": 27310966,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
@@ -170,8 +171,8 @@
           "variant": "r2_v2"
         },
         {
-          "checkpoint": "a6d31a02c354cc764155cc77bbd2407cc760dce11f54204c8b11f13ea5151257",
-          "clean_checkpoint": "018fa93ebed01f59ad87b73c7582eacb20f1f4a7b5b6b885c56b1969184dcd39",
+          "checkpoint": "4508db89b8b7ad2238a17a691ab639c642e0765d88c2d83cbaea9d8c6369e36c",
+          "clean_checkpoint": "e9d65722313e9444ecd1c8aeb582a38640882b10a1312de5c9c95ee3d2fa31c3",
           "clean_metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -237,12 +238,12 @@
           107792659
         ],
         "charged": 1050,
-        "circulating": 72522382161,
+        "circulating": 72522382162,
         "closed": [
           [
             1050,
-            1050,
-            0
+            0,
+            1050
           ]
         ],
         "coverage": {
@@ -252,11 +253,11 @@
           ],
           "covered": true,
           "ratio": [
-            5053094287,
+            5053091907,
             1000000
           ],
           "revenue": [
-            5053094287,
+            5053091907,
             1
           ]
         },
@@ -271,6 +272,7 @@
           1,
           4
         ],
+        "fee_carry": 0,
         "height": 14,
         "index": [
           145,
@@ -282,78 +284,86 @@
           "4": -10050
         },
         "normal": 5000000000,
-        "opening_fee": 0,
         "paid": {
           "0": 21558532,
-          "1": 21558532,
+          "1": 21559722,
           "2": 21558531,
-          "3": 43117063,
-          "4": 21558532
+          "3": 43117998,
+          "4": 21559722
         },
-        "pending": 1,
+        "paid_fees": {
+          "0": 0,
+          "1": 1190,
+          "2": 0,
+          "3": 935,
+          "4": 1190
+        },
+        "pending": 0,
         "remint": [
-          2380,
-          0
+          0,
+          2380
         ],
         "renewable": 1750,
-        "state": "7610fcb8fca82efa55c388ef42cd63137aa45955d5748147064ef33f65ad9c77",
+        "season_over": false,
+        "state": "2d958de6f6afed8031c2cdb719bf097ed4329532f7f2d796ac032538529b407b",
         "time": 13824000
       }
     },
     {
       "balances": [
-        886558423262892,
-        903308423132599,
-        831683423180192,
-        87100000079994,
-        103850000342572
+        886558423262124,
+        903308423132143,
+        831683423180214,
+        87100000080403,
+        103850000343366
       ],
-      "economic_root": "81ff6613badef35338e6d446e0228d8c45de97a13dbfce118b187b4a4d91e3a7",
+      "economic_root": "376c164a7325b2603900e52301edccfdfbc0216884aefc78d3246a4b17d46ff8",
+      "fees_paid": 5759,
       "miner_percent": 33,
       "months": [
         [
           [
             1000,
-            330,
-            670
+            0,
+            1000
           ]
         ],
         [
           [
             1100,
-            363,
-            737
+            0,
+            1100
           ]
         ],
         [
           [
             1209,
-            1209,
-            0
+            0,
+            1209
           ]
         ],
         [
           [
             2100,
-            693,
-            1407
+            0,
+            2100
           ]
         ],
         [
           [
             1050,
-            1050,
-            0
+            0,
+            1050
           ]
         ]
       ],
       "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
-      "paid": 536000000002813,
+      "paid": 536000000005759,
       "profile": "threshold",
       "runs": [
         {
-          "checkpoint": "29cfdf2be5cf530576101e83980a31f401be33778fb8b63efc09a895b8154d61",
-          "clean_checkpoint": "58c2b5da990d68eed3ade4cdcef5d4898f8f3a2d62cfed4192ae5508a062a108",
+          "checkpoint": "776c2db4f7c882df691371634e9429b00a3eb26e6614144364d32830989424c7",
+          "clean_checkpoint": "5112c6a7fb9772e791bf02411959d5cfcdcb823c0a470c500283f96086c037ac",
           "clean_metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -362,7 +372,7 @@
             "cpu_used": 326581600,
             "directed_edges": 536,
             "financial_slots": 98,
-            "hop_bytes": 54168580,
+            "hop_bytes": 54168832,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
@@ -388,7 +398,7 @@
             "directed_edges": 536,
             "financial_slots": 98,
             "healed_actors": 3,
-            "hop_bytes": 50431914,
+            "hop_bytes": 50432166,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
@@ -411,8 +421,8 @@
           "variant": "r2_v1"
         },
         {
-          "checkpoint": "24b147011e072e773a439808b25c51be48e1c1598080fc89402b06f50e4eb191",
-          "clean_checkpoint": "c2d77c61d5f7f02af38590bf6ede3fe0b6bf7a3979f58a35a97749cb6546d702",
+          "checkpoint": "66ac2564b40ab9e858cb1f14d7059ce078c68472f9ebcb4049b9ccc00f852346",
+          "clean_checkpoint": "035e6566c20ebdd825593d7c77371b54efd31fdb74c929ab56d117c41427b9c7",
           "clean_metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -421,7 +431,7 @@
             "cpu_used": 190501600,
             "directed_edges": 556,
             "financial_slots": 98,
-            "hop_bytes": 28661776,
+            "hop_bytes": 28662028,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
@@ -447,7 +457,7 @@
             "directed_edges": 556,
             "financial_slots": 98,
             "healed_actors": 3,
-            "hop_bytes": 27266062,
+            "hop_bytes": 27266314,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
@@ -470,8 +480,8 @@
           "variant": "r2_v2"
         },
         {
-          "checkpoint": "7f4f4861ec4c70c9790f2e85e88f50ad843ef50db9732642a1db7588c5404661",
-          "clean_checkpoint": "0f808d644c9c5a9dd48c358213c3b265866b0aaea6b1b52f4dc6b0183dbcae64",
+          "checkpoint": "9bb74645639587a2b20522d3a80fe825d5aec16a50077ea9237d2a9785490def",
+          "clean_checkpoint": "ad79dcefd3e269809a8af5879b11b4442eb2db34273dd966267748d77805bcc1",
           "clean_metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -480,7 +490,7 @@
             "cpu_used": 326579360,
             "directed_edges": 536,
             "financial_slots": 98,
-            "hop_bytes": 54084160,
+            "hop_bytes": 54084412,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "13787b450411895e9c06496b6f8d993dffdae4e3cf3331c609a681ddc5afd73d",
@@ -537,12 +547,12 @@
           67000000000000
         ],
         "charged": 1050,
-        "circulating": 2812500269998249,
+        "circulating": 2812500269998250,
         "closed": [
           [
             1050,
-            1050,
-            0
+            0,
+            1050
           ]
         ],
         "coverage": {
@@ -552,11 +562,11 @@
           ],
           "covered": true,
           "ratio": [
-            2743750000051,
-            50000
+            54875000,
+            1
           ],
           "revenue": [
-            54875000001020,
+            54875000000000,
             1
           ]
         },
@@ -568,6 +578,7 @@
           1,
           4
         ],
+        "fee_carry": 0,
         "height": 14,
         "index": [
           145,
@@ -579,75 +590,81 @@
           "4": -10050
         },
         "normal": 21875000000000,
-        "opening_fee": 0,
         "paid": {
-          "1": 33500000000680,
-          "3": 16750000000012,
-          "4": 33500000000680
+          "1": 33500000001190,
+          "3": 16750000000270,
+          "4": 33500000001190
         },
-        "pending": 1,
+        "paid_fees": {
+          "1": 1190,
+          "3": 270,
+          "4": 1190
+        },
+        "pending": 0,
         "remint": [
-          1020,
-          1361
+          0,
+          2380
         ],
         "renewable": 1750,
-        "state": "81ff6613badef35338e6d446e0228d8c45de97a13dbfce118b187b4a4d91e3a7",
+        "season_over": false,
+        "state": "376c164a7325b2603900e52301edccfdfbc0216884aefc78d3246a4b17d46ff8",
         "time": 13824000
       }
     },
     {
       "balances": [
-        335130061,
-        372818862,
-        265101524,
-        26036401,
-        911402
+        339863426,
+        367035281,
+        237956660,
+        34712281,
+        20430599
       ],
-      "economic_root": "34ab1ffd6af6a5caad38f587b85d23e80bc9bbd3cd697f7fca80d8f5740d201c",
+      "economic_root": "1ccf4004827373ad0e42368060ebcdd002ec61dcdb3c40df7d08b9d7b1330cba",
+      "fees_paid": 16771,
       "miner_percent": 33,
       "months": [
         [
           [
             2375,
-            783,
-            1592
+            0,
+            2375
           ]
         ],
         [
           [
             9049,
-            2986,
-            6063
+            0,
+            9049
           ]
         ],
         [
           [
             4400,
-            4400,
-            0
+            693,
+            3707
           ]
         ],
         [
           [
             2100,
-            2100,
-            0
+            693,
+            1407
           ]
         ],
         [
           [
             1050,
-            1050,
-            0
+            346,
+            704
           ]
         ]
       ],
       "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
-      "paid": 201007656,
+      "paid": 201016771,
       "profile": "compressed",
       "runs": [
         {
-          "checkpoint": "efc4be3ee49fdb88acd580033240bbeae374d3a6c3882e57cabf247a86e253e5",
+          "checkpoint": "116623ac8544186c1f77aa21fad1b7ed6b5e6bd824e60837adb4218b404bfcc7",
           "metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -680,7 +697,7 @@
           "variant": "r2_v1"
         },
         {
-          "checkpoint": "1278d623d207ffc3e20a92e5f655f686acc53575923324e8a2c5609ee72b2cdd",
+          "checkpoint": "bd6e3a8eb241083d4378cc577dbbdd6aa083eb5ef24cb5982055d28fd55acab5",
           "metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -690,7 +707,7 @@
             "directed_edges": 556,
             "financial_slots": 98,
             "healed_actors": 3,
-            "hop_bytes": 27310714,
+            "hop_bytes": 27310966,
             "max_edge": 2,
             "max_port": 4,
             "order_root": "d2fdc61347ac1c9083953f6fddb8adf680632f85c33b4c1e353fbff6dfb05f14",
@@ -713,7 +730,7 @@
           "variant": "r2_v2"
         },
         {
-          "checkpoint": "179177e814cd9b7b6f28583bb2312265e4ff91813a882fffdbbacbbf8770b39c",
+          "checkpoint": "6472070daa43e9f546f36684f3bd08e302e064902f519dc1e108a14e4a9c6587",
           "metrics": {
             "accepted": 28,
             "block_hops": 14994,
@@ -754,12 +771,12 @@
           0
         ],
         "charged": 1050,
-        "circulating": 999998250,
+        "circulating": 999998247,
         "closed": [
           [
             1050,
-            1050,
-            0
+            346,
+            704
           ]
         ],
         "coverage": {
@@ -769,11 +786,11 @@
           ],
           "covered": false,
           "ratio": [
-            119,
-            50000
+            157,
+            200000
           ],
           "revenue": [
-            2380,
+            785,
             1
           ]
         },
@@ -785,6 +802,7 @@
           1,
           4
         ],
+        "fee_carry": 1,
         "height": 14,
         "index": [
           145,
@@ -796,18 +814,24 @@
           "4": -10050
         },
         "normal": 0,
-        "opening_fee": 0,
         "paid": {
-          "1": 1,
-          "4": 1
+          "1": 799,
+          "3": 784,
+          "4": 799
         },
-        "pending": 0,
+        "paid_fees": {
+          "1": 798,
+          "3": 784,
+          "4": 798
+        },
+        "pending": 2,
         "remint": [
-          2380,
-          0
+          785,
+          1595
         ],
-        "renewable": 1750,
-        "state": "34ab1ffd6af6a5caad38f587b85d23e80bc9bbd3cd697f7fca80d8f5740d201c",
+        "renewable": 1751,
+        "season_over": true,
+        "state": "1ccf4004827373ad0e42368060ebcdd002ec61dcdb3c40df7d08b9d7b1330cba",
         "time": 13824000
       }
     }

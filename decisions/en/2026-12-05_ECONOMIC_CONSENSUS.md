@@ -2,24 +2,24 @@
 
 <a id="m06-m08-20261215"></a>
 
-## 2026-12-15 – M06 and M08 split in every successful cycle (ACCEPTED)
+## 2026-12-15 – Levies, activity issuance and the end of the mining season (ACCEPTED)
 
-The owner fixed both renewable levies and activated activity issuance at **33% for miners and 67% for the community** in the opening cycle and every later successful cycle. This resolves the earlier comparison with 50/50. Each source retains its own clock and reference total.
+The owner's clarification supersedes inconsistent M06, M08, M09 and G11/G12 descriptions, including the earlier joint activation rule dated December 15.
 
-Only the opening cycle waives prior activity. Subsequent cycles use ordinary individual eligibility and require at least 10% collective levy growth. On failure, miners receive all renewable levies and the activity stage is deferred during normal issuance. Normal halving and the supply cap are unchanged.
+| Source | Mining share | User share | Condition |
+|---|---:|---:|---|
+| M06 levies during the season | 0% | 100% | Individual eligibility from the first period |
+| M06 levies after both reserves run out | 33% | 67% | Individual eligibility, no growth test |
+| M08 opening activity stage | 33% | 67% | All existing wallets even at zero activity |
+| M08 later activated stages | 33% | 67% | At least 10% levy growth and ordinary individual eligibility |
 
-**M09 simulation convention.** After normal subsidy exhaustion the number of stages consumed stays the same. Success applies 33/67 to the combined budget of the next two stages or the single remaining stage. Failure still assigns one available stage to miners. Every stage is counted once. The miner share rounds down to whole atoms, with the balance assigned to the community.
+**M06.** Levies consist of previously issued UCSN. The network collects them over 30 days and releases them through new blocks over the next 30 days. Block production alone confers no user entitlement. Miners can qualify as users on the same terms as anyone else. Re-mining preserves supply. Amounts without eligible recipients remain reserved.
 
-## 2026-12-15 – M06 and M08 opening shares and the 10% threshold (ACCEPTED)
+**M08.** The opening stage starts immediately and the first block-count period provides the reference. The second period is the first evaluation for a new stage in the following period. Compare total levies against the immediately preceding period of the same length, initially 210,000 blocks. Growth of at least 10% activates one stage. A miss defers the remaining sequence without catch-up.
 
-The project owner's decision supersedes the first-cycle 100/0 split, the reference-only first activity cycle and the previous any-growth condition.
+**M09.** The season ends when both normal and activity reserves reach zero. Pending payments have already been issued. Block production continues.
 
-- **M06.** Miners receive 33% and the community 67% of actual levies collected in the first 30 days. Time-based release over the next 30 days remains in effect. Zero collections give zero to both groups.
-- **M08.** The first block-count cycle releases the first stage of the finite activity reserve even with no economic activity. Miners receive 33% and the community 67%. Count this stage once. The first cycle also provides a baseline. The first conditional activation can be evaluated at the end of cycle two for cycle three.
-- **Community share.** All wallets, including miners' wallets, participate equally in the initial 67% without any prior payment or balance requirement. Automatic credits do not constitute owner activity.
-- **Later cycles.** Actual levies must exceed the preceding period of the same kind by at least 10%. Compare 30-day and 210,000-block periods independently. After 1000, 1099 fails and 1100 qualifies. The clarification above fixes the split.
-
-Simulation conventions for edge cases follow. From zero, another zero fails and any positive amount qualifies. Opening allocations use wallets already created at release. Remainder atoms rotate separately by source.
+**Simulation conventions.** Entitlement follows collection time. Transfers in the last issuing block still belong to the season. In a mixed 30-day period only subsequent collections contribute to the 33% miner share. The prototype keeps deferring missed activity stages after normal depletion, without consuming an unconditional extra stage. After a zero reference only positive levies qualify. Miner shares round down to whole atoms. User remainders stay reserved separately.
 
 ## Earlier entries
 

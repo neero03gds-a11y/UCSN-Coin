@@ -1,6 +1,8 @@
 # UCSN Coin – Mathematical and economic concept study
 
-**2026-12-15** · [M06 and M08 decision](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) · Both sources allocate 33% to miners and 67% to the community at launch and in every subsequent successful cycle. Only the opening cycle waives the activity requirement. Later activation requires at least 10% levy growth.
+**2026-12-15 · [Separate levies from activity issuance](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)**
+
+All levies belong to eligible users until both the normal and activity reserves are exhausted. Thereafter miners receive 33% and eligible users 67%. Activity issuance uses 33/67 starting with its first stage. Only activity stages use the 10% growth condition and deferral.
 
 **Version:** 0.1 · **Date:** 7 December 2026 · **ID:** M01–M10  
 **Status:** synthesis of accepted principles, pre-simulation research baseline; not INTEGRATED.  
@@ -223,7 +225,7 @@ Thirty continuous days of inactivity suspend eligibility. New owner-initiated ec
 
 The system returns levies collected from transactions to a mineable reserve, from which they can re-enter economic circulation through new block production. This is not new original monetary issuance but the temporary separation and recirculation of previously issued UCSN. The renewable reserve is not halved because its purpose is ongoing economic circulation and network maintenance.
 
-### 7.1. Economic cycle and collective activation
+### 7.1. Collection and re-mining
 
 The renewable reserve operates in uniform network-wide 30-day economic cycles. Levies collected during one cycle become available for re-mining on a time-proportional basis only during the following cycle, while new levies accumulate separately.
 
@@ -238,33 +240,17 @@ flowchart LR
     J3["Cycle 3: collect J3"] --> R3["Cycle 4: re-mine J3"]
 ```
 
-The first 30 days use a 33/67 split. Subsequent periods require at least 10% growth in levies. Otherwise miners receive the full amount and no community share carries over. The simulation requires a positive amount after a zero baseline.
+Levy growth over 30 days does not gate redistribution. Individual eligibility applies from the first period. During the mining season a producer can receive levies only as an eligible user. Without eligible wallets the user amount remains reserved.
+
+### 7.2. End of the mining season
+
+Both issuance reserves must be exhausted. Let $J_n^{+}$ be the portion of total levies collected after both reserves are exhausted. The prototype includes the final issuing block in the season. In whole atoms the miner and user amounts are
 
 $$
-G_n=\begin{cases}
-1,&n\ge2,\ J_n>0,\ 10J_n\ge11J_{n-1}\\
-0,&\text{otherwise}
-\end{cases}
+B_n=\lfloor 33J_n^{+}/100\rfloor,\qquad C_n=J_n-B_n,\qquad B_n+C_n=J_n.
 $$
 
-### 7.2. Allocation ratios
-
-| Condition / model | Miners | Eligible users |
-|---|---:|---:|
-| Later successful cycle | 33% | 67% |
-| First cycle | 33% | 67% |
-| Later cycle below threshold | 100% | 0% |
-
-The miner share is $B_n$ and the community share is $C_n$. The opening split is unconditional.
-
-$$
-p=0.33,\quad
-B_n=\begin{cases}0.33J_n,&n=1\\pJ_n,&n\ge2,\ G_n=1\\J_n,&n\ge2,\ G_n=0\end{cases}
-$$
-
-$$
-C_n=J_n-B_n,\qquad B_n+C_n=J_n
-$$
+During the season $J_n^{+}=0$. For a fully post-season period $J_n^{+}=J_n$. Subsequent release preserves the original entitlement.
 
 ### 7.3. Time-proportional release and block production interruption
 
@@ -314,33 +300,18 @@ $$
 | 100,000 | 23.1481 |
 | 1,000,000 | 231.4815 |
 
-The following example uses the 33/67 variant, assumes continuous block production and full release, and illustrates how the collection cycle's evaluation governs the reserve re-mined during the next cycle.
+The example assumes full time-based release. Both reserves run out during collection in the third row.
 
-| Cycle | Collected | Re-mined | Miners | Community |
-| --- | --- | --- | --- | --- |
-| 1 | 1,000 | 0 | 0 | 0 |
-| 2 | 1,200 | 1,000 | 330 | 670 |
-| 3 | 900 | 1,200 | 396 | 804 |
-| 4 | 1,100 | 900 | 900 | 0 |
-| 5 | 1,300 | 1,100 | 363 | 737 |
-| 6 | 1,500 | 1,300 | 429 | 871 |
-| 7 | 1,400 | 1,500 | 495 | 1,005 |
-| 8 | 1,600 | 1,400 | 1,400 | 0 |
-
-```mermaid
-xychart-beta
-    title "Renewable levy allocation"
-    x-axis [1, 2, 3, 4, 5, 6, 7, 8]
-    y-axis "UCSN" 0 --> 1500
-    bar [0, 330, 396, 900, 363, 429, 495, 1400]
-    bar [0, 670, 804, 0, 737, 871, 1005, 0]
-```
-
-The first bar series shows mining shares, the second community shares.
+| Collected | Of which after season | Mining share | Eligible users |
+|---:|---:|---:|---:|
+| 1,000 | 0 | 0 | 1,000 |
+| 900 | 0 | 0 | 900 |
+| 4,400 | 2,100 | 693 | 3,707 |
+| 2,100 | 2,100 | 693 | 1,407 |
 
 ### 7.5. Community share
 
-The prototype shares opening community amounts equally among all existing wallets even without prior economic activity. Later funds use normal eligibility. The economic objective is simultaneous accrual of each block's community reward to all eligible users, in alignment with the mining reward. Equal shares depend on eligibility and the number of eligible users at the relevant time, not on wealth or turnover. With $C_b$ the block's community share and $N_b>0$ the number of eligible users:
+Eligible wallets share released levies equally at each block. Only M08 waives activity for its first stage.
 
 $$
 R_b^{\mathrm{individual}}=\frac{C_b}{N_b},\qquad
@@ -514,18 +485,7 @@ $$
 
 ### 10.2. Depletion of normal block rewards
 
-After normal issuance ends, the prototype retains the M09 stage count. It splits the entire activated budget once at 33/67 in a successful cycle. On failure the next available stage goes to miners.
-
-| Remaining stages | Collective condition | Mining issuance | Community issuance |
-|---|---|---|---|
-| A6, A7, A8 | Not met | A6 | – |
-| A6, A7, A8 | Met | 33% × (A6 + A7) | 67% × (A6 + A7) |
-| A7, A8 | Not met | A7 | – |
-| A7, A8 | Met | 33% × (A7 + A8) | 67% × (A7 + A8) |
-| A8 | Not met | A8 | – |
-| A8 | Met | 33% × A8 | 67% × A8 |
-
-Each stage is counted once. The exact normal depletion point remains a simulation question.
+Normal depletion alone does not change levy entitlement. The prototype continues M08 deferral for remaining activity stages. The next success releases one stage at 33/67. Direct miner rewards can be zero in a period between normal and activity depletion. Sustainability of that interval requires evaluation.
 
 ### 10.3. Depletion of the full original supply
 
@@ -553,23 +513,15 @@ $$
 J_n=V_nr_{\mathrm{eff}}
 $$
 
-The effective levy rate is turnover-weighted and defined for positive turnover. With zero turnover, $J_n=0$. After depletion of the full original reserve, amounts allocated to the following cycle when the collective condition is met are:
+For levies collected entirely after the season and fully re-mined, there is no 10% growth test. Before rounding,
 
 $$
-B_{n+1}=V_nr_{\mathrm{eff}}p,\qquad C_{n+1}=V_nr_{\mathrm{eff}}(1-p)
+B=0.33V_nr_{\mathrm{eff}},\qquad C=0.67V_nr_{\mathrm{eff}}.
 $$
-
-When the condition is not met:
-
-$$
-B_{n+1}=V_nr_{\mathrm{eff}},\qquad C_{n+1}=0
-$$
-
-Actual income accrues upon re-mining through valid block production. These formulas refer to the mining and community portions of the renewable reserve, not to any separate community eligibility income of miners.
 
 ### 11.2. Fixed allocation
 
-The table assumes a 0.5% effective levy, successful collective activation and full re-mining.
+The table assumes post-season collection, a 0.5% levy and complete re-mining.
 
 | 30-day turnover | Total levy | Miners 33% | Community 67% |
 | --- | --- | --- | --- |
@@ -594,13 +546,13 @@ $$
 V_{\min}=\frac{C_H}{r_{\mathrm{eff}}p_{\mathrm{eff}}P_{\mathrm{UCSN}}}
 $$
 
-Here $p_{\mathrm{eff}}$ is 0.33 for opening and successful cycles, otherwise 1. This is necessary but not sufficient for network security and decentralization. Operating costs, value and turnover are not validated forecasts. Illustrative calculator defaults: 10 million UCSN turnover, 0.5% rate, 10,000 eligible users, assumed HUF 100/UCSN and HUF 2 million in costs. [Interactive sustainability calculator](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
+Here $p_{\mathrm{eff}}$ is 0.33 after both reserves run out. This is necessary but not sufficient for network security and decentralization. Operating costs, value and turnover are not validated forecasts. Illustrative calculator defaults: 10 million UCSN turnover, 0.5% rate, 10,000 eligible users, assumed HUF 100/UCSN and HUF 2 million in costs. [Interactive sustainability calculator](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
 
 ### 11.4. Fixed and dynamic levy rates
 
 Fixed rates provide predictability, while dynamic rates may adapt to economic conditions. The dynamic formula, inputs, bounds, adjustment speed and relationship to the discounted rate remain open. Increasing a dynamic rate can itself increase total levies even with unchanged turnover. Simulations must distinguish the effects of turnover and rate changes without prematurely modifying the accepted collective activation condition.
 
-| Model | Levy rate | Miners on growth | Community on growth |
+| Model | Levy rate | Miners after the season | Community after the season |
 |---|---|---:|---:|
 | A2 | Fixed | 33% | 67% |
 | B2 | Dynamic | 33% | 67% |
@@ -647,7 +599,7 @@ The objective is to investigate economic consequences of alternatives, not prove
 | Economic development | Slow, steady and rapid growth |
 | Economic decline | Temporary, persistent, stagnant paths |
 | Levy rates | Fixed and dynamic |
-| Renewable levy | 33/67 in opening and successful cycles |
+| Renewable levy | 0/100 until both reserves run out, then 33/67 |
 | Users | Different populations and eligibility ratios |
 | Discounted transactions | Different shares of turnover |
 | Mining | During issuance and after depletion |
@@ -691,7 +643,7 @@ Final technology selection follows economic simulation and model correction. The
 | M03 | Time-proportional formula accepted; technical time resolution open |
 | M04 | Baseline accepted; empty filtered list case open |
 | M05 | Activity eligibility accepted; qualifying events open |
-| M06 | 33/67 accepted for opening and successful cycles, rounding and settlement details open |
+| M06 | 0/100 in season, then 33/67, ordinary eligibility from period one |
 | M07 | Halving and baseline interval accepted; final supply parameters open |
 | M08 | Activation, deferral and 1.33 multiplier accepted; stage count to be studied |
 | M09 | Basic transitions accepted; exact boundary cases to be examined |

@@ -26,13 +26,22 @@ def compare_outputs(fault, clean, accelerated):
         events = r["results"]
         months = [x["closed"] for x in events if x["closed"]]
         if profile == "threshold":
-            require(months[:3] == [[[1000, 330, 670]], [[1100, 363, 737]], [[1209, 1209, 0]]],
-                    "M06 opening, exact threshold or below-threshold split")
+            require(months[:3] == [[[1000, 0, 1000]], [[1100, 0, 1100]], [[1209, 0, 1209]]],
+                    "M06 must not depend on M08 growth")
             def activity(first):
                 return [sum(x["activity"][i] for x in events[first:first+3]) for i in (0, 1)]
             require(activity(0) == activity(6) == [99_000_000_000_000, 201_000_000_000_000]
                     and activity(3) == activity(9) == [0, 0], "M08 threshold or deferral")
+        if control:
+            require(all(not e["season_over"] and e["remint"][0] == 0 for e in events),
+                    "pre-exhaustion miner levy")
+        else:
+            require([e["season_over"] for e in events] == [False]*7 + [True]*7
+                    and months[:4] == [[[2375, 0, 2375]], [[9049, 0, 9049]],
+                                       [[4400, 693, 3707]], [[2100, 693, 1407]]],
+                    "pre, mixed or post-season accounting")
         common = dict(profile=profile,
+                      fees_paid=sum(sum(x["paid_fees"].values()) for x in events),
                       miner_percent=int(path.name), scenario=r["scenario_hash"],
                       economic_root=r["replay"]["state"], order_root=r["replay"]["order"],
                       balances=r["balances"], supply_cap=r["supply_cap"],

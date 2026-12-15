@@ -1,5 +1,9 @@
 # Gazdasági modell
 
+**2026-12-15 · [A jutalék és az aktivitási kibocsátás szétválasztása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)**
+
+A jutalék a normál és az aktivitási keret együttes kifutásáig teljes egészében a jogosult felhasználóké. A kifutás után 33% a bányászoké és 67% a jogosultaké. Az aktivitási kibocsátás az első lépcsőtől 33/67 arányú. A 10%-os feltétel és az eltolás csak az aktivitási lépcsőkre vonatkozik.
+
 > **Dokumentációs aktualitás – 2026-12-14.** Az alábbi eredeti szöveg történeti koncepció; a későbbi elfogadott döntések és az igazolt megvalósítások nem olvashatók ki kizárólag ebből. Lásd: [Aktuális forrástérkép](09_AKTUALIS_FORRASOK.md). Az eltérések jelölése nem új gazdasági vagy technológiai döntés.
 
 Állapot: aktualizált koncepció; a kutatási kérdések és végleges paraméterek külön jelölve.
@@ -30,7 +34,7 @@ Fenntartási bevétel = tranzakciószám × átlagos tranzakciós díj. A tényl
 
 ## Aktualitási és eltérési megjegyzések – 2026-12-14
 
-- A „Két független díj” és a teljes közösségi puffer történeti modell: M01/G14 díjválasztás mindenkinek, M06/M10 megújuló készlet és egyetlen jutalék mint kutatási irány; 50/50 és 33/67 összehasonlítandó. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+- Az M06 újrabányászás utáni jogosultságát a december 15-i pontosítás rögzíti.
 - A puszta értékküszöböt G09 módosította; M06 három elszámolási módja és december 9-i tartozásalapú, részleges, időablakos kiosztás PROPOSED. [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [SIM-013](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md).
-- M07–M09: 210 000 blokkos kiinduló ciklus, 1,33 aktivitási szorzó, eltolás összevonás nélkül, normál készlet kifutása utáni speciális szabályok. M06 ettől elkülönített 30 napos ciklus. [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).
+- Az M08 kiinduló ciklusa 210 000 blokk, szorzója 1,33. Az M06 saját 30 napos ciklust használ.
 - M05: nincs tárcaplafon/minimum; 30 nap inaktivitás. M02/M03 gördülő referencia és forgalomarányos kizárás. [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md).

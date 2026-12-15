@@ -42,11 +42,13 @@ A [konszenzusjegyzék](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.m
 |---|---|
 | M01–M03 | Normál, kedvezményes vagy önkéntesen magasabb jutalék. Az egydíjas M06 próbában U = 0. Az igazolt T összeg számít a kimenő forgalomba. A 365 napos gördülő referencia és az összeadódó kizárás tört idővel számol. |
 | M04–M05 | Tárcánként egy adat ciklusonként, mediánszűrés és továbbvitt index. A jogosultságot tulajdonosi aktivitás és kizárás határozza meg. Automatikus kifizetés önmagában nem aktivál. A jogosultság egyenlegfüggetlen. |
-| M06 | Az első 30 nap jutaléka 33/67 arányban oszlik meg. Később legalább 10% jutaléknövekedéskor szintén 33% a bányászoké és 67% a közösségé. A küszöb alatt 100% a bányászoké. A következő ciklusban időarányos felszabadítás, szünet után felzárkózás. Az induló közösségi részeket a jóváíráskor létező összes tárca kapja. A maradék alapegységeket forrásonként körben osztjuk. A későbbi részekhez rendes jogosultság kell. A megszerzett részeket a létrehozástól számított 30 napos esedékesség elérésekor az első rendelkezésre álló blokkban írjuk jóvá. |
-| M07–M09 | Az első aktivitási lépcső nulla forgalomnál is indul 33/67 arányban. A második ciklus végén az elsővel összevetett legalább 10% jutaléknövekedés a harmadik ciklusra aktiválja a következő lépcsőt. Minden sikeres ciklus aktivitási keretére a 33/67 arány érvényes. A normál jutalom kifutása után siker esetén a következő két lépcső együttes összegét vagy az utolsó lépcsőt osztjuk fel. Sikertelenség esetén ekkor egy lépcső a bányászoké. |
+| M06 | A jutalék a normál és az aktivitási keret teljes kifutásáig a jogosult tárcáké. Utána 33% a bányászoké és 67% a jogosultaké, növekedési feltétel nélkül. A gyűjtés 30 napos. A következő 30 napban az eltelt idő szerint új blokkokba visszakerülő jutalék az eredeti rendeltetését őrzi. Jogosult hiányában az összeg fennmarad. |
+| M07–M09 | Az első aktivitási lépcső előzetes aktivitás nélkül indul. Minden aktivált lépcső 33/67. A második ciklus végétől legalább 10% jutaléknövekedés esetén a következő ciklusra egy lépcső indul. Egyébként a lépcső eltolódik, a normál keret kimerülése után is. |
 | M10 | A bányász bevételét a forgatókönyv költségfeltételezésével vetjük össze. Ebből valós fenntarthatóság nem következik. A végleges dinamikus díjképlet továbbra is nyitott. |
 
 A normál 210 000 blokkos ciklus és az 1,33-as szorzó a kutatási alap. A 30 milliós keret, 70/30 felosztás, nyolc lépcső, 10⁻⁸ egység, lefelé kerekített jutalék, a megújuló bányászbevétel beszámítása és a jóváírás pontos módja szimulációs választás. A már kiosztott nyitóegyenlegeket levonjuk a normál tartalékból. A [gyorsított próba](accelerated.json) kétblokkos ciklusokkal és kicsinyített tesztkészlettel vizsgálja a szélső eseteket. Ezzel nem módosulnak a protokoll döntései.
+
+A naplóban a remint az új blokkba visszakerülő jutalék, az activity az új aktivitási kibocsátás. A paid_fees a ténylegesen kifizetett felhasználói összeg jutalékból származó részét mutatja. A season_over a blokk utáni állapot. A szezon utolsó kibocsátó blokkjának jutalékai még a szezonhoz tartoznak.
 
 ## Saját mérés
 

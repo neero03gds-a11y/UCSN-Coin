@@ -1,41 +1,37 @@
 # Mérési jegyzőkönyv · 2026. december 15.
 
-A jelenlegi [összesítés](summary.json) a december 15-i első és minden későbbi sikeres ciklusra rögzített 33/67 megosztással és mindkét ciklusban legalább 10%-os növekedési küszöbbel készült. A [korábbi mérés](https://github.com/neero03gds-a11y/UCSN-Coin/tree/ee2e4fcc8964d8e896ffb0ec1bff6d4747ec04c6/simulations/computational/system_lab/evidence) külön elérhető. A versengő foglalások, az I4b2a és a C5 alább hivatkozott fájljai korábbi hálózati kontrollok.
+A [mért eredmények](summary.json) a megújuló jutalékot és az aktivitási kibocsátást külön kezelő modellre vonatkoznak. A [korábbi futás](https://github.com/neero03gds-a11y/UCSN-Coin/tree/603e1b17039e9dbc3c9383201bde1dc1b44e3df2/simulations/computational/system_lab/evidence) eltérő szabályt használt.
 
-| Ellenőrzés | Tényleges eredmény |
-|---|---|
-| Négy tesztcsomag | 127 hálózati, 6 atomikus elszámolási, 31 napi szimulációs, 15 integrációs és gazdasági teszt. Mind a 179 sikeres. |
-| [Integrált összevetés](summary.json) | 3 architektúra/hálózat párosítás × 2 forgalmi pálya × 2 hibabeállítás, továbbá 3 gyorsított teszt. Mind a 15 sikeres. |
-| [Versengő foglalások](competition.jsonl) | 12 próbában egyetlen foglalás került az adott helyre. A három replika újranyitás után egyezett. |
-| [Korábbi hálózati regresszió](i4b2a.jsonl) | Az eredeti I4b2a futtató 16/16 esetben átment, 224 hitelesített tárcalépéssel. Nyolc esetben késői csomópontkiesés is történt. A fájl a nyers sorok kiválasztott mezőit tartalmazza. |
-| [C5 tanúsítványok](c5_reference.json) | Az eredeti archívumban változatonként 245 kör, 735 tanúsítvány, 720 kérelem. A referencia szerinti nettó elszámolás 649 elfogadást és 71 elutasítást ad. Ez külön kontroll. |
+## Gazdasági és hálózati ellenőrzés
 
-A normál próba 5 tárcával és 64 szimulált blokkfogadóval dolgozik 160 napos időtávon. Futásonként 14 blokk, 42 kérelem, 28 sikeres utalás, 14 fedezethiányos elutasítás, 98 hitelesített tárcalépés és 896 helyi blokkelfogadás történt. Azonos bemenetnél a hitelesített sorrend, a gazdasági műveletek és a végső egyenlegek minden hálózaton és mindkét hibabeállítással azonosak voltak. A különböző blokkszerkezetek saját lenyomatai eltérhetnek.
+Mind a 182 teszt sikerült (127 hálózati, 6 atomikus elszámolási, 32 napi szimulációs és 17 gazdasági vagy integrációs teszt). A külön gazdasági próbák lefedik a nulla forgalmat, a jogosult nélküli időszakot, a jutalék megőrzését, a normál készlet kifutása utáni eltolást és a szezonhatárt átlépő elszámolást.
 
-Az alapesetben az első 2375 beszedett alapegységből 783 jut a bányászoknak és 1592 a közösségnek. A közösségi kifizetések összege az aktivitási részt is beleszámítva 1 509 104 875 alapegység. Egy alapegység függőben maradt.
+A 15 rövid futás mindegyike sikerült. A három változat (R2-P9 v1, R2-P9 v2, DAG-2 v1) azonos bemenet mellett azonos gazdasági eredményt adott. Futásonként 14 blokk, 42 kérelem, 28 sikeres utalás és 14 fedezethiányos elutasítás szerepelt. A naplókat újranyitottuk és visszajátszottuk. A szimulációból sebességi rangsor nem következik.
 
-A [határértéktesztben](../threshold.json) 3 blokk egy kibocsátási ciklus. A két időszakot egymástól függetlenül számoljuk. A példában az első három időszak összes jutaléka szándékosan egyezik a két mérésben. A sikeres aktivitási lépcső 3 millió teszt-UCSN összegéből 990 000 a bányászati és 2 010 000 a közösségi rész. Az első lépcső ugyanígy oszlik meg.
+| Forgatókönyv | Futások | Jutalékból kifizetve a felhasználóknak (alapegység/futás) | Teljes felhasználói kifizetés az aktivitási részt is beleértve |
+|---|---:|---:|---:|
+| Alapeset, kieséssel és anélkül | 6 | 18 274 | 1 509 115 495 |
+| Határérték, kieséssel és anélkül | 6 | 5 759 | 536 000 000 005 759 |
+| Gyorsított kifutás | 3 | 16 771 | 201 016 771 |
 
-| Jutalék alapegységben | M06 bányász | M06 közösség | M08 döntés |
-|---:|---:|---:|---|
-| 1000 | 330 | 670 | Első lépcső feltétel nélkül, referencia rögzítve |
-| 1100 | 363 | 737 | Pontosan +10%, következő lépcső aktiválva |
-| 1209 | 1209 | 0 | A küszöb 1210, a következő lépcső eltolva |
+## Két külön mechanizmus
 
-A kicsinyített, gyorsított próba végén a bányász 2380 alapegységnyi megújuló bevétele a feltételezett egymilliós blokkonkénti költség alatt maradt. Ez a költség tesztadat.
+A [határértéktesztben](../threshold.json) 1000, 1100, majd 1209 alapegység a beszedett jutalék. Mindhárom összeg teljes egészében a jogosult felhasználóké. A háromblokkos tesztciklusokban az 1100 eléri a 10%-os küszöböt. A következő aktivitási lépcsőből 990 000 teszt-UCSN a bányászoké és 2 010 000 a közösségé. Az 1209 egy alapegységgel elmarad az 1210-es küszöbtől, ezért a következő lépcső eltolódik.
 
-Az eredeti 720 kéréses C6 fizikai végrehajtás nem része a 15 futásnak. A [külön GitHub-futtatás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49424813633) eredménye csak saját teljes összehasonlítása után tekinthető igazoltnak. Az új labor méréséből nem következik teljes T10 megfelelés vagy éles üzemkészség.
+A [gyorsított próbában](../accelerated.json) a normál készlet a 3. blokkban, az aktivitási készlet a 8. blokkban fogyott el. A 8. blokk tranzakciói még a szezonhoz tartoznak. Az alábbi számok a gyűjtéskor rögzített rendeltetést mutatják. A tényleges felszabadítás a következő 30 nap során új blokkokban történik.
 
-A nulla forgalmat külön gazdasági tesztek vizsgálják. A teljes 210 000 blokkos első ciklus összesített, nulla jutalékú próbájában 33 785 758 692 537 alapegység szabadult fel az aktivitási keretből, ebből 11 149 300 368 537 bányászati és 22 636 458 324 000 közösségi rész. A második ciklusban újabb lépcső nem indult. A hálózati blokképítő a 15 futásban továbbra is sikeres utalást igényel.
+| Időszak | Jutalék | Ebből szezon után | Bányászoknak | Jogosultaknak |
+|---|---:|---:|---:|---:|
+| 1. | 2375 | 0 | 0 | 2375 |
+| 2. | 9049 | 0 | 0 | 9049 |
+| 3. | 4400 | 2100 | 693 | 3707 |
+| 4. | 2100 | 2100 | 693 | 1407 |
+| 5. | 1050 | 1050 | 346 | 704 |
+
+## Külön C6 futás
+
+A [720 kéréses C6 futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49424813633) elkülönül a fenti méréstől. Az [R2-P9 v1 feladat](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49424813633/job/152134316899) az azonos élen versengő SYSTEM üzenetekre vonatkozó ellenőrzésnél megállt. A másik két feladatot a rendszer megszakította, az összevetést kihagyta. A [C5 tanúsítványok](c5_reference.json), [foglalási próbák](competition.jsonl) és az [I4b2a kontroll](i4b2a.jsonl) korábbi mérések.
 
 ## English
 
-All 179 tests passed. The [suite](summary.json) covered 12 ordinary and 3 compressed runs. Each ordinary run had 14 blocks, 28 accepted and 14 unfunded transfers. Economic state matched across variants and fault controls within each scenario. Both sources use 33/67 at startup and on success. The threshold fixture starts at 1,000 fee atoms, qualifies at 1,100 (363/737), then misses 1,210 by one atom. The second activity stage issues 990,000 and 2,010,000 test UCSN to miners and the community respectively. Zero demand was tested separately in the economic engines. Network runs require successful transfers.
-
-All 12 competing reservation trials and 16 original I4b2a regressions passed. The latter covered 224 certified slots, including eight late endpoint cases. The C5 archive audit separately verified 735 certificates per variant covering 720 requests. Reference arithmetic gave 649 successes and 71 refusals. The measurements do not certify the full C6 execution, T10 parity, real-world sustainability or deployment readiness.
-
-### 720 kérelem • B1
-
-A [helyben újraépített B1 sorrend](b1_reproduced.json) 245 körénél a teljes tanúsítványfájl és a bemeneti leíró SHA-256 lenyomata is egyezik az eredeti kódban rögzített értékkel. Az újraépített sorrend és a végső gyökér mindhárom archivált C5 tanúsítványlánccal egyezik. A fájl expected mezői referenciaértékek.
-
-The locally regenerated B1 certificate file and workload manifest matched the pinned SHA-256 hashes. The 245-epoch order and terminal root matched all three archived C5 chains. The expected fields are reference values.
+All 182 tests and 15 short runs passed. Economic outcomes matched across the three variants within each scenario. All levies go to eligible users until both original reserves run out. In the compressed transition, 2,100 of 4,400 atoms were collected after exhaustion, giving miners 693 and eligible users 3,707. Only activity issuance uses the 10% growth threshold. The separate 720-request C6 run failed its same-edge SYSTEM contention check on R2-P9 v1. The other arms were cancelled and comparison was skipped.

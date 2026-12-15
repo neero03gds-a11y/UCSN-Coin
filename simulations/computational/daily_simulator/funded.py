@@ -67,14 +67,15 @@ class Funded(Economy):
         if (ledger.circulating < 0
                 or sum(wallet.balance for wallet in self.wallets.values()) != ledger.circulating
                 or any(wallet.balance < 0 or wallet.pending < 0 for wallet in self.wallets.values())
-                or sum(wallet.pending for wallet in self.wallets.values()) + self.unallocated != ledger.pending):
+                or sum(wallet.pending for wallet in self.wallets.values()) + self.unallocated
+                + ledger.fee_carry != ledger.pending):
             raise ArithmeticError("Funded stock or liability discrepancy")
         return renewable
 
     def settle(self, wallet, timestamp):
         amount = wallet.pending
         if amount:
-            wallet.pending = 0
+            wallet.pending = wallet.fee_pending = 0
             wallet.paid_at = timestamp
             wallet.receive(timestamp, amount, "community")
             self.ledger.pending -= amount
@@ -169,8 +170,7 @@ class Funded(Economy):
                 totals[key + "_atoms"] += event.amount
                 if result.fulfilled:
                     ledger.circulating -= result.commission
-                    ledger.calendar_fee += result.commission
-                    ledger.block_fee += result.commission
+                    ledger.collect(result.commission)
                     totals["fees"] += result.commission
                     totals["operations"] += result.operations
                 self.verify()

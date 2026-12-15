@@ -54,6 +54,8 @@ class Wallet:
     excluded_until: Fraction = Fraction(0)
     pending: int = 0
     earned: int = 0
+    fee_earned: int = 0
+    fee_pending: int = 0
     paid_at: int | None = None
     reference: Reference = field(default_factory=Reference)
 
@@ -134,16 +136,17 @@ def maintenance(miner_atoms, price_per_atom=None, cost=None):
 
 
 def allocate_rewards(ledger, wallets, now, activity, fees, carry):
-    """Keep unconditional startup amounts separate even across a mining pause."""
+    """Only the opening activity stage waives ordinary eligibility."""
     regular = [w for w in wallets.values() if w.created <= now and w.eligible(now)]
     first_activity = activity if ledger.block_previous is None else 0
-    first_fee = ledger.opening_remint
     credited = set()
 
-    def credit(w, amount):
+    def credit(w, amount, fee_amount=0):
         if amount:
             w.pending += amount
             w.earned += amount
+            w.fee_pending += fee_amount
+            w.fee_earned += fee_amount
             credited.add(w.identifier)
 
     def opening(amount, cursor):
@@ -158,10 +161,13 @@ def allocate_rewards(ledger, wallets, now, activity, fees, carry):
         return (cursor + dust) % len(group)
 
     ledger.opening_activity_cursor = opening(first_activity, ledger.opening_activity_cursor)
-    ledger.opening_fee_cursor = opening(first_fee, ledger.opening_fee_cursor)
-    carry += (activity - first_activity) + (fees - first_fee)
-    if regular and carry:
-        each, carry = divmod(carry, len(regular))
+    # Keep undistributed fees and activity dust separate, including when
+    # every wallet is inactive. Neither remainder goes to the producer.
+    carry += activity - first_activity
+    ledger.fee_carry += fees
+    if regular:
+        part, carry = divmod(carry, len(regular))
+        fee_part, ledger.fee_carry = divmod(ledger.fee_carry, len(regular))
         for w in regular:
-            credit(w, each)
+            credit(w, part + fee_part, fee_part)
     return carry, [w.identifier for w in regular], sorted(credited)

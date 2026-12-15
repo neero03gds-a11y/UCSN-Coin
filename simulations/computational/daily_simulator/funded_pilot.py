@@ -81,6 +81,7 @@ def export(journal, models, path, days):
                     dict(id=w.identifier, created=w.created, balance=w.balance,
                          incoming=w.reference.received, outgoing=w.reference.sent,
                          earned=w.earned, pending=w.pending, paid_at=w.paid_at,
+                         fee_earned=w.fee_earned, fee_pending=w.fee_pending,
                          last_owner_activity=w.last_owner_activity, excluded_until=w.excluded_until)
                     for w in model.wallets.values()
                 ] for model in models})

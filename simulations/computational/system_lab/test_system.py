@@ -28,17 +28,39 @@ class Economics(unittest.TestCase):
     def test_calendar_and_pause(self):
         self.e = EconomyState(dict(normal_percent=100), [[0, 10**8], [0, 0], [0, 0]])
         self.apply(1)
-        self.assertEqual(self.apply(30, 20000)["closed"], [[50, 16, 34]])
+        self.assertEqual(self.apply(30, 20000)["closed"], [[50, 0, 50]])
         result = self.apply(91)
-        self.assertEqual(result["closed"], [[100, 33, 67], [0, 0, 0]])
-        self.assertEqual(result["remint"], [49, 101])
-        self.assertEqual(result["paid"], {"0": 79, "1": 11, "2": 11})
+        self.assertEqual(result["closed"], [[100, 0, 100], [0, 0, 0]])
+        self.assertEqual(result["remint"], [0, 150])
+        self.assertEqual(result["paid"], {"0": 150})
         self.assertEqual(result["pending"], 0)
 
     def test_strict_growth(self):
         for i in [1, 31]:
             self.apply(i)
-        self.assertEqual(self.apply(61)["closed"], [[50, 50, 0]])
+        self.assertEqual(self.apply(61)["closed"], [[50, 0, 50]])
+
+    def test_first_levy_requires_eligibility_even_for_block_producer(self):
+        e = EconomyState(dict(normal_percent=100), [[0, 0], [0, 10**8], [0, 0]])
+        e.apply(dict(clock=[0]*3, miner=0, payments=[[0,1,2,20000,50]]), [0], {0:True})
+        row = e.apply(dict(clock=[60*DAY]*3, miner=0, payments=[]), [], {})
+        self.assertEqual(row["remint"], [0, 100])
+        self.assertEqual(row["paid"], {})
+        self.assertEqual(row["fee_carry"], 100)
+        row = e.apply(dict(clock=[90*DAY]*3, miner=0, payments=[[3,1,2,20000,50]]), [3], {3:True})
+        self.assertEqual(row["paid_fees"], {"1": 100})
+        self.assertEqual(row["fee_carry"], 0)
+        self.assertEqual(e.wallets[0].fee_earned, 0)
+
+    def test_opening_activity_does_not_make_wallet_eligible_for_fees(self):
+        e = EconomyState(dict(block_cycle=12), [[0, 0], [0, 10**8], [0, 0]])
+        for i, d in enumerate((0,60)):
+            row = e.apply(dict(clock=[d*DAY]*3, miner=0, payments=[[3*i,1,2,20000,50]]),
+                          [3*i], {3*i:True})
+        self.assertEqual(row["credited"], [0,1,2])
+        self.assertEqual(row["paid_fees"], {"0":0, "1":100, "2":0})
+        self.assertEqual(row["eligible"], [1])
+        self.assertEqual(row["remint"], [0,100])
 
     def test_discount_and_price(self):
         b = simple(1, rate=25)
@@ -81,7 +103,13 @@ class Economics(unittest.TestCase):
         self.assertEqual(split, [step * 33 // 100, step - step * 33 // 100])
         self.assertEqual(values[6]["activity"], [0, 0])
         self.assertTrue(any(x["activity"][0] > 0 for x in values))
-        self.assertEqual(self.e.book.normal + self.e.book.activity, 0)
+        self.assertEqual(self.e.book.normal, 0)
+        self.assertEqual(self.e.book.activity, self.e.engine.schedule[-1])
+        self.assertFalse(values[-1]["season_over"])
+        for i in range(50, 54):
+            row = self.apply(i, 3000)
+        self.assertTrue(row["season_over"])
+        self.assertEqual(self.e.book.activity, 0)
         self.assertEqual(values[-1]["normal"], 0)
         self.e.verify()
 

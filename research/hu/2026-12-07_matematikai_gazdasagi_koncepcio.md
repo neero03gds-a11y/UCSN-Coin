@@ -1,6 +1,8 @@
 # UCSN Coin – Matematikai és gazdasági koncepciótanulmány
 
-**2026-12-15** · [M06 és M08 döntés](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · Az első és minden későbbi sikeres ciklusban mindkét forrásból 33% jár a bányászoknak és 67% a közösségnek. Csak az első ciklus mentes az aktivitási feltétel alól. Utána legalább 10% jutaléknövekedés szükséges.
+**2026-12-15 · [A jutalék és az aktivitási kibocsátás szétválasztása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)**
+
+A jutalék a normál és az aktivitási keret együttes kifutásáig teljes egészében a jogosult felhasználóké. A kifutás után 33% a bányászoké és 67% a jogosultaké. Az aktivitási kibocsátás az első lépcsőtől 33/67 arányú. A 10%-os feltétel és az eltolás csak az aktivitási lépcsőkre vonatkozik.
 
 **Verzió:** 0.1 · **Dátum:** 2026. december 7. · **Azonosító:** M01–M10  
 **Státusz:** elfogadott elvek szintézise, szimuláció előtti kutatási alap; nem INTEGRATED.  
@@ -223,7 +225,7 @@ A 30 napos folyamatos inaktivitás a jogosultság szünetelését eredményezi; 
 
 A tranzakciók során összegyűjtött jutalékokat a rendszer visszahelyezi a bányászható készletbe, ahonnan újabb blokktermeléssel ismét a gazdasági szereplőkhöz juthatnak. Ez nem új eredeti pénzkibocsátás, hanem korábban kibocsátott UCSN átmeneti elkülönítése és visszaforgatása. A megújuló készlet nem feleződik, mivel rendeltetése a gazdasági körforgás és a hálózat fenntartása.
 
-### 7.1. Gazdasági ciklus és kollektív aktiválás
+### 7.1. Gyűjtés és újrabányászás
 
 A megújuló jutalékkészlet egységes, hálózati szintű 30 napos ciklusokban működik. Az adott ciklusban összegyűjtött jutalék kizárólag a következő ciklus során válik időarányosan újrabányászhatóvá, miközben az új jutalékok külön gyűlnek.
 
@@ -238,33 +240,17 @@ flowchart LR
     J3["3. ciklus: J3 gyűjtése"] --> R3["4. ciklus: J3 újrabányászása"]
 ```
 
-Az első 30 napban összegyűlt jutalékot 33/67 arányban osztjuk fel. Később legalább 10% jutaléknövekedés kell. Ha ez elmarad, a teljes összeg a bányászoké, és nincs továbbvihető közösségi hányad. A szimulációban nulla után pozitív összeg kell.
+A 30 napos jutalék növekedése nem feltétele a visszaosztásnak. Az első ciklustól az egyéni jogosultság számít. A blokk előállítója a bányászszezon alatt a jutalékból csak jogosult felhasználóként részesülhet. Ha nincs jogosult, a felhasználói rész elkülönítve megmarad.
+
+### 7.2. A bányászszezon határa
+
+A szezon végéhez mindkét kibocsátási keretnek ki kell merülnie. Legyen $J_n^{+}$ az adott időszak teljes jutalékából a mindkét keret kifutása után beszedett rész. A prototípus az utolsó kibocsátó blokkot még a szezonhoz sorolja. Egész alapegységekben a bányászati és a felhasználói hányad
 
 $$
-G_n=\begin{cases}
-1,&n\ge2,\ J_n>0,\ 10J_n\ge11J_{n-1}\\
-0,&\text{egyébként}
-\end{cases}
+B_n=\lfloor 33J_n^{+}/100\rfloor,\qquad C_n=J_n-B_n,\qquad B_n+C_n=J_n.
 $$
 
-### 7.2. Elosztási arányok
-
-| Feltétel / modell | Bányászok | Jogosult felhasználók |
-|---|---:|---:|
-| Későbbi sikeres ciklus | 33% | 67% |
-| Első ciklus | 33% | 67% |
-| Későbbi ciklus küszöb alatt | 100% | 0% |
-
-A bányászati rész $B_n$, a közösségi rész $C_n$. A nyitó ciklusban a megosztás feltétel nélkül érvényes.
-
-$$
-p=0.33,\quad
-B_n=\begin{cases}0.33J_n,&n=1\\pJ_n,&n\ge2,\ G_n=1\\J_n,&n\ge2,\ G_n=0\end{cases}
-$$
-
-$$
-C_n=J_n-B_n,\qquad B_n+C_n=J_n
-$$
+A szezon alatt $J_n^{+}=0$. A szezon után teljes egészében beszedett időszaknál $J_n^{+}=J_n$. A későbbi felszabadítás az eredeti rendeltetést megőrzi.
 
 ### 7.3. Időarányos felszabadítás és blokktermelési szünet
 
@@ -314,33 +300,18 @@ $$
 | 100 000 | 23,1481 |
 | 1 000 000 | 231,4815 |
 
-Az alábbi szemléltető folyamat az 33–67%-os változattal számol, folyamatos blokktermelést és teljes felszabadítást feltételezve. A begyűjtési ciklus értékelése a következő ciklusban újrabányászott készletre érvényes.
+A példa teljes időarányos felszabadítást feltételez. A harmadik sorban mindkét keret a gyűjtési időszak közben fogy el.
 
-| Ciklus | Begyűjtött | Újrabányászott | Bányászok | Közösség |
-| --- | --- | --- | --- | --- |
-| 1 | 1 000 | 0 | 0 | 0 |
-| 2 | 1 200 | 1 000 | 330 | 670 |
-| 3 | 900 | 1 200 | 396 | 804 |
-| 4 | 1 100 | 900 | 900 | 0 |
-| 5 | 1 300 | 1 100 | 363 | 737 |
-| 6 | 1 500 | 1 300 | 429 | 871 |
-| 7 | 1 400 | 1 500 | 495 | 1005 |
-| 8 | 1 600 | 1 400 | 1 400 | 0 |
-
-```mermaid
-xychart-beta
-    title "Megújuló jutalék elosztása"
-    x-axis [1, 2, 3, 4, 5, 6, 7, 8]
-    y-axis "UCSN" 0 --> 1500
-    bar [0, 330, 396, 900, 363, 429, 495, 1400]
-    bar [0, 670, 804, 0, 737, 871, 1005, 0]
-```
-
-Az első oszlopsor a bányászati, a második a közösségi részesedés.
+| Beszedett | Ebből szezon után | Bányászati rész | Jogosult felhasználók |
+|---:|---:|---:|---:|
+| 1 000 | 0 | 0 | 1 000 |
+| 900 | 0 | 0 | 900 |
+| 4 400 | 2 100 | 693 | 3 707 |
+| 2 100 | 2 100 | 693 | 1 407 |
 
 ### 7.5. Közösségi részesedés
 
-Az induló közösségi részeket a prototípus minden már létező tárcára egyenlően osztja, előzetes gazdasági aktivitás nélkül is. A későbbi forrásokra a rendes jogosultság érvényes. Gazdasági cél, hogy a blokkhoz rendelt közösségi jutalom valamennyi jogosult számára a bányászati jutalommal egyidejűleg keletkezzen. Az egyenlő részesedés a jogosultsági állapottól és az adott időpontban jogosultak számától függ, nem a vagyontól vagy forgalomtól. Ha $C_b$ a blokk közösségi hányada és $N_b>0$ a jogosultak száma:
+A jutalékból minden blokkban az akkor jogosult tárcák részesülnek egyenlő súllyal. Az aktivitási keret első lépcsőjének mentessége csak az M08-ra érvényes.
 
 $$
 R_b^{\mathrm{egyéni}}=\frac{C_b}{N_b},\qquad
@@ -514,18 +485,7 @@ $$
 
 ### 10.2. Normál blokkjutalom kifutása
 
-A prototípus a normál jutalom kifutása után a meglévő M09 szerinti lépcsőszámot használja. Sikeres ciklusban a teljes aktivált keretre egyszer alkalmazza a 33/67 arányt. A sikertelen ciklusban a következő lépcső a bányászoké.
-
-| Fennmaradó lépcsők | Kollektív feltétel | Bányászati kibocsátás | Közösségi kibocsátás |
-|---|---|---|---|
-| A6, A7, A8 | Nem teljesül | A6 | – |
-| A6, A7, A8 | Teljesül | 33% × (A6 + A7) | 67% × (A6 + A7) |
-| A7, A8 | Nem teljesül | A7 | – |
-| A7, A8 | Teljesül | 33% × (A7 + A8) | 67% × (A7 + A8) |
-| A8 | Nem teljesül | A8 | – |
-| A8 | Teljesül | 33% × A8 | 67% × A8 |
-
-Minden lépcsőt egyszer számolunk el. A normál bányászat kifutásának pontos időpontja továbbra is szimulációs kérdés.
+A normál készlet kifutása önmagában nem módosítja a jutalék jogosultjait. Az eltolódott aktivitási készlet továbbra is az M08 szerint szabadul fel. A prototípus sikertelenség esetén eltolja a lépcsőt. A következő siker egyetlen lépcsőt aktivál, 33/67 arányban. Előfordulhat, hogy a bányászok a két készlet kifutása között egy időszakban nem jutnak közvetlen blokkjutalomhoz. Ennek fenntarthatóságát vizsgálni kell.
 
 ### 10.3. Teljes eredeti készlet kifutása
 
@@ -553,23 +513,15 @@ $$
 J_n=V_nr_{\mathrm{eff}}
 $$
 
-Az átlagos jutalékkulcs forgalommal súlyozott, pozitív forgalom esetén értelmezett. Nulla forgalom esetén $J_n=0$. A teljes eredeti készlet kifutása után sikeres kollektív ciklus esetén a következő ciklushoz rendelt bevétel:
+A következő képlet a teljes egészében szezon után beszedett és újrabányászott jutalékra vonatkozik. A 10%-os küszöb itt nem alkalmazható. Kerekítés előtt
 
 $$
-B_{n+1}=V_nr_{\mathrm{eff}}p,\qquad C_{n+1}=V_nr_{\mathrm{eff}}(1-p)
+B=0.33V_nr_{\mathrm{eff}},\qquad C=0.67V_nr_{\mathrm{eff}}.
 $$
-
-Sikertelen ciklusban:
-
-$$
-B_{n+1}=V_nr_{\mathrm{eff}},\qquad C_{n+1}=0
-$$
-
-A tényleges bevétel csak az érvényes blokktermeléssel történő újrabányászás során keletkezik. A képletek a megújuló készlet bevételi hányadait jelölik, nem a bányászok esetleges külön közösségi jogosultsági bevételét.
 
 ### 11.2. A rögzített megosztás
 
-A táblázat 0,5%-os átlagos jutalékkulccsal, sikeres kollektív feltétellel és teljes újrabányászással számol.
+A táblázat a szezon után 0,5%-os átlagos jutalékkulccsal és teljes újrabányászással számol.
 
 | 30 napos forgalom | Teljes jutalék | Bányászok 33% | Közösség 67% |
 | --- | --- | --- | --- |
@@ -594,13 +546,13 @@ $$
 V_{\min}=\frac{C_H}{r_{\mathrm{eff}}p_{\mathrm{eff}}P_{\mathrm{UCSN}}}
 $$
 
-A $p_{\mathrm{eff}}$ az első és a későbbi sikeres ciklusoknál 0,33, egyébként 1. Ez szükséges, de nem elégséges feltétel a hálózat megfelelő technológiai biztonságához és decentralizáltságához. A működési költség, érték és forgalom nem tekinthető igazolt előrejelzésnek. A kalkulátor szemléltető alapértékei: 10 millió UCSN forgalom, 0,5%-os kulcs, 10 000 jogosult, feltételezett 100 Ft/UCSN és 2 millió Ft költség. [Interaktív fenntarthatósági kalkulátor](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
+A $p_{\mathrm{eff}}$ a teljes kifutás után 0,33. Ez szükséges, de nem elégséges feltétel a hálózat megfelelő technológiai biztonságához és decentralizáltságához. A működési költség, érték és forgalom nem tekinthető igazolt előrejelzésnek. A kalkulátor szemléltető alapértékei: 10 millió UCSN forgalom, 0,5%-os kulcs, 10 000 jogosult, feltételezett 100 Ft/UCSN és 2 millió Ft költség. [Interaktív fenntarthatósági kalkulátor](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
 
 ### 11.4. Állandó és dinamikus jutalékkulcs
 
 Az állandó kulcs kiszámíthatóságot biztosít, a dinamikus kulcs alkalmazkodhat a gazdasági feltételekhez. A dinamikus szabály képlete, bemenetei, korlátai, változási sebessége és a kedvezményes kulcshoz való viszonya még nyitott. Fontos, hogy a dinamikus kulcs emelése önmagában is növelheti a jutalékmennyiséget változatlan forgalom mellett. A szimulációban a forgalom- és a díjváltozás hatását külön kell mérni, az elfogadott aktiválási szabályt egyelőre nem módosítva.
 
-| Modell | Jutalékkulcs | Bányászok növekedéskor | Közösség növekedéskor |
+| Modell | Jutalékkulcs | Bányászok a szezon után | Közösség a szezon után |
 |---|---|---:|---:|
 | A2 | Állandó | 33% | 67% |
 | B2 | Dinamikus | 33% | 67% |
@@ -647,7 +599,7 @@ A vizsgálat célja nem egy előre kiválasztott modell igazolása, hanem a vál
 | Gazdasági fejlődés | Lassú, egyenletes, gyors növekedés |
 | Gazdasági visszaesés | Átmeneti, tartós, stagnáló pályák |
 | Jutalékkulcs | Állandó és dinamikus |
-| Megújuló jutalék | 33/67 az induló és sikeres ciklusokban |
+| Megújuló jutalék | 0/100 mindkét készlet kifutásáig, utána 33/67 |
 | Felhasználók | Eltérő létszám és jogosultsági arány |
 | Kedvezményes tranzakciók | Eltérő forgalmi részarányok |
 | Bányászat | Kibocsátás alatt és kifutás után |
@@ -691,7 +643,7 @@ A végleges technológiai megoldás kiválasztása a gazdasági szimulációkat 
 | M03 | Elfogadott időarányos képlet; technikai időfelbontás nyitott |
 | M04 | Elfogadott alapmodell; üres szűrési eredmény kezelése nyitott |
 | M05 | Elfogadott aktivitási jogosultság; eseménydefiníció nyitott |
-| M06 | 33/67 elfogadva az első és sikeres ciklusokra, a kerekítés és az elszámolás részletei nyitottak |
+| M06 | Szezon alatt 0/100, utána 33/67, egyéni jogosultság az első ciklustól |
 | M07 | Elfogadott felezés és kiinduló ciklushossz; végleges készletparaméterek nyitottak |
 | M08 | Elfogadott aktiválás, eltolás, 1,33-as szorzó; lépcsőszám vizsgálandó |
 | M09 | Elfogadott alapátmenetek; pontos határesetek vizsgálandók |

@@ -1,6 +1,8 @@
 # Aktuális forrástérkép és dokumentációs rend
 
-**2026-12-15** · [M06 és M08 döntés](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · Az első és minden későbbi sikeres ciklusban mindkét forrásból 33% jár a bányászoknak és 67% a közösségnek. Csak az első ciklus mentes az aktivitási feltétel alól. Utána legalább 10% jutaléknövekedés szükséges.
+**2026-12-15 · [A jutalék és az aktivitási kibocsátás szétválasztása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)**
+
+A jutalék a normál és az aktivitási keret együttes kifutásáig teljes egészében a jogosult felhasználóké. A kifutás után 33% a bányászoké és 67% a jogosultaké. Az aktivitási kibocsátás az első lépcsőtől 33/67 arányú. A 10%-os feltétel és az eltolás csak az aktivitási lépcsőkre vonatkozik.
 
 2026-12-14 · Projektgazdai irányelv, nem új protokollszabály.
 
@@ -9,7 +11,7 @@ A történeti tanulmányokat megőrizzük. Az elfogadott gazdasági döntések n
 | Téma | Irányadó forrás és státusz |
 |---|---|
 | Tulajdon, tárcakapacitás, aktivitás, díjválasztás, referencia | [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md) (G01, G14, M02–M05); [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) |
-| Megújuló jutalék, két ciklus, kibocsátás és fenntarthatóság | [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) (M06–M10); 33/67 rögzítve, díj- és készletparaméterek nyitottak |
+| Megújuló jutalék, két ciklus, kibocsátás és fenntarthatóság | [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) (M06–M10); M06 a szezon alatt 0/100, utána 33/67, M08 33/67, díj- és készletparaméterek nyitottak |
 | Közösségi elsámolás | G09 alapváltozat; M06 A/B/C és 2026-12-09-i tartozásalapú, részleges, sorrendi, időablakos PROPOSED változat: [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) |
 | Szimuláció | [SIM-013](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md); [történeti szimulátor](../../simulations/computational/README.md); [külön fejlesztési ág](https://github.com/neero03gds-a11y/UCSN-Coin/tree/sim-013/daily-simulator-v0) |
 | Blokkarchitektúra és hálózat | [R2-P9 / DAG-2](../../simulations/computational/block_geometry/DEVELOPMENT_SEQUENCE.md), [DAG economic scaling](../../simulations/computational/block_geometry/DAG_ECONOMIC_SCALING.md), [I1–I7](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md), [Újrahasznosítási nyilvántartás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/t05-integrated-scheduling/simulations/computational/block_geometry/T05_integrated_scheduling/REUSE_REGISTER.md) |
