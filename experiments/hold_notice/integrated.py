@@ -11,7 +11,7 @@ import sys
 from unittest.mock import patch
 
 from notice import workload, run, VARIANTS, require, i1, old, encode, decode
-from hold_notices import NoticeProtocol, NoticeActor, verify_notice
+from hold_notices import NoticeProtocol, NoticeActor, verify_notice, final_credit, confirmed_credits
 from network import batch, configure
 from h3_l2_canonical import decision_ref
 
@@ -124,18 +124,24 @@ def trial(root, variant, case):
                 bool(m["notice_unconfirmed"]) == (case == "both"), "missing fallback coverage")
     if case in ("direct", "both"):
         # Reopen the completed financial window. Existing ACKs suppress new
-        # transport; outstanding receipts can arrive without another debit.
+        # transport; final credit also retires a hold whose receipt was lost.
         with patch("network.request_proof", side_effect=AssertionError("re-sign")):
             replay = run.execute(sample(), variant, work / "replay", False, notice_state=state)
         require(replay["results"] == row["results"] and replay["balances"] == row["balances"]
-                and receipts(state, replay) == 1, "late delivery changed settlement")
-        metrics = replay["metrics"]
-        if case == "direct":
-            require(metrics.get("notice_primary", 0) == 0 and metrics["notice_ack_restored"] == 3,
-                    "acknowledged hold sent again")
-        else:
-            require(metrics["notice_primary"] == 3 and metrics["notice_acks"] == 3,
-                    "unacknowledged hold not retried")
+                and receipts(state, replay) == stored, "late delivery changed settlement")
+        require(replay["metrics"].get("notice_primary", 0) == 0 and
+                replay["metrics"]["notice_final_restored"] == 3, "final hold retransmitted")
+        row["offline_reopen"] = dict(resent=replay["metrics"].get("notice_primary", 0),
+                                     retired=replay["metrics"]["notice_final_restored"],
+                                     recipient_entries=1, hold_receipts=stored)
+        for n in old.MEMBERS:
+            with closing(sqlite3.connect(state / f"acks{n}.db")) as db:
+                entries = list(confirmed_credits(db, 1))
+                require(len(entries) == 1 and entries[0]["status"] == "credited"
+                        and entries[0]["amount"] == 500000000, "missing final wallet entry")
+                root_hash, ref, dest = db.execute("SELECT root,hold,recipient FROM final_credits").fetchone()
+                require(dest == 1 and final_credit(db, root_hash, ref, dest)
+                        and final_credit(db, root_hash, ref, 2) is None, "offline final credit lookup")
     return row
 
 
@@ -161,6 +167,8 @@ def main():
             result = dict(variant=v, case=case, state=row["replay"]["state"], order=row["replay"]["order"],
                           **{k: m.get(k, 0) for k in ("accepted", "rejected", "financial_slots",
                             "notice_primary", "notice_backup", "notice_acks", "notice_unconfirmed")})
+            if "offline_reopen" in row:
+                result["offline_reopen"] = row["offline_reopen"]
             results.append(result)
             print("PASS", case, v, flush=True)
         run.compare(rows)

@@ -5,6 +5,7 @@ from contextlib import ExitStack
 from unittest.mock import patch
 
 from model import EconomyState, clock, require, plain
+from system_address import SystemState, identity, block_messages, verify_graph_data
 from network import old, i1, batch, SEED, VARIANTS, configure
 from h3_wallet_replica import encode, decode, digest, initial_state, transition
 from h3_l2_replica import wire_sign
@@ -151,6 +152,9 @@ def recover(journals, scenario, variant, dest):
         stack.callback(peer.close)
         target = Journal(dest / "recovered.db")
         stack.callback(target.close)
+        system_state = SystemState(identity(scenario, variant)["system_address"], old.OWNERS)
+        peer.check_system = lambda k, pkt: verify_graph_data(peer, k, pkt, system_state.address, old.OWNERS)
+        system_seen = False
         for h, block in enumerate(scenario["blocks"], 1):
             options = Counter(j[h-1] for j in journals if len(j) >= h)
             require(options and options.most_common(1)[0][1] >= 2, "no matching journal quorum")
@@ -160,6 +164,14 @@ def recover(journals, scenario, variant, dest):
             require(height == body["height"] == h and digest(body) == root and
                     body["prev"] == prev and body["input"] == block, "checkpoint chain")
             quorum(root, record["votes"])
+            if "system_messages" in block:
+                messages = block_messages(block, variant)
+                expected = dict(address=system_state.address, messages=messages, state=system_state.apply(messages))
+                require(body["payload"].get("system") == expected and expected["state"] == body.get("system_root"),
+                        "unverified system state")
+                system_seen = True
+            else:
+                require("system_root" not in body and "system" not in body["payload"], "unexpected system state")
             now = clock(engine.last, block["clock"])
             req = engine.requests(block, now)
             requests.update(req)
@@ -181,5 +193,8 @@ def recover(journals, scenario, variant, dest):
                         for k, b in enumerate(start)), "recovered net mismatch")
             prev = target.commit(record, engine.snapshot())
         require(target.balances() == engine.balances(), "recovery net mismatch")
+        if system_seen:
+            (dest / "system_state.json").write_bytes(encode(dict(address=system_state.address,
+                    entries=system_state.entries, publisher_bytes=system_state.publisher_bytes)))
         return dict(checkpoint=prev, order=order_root, state=digest(engine.snapshot()),
                     heights=len(target.records()))

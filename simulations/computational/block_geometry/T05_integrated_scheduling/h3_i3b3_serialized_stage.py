@@ -6,7 +6,7 @@ Global structures remain for original selector and research metrics.
 import hashlib,time
 from collections import defaultdict
 from h3_i3b1_certified_blocks import (CertifiedLedger,BlockStage,MAX_TX,SUBTICKS,TICK_MS,N,make_block,new_mask,ADMIT,BLOCK_RECEIVE,SELECTION,old,i1,decision_ref,request_ref)
-from h3_i3b3_local_blocks import LocalBlocks,as_parent,envelope,frames,fragment_fields,DOMAIN
+from h3_i3b3_local_blocks import block_nonce,LocalBlocks,as_parent,envelope,frames,fragment_fields,DOMAIN
 from h3_wallet_replica import encode,decode
 
 class SerializedLedger(CertifiedLedger):
@@ -36,7 +36,7 @@ class SerializedLedger(CertifiedLedger):
                 self.mark(n,k,t);progress=True
                 self.stats["serialized_local_accept"]+=1
     def propose_node(self,n,t):
-        q=self.pending[n];assert q
+        q=self.pending[n];assert q or (getattr(self,"system_payload",None) or {}).get("messages")
         # Original selector may inspect only accepted ids. Cross-check
         # each locally available block against the selection representation.
         assert self.peers[n].ids()==self.accepted[n]
@@ -45,9 +45,11 @@ class SerializedLedger(CertifiedLedger):
         if chosen is None:return False
         coord,parents,geom,temp=chosen;tx=tuple(q.popleft() for _ in range(min(MAX_TX,len(q))))
         records=tuple(self.txs[j] for j in tx)
-        nonce=int.from_bytes(hashlib.sha256(repr((self.seed,n,t,records,tx)).encode()).digest(),"big")
+        system=getattr(self,"system_payload",None)
+        nonce=block_nonce(self.seed,n,t,records,tx,system)
         b=make_block(self.blocks,t*TICK_MS/1000,coord,parents,tx,nonce)
         body=dict(as_parent(b),domain=DOMAIN,mode=self.mode,seed=self.seed,root=n,tick=t,nonce=nonce,geom=list(geom),temp=list(temp),records=records,proofs=[self.proofs[j] for j in tx],parent_hashes=[self.peers[n].parent(p).h.hex() for p in parents])
+        if system is not None:body["system"]=system
         raw=envelope(body)
         peer=self.peers[n]
         # Three negative controls with real payloads: invalid envelope
@@ -58,7 +60,9 @@ class SerializedLedger(CertifiedLedger):
         assert peer.accept(encode(bad)) is False
         wrong=dict(body,h="0"*64)
         assert peer.accept(envelope(wrong)) is False
-        wrong=decode(encode(body));wrong["proofs"][0]["credit"]["responses"][0]["sig"]="0"*64
+        wrong=decode(encode(body))
+        if wrong["proofs"]:wrong["proofs"][0]["credit"]["responses"][0]["sig"]="0"*64
+        else:wrong["system"]["state"]="0"*64
         assert peer.accept(envelope(wrong)) is False
         # Missing local parent must defer even though the simulator's
         # global ledger knows it. Roll back the isolated control deletion.

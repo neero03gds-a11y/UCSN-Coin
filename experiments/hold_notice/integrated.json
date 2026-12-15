@@ -46,6 +46,12 @@
     "notice_backup": 0,
     "notice_primary": 3,
     "notice_unconfirmed": 0,
+    "offline_reopen": {
+      "hold_receipts": 1,
+      "recipient_entries": 1,
+      "resent": 0,
+      "retired": 3
+    },
     "order": "53d510e4df7a559ece20dfe2da1b7b6c990477a2c7d9c8b3c828e09d74e1673a",
     "rejected": 1,
     "state": "cc998b19d80dc924517fadf51159e63ab6ae62bbae11d2a39e98958b85c10939",
@@ -59,6 +65,12 @@
     "notice_backup": 0,
     "notice_primary": 3,
     "notice_unconfirmed": 0,
+    "offline_reopen": {
+      "hold_receipts": 1,
+      "recipient_entries": 1,
+      "resent": 0,
+      "retired": 3
+    },
     "order": "53d510e4df7a559ece20dfe2da1b7b6c990477a2c7d9c8b3c828e09d74e1673a",
     "rejected": 1,
     "state": "cc998b19d80dc924517fadf51159e63ab6ae62bbae11d2a39e98958b85c10939",
@@ -72,6 +84,12 @@
     "notice_backup": 0,
     "notice_primary": 3,
     "notice_unconfirmed": 0,
+    "offline_reopen": {
+      "hold_receipts": 1,
+      "recipient_entries": 1,
+      "resent": 0,
+      "retired": 3
+    },
     "order": "53d510e4df7a559ece20dfe2da1b7b6c990477a2c7d9c8b3c828e09d74e1673a",
     "rejected": 1,
     "state": "cc998b19d80dc924517fadf51159e63ab6ae62bbae11d2a39e98958b85c10939",
@@ -163,6 +181,12 @@
     "notice_backup": 3,
     "notice_primary": 3,
     "notice_unconfirmed": 3,
+    "offline_reopen": {
+      "hold_receipts": 0,
+      "recipient_entries": 1,
+      "resent": 0,
+      "retired": 3
+    },
     "order": "53d510e4df7a559ece20dfe2da1b7b6c990477a2c7d9c8b3c828e09d74e1673a",
     "rejected": 1,
     "state": "cc998b19d80dc924517fadf51159e63ab6ae62bbae11d2a39e98958b85c10939",
@@ -176,6 +200,12 @@
     "notice_backup": 3,
     "notice_primary": 3,
     "notice_unconfirmed": 3,
+    "offline_reopen": {
+      "hold_receipts": 0,
+      "recipient_entries": 1,
+      "resent": 0,
+      "retired": 3
+    },
     "order": "53d510e4df7a559ece20dfe2da1b7b6c990477a2c7d9c8b3c828e09d74e1673a",
     "rejected": 1,
     "state": "cc998b19d80dc924517fadf51159e63ab6ae62bbae11d2a39e98958b85c10939",
@@ -189,6 +219,12 @@
     "notice_backup": 3,
     "notice_primary": 3,
     "notice_unconfirmed": 3,
+    "offline_reopen": {
+      "hold_receipts": 0,
+      "recipient_entries": 1,
+      "resent": 0,
+      "retired": 3
+    },
     "order": "53d510e4df7a559ece20dfe2da1b7b6c990477a2c7d9c8b3c828e09d74e1673a",
     "rejected": 1,
     "state": "cc998b19d80dc924517fadf51159e63ab6ae62bbae11d2a39e98958b85c10939",

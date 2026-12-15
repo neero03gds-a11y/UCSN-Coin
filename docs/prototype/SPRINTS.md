@@ -14,8 +14,8 @@
 | S01 | Jelenlegi állás |
 |---|---|
 | Igazolt a közös futtatóban | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
-| Nyitott döntés | Ha a jóváírás már végleges, de a címzett offline volt, kell-e még külön kézbesíteni és nyugtázni a korábbi foglalási értesítést? [Q03](QUESTIONS.md#q03) · [Q05](QUESTIONS.md#q05) |
-| Következő lépés | A döntés alapján rögzítjük, mikor zárható le az értesítés újraküldése. Az S02-ben még mérni kell a folyamatos vegyes terhelést. |
+| Elfogadva és tesztelve | A visszatérő címzett a végleges jóváírást kapja. A korábbi foglalási értesítés újraküldése nyugta nélkül is lezárul. A bizonyíték megőrzése külön kérdés. |
+| W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). Következik az offline felzárkózás és a torlódás folyamatos terhelésnél. |
 
 ## Kiinduló állapot
 
@@ -31,7 +31,7 @@ A mindenkori új képességet R2-P9 v1, R2-P9 v2 és DAG-2 rendszeren ugyanazokk
 <a id="s01"></a>
 ### S01 · Közös prototípus és fizetési értesítés
 
-**Állapot** – [A közös futtató 33 célzott próbája](../../experiments/hold_notice/INTEGRATED.md) sikerült. Az offline értesítés lezárási szabálya nyitott. I3–I5. [Q01–Q05](QUESTIONS.md#q01) · [Q61](QUESTIONS.md#q61) · [Q64](QUESTIONS.md#q64)
+**Állapot** – [A közös futtató 33 célzott próbája](../../experiments/hold_notice/INTEGRATED.md) sikerült. Az igazolt végleges jóváírás lezárja a korábbi foglalási értesítés újraküldését. I3–I5. [Q01–Q05](QUESTIONS.md#q01) · [Q61](QUESTIONS.md#q61) · [Q64](QUESTIONS.md#q64)
 
 **Elfogadott indítási sorrend · [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5).** A fizető jóváhagyása és az ellenőrzés után az első pénzügyi lépés a teljes terhelés azonnali lefoglalása. Normál M01 utalásnál ez az összeg, a jutalék és az esetleges U együtt. Az igazolt foglaláskor párhuzamosan indítjuk a hiteles tranzakciós adatok küldését és az elszámolást. A fizetés nem vár kézbesítésre vagy tárolási nyugtára. A fizetési kérelem önmagában nem foglal. Sikertelen foglalásról nem küldhető sikeres jelzés. Újraküldéskor az azonosító változatlan.
 
@@ -84,6 +84,8 @@ Rögzítsük a munkafeladatot, bizonyítékot, célértéket, nehézségállít�
 
 <a id="s05"></a>
 ### S05 · Önállóan indítható node
+
+[A közös futtatóban igazolt részfeladat: genezisazonosítás, csatlakozás, aláírt közzététel, blokkellenőrzés és helyreállítás.](GENESIS_SYSTEM_ADDRESS.md)
 
 **Állapot** – tervezett. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
 

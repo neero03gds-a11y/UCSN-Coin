@@ -14,8 +14,8 @@
 | S01 | Current position |
 |---|---|
 | Verified in the shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |
-| Open decision | After final credit, does an offline recipient still need separate delivery and acknowledgement of the earlier hold notice? [Q03](QUESTIONS.en.md#q03) · [Q05](QUESTIONS.en.md#q05) |
-| Next step | Apply the decision to the notice retry lifecycle. Continuous mixed traffic remains an S02 measurement. |
+| Accepted and tested | Final credit is available by recipient ID. An unacknowledged hold notice is retired. Proof retention is separate. |
+| W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). Next: offline catch-up and overload with continuous arrivals. |
 
 ## Starting point
 
@@ -31,7 +31,7 @@ Test every new capability on R2-P9 v1, R2-P9 v2 and DAG-2 with the same inputs. 
 <a id="s01"></a>
 ### S01 · Integrated payment notices
 
-**Status** – [All 33 targeted shared-runner trials](../../experiments/hold_notice/INTEGRATED.md) passed. The offline notice retirement rule remains open. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01) · [Q61](QUESTIONS.en.md#q61) · [Q64](QUESTIONS.en.md#q64)
+**Status** – [All 33 targeted shared-runner trials](../../experiments/hold_notice/INTEGRATED.md) passed. Verified final credit retires an earlier hold notice. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01) · [Q61](QUESTIONS.en.md#q61) · [Q64](QUESTIONS.en.md#q64)
 
 **Accepted launch order · [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5).** The first financial action after payer authorization and validation is to reserve the full debit immediately. For ordinary M01 transfers this includes the amount, levy and any U. On certified hold, enqueue the authenticated transaction details and start settlement in parallel. Neither delivery nor a storage acknowledgement is a prerequisite. A payment request alone reserves nothing. Failed holds cannot trigger positive notices. A retry retains the same transaction ID.
 
@@ -84,6 +84,8 @@ Specify work, proof, target, difficulty adjustment, independent work ranges, blo
 
 <a id="s05"></a>
 ### S05 · Standalone node
+
+[Implemented and tested in the shared runner: genesis identity, join, signed publications, block validation and replay.](GENESIS_SYSTEM_ADDRESS.md)
 
 **Status** – planned. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20) · [Q65](QUESTIONS.en.md#q65) · [Q66](QUESTIONS.en.md#q66)
 

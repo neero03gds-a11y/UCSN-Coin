@@ -3,6 +3,8 @@ import sqlite3
 from contextlib import closing
 from functools import partial
 
+from checkpoint import quorum
+from h3_wallet_replica import digest
 from model import require
 from network import (Protocol, USER, SYSTEM, old, i1, batch, encode,
                      decode, request_ref, decision_ref)
@@ -45,6 +47,41 @@ def verify_notice(packet, recipient, epoch, parent, root):
     except (KeyError, TypeError, ValueError, IndexError, AttributeError):
         pass
     return None
+
+
+def final_credit(db, root, ref, recipient):
+    """Return a quorum-attested posting for a reconnecting recipient."""
+    row = db.execute("SELECT c.record FROM final_credits f JOIN final_blocks c ON c.hash=f.block "
+                     "WHERE f.root=? AND f.hold=? AND f.recipient=?", (root, ref, recipient)).fetchone()
+    if row is None:
+        return None
+    record = decode(row[0])
+    body = record["body"]
+    quorum(digest(body), record["votes"])
+    cert = body["batch"]
+    # The checkpoint attests the batch and the block containing this proof.
+    ids = [request_ref(item["request"]) for item in decode(cert["value"])]
+    require(digest([batch.DOMAIN, cert["prev"], cert["epoch"], ids]) == root, "wrong final batch")
+    for tx, proof in zip(body["payload"]["tx"], body["payload"]["proofs"], strict=True):
+        request = proof["request"]["request"]
+        if (decision_ref(proof["hold"]) == ref and request["destination"] == recipient
+                and request["tx"] == tx and proof["credit"]["command"]["kind"] == "credit"):
+            return record
+    raise ValueError("final checkpoint does not contain requested credit")
+
+
+def confirmed_credits(db, recipient):
+    """Reconnect using only a wallet ID, including when its hold notice never arrived."""
+    require(type(recipient) is int and recipient >= 0, "invalid recipient")
+    for root, ref in db.execute("SELECT root,hold FROM final_credits WHERE recipient=? ORDER BY rowid",
+                                (recipient,)):
+        record = final_credit(db, root, ref, recipient)
+        for proof in record["body"]["payload"]["proofs"]:
+            if decision_ref(proof["hold"]) == ref:
+                request = proof["request"]["request"]
+                yield dict(status="credited", tx=request["tx"], amount=request["amount"],
+                           recipient=recipient, root=root, hold=ref, checkpoint=record)
+                break
 
 
 class NoticeActor(i1.Local):
@@ -118,7 +155,24 @@ class NoticeProtocol(Protocol):
             db.execute("PRAGMA synchronous=FULL")
             db.execute("CREATE TABLE IF NOT EXISTS acks(root TEXT, hold TEXT, ack BLOB NOT NULL,"
                        " PRIMARY KEY(root,hold))")
+            db.executescript("CREATE TABLE IF NOT EXISTS final_blocks(hash TEXT PRIMARY KEY, record BLOB);"
+                             "CREATE TABLE IF NOT EXISTS final_credits(root TEXT, hold TEXT, recipient INTEGER,"
+                             "block TEXT NOT NULL, PRIMARY KEY(root,hold));")
             self.ack_logs[node] = db
+
+    def remember_final_credit(self, record):
+        body = record["body"]
+        block_hash = digest(body)
+        quorum(block_hash, record["votes"])
+        raw = encode(record)
+        for db in self.ack_logs.values():
+            with db:
+                db.execute("INSERT OR IGNORE INTO final_blocks VALUES(?,?)", (block_hash, raw))
+                for proof in body["payload"]["proofs"]:
+                    ref = decision_ref(proof["hold"])
+                    dest = proof["request"]["request"]["destination"]
+                    db.execute("INSERT OR IGNORE INTO final_credits VALUES(?,?,?,?)",
+                               (self.root, ref, dest, block_hash))
 
     def agree(self, epoch, requests):
         self.parent = self.root
@@ -165,6 +219,9 @@ class NoticeProtocol(Protocol):
         ack_key = old.OWNERS[dest]
 
         log = self.ack_logs[node]
+        if final_credit(log, root, ref, dest) is not None:
+            self.mesh.stats["notice_final_restored"] += 1
+            return
         saved = log.execute("SELECT ack FROM acks WHERE root=? AND hold=?", (root, ref)).fetchone()
         if saved:
             require(authentic(decode(saved[0]), ack_key, dest, root, ref), "invalid saved ACK")

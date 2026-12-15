@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · W03.12 és S01 / W03.12 and S01
+
+[A geneziscím megvalósítása és megismételhető próbái / Genesis addressing and tests](GENESIS_SYSTEM_ADDRESS.md) · [Elfogadott offline értesítési szabály / Accepted offline notification rule](../../experiments/hold_notice/INTEGRATED.md). Mindhárom változaton mértük. / Exercised on all three variants.
+
 ### 2026-12-15 · S01 értesítés a közös futtatóban / Integrated hold notices
 
 [33 célzott mérés és ismétlési parancsok / 33 trials and commands](../../experiments/hold_notice/INTEGRATED.md) · [Nyers adatok / Data](../../experiments/hold_notice/integrated.json). A három változat eredménye egyezett a pénzügyi kontrollal. A régi 24 futás mind a négy profil összesített adatait reprodukálta. Nyitott a nyugtázatlan értesítés sorsa a végleges jóváírás után (Q03/Q05). / All variants matched their financial controls. The 24 legacy runs reproduced all four profile comparisons. Retirement of an unacknowledged notice after final credit remains open.

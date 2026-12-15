@@ -6,6 +6,7 @@ from unittest.mock import patch
 import networkx as nx
 
 from model import require, clock
+from system_address import VARIANTS
 import run_h3_l2_integrated_i1 as i1
 import h3_l2_batch_agreement as batch
 from h3_i2c2b_address_wire import AddressWire
@@ -22,7 +23,6 @@ from t01_multipath import NODE_CAP, EDGE_CAP, PACKET_BYTES
 
 old = i1.old
 SEED = 402
-VARIANTS = ("r2_v1", "r2_v2", "dag2")
 
 
 class Mesh:
@@ -139,6 +139,18 @@ class Protocol:
                                        self.block_send, path, self.proofs, self.mesh.stats)
         stack.callback(self.blocks.close)
 
+    def receive_system_messages(self, messages, states):
+        views = {n: [] for n in self.replicas}
+        for msg in messages:
+            source = msg.get("source") if isinstance(msg, dict) else None
+            require(type(source) is int and source in old.OWNERS, "unknown system message sender")
+            for n in self.replicas:
+                self.mesh.message(USER, (32 + source) % len(self.mesh.base), n, msg, views[n].append)
+        self.mesh.drain()
+        roots = [state.apply(views[n]) for n, state in zip(self.replicas, states, strict=True)]
+        require(len(set(roots)) == 1, "system message state divergence")
+        return roots
+
     def block_send(self, s, d, raw):
         self.blocks.block_messages += 1
         self.mesh.packet(BLOCK, [s, d], raw,
@@ -231,7 +243,7 @@ class Protocol:
                 node.root = self.root
             # Lose one wallet actor after order certification, process with a
             # majority, then deliver certified dependencies in canonical order.
-            missing = (epoch - 1) % 3 if self.mesh.fault and not reopening and epoch in (1, 2, 5) else None
+            missing = (epoch - 1) % 3 if nodes[0].order and self.mesh.fault and not reopening and epoch in (1, 2, 5) else None
             active = {n: node for n, node in nodes.items() if n != missing}
             self.active_wallets = active
             for _ in range(32):
@@ -300,7 +312,8 @@ class Protocol:
             return results, rejections, states[0]
 
     def publish(self, producer, results):
-        require(any(results.values()), "test block requires one accepted transfer")
+        require(any(results.values()) or (getattr(self.blocks, "system_payload", None) or {}).get("messages"),
+                "test block requires a transfer or a system publication")
         require(all(j % 3 == producer for j in results), "mixed block producers")
         ledger = self.blocks
         k = len(ledger.blocks)

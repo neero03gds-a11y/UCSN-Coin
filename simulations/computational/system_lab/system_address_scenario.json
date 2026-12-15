@@ -1,0 +1,274 @@
+{
+  "policy": {
+    "miner_percent": 33,
+    "normal_percent": 70,
+    "activity_ratio": "1.33",
+    "activity_steps": 8,
+    "block_cycle": 210000,
+    "total_atoms": 3000000000000000
+  },
+  "opening": [
+    [
+      0,
+      90000000
+    ],
+    [
+      0,
+      90000000
+    ],
+    [
+      0,
+      90000000
+    ],
+    [
+      432000,
+      0
+    ],
+    [
+      1036800,
+      0
+    ]
+  ],
+  "blocks": [
+    {
+      "clock": [
+        86398,
+        86400,
+        86404
+      ],
+      "miner": 0,
+      "payments": [],
+      "cost_atoms": 1000000,
+      "reports": [
+        [
+          0,
+          140
+        ],
+        [
+          1,
+          150
+        ],
+        [
+          2,
+          10000
+        ]
+      ],
+      "system_messages": {
+        "r2_v1": [
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-505a16c59f340fa06d825fefa632a59d52c8daa220453ce4376b1732200c9801",
+            "kind": "profile",
+            "source": 0,
+            "subject": 0,
+            "sequence": 1,
+            "value": "Szervezet",
+            "fee": {
+              "payer": 0,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "f1dcd52e7bde54e820926fd081faae52271f814fe21d45510f97fa25efba243c"
+          }
+        ],
+        "r2_v2": [
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-ccaf0406caad147c33822f62d24c35eebdd56e98f7446ab5a39ae75a3097a43a",
+            "kind": "profile",
+            "source": 0,
+            "subject": 0,
+            "sequence": 1,
+            "value": "Szervezet",
+            "fee": {
+              "payer": 0,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "641d0db2a7e34a3333369c81ce0f97251c2cb236baa100d00cb88893d26654f4"
+          }
+        ],
+        "dag2": [
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-0415fdff7ddacef6d441f6602eb4b88a06047cf9b0de1b36a1bd2d75d0ed3c1d",
+            "kind": "profile",
+            "source": 0,
+            "subject": 0,
+            "sequence": 1,
+            "value": "Szervezet",
+            "fee": {
+              "payer": 0,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "ebf9827fb46a5f737e0e2f2dbc18e5ca4bf8a02cfdcd8f7bf9da3d68a39d90e2"
+          }
+        ]
+      }
+    },
+    {
+      "clock": [
+        777598,
+        777600,
+        777604
+      ],
+      "miner": 1,
+      "payments": [
+        [
+          10,
+          1,
+          3,
+          100000,
+          50
+        ],
+        [
+          13,
+          0,
+          1,
+          50000,
+          25
+        ],
+        [
+          16,
+          2,
+          1,
+          1000000000000000000,
+          50
+        ]
+      ],
+      "cost_atoms": 1000000,
+      "system_messages": {
+        "r2_v1": [
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-505a16c59f340fa06d825fefa632a59d52c8daa220453ce4376b1732200c9801",
+            "kind": "profile",
+            "source": 0,
+            "subject": 0,
+            "sequence": 2,
+            "value": "Frissített névjegy",
+            "fee": {
+              "payer": 0,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "e966cff7a024607ce3958a0b797adf06b62fdc1cef7b0fd272b994f5643b3e1f"
+          },
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-505a16c59f340fa06d825fefa632a59d52c8daa220453ce4376b1732200c9801",
+            "kind": "data_vote",
+            "source": 1,
+            "subject": 0,
+            "sequence": 1,
+            "value": true,
+            "fee": {
+              "payer": 1,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "84ca09ddf92f89428255fc02f9c8206713c9367d2da5272187ad8c23a0666742"
+          },
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-505a16c59f340fa06d825fefa632a59d52c8daa220453ce4376b1732200c9801",
+            "kind": "trust_vote",
+            "source": 2,
+            "subject": 0,
+            "sequence": 1,
+            "value": false,
+            "fee": {
+              "payer": 2,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "340de530881a4ce32962aa3ae5bc656e035f2e0dc5c47bd5c98d7d3a38292b8a"
+          }
+        ],
+        "r2_v2": [
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-ccaf0406caad147c33822f62d24c35eebdd56e98f7446ab5a39ae75a3097a43a",
+            "kind": "profile",
+            "source": 0,
+            "subject": 0,
+            "sequence": 2,
+            "value": "Frissített névjegy",
+            "fee": {
+              "payer": 0,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "eb611cbb174ab9930b29019864aab8ac51d526ea84a5f1a2380c807fee7a55dc"
+          },
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-ccaf0406caad147c33822f62d24c35eebdd56e98f7446ab5a39ae75a3097a43a",
+            "kind": "data_vote",
+            "source": 1,
+            "subject": 0,
+            "sequence": 1,
+            "value": true,
+            "fee": {
+              "payer": 1,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "92ee2c5c8a94c7b81307ea11827a54000cd475fe5f24d9dee16958e4f8fa2fb6"
+          },
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-ccaf0406caad147c33822f62d24c35eebdd56e98f7446ab5a39ae75a3097a43a",
+            "kind": "trust_vote",
+            "source": 2,
+            "subject": 0,
+            "sequence": 1,
+            "value": false,
+            "fee": {
+              "payer": 2,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "af7d8813d77184fe528d78343a9dddcdf80733f60001a2082f35060aa9fbf703"
+          }
+        ],
+        "dag2": [
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-0415fdff7ddacef6d441f6602eb4b88a06047cf9b0de1b36a1bd2d75d0ed3c1d",
+            "kind": "profile",
+            "source": 0,
+            "subject": 0,
+            "sequence": 2,
+            "value": "Frissített névjegy",
+            "fee": {
+              "payer": 0,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "25c8143cbbdc6ce4b0dacf6c9de40bfa09489d3f413653b0e2b2826fec92f414"
+          },
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-0415fdff7ddacef6d441f6602eb4b88a06047cf9b0de1b36a1bd2d75d0ed3c1d",
+            "kind": "data_vote",
+            "source": 1,
+            "subject": 0,
+            "sequence": 1,
+            "value": true,
+            "fee": {
+              "payer": 1,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "c9728ea75f0c4c3fc45ce49dbfe5fbd2132806ee3d068e8e6ee35bb7ed2b14aa"
+          },
+          {
+            "version": 1,
+            "destination": "ucsn-sys-v1-0415fdff7ddacef6d441f6602eb4b88a06047cf9b0de1b36a1bd2d75d0ed3c1d",
+            "kind": "trust_vote",
+            "source": 2,
+            "subject": 0,
+            "sequence": 1,
+            "value": false,
+            "fee": {
+              "payer": 2,
+              "unit": "lab-encoded-bytes"
+            },
+            "signature": "c90188563af955b3173d08a909b524896bdb903a011cfd53577b8bd0595777a0"
+          }
+        ]
+      }
+    }
+  ]
+}

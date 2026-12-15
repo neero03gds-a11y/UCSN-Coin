@@ -19,6 +19,12 @@ class ProofObjects:
     def get(self,ref):return self.objects.get(ref,[])
     def put(self,ref,body):self.objects[ref].append(body)
 
+def block_nonce(seed, producer, tick, records, transactions, system=None):
+    material = (seed, producer, tick, records, transactions)
+    if system is not None:
+        material += (hashlib.sha256(encode(system)).hexdigest(),)
+    return int.from_bytes(hashlib.sha256(repr(material).encode()).digest(), "big")
+
 def envelope(body):
     return encode(dict(body,sig=wire_sign(old.KEYS,body["root"],body)))
 
@@ -78,12 +84,13 @@ class LocalBlocks:
         try:
             x=decode(raw)
             b={k:v for k,v in x.items() if k!="sig"}
-            if set(b)!={"domain","mode","seed","root","k","t","tick","coord","parents","depth","tx","h","size","nonce","geom","temp","records","proofs","parent_hashes"}:return False
+            fields=set(b)-{"system"}
+            if fields!={"domain","mode","seed","root","k","t","tick","coord","parents","depth","tx","h","size","nonce","geom","temp","records","proofs","parent_hashes"}:return False
             if b["domain"]!=DOMAIN or b["mode"]!=self.mode or b["seed"]!=self.seed or b["root"] not in old.MEMBERS:return False
             if not hmac.compare_digest(wire_sign(old.KEYS,b["root"],b),x["sig"]):return False
             if any(type(b[a]) is not int for a in ("k","root","tick","nonce","depth","size")) or b["k"]<self.initial or b["tick"]<0:return False
             k=b["k"];tx=tuple(b["tx"]);ps=tuple(b["parents"]);coord=tuple(b["coord"])
-            if not tx or len(tx)!=len(set(tx)) or any(type(j) is not int or j<0 for j in tx):return False
+            if (not tx and not b.get("system",{}).get("messages")) or len(tx)!=len(set(tx)) or any(type(j) is not int or j<0 for j in tx):return False
             if not 2<=len(ps)<=3 or len(set(ps))!=len(ps) or any(type(p) is not int or not 0<=p<k for p in ps):return False
             if b["t"]!=b["tick"]*i1_tick_ms()/1000:return False
             if len(b["records"])!=len(tx) or len(b["proofs"])!=len(tx):return False
@@ -102,10 +109,14 @@ class LocalBlocks:
                     if cert["command"]["kind"]!=kind or cert["command"]["tx"]!=j or v.insert_decision(cert) is None:return False
                 if proof["hold"]["command"]["proof"]!=ref or proof["debit"]["command"]["proof"]!=decision_ref(proof["hold"]) or proof["credit"]["command"]["proof"]!=decision_ref(proof["debit"]):return False
                 if r[7]!=decision_ref(proof["credit"]):return False
-            nonce=int.from_bytes(hashlib.sha256(repr((self.seed,b["root"],b["tick"],records,tx)).encode()).digest(),"big")
+            nonce=block_nonce(self.seed,b["root"],b["tick"],records,tx,b.get("system"))
             if nonce!=b["nonce"]:return False
             parents={p:self.parent(p) for p in ps}
             if any(v is None for v in parents.values()):return None
+            if "system" in b:
+                if not getattr(self,"check_system",None):return False
+                checked=self.check_system(k,b["system"])
+                if checked is not True:return checked
             if b["parent_hashes"]!=[parents[p].h.hex() for p in ps]:return False
             g=tuple(b["geom"]);r=tuple(b["temp"])
             if self.mode=="r2":

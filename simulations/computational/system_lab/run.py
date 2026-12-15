@@ -9,6 +9,7 @@ from model import HERE, require, plain
 from ucsn_units import ATOMS
 from network import Protocol, VARIANTS, old
 from h3_wallet_replica import encode, decode, digest
+from system_address import identity, join, SystemState, block_messages, verify_graph_data
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
 
 
@@ -29,7 +30,26 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
             from hold_notices import NoticeProtocol, lock_run
             lock_run(stack, notice_state, digest(scenario), variant)
             protocol = NoticeProtocol(*args, settlement_path=notice_state)
+        manifest = identity(scenario, variant)
+        peers = scenario.get("peer_networks")
+        advertised = manifest if peers is None else peers[variant]
+        for replica in protocol.replicas.values():
+            replica.system_address = join(manifest, advertised)
+        for peer in protocol.blocks.peers:
+            peer.system_address = join(manifest, advertised)
+            peer.check_system = lambda k, packet, peer=peer: verify_graph_data(
+                peer, k, packet, peer.system_address, old.OWNERS)
+        (directory / "network.json").write_bytes(encode(manifest))
+        address = manifest["system_address"]
+        system_states = [SystemState(replica.system_address, old.OWNERS)
+                         for replica in protocol.replicas.values()]
         for h, block in enumerate(scenario["blocks"], 1):
+            system_roots = None
+            protocol.blocks.system_payload = None
+            if "system_messages" in block:
+                messages = block_messages(block, variant)
+                system_roots = protocol.receive_system_messages(messages, system_states)
+                protocol.blocks.system_payload = dict(address=address, messages=messages, state=system_roots[0])
             times = protocol.synchronize(h, engines[0].last, block["clock"])
             requests = [e.requests(block, t) for e, t in zip(engines, times)]
             require(requests[0] == requests[1] == requests[2], "fee mismatch")
@@ -49,6 +69,9 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
                             for k, b in enumerate(balances)), "L2 vs net posting")
                 body = dict(height=h, prev=prev, input=block, payload=local, batch=certs[0],
                             rejected=plain(rejected), transfer_root=digest(plain(accounts)), result=result)
+                if system_roots is not None:
+                    require(local["system"]["state"] == system_roots[i], "wrong graph commitment")
+                    body["system_root"] = system_roots[i]
                 votes.append(attest(i, digest(body)))
             record = dict(body=body, votes=votes)
             if faults and h == 2:
@@ -63,6 +86,8 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
             for e, journal in zip(engines, journals):
                 prev = journal.commit(record, e.snapshot())
                 require(journal.balances() == e.balances(), "postings")
+            if notice_state is not None:
+                protocol.remember_final_credit(record)
             results.append(result)
         metrics = protocol.audit()
     logs = []
