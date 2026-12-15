@@ -8,7 +8,7 @@ The first column follows each branch. The second pins the baseline used by the c
 
 | Élő ág / Live branch | Alap / Baseline | Szerep / Purpose |
 |---|---|---|
-| [main](https://github.com/neero03gds-a11y/UCSN-Coin/tree/main) | [97b06f75](https://github.com/neero03gds-a11y/UCSN-Coin/tree/97b06f756029ae133096ccf4108b9a081f4e977a) | Elfogadott elvek és aktuális döntések / Accepted rules and decisions |
+| [main](https://github.com/neero03gds-a11y/UCSN-Coin/tree/main) | [c9ba66fa](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) | Elfogadott elvek és aktuális döntések / Accepted rules and decisions |
 | [research/t05-integrated-scheduling](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/t05-integrated-scheduling) | [549ea843](https://github.com/neero03gds-a11y/UCSN-Coin/tree/549ea8431b0d9026f9d0ff62cff482d083e3c8b7) | Integráció és hálózati mérések / Integration and network experiments |
 | [sim-013/daily-simulator-v0](https://github.com/neero03gds-a11y/UCSN-Coin/tree/sim-013/daily-simulator-v0) | [32f7fb8f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/32f7fb8f210ff706e622390860e6e5b651e2e299) | A napi modell eredete / Daily model methodology |
 | [research/ucsn-system-lab](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/ucsn-system-lab) | [6d8decba](https://github.com/neero03gds-a11y/UCSN-Coin/tree/6d8decba541307b9a78e9daaa7940d3a073dbbe9) | Az integrált labor előzménye / Earlier integrated lab |
@@ -69,6 +69,14 @@ R2-P9 v2  …
 DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
+
+### 2026-12-15 · S02.3 · Q10 · Elszámolás hálózatszakadás alatt / Settlement during isolation
+
+[Kiindulás / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/9626192dc564c208c93719ccb68d64d12dedbf93) · [Kód, bemenet, parancs és adatok / Code, workload, commands and evidence](PARTITION_SETTLEMENT.md) · [Q10](QUESTIONS.md#q10)
+
+Az R2-P9 v1, az R2-P9 v2 és a DAG-2 külön-külön 5 korai elszámolást, 4 várakozást és 3 sikeres újraindítást adott. A közzététel a felzárkózás után történt. Következik a tartós terhelés. / Each variant recorded five early L2 settlements, four waits and three successful restarts. Publication followed catch-up. Sustained load is next.
+
+A [main változásai](https://github.com/neero03gds-a11y/UCSN-Coin/compare/97b06f756029ae133096ccf4108b9a081f4e977a...c9ba66fada6bc00f6749adb5a85beadf3e6bcd69) a két tárcakapcsolati leírást és az ellenőrzési nyilvántartást érintik. A W04.6 szerinti teljesítési kötelezettség és az elkölthető jóváírás külön állapot. A névjegy, a szavazás és a közvetlen adományozás szabályai ettől függetlenek. / Reviewed both Wallet integration guides and their tracking change. W04.6 separates the obligation to complete a payment from spendable final credit. Profile, voting and direct donation rules remain separate.
 
 ### 2026-12-15 · S02 · Q10 · Hálózati szakadás / Network partition
 

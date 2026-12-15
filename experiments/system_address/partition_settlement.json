@@ -1,0 +1,986 @@
+[
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      30
+    ],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 113,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 113,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      33
+    ],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 113,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      30
+    ],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 62,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 62,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      33
+    ],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 62,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      30
+    ],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 113,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 113,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "duplicates": 0,
+    "missing": [
+      33
+    ],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 113,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "first_debit",
+    "missing": [],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 50,
+    "partition_ticks": 443,
+    "rejected": 4,
+    "settlement_ticks": 361,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 154
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "before_rejoin",
+    "missing": [],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 44,
+    "partition_ticks": 478,
+    "rejected": 4,
+    "settlement_ticks": 389,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 140
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "during_replay",
+    "missing": [],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 51,
+    "partition_ticks": 521,
+    "rejected": 4,
+    "settlement_ticks": 423,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 154
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "first_debit",
+    "missing": [],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 24,
+    "partition_ticks": 219,
+    "rejected": 4,
+    "settlement_ticks": 174,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 70
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "before_rejoin",
+    "missing": [],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 22,
+    "partition_ticks": 219,
+    "rejected": 4,
+    "settlement_ticks": 174,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 70
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "during_replay",
+    "missing": [],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 24,
+    "partition_ticks": 220,
+    "rejected": 4,
+    "settlement_ticks": 175,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 70
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "first_debit",
+    "missing": [],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 50,
+    "partition_ticks": 443,
+    "rejected": 4,
+    "settlement_ticks": 361,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 154
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "before_rejoin",
+    "missing": [],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 44,
+    "partition_ticks": 478,
+    "rejected": 4,
+    "settlement_ticks": 389,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 140
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "duplicates": 7,
+    "hard_stop": "during_replay",
+    "missing": [],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 51,
+    "partition_ticks": 521,
+    "rejected": 4,
+    "settlement_ticks": 423,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 154
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 7,
+    "missing": [],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 52,
+    "partition_ticks": 443,
+    "rejected": 4,
+    "settlement_ticks": 361,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 154
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 0,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 109,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 7,
+    "missing": [],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 51,
+    "partition_ticks": 521,
+    "rejected": 4,
+    "settlement_ticks": 423,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1",
+    "wallet_rejoin_ticks": 154
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 7,
+    "missing": [],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 28,
+    "partition_ticks": 219,
+    "rejected": 4,
+    "settlement_ticks": 174,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 70
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 0,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 63,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 7,
+    "missing": [],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 24,
+    "partition_ticks": 222,
+    "rejected": 4,
+    "settlement_ticks": 175,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2",
+    "wallet_rejoin_ticks": 70
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 7,
+    "missing": [],
+    "offline": 0,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 52,
+    "partition_ticks": 443,
+    "rejected": 4,
+    "settlement_ticks": 361,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 154
+  },
+  {
+    "applied": 0,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": null,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 0,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 109,
+    "partition_ticks": 0,
+    "rejected": 4,
+    "settlement_ticks": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 0
+  },
+  {
+    "applied": 7,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "before_rejoin": {
+      "27": true,
+      "30": true,
+      "33": false
+    },
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "duplicates": 7,
+    "missing": [],
+    "offline": 2,
+    "order": "51ce7dd3b62a683390277e31f9e9f8818c7b72e3d5204b5e714570535b656950",
+    "order_rejoin_ticks": 51,
+    "partition_ticks": 521,
+    "rejected": 4,
+    "settlement_ticks": 423,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2",
+    "wallet_rejoin_ticks": 154
+  }
+]

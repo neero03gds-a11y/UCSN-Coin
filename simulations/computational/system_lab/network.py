@@ -237,60 +237,78 @@ class Protocol:
     def open_actor(self, node, directory):
         return i1.Local(node, directory, self.runtime, self.window_balances)
 
+    def open_window(self, stack, directory, balances, orders):
+        self.window_balances = tuple(balances)
+        nodes = {}
+        for n, cert in orders.items():
+            node = nodes[n] = self.open_actor(n, directory)
+            stack.callback(node.close)
+            node.order = [node.v.insert_request(p) for p in decode(cert["value"])]
+            require(all(node.order), "unverified order")
+            node.root = self.root
+        return nodes
+
+    def drive_wallets(self, active):
+        self.active_wallets = active
+        for _ in range(32):
+            for n, node in active.items():
+                self.mesh.cpu.add(n, "poll", POLL, lambda node=node: self.dispatch(active, node.tick()))
+            self.mesh.drain()
+            if all(node.planned() is None and not node.inbox for node in active.values()):
+                break
+        else:
+            raise RuntimeError("unsettled transfer")
+
+    def replay_wallet(self, saved, active, *, receipts=True):
+        """Apply verified dependencies in local order, then redeliver each witness."""
+        missing = saved.node
+        for _ in range(3 * len(saved.order)):
+            planned = saved.planned()
+            if planned is None:
+                break
+            wallet, command = planned
+            sender = next(iter(active))
+            cert = active[sender].find_cert(wallet, command["tx"], command["kind"])
+            require(cert and cert["command"] == command, "no matching catch-up")
+            msg = signed(old.KEYS, sender, dict(protocol=i1.DOMAIN, src=sender,
+                         dst=missing, kind="wallet_cert", cert=cert))
+            if receipts:
+                self.repair_from_receipt(saved, command, cert)
+            self.mesh.message(SYSTEM, sender, missing, msg, saved.receive)
+            self.mesh.drain()
+            require(saved.wallets[wallet].certificate(cert["slot"]) is not None,
+                    "undelivered wallet certificate")
+            before = saved.states()
+            self.mesh.message(SYSTEM, sender, missing, msg, saved.receive)
+            self.mesh.drain()
+            require(saved.states() == before and not saved.inbox, "replay changed wallets")
+            self.mesh.stats["replayed_certificates"] += 1
+        require(saved.planned() is None and not saved.inbox, "incomplete catch-up")
+
+    def process_window(self, epoch, nodes, reopening):
+        # Lose one wallet actor after order certification, process with a
+        # majority, then deliver certified dependencies in canonical order.
+        missing = (epoch - 1) % 3 if nodes[0].order and self.mesh.fault and not reopening and epoch in (1, 2, 5) else None
+        active = {n: node for n, node in nodes.items() if n != missing}
+        self.drive_wallets(active)
+        missing = next((n for n in nodes if n not in active), None)
+        if missing is not None:
+            saved = nodes[missing]
+            if epoch in (1, 2, 5):
+                require(all(s["height"] == 0 for s in saved.states().values()), "paused actor ran")
+            self.replay_wallet(saved, active)
+            require(saved.stats["network_catchup"] > 0, "missing repair")
+            self.mesh.stats["healed_actors"] += 1
+            active[missing] = saved
+
     def settle(self, epoch, balances, certs):
         directory = self.path / f"window{epoch}"
         reopening = directory.is_dir()
         directory.mkdir(exist_ok=True)
         # Each financial window starts from the preceding quorum checkpoint.
         with ExitStack() as stack:
-            self.window_balances = tuple(balances)
-            nodes = {}
-            for n, cert in zip(old.MEMBERS, certs):
-                node = nodes[n] = self.open_actor(n, directory)
-                stack.callback(node.close)
-                node.order = [node.v.insert_request(p) for p in decode(cert["value"])]
-                require(all(node.order), "unverified order")
-                node.root = self.root
-            # Lose one wallet actor after order certification, process with a
-            # majority, then deliver certified dependencies in canonical order.
-            missing = (epoch - 1) % 3 if nodes[0].order and self.mesh.fault and not reopening and epoch in (1, 2, 5) else None
-            active = {n: node for n, node in nodes.items() if n != missing}
-            self.active_wallets = active
-            for _ in range(32):
-                for n, node in active.items():
-                    self.mesh.cpu.add(n, "poll", POLL, lambda node=node: self.dispatch(active, node.tick()))
-                self.mesh.drain()
-                if all(node.planned() is None and not node.inbox for node in active.values()):
-                    break
-            else:
-                raise RuntimeError("unsettled transfer")
-            missing = next((n for n in nodes if n not in active), None)
-            if missing is not None:
-                saved = nodes[missing]
-                if epoch in (1, 2, 5):
-                    require(all(s["height"] == 0 for s in saved.states().values()), "paused actor ran")
-                for _ in range(10):
-                    planned = saved.planned()
-                    if planned is None:
-                        break
-                    wallet, command = planned
-                    sender = next(iter(active))
-                    cert = active[sender].find_cert(wallet, command["tx"], command["kind"])
-                    require(cert and cert["command"] == command, "no matching catch-up")
-                    msg = signed(old.KEYS, sender, dict(protocol=i1.DOMAIN, src=sender,
-                                 dst=missing, kind="wallet_cert", cert=cert))
-                    self.repair_from_receipt(saved, command, cert)
-                    self.mesh.message(SYSTEM, sender, missing, msg, saved.receive)
-                    self.mesh.drain()
-                    before = saved.states()
-                    self.mesh.message(SYSTEM, sender, missing, msg, saved.receive)
-                    self.mesh.drain()
-                    require(saved.states() == before and not saved.inbox, "replay changed wallets")
-                    self.mesh.stats["replayed_certificates"] += 1
-                require(saved.planned() is None and saved.stats["network_catchup"] > 0,
-                        "incomplete catch-up")
-                self.mesh.stats["healed_actors"] += 1
-                active[missing] = saved
+            nodes = self.open_window(stack, directory, balances, dict(zip(old.MEMBERS, certs, strict=True)))
+            self.process_window(epoch, nodes, reopening)
             states = [node.states() for node in nodes.values()]
             require(all(x == states[0] for x in states), "wallet divergence")
             require(not any(x["holds"] for x in states[0].values()), "open hold")

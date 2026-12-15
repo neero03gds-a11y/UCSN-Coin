@@ -15,8 +15,11 @@ from system_index import SystemIndex
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
 
 
-def execute(scenario, variant, directory, faults=True, *, notice_state=None):
+def execute(scenario, variant, directory, faults=True, *, notice_state=None, partitions=None):
     require(bool(scenario["blocks"]), "empty script")
+    require(not partitions or (notice_state is not None and
+            all(type(h) is int and 1 <= h <= len(scenario["blocks"]) for h in partitions)),
+            "partition trial needs a durable admission run and valid epochs")
     directory.mkdir()
     engines = [opening(scenario, indexed=True) for _ in old.MEMBERS]
     prev = anchor(scenario, variant)
@@ -56,8 +59,10 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None):
             times = protocol.synchronize(h, engines[0].last, block["clock"])
             requests = [e.requests(block, e.seconds(t)) for e, t in zip(engines, times)]
             require(requests[0] == requests[1] == requests[2], "fee mismatch")
-            certs = protocol.agree(h, requests[0])
             balances = engines[0].balances()
+            if partitions and h in partitions:
+                protocol.settle_partition(h, requests[0], balances, partitions[h])
+            certs = protocol.agree(h, requests[0])
             outcomes, rejected, states = protocol.settle(h, balances, certs)
             publish = any(outcomes.values()) or system_roots is not None
             payload = protocol.publish(block["miner"], outcomes) if publish else None

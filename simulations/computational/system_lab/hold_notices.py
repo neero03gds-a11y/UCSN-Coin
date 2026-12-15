@@ -1,9 +1,9 @@
 """Opt-in S01 laboratory settlement. The durable HOLD is the intent for both jobs."""
 import sqlite3
-from contextlib import closing
+from contextlib import closing, ExitStack
 from functools import partial
 
-from checkpoint import quorum
+from checkpoint import quorum, validate_transfers
 from h3_wallet_replica import digest
 from model import require
 from network import (Protocol, POLL, USER, SYSTEM, old, i1, batch, encode,
@@ -147,6 +147,7 @@ class NoticeActor(i1.Local):
 class NoticeProtocol(Protocol):
     def __init__(self, stack, *args, settlement_path):
         super().__init__(stack, *args, settlement_path=settlement_path)
+        self.returning = None
         self.receipt_path = settlement_path
         self.pending_notices = {}
         self.ack_logs = {}
@@ -177,11 +178,10 @@ class NoticeProtocol(Protocol):
                                (self.root, ref, dest, block_hash))
 
     def repair_partial_order(self, epoch, requests, states):
-        """Reannounce an existing quorum decision before opening this financial window."""
+        """Reannounce a quorum order, including after a paired financial start."""
         key = str(epoch)
         saved = {n: s["certs"][key] for n, s in states.items() if key in s["certs"]}
-        require(0 < len(saved) < len(states) and not (self.path / f"window{epoch}").exists(),
-                "partial order outside the unopened financial window")
+        require(0 < len(saved) < len(states), "expected partial order")
         ids = sorted(map(request_ref, requests.values()))
         previous = sorted(request_ref(r) for tx, r in self.requests.items() if tx not in requests)
         # One durable copy is useful only if it already contains a full signed quorum.
@@ -195,6 +195,9 @@ class NoticeProtocol(Protocol):
         value = next(iter(saved.values()))["value"]
         pending = dict(zip(ids, decode(value), strict=True))
         root = batch.batch_root(self.root, epoch, value, self.verify)
+        returning = self.partition_peer(epoch, root, saved)
+        require(returning is not None or not (self.path / f"window{epoch}").exists(),
+                "unexpected partial order with open wallets")
         gaps = {}
         for n, state in states.items():
             complete = n in saved
@@ -410,25 +413,139 @@ class NoticeProtocol(Protocol):
             self.mark_submission(epoch)
         return super().agree(epoch, requests)
 
+    def partition_peer(self, epoch, root, certs):
+        """A local restart hint. Require both authenticated orders independently."""
+        markers = list(self.path.glob(f"isolated-{epoch}-*"))
+        if not markers:
+            return None
+        peers = [n for n in old.MEMBERS if markers == [self.path / f"isolated-{epoch}-{n}-{root}"]]
+        require(len(peers) == 1, "wrong partition marker")
+        live = set(old.MEMBERS) - set(peers)
+        require(live <= set(certs) and all({r["src"] for r in certs[n]["responses"]} == live
+                                           for n in live), "missing paired orders")
+        return peers[0]
+
+    def settle_partition(self, epoch, requests, balances, reachable):
+        """From intact admission queues to durable L2 decisions, before rejoin."""
+        self.returning = None
+        live = tuple(reachable)
+        if not self.advance_partition(epoch, requests, live):
+            return None
+        self.parent = self.root
+        self.epoch = epoch
+        self.certs = {n: replica.load()["certs"][str(epoch)]
+                      for n, replica in self.replicas.items() if n in live}
+        values = {cert["value"] for cert in self.certs.values()}
+        require(len(values) == 1, "partition order mismatch")
+        root = batch.batch_root(self.parent, epoch, values.pop(), self.verify)
+        offline, = set(old.MEMBERS) - set(self.certs)
+        # Bind the restart path before the first wallet write. The ordinary
+        # three-replica order cursor stays on its parent until rejoin.
+        (self.path / f"isolated-{epoch}-{offline}-{root}").touch(exist_ok=False)
+        directory = self.path / f"window{epoch}"
+        directory.mkdir()
+        self.pending_notices.clear()
+        self.root = root
+        start = self.mesh.t
+        try:
+            with ExitStack() as stack:
+                live_nodes = self.open_window(stack, directory, balances, self.certs)
+                self.drive_wallets(live_nodes)
+                outcomes = self.check_pair(live_nodes)
+                self.finish_notices()
+                self.mesh.stats["partition_settlement_ticks"] += self.mesh.t - start
+                return outcomes
+        finally:
+            self.root = self.parent
+
+    def check_pair(self, active):
+        """Replay both sets of witnesses from opening balances, without peer DB copies."""
+        require(len(active) == 2, "lost settlement quorum")
+        reference = None
+        for n, node in active.items():
+            bodies = decode(self.certs[n]["value"])
+            requests, proofs, rejected = {}, {}, {}
+            for body in bodies:
+                r = self.verify(body)
+                tx, src, dst = r["tx"], r["source"], r["destination"]
+                requests[tx] = r
+                reject = node.find_cert(src, tx, "reject")
+                if reject:
+                    rejected[str(tx)] = reject
+                else:
+                    proofs[tx] = dict(request=body, hold=node.find_cert(src, tx, "hold"),
+                                      debit=node.find_cert(src, tx, "debit"),
+                                      credit=node.find_cert(dst, tx, "credit"))
+            payload = dict(tx=list(proofs), proofs=list(proofs.values()))
+            result = validate_transfers(self.runtime, self.window_balances, requests,
+                                        bodies, payload, rejected)
+            require(result[1] == node.states() and (reference is None or result == reference),
+                    "divergent partition settlement")
+            reference = result
+        return reference[0]
+
+    def process_window(self, epoch, nodes, reopening):
+        if self.returning is None:
+            return super().process_window(epoch, nodes, reopening)
+        active = {n: node for n, node in nodes.items() if n != self.returning}
+        # A hard stop may have interrupted a vote on the pair. Resume the
+        # original participants only. The late actor never votes or sends HOLD.
+        if any(node.planned() is not None for node in active.values()):
+            self.drive_wallets(active)
+        else:
+            self.active_wallets = active
+            for node in active.values():
+                for wallet in node.wallets.values():
+                    for slot in range(1, wallet.state()["height"] + 1):
+                        cert = wallet.certificate(slot)
+                        require(cert and node.v.valid_decision(cert), "invalid stored partition proof")
+                        if cert["command"]["kind"] == "hold":
+                            node.launch(cert)
+        self.check_pair(active)
+        late = nodes[self.returning]
+        # A previous interruption may have persisted a prefix on the returnee.
+        # Check its local proofs against the independently replayed decisions.
+        source = next(iter(active.values()))
+        for w, wallet in late.wallets.items():
+            local = wallet.load()
+            require(not local["rounds"] and len(local["certs"]) == local["state"]["height"],
+                    "invalid passive wallet history")
+            for slot in range(1, local["state"]["height"] + 1):
+                cert = wallet.certificate(slot)
+                ref = source.wallets[w].certificate(slot)
+                require(cert and ref and late.v.valid_decision(cert)
+                        and decision_ref(cert) == decision_ref(ref), "invalid passive wallet proof")
+        start = self.mesh.t
+        self.replay_wallet(late, active, receipts=False)
+        self.mesh.stats["partition_repair_ticks"] += self.mesh.t - start
+        self.mesh.stats["partition_applied"] += late.stats["network_catchup"]
+        self.mesh.stats["partition_duplicates"] += late.stats["cert_replay"]
+
     def open_actor(self, node, directory):
+        if node == self.returning:
+            return super().open_actor(node, directory)
         return NoticeActor(node, directory, self)
 
     def settle(self, epoch, balances, certs):
         self.epoch, self.certs = epoch, dict(zip(old.MEMBERS, certs, strict=True))
         self.pending_notices.clear()
+        self.returning = self.partition_peer(epoch, self.root, self.certs)
         result = super().settle(epoch, balances, certs)
+        self.finish_notices()
+        return result
+
+    def finish_notices(self):
         # The first route and ACK have drained. Retry only still-unacknowledged
         # notices on the separate route. Financial progress never waits for ACK.
         for retry in list(self.pending_notices.values()):
             retry()
         self.mesh.drain()
         self.mesh.stats["notice_unconfirmed"] += len(self.pending_notices)
-        return result
 
     def after_launch(self, actor):
         # Additional S01 fault: the first notifier loses connectivity after
         # scheduling both jobs. The other replicas keep their original roles.
-        if (self.mesh.fault and self.epoch == 3 and actor.node == 0 and
+        if (self.mesh.fault and len(self.active_wallets) == 3 and self.epoch == 3 and actor.node == 0 and
                 actor.node in self.active_wallets):
             self.active_wallets.pop(actor.node)
             actor.inbox.clear()
@@ -442,6 +559,8 @@ class NoticeProtocol(Protocol):
         packet = dict(batch=self.certs[node], hold=hold)
         endpoint = (32 + dest) % len(self.mesh.base)
         gateway = (node + 1) % len(old.MEMBERS)
+        if gateway not in self.active_wallets and (len(self.certs) == 2 or self.returning is not None):
+            gateway = next(n for n in self.active_wallets if n != node)
         root = self.root
         ack_key = self.runtime.owners[dest]
 

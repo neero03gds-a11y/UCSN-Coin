@@ -6,7 +6,7 @@
 
 **Módszer** — A közös gazdasági motor, a tranzakciókezelés, a konszenzus, a helyreállítás és a kapcsolódó tesztek statikus kódvizsgálata, valamint a GitHubon tárolt mérési eredmények összevetése. Az értékeléshez külön programot vagy tesztet nem indítottam. A megállapítások a fenti verzióra vonatkoznak. A javaslatok projektgazdai döntésre várnak.
 
-> **Fejlesztési napló · 2026. december 15.** Codi megállapításai a fent hivatkozott változatra vonatkoznak. A kiemelt jegyzetek és az 5. rész állapotoszlopa későbbi kiegészítések. Az [első ellenőrzés](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c4902a8a0835cf3a70e216dec4c35dae30e7e376) után az [S02.1 javításait](SPRINTS.md#s02-1) a 2.1., 2.2. és 2.5. pontnál jelöltem. A 2.4. és a 3.1–3.3. pont az [S02.2](SPRINTS.md#s02-2) eredményeit is tartalmazza. A többi megjegyzés az első ellenőrzés állapotát rögzíti.
+> **Fejlesztési napló · 2026. december 15.** Codi megállapításai a fent hivatkozott változatra vonatkoznak. A kiemelt jegyzetek és az 5. rész állapotoszlopa későbbi kiegészítések. Az [első ellenőrzés](https://github.com/neero03gds-a11y/UCSN-Coin/tree/c4902a8a0835cf3a70e216dec4c35dae30e7e376) után az [S02.1 javításait](SPRINTS.md#s02-1) a 2.1., 2.2. és 2.5. pontnál jelöltem. A 2.4. és a 3.1–3.3. pont az [S02.2](SPRINTS.md#s02-2) eredményeit is tartalmazza. A 2.3. pont az [S02.3](SPRINTS.md#s02-3) felzárkózási próbájával bővült. A többi megjegyzés az első ellenőrzés állapotát rögzíti.
 
 ## 1. Szakmai összértékelés
 
@@ -74,6 +74,8 @@ A következő lépcsőben különálló csomópontfolyamatokat, csomópontonkén
 [L2 sorrendi konszenzus](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/block_geometry/T05_integrated_scheduling/h3_l2_batch_agreement.py) · [A labor felépítése](https://github.com/neero03gds-a11y/UCSN-Coin/blob/197cb2cccd2717b863a50c42e286138680c95dff/simulations/computational/system_lab/network.py#L111-L142)
 
 > **Korábban fejlesztve és tesztelve · [Q10](QUESTIONS.md#q10) és [Q22](QUESTIONS.md#q22).** A [félbeszakadt szavazás](UNFINISHED_ORDER.md), a [részleges befogadás](ADMISSION_RECOVERY.md) és a [leválasztott replika felzárkóztatása](PARTITION_RECOVERY.md) közös helyreállítási útvonalat használ. A 27 korábbi szakadásból 15 esetben a páros már visszatérés előtt igazolta a sorrendet. A másik 12-ben egy eredeti kérelem hiányzott. A negyedik köteg elszámolása minden esetben megvárta a felzárkózást. Most mind a 11 célzott [befogadási](../../experiments/system_address/test_admission_recovery.py) és [helyreállítási](../../experiments/system_address/test_partition_recovery.py) tesztet újrafuttattam. Külön folyamatokban futó önálló csomópontok, saját kulcsok és az eltérő hibamodell igazolása még hátravan.
+
+> **S02.3 · [Elszámolás a szakadás alatt](PARTITION_SETTLEMENT.md).** A két elérhető replika ugyanazt a helyi pénzügyi végrehajtást használja, mint a kontroll. A visszatérő tag új szavazás nélkül, ellenőrzött tanúsítványokból folytatja. Az új aláírásokkal megismételt 27 esetből 15-ben a páros még a szakadás alatt elszámolt. A többi 12-ben várt a hiányzó eredetire. A 105 ismételt kézbesítés nem módosította a tárcákat. Kilenc leállás után is egyezett a végállapot. A blokk közzététele a visszatérés után történt. Ez a mérés a meglévő kiesési modellre vonatkozik. A 7–9. javaslat külön feladat marad.
 
 ### 2.4. A 10 blokk/másodperces referencia időkezelése
 
