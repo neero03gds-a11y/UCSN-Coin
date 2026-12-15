@@ -30,7 +30,7 @@ Mindegyik sorban külön tesztfolyamat állt le szabályos lezárás nélkül. A
 
 Ez elkülönített laborpróba, nyilvános tesztkulcsokkal, ép tartós adatbázisokkal, azonos bemeneti forgatókönyvvel és helyreállított kommunikációval. A leállított folyamatot a teszt indítja újra. A rendes blokkterjesztés a helyreállítás után fut le. A kísérlet nem teszteli a már közzétett blokk újbóli kiadását, a tartós bizonyítékok elvesztését vagy egy határozatlan ideig döntésképtelen hálózatot.
 
-Az S01 lezárásához még szükséges az automatikus folytatás beépítése, a foglalás és a két feladat tartós összekapcsolása, a kieső koordinátor átvétele és a versengő helyreállítások vizsgálata. A tárca számára önállóan ellenőrizhető garanciaigazolást még igazolni kell. Addig az éles használatra vonatkozó garanciajelzés nem tekinthető késznek.
+Az S01 lezárásához még szükséges az automatikus folytatás beépítése, a foglalás és a két feladat tartós összekapcsolása, a rögzített értesítésküldő kiesésének és a versengő helyreállításoknak az [együttes vizsgálata vezetőválasztás nélkül](../../docs/prototype/QUESTIONS.md#q09). A tárca számára önállóan ellenőrizhető garanciaigazolást még igazolni kell. Addig az éles használatra vonatkozó garanciajelzés nem tekinthető késznek.
 
 <a id="english"></a>
 ## English
@@ -43,7 +43,7 @@ The obligation survives an outage without expiry. Settlement resumes once quorum
 
 The test interrupts a disposable subprocess at five points per variant, losing in-memory packets. It reopens the original order and wallet databases, verifies the signed batch and resumes incomplete rounds without obtaining a new owner signature. All 15 recoveries matched uninterrupted order, balances and economic state. Each produced one 5 UCSN transfer, one insufficient-funds rejection, four wallet operations and one block. The 0.025 levy and zero operating fee yield balances of 4.975 and 5.9 before mining rewards. Replaying all three certificates changed no wallet. In the receipt case the reopened proof matched the same hold.
 
-This isolated single-batch experiment uses public lab keys, the same scenario, intact local storage, harness-driven restart and restored communication. Publication follows recovery. Crashes after publication, persistent evidence loss and indefinite partitions remain outside scope. Integrate autonomous restart, durable coupling of hold and both jobs, coordinator takeover, competing repairs and independently verifiable recipient evidence before claiming operational guarantees.
+This isolated single-batch experiment uses public lab keys, the same scenario, intact local storage, harness-driven restart and restored communication. Publication follows recovery. Crashes after publication, persistent evidence loss and indefinite partitions remain outside scope. Integrate autonomous restart, durable coupling of hold and both jobs, [competing repairs during notifier loss without leader election](../../docs/prototype/QUESTIONS.en.md#q09) and independently verifiable recipient evidence before claiming operational guarantees.
 
 ## Futtatás / Reproduction
 

@@ -70,6 +70,11 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Q09 helyesbítés / Q09 correction
+
+- [S02](SPRINTS.md#s02) · [English](SPRINTS.en.md#s02) · [Q02](QUESTIONS.md#q02) · [Q09](QUESTIONS.md#q09) · [S01](../../experiments/hold_notice/COMMITMENT.md). A vezetőválasztásra utaló korábbi szöveg téves volt. A közös L2 önállóan működő replikákat használ. A külön próba kijelölt értesítésküldője nem pénzügyi vezető. / Removed the incorrect election requirement. L2 replicas operate independently. The experiment’s fixed notifier has no financial leadership role.
+- [I1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49014110145), [I4b1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49176690289), [I4b2a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49195797347) és a [három változat eredményei](../../simulations/computational/system_lab/evidence/comparison.json) továbbra is érvényesek a mért körben. Dokumentációs javítás, új hálózati futás nélkül. / Existing evidence remains valid within scope. Documentation correction only.
+
 ### 2026-12-15 · Kötelező teljesítés / Mandatory settlement
 
 - [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6) · [S01](SPRINTS.md#s01) · [Q01–Q02](QUESTIONS.md#q01) · [Próbák, forrás és korlátok / Trials, source and limits](../../experiments/hold_notice/COMMITMENT.md).

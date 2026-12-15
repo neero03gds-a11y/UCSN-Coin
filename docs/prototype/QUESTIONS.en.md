@@ -29,7 +29,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | ID | Type | Open item |
 |---|---|---|
 | <a id="q01"></a>Q01 | M | [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6) · 2026-12-15 · Irrevocability after certified hold and launch is agreed. Verify recipient evidence binding the order, transaction, address, amount and durable obligation. Keep storage ACK, guaranteed pending and final spendable credit distinct. [15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english). |
-| <a id="q02"></a>Q02 | M | [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6) · 2026-12-15 · Timeout, missing ACK or either party going offline cannot release the committed amount. Verify continued execution after a long partition, interrupted writes, coordinator loss, duplicate proofs and racing repairs, with exactly one posting. [15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english). |
+| <a id="q02"></a>Q02 | M | [W04.6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6) · 2026-12-15 · Timeout, missing ACK or either party going offline cannot release the committed amount. Verify continued execution after a long partition, interrupted writes, replica loss, duplicate proofs and racing repairs, with exactly one posting. [15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english). |
 | <a id="q03"></a>Q03 | M | Which timeout, retry count and message lifetime work? Compare 6, 16, 21 and adaptive ticks, the 44-tick second wait and offline recipients. [Preliminary comparison](../../experiments/hold_notice/PARALLEL.md) |
 | <a id="q04"></a>Q04 | M | Which gateway and route survive a shared link, node or region failure? Measure route discovery, validation and maintenance. |
 | <a id="q05"></a>Q05 | M | Who detects and requests missing evidence? Specify durable IDs, ACK, time data, retention and deduplication at the recipient and any relays. Measure competing repairs. |
@@ -43,7 +43,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q06"></a>Q06 | M | How can ingress, ordering, settlement and block building overlap? Include dependent, empty and all-rejected batches. |
 | <a id="q07"></a>Q07 | M | Which batch, queue, frame and fragment bounds work? Test incomplete-message expiry, backpressure and USER, SYSTEM and BLOCK shares. |
 | <a id="q08"></a>Q08 | M | How should competing reservations, overlapping transfers, late decisions and stale work resolve through final posting? Identify one valid outcome. |
-| <a id="q09"></a>Q09 | M | How does a replacement coordinator take over and the former one return? Test election and client, active and standby replica queues together. |
+| <a id="q09"></a>Q09 | M | [Leaderless recovery](SPRINTS.en.md#s02) already passed in the tested scenarios. Under continuous load, if the fixed test notifier disappears after a certified hold, can surviving replicas deliver the same notice and converge after rejoin with concurrent retries, one debit and one credit? No leader election. |
 | <a id="q10"></a>Q10 | M | What happens after interrupted writes, lost journals, partitions, reordering, duplicates and restart? Define safe pause and resume conditions. |
 | <a id="q62"></a>Q62 | M | How do concurrent requests, profile reads and votes affect payments? Measure offline catch-up, repeats, reordering and payment progress under overload. |
 

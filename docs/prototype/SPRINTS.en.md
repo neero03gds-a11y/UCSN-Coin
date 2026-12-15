@@ -28,7 +28,7 @@ Test every new capability on R2-P9 v1, R2-P9 v2 and DAG-2 with the same inputs. 
 
 A request, intent or delivery ACK alone proves no guarantee. The receiver may see “Guaranteed, awaiting credit” only after verification of the obligation bound to the amount, recipient and transaction. Only verified final credit makes the funds spendable. When evidence cannot be verified the wallet shows pending. Late notices cannot reverse a credit.
 
-[15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english) passed with intact durable records. Completion still requires automatic restart, independent proof validation, takeover and concurrent recovery tests. Availability affects completion time, never expiry.
+[15 restart trials](../../experiments/hold_notice/COMMITMENT.md#english) passed with intact durable records. Completion still requires automatic restart, independent proof validation, testing simultaneous loss of the fixed notifier and competing repairs. Availability affects completion time, never expiry.
 
 [21 isolated trials](../../experiments/hold_notice/PARALLEL.md) passed. All 504 holds triggered both queues in the same slot. Full integration and a final timeout remain open.
 
@@ -42,6 +42,8 @@ Add switches to the common runner for direct notice after verified reservation, 
 ### S02 · Continuous concurrent processing
 
 **Status** – planned. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06) · [Q62](QUESTIONS.en.md#q62)
+
+**Q09 · Existing evidence.** [L2.1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48991686759) passed 88 wallet cases. [L2.3b](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964) passed 56 autonomous ordering cases including each single-replica crash. [I4a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49161227574) showed peer progress during financial actor pauses. In the [short suite](../../simulations/computational/system_lab/evidence/comparison.json), all 12 fault runs across three variants and four profiles recorded three replica catch-ups and 21 certificate replays each. [The runner](../../simulations/computational/system_lab/network.py#L218-L250) rotates the paused replica and checks unchanged state after repeated delivery. These remain controls. The [fixed notice sender](../../experiments/hold_notice/notice.py#L22) belongs to a separate experiment. Q09 targets its outage under simultaneous S02 traffic. An unavailable route alone does not reproduce this combination.
 
 **Additional test.** Mix payments, payment requests, profile queries, votes and receipts. Label simulated messages for unavailable features. Trace every operation after offline catch-up and congestion. Payments remain independent of votes.
 

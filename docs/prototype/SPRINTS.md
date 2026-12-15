@@ -28,7 +28,7 @@ A **Kötelező teljesítés · [W04.6](https://github.com/neero03gds-a11y/UCSN-W
 
 Az egyszerű kérelem, az indítási szándék és a kézbesítési nyugta önmagában nem alapoz meg garanciát. A fogadó az összeghez, címzetthez és tranzakcióhoz kötött kötelezettség ellenőrzése után láthatja a „Garantált, jóváírásra vár” állapotot. Az összeg csak igazolt végleges jóváírás után költhető. Ha a bizonyíték nem ellenőrizhető, a tárca függő állapotot mutat. A késői értesítés nem írhatja felül a jóváírást.
 
-[15 újraindítási próba](../../experiments/hold_notice/COMMITMENT.md) sikerült ép tartós adatokkal. A lezáráshoz még kell automatikus folytatás, önálló bizonyíték-ellenőrzés, feladatátvétel és versengő javítások próbája. A kiesés késlelteti a teljesítést, a kötelezettség nem jár le.
+[15 újraindítási próba](../../experiments/hold_notice/COMMITMENT.md) sikerült ép tartós adatokkal. A lezáráshoz még kell automatikus folytatás, önálló bizonyíték-ellenőrzés, a rögzített értesítésküldő kiesésének és a versengő javításoknak az együttes próbája. A kiesés késlelteti a teljesítést, a kötelezettség nem jár le.
 
 [21 különálló próba](../../experiments/hold_notice/PARALLEL.md) sikerült. Mind az 504 foglalásnál azonos időrésben indult mindkét feladat ütemezése. A közös integráció és a végleges nyugtaidő még nyitott.
 
@@ -42,6 +42,8 @@ A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követ�
 ### S02 · Folyamatos, párhuzamos feldolgozás
 
 **Állapot** – tervezett. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
+
+**Q09 · Korábbi bizonyítékok.** Az [L2.1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48991686759) 88 tárcapróbája és az [L2.3b](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964) 56 önálló sorrendképzési próbája sikerült. Utóbbi külön vizsgálta mindhárom replika egyenkénti kiesését. Az [I4a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49161227574) alatt a többi résztvevő a pénzügyi folyamat szünetelése közben is haladt. A [rövid tesztsor](../../simulations/computational/system_lab/evidence/comparison.json) mind a 12 hibás körülmények között végzett futásában három replikafelzárkózás és 21 tanúsítványismétlés történt a három változat négy profilján. A [futtató](../../simulations/computational/system_lab/network.py#L218-L250) váltogatja a kieső replikát és ellenőrzi az állapot változatlanságát az ismételt kézbesítés után. Ezek a kontrollok megmaradnak. A [rögzített értesítésküldő](../../experiments/hold_notice/notice.py#L22) a külön kísérlet része. A Q09 ennek kiesését vizsgálja az S02 egyidejű forgalma mellett. Egy útvonal kiesése önmagában ezt nem modellezi.
 
 **Kiegészítő próba.** Keverjük a fizetéseket a kérelmekkel, névjegylekérésekkel, szavazatokkal és nyugtákkal. A még hiányzó funkciók terhelését jelölt tesztüzenetekkel modellezzük. Offline visszatérés és torlódás után minden művelet sorsa követhető. A véleményezés nem feltétele a fizetésnek.
 
