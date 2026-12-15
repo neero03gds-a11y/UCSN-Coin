@@ -1,5 +1,9 @@
 # Current source map and documentation policy
 
+[Fee options](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m01-fee) · [Reference turnover](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m02-reference) · [Proportional exclusion](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m03-exclusion) · [Cost-of-living index](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m04-index) · [Eligibility independent of wealth](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility)
+
+[Halving and activity multiplier](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m07-m08) · [Sustainability study](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-coverage)
+
 **2026-12-15 · [Separate levies from activity issuance](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)**
 
 All levies belong to eligible users until both the normal and activity reserves are exhausted. Thereafter miners receive 33% and eligible users 67%. Activity issuance uses 33/67 starting with its first stage. Only activity stages use the 10% growth condition and deferral.
@@ -10,6 +14,7 @@ Preserve historical studies. Approved economic decisions are normative; research
 
 | Topic | Governing source and status |
 |---|---|
+| Precision (accepted) and supply (research) | [8 decimal places](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [DAG scaling](../../simulations/computational/block_geometry/DAG_ECONOMIC_SCALING.md#dag-en) |
 | Ownership, wallet capacity, activity, fee choice, reference | [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md) (G01, G14, M02–M05); [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md) |
 | Renewable commission, distinct cycles, issuance and sustainability | [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md) (M06–M10); M06 0/100 in season then 33/67, M08 33/67, rate and supply parameters open |
 | Community settlement | G09 baseline; M06 A/B/C and 2026-12-09 debt-based, partial, ordered and time-windowed PROPOSED variant: [Economic consensus](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md), [M01–M10](../../research/en/2026-12-07_mathematical_economic_concept.md) |

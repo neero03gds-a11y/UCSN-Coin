@@ -2,7 +2,11 @@
 
 2026-12-10 · ECON-DAG-01 · PROPOSED / rögzített kutatási irány, nem elfogadott végleges paraméter, nem INTEGRATED.
 
+<a id="dag-hu"></a>
+
 ## Magyar
+
+> [8 tizedesjegy](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215). A 2026. december 15-i döntés az oszthatóságot rögzíti. A december 10-i méretezési alternatívák kutatási példák.
 
 ### Kiinduló probléma és korábbi felvetés
 
@@ -31,19 +35,23 @@ B: változatlan névleges készlet, a jutalom arányos csökkentése (50/S), a c
 
 ### Oszthatóság és kerekítés
 
-A dokumentált kiinduló modell **1 tizedesjegy**, azaz 1 UCSN = 10 atom. 180 milliárd UCSN = 1,8 billió atom. Kiegészítő kutatási kontrollként 0, 2 és 4 tizedesjegy (1, 0,01, 0,0001 UCSN); a négytizedes korábbi szimulációs reprezentáció változatlan. Az egytizedes modell mellett kumulatív különbségképzés, díjmaradvány és fedezett halasztott elszámolás vizsgálandó, a belső tört követelés nem költhető atom. Kis utalások tiltása nem elfogadott. M01 százalékos díjak, M06 közösségi követelések, részfizetés, késleltetett kiosztás, oszthatósági puffer, M07 felezés (a késői jutalmak törtek), M08 lépcsők és maradék kezelése mind vizsgálandó. Egész számú atomi egységekkel, determinisztikus kerekítéssel, dokumentált maradvány-nyilvántartással és szigorú készletkorláttal kell tesztelni; egész érmés modell nem jelent automatikusan alkalmas mikrofizetési modellt. Mérendő a kifizetési késés, legkisebb gazdaságos utalás, kerekítési torzítás és jogosultsági egyenlőség.
+Az [elfogadott pontosság 8 tizedesjegy](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8). 180 milliárd UCSN = 18 000 000 000 000 000 000 atom. A régi egytizedes modell és a korábbi négytizedes mérések történeti kontrollok. Továbbra is vizsgálandó a kumulatív különbségképzés, díjmaradvány és fedezett halasztott elszámolás vizsgálandó, a belső tört követelés nem költhető atom. Kis utalások tiltása nem elfogadott. M01 százalékos díjak, M06 közösségi követelések, részfizetés, késleltetett kiosztás, oszthatósági puffer, M07 felezés (a késői jutalmak törtek), M08 lépcsők és maradék kezelése mind vizsgálandó. Egész számú atomi egységekkel, determinisztikus kerekítéssel, dokumentált maradvány-nyilvántartással és szigorú készletkorláttal kell tesztelni; egész érmés modell nem jelent automatikusan alkalmas mikrofizetési modellt. Mérendő a kifizetési késés, legkisebb gazdaságos utalás, kerekítési torzítás és jogosultsági egyenlőség.
 
 ### Technológiai és gazdasági követelmények
 
 A nyers DAG-blokkszám, elfogadott blokkok száma, kibocsátásra jogosító blokk/egység, konszenzusidő, tranzakció-véglegesség és 30 napos gazdasági ciklus külön fogalmak. A párhuzamos blokkok jogosultságát, determinisztikus sorrendjét, ciklushatárt, kiesés/újracsatlakozás hatását és a többszörös kibocsátás kizárását mindkét főkönyvi modellben azonos garanciákkal kell vizsgálni. A megújuló M06 jutalékkészlet időarányos felszabadítása, a 30 napos gazdasági ciklus, M02–M05 időalapú szabályai és a meglévő közösségi követelések változatlanok; az M08 blokkszámciklus a kiválasztott kibocsátási órához igazítandó. Névleges méretezési összehasonlításnál a bemeneti egyenlegeket, forgalmat, ár- és költségreferenciákat is konzisztensen normalizálni kell.
 
-Ütemezés: T05–T06 változatlanul folytatódik; T07–T09 során a konszenzusidő és a kibocsátási egység technológiai tisztázása, az M07–M10 integráció előtt paraméterezett összehasonlító szimuláció, T10-ben azonos gazdasági feltételek. Nyitott: tényleges célütem, időmérés, véges készlet és oszthatóság végleges választása, kerekítés, idő- és blokkfüggő kibocsátás összevetése. Korábbi kód és eredmények változatlanok; ez nem végrehajtott szimuláció.
+Ütemezés: T05–T06 változatlanul folytatódik; T07–T09 során a konszenzusidő és a kibocsátási egység technológiai tisztázása, az M07–M10 integráció előtt paraméterezett összehasonlító szimuláció, T10-ben azonos gazdasági feltételek. Nyitott: tényleges célütem, időmérés, a véges készlet végleges választása, kerekítés, idő- és blokkfüggő kibocsátás összevetése. Korábbi kód és eredmények változatlanok; ez nem végrehajtott szimuláció.
 
 ### Összefésülés az első tanulmánnyal
 
 [Filozófiai tanulmány](../../../docs/hu/01_FILOZOFIA.md): 9. véges készlet — megőrzés, névleges paraméter újraméretezése vizsgálandó; 10. hálózatfenntartás — megőrzés, blokksűrűség és ösztönző összehangolása; 14–17. közösségi érték és egyenlő visszaosztás — megőrzés, oszthatóság és maradvány kezelése; 23. kollektív teljesítmény — megőrzés, összehasonlítható ciklusok; 28–29. egyszerűség és autonómia — kiegészítés, determinisztikus kibocsátási óra. Az elfogadott gazdasági szabályok e feljegyzéssel nem módosulnak.
 
+<a id="dag-en"></a>
+
 ## English
+
+> [8 decimal places](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215). The December 15 decision fixes precision. The December 10 supply scenarios remain research examples.
 
 ### Problem and earlier proposal
 
@@ -59,13 +67,13 @@ At 1 reward-bearing block/s: 12.6 B normal + 5.4 B activity = 18 B UCSN, 126 M b
 
 B: retain nominal supply, divide initial subsidy by S (50/S), scale cycle length by S. C: consensus-time emission budget with deterministic allocation among eligible parallel blocks. A/B depend on stable target rate for nominal cycle duration; C needs separate time-proof research. None is a final protocol; changing block rate at runtime must not automatically increase a fixed supply cap.
 
-The documented reference is **one decimal**, 1 UCSN = 10 atoms; 180 billion UCSN = 1.8 trillion atoms. Additional research controls: 0, 2 and 4 decimals (atomic units 1, 0.01 and 0.0001 UCSN); retain the prior four-decimal simulation representation. Compare cumulative-difference issuance, fee residuals and backed deferred settlement; internal fractional claims are not spendable atoms. Prohibiting small transfers is not an accepted rule. Test M01 percentage fees, M06 entitlements, partial payments, delayed distribution and divisibility buffer, M07 fractional late halving rewards, M08 stage allocations and residuals using integer atomic units, deterministic rounding, explicit residual accounting and strict supply conservation. Measure payment delays, minimum economical transfer, rounding bias and entitlement equality. Whole coins are not automatically suitable for micropayments.
+The [accepted precision is 8 decimal places](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8). 180 billion UCSN = 18,000,000,000,000,000,000 atoms. The one-decimal model and the earlier four-decimal simulations remain historical controls. Compare cumulative-difference issuance, fee residuals and backed deferred settlement; internal fractional claims are not spendable atoms. Prohibiting small transfers is not an accepted rule. Test M01 percentage fees, M06 entitlements, partial payments, delayed distribution and divisibility buffer, M07 fractional late halving rewards, M08 stage allocations and residuals using integer atomic units, deterministic rounding, explicit residual accounting and strict supply conservation. Measure payment delays, minimum economical transfer, rounding bias and entitlement equality. Whole coins are not automatically suitable for micropayments.
 
 ### Requirements and scheduling
 
 Raw DAG block count, accepted block count, reward-bearing unit, consensus time, transaction finality and the 30-day economic cycle are distinct. Define eligibility, deterministic ordering, cycle boundaries, interruption/recovery and prevention of duplicate issuance with equivalent guarantees for both ledger candidates. Preserve time-proportional M06 renewable levy release, the 30-day economic cycle, M02–M05 time-based rules and already accrued community claims; align the M08 block-count cycle with the selected issuance clock. Normalize nominal balances, turnover and price/cost references consistently.
 
-Continue T05–T06 unchanged. Clarify consensus time and issuance units during T07–T09, compare parameterized emission/divisibility models before M07–M10 integration, and use matched economics at T10. Open: actual target rate, clock, final supply/divisibility, rounding, comparison of block- and time-based issuance. No earlier code/results changed; no new simulation executed.
+Continue T05–T06 unchanged. Clarify consensus time and issuance units during T07–T09, compare parameterized emission/divisibility models before M07–M10 integration, and use matched economics at T10. Open: actual target rate, clock, final supply, rounding, comparison of block- and time-based issuance. No earlier code/results changed; no new simulation executed.
 
 ### Reconciliation with the first study
 

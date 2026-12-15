@@ -1,5 +1,7 @@
 # SIM-010 – Közösségi létfenntartási index
 
+> **Irányadó döntések** · [Létfenntartási index](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m04-index)
+
 Dátum: 2026-12-05
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: ACCEPTED; ±50% kutatási kiindulópont / research baseline.

@@ -1,5 +1,7 @@
 # Economic model
 
+[8 decimal places](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference)
+
 **2026-12-15 · [Separate levies from activity issuance](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)**
 
 All levies belong to eligible users until both the normal and activity reserves are exhausted. Thereafter miners receive 33% and eligible users 67%. Activity issuance uses 33/67 starting with its first stage. Only activity stages use the 10% growth condition and deferral.

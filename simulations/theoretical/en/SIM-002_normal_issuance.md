@@ -1,5 +1,7 @@
 # SIM-002 – Normal mining issuance
 
+> **Applicable decisions** · [180 billion DAG reference](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Halving and activity multiplier](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m07-m08)
+
 Date: 2026-12-03–04
 Research status: THEORETICAL – no executed simulation.
 Concept status: ACCEPTED (felezés elve / halving principle); készlet nyitott / supply open.

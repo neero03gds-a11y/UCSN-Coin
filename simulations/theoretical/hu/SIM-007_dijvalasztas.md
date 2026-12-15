@@ -1,5 +1,7 @@
 # SIM-007 – Normál és kedvezményes díj
 
+> **Irányadó döntések** · [Díjválasztás](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m01-fee) · [Időarányos kizárás](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m03-exclusion)
+
 Dátum: 2026-12-05
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: ACCEPTED; technológiai díj nyitott / technical fee open.

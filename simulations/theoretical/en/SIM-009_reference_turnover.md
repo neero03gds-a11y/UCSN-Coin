@@ -1,5 +1,7 @@
 # SIM-009 – Rolling reference turnover
 
+> **Applicable decisions** · [Reference turnover](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m02-reference)
+
 Date: 2026-12-05
 Research status: THEORETICAL – no executed simulation.
 Concept status: ACCEPTED.

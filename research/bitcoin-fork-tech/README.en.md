@@ -1,5 +1,9 @@
 # UCSN Coin – T03: Bitcoin-derived technology foundations and development requirements
 
+> **Current rules** · [8 decimal places](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+>
+> The one-decimal examples below reproduce the original study. Use 100,000,000 atoms per UCSN for new calculations.
+
 **T03 · v0.1 · 8 December 2026 · RESEARCHING / theoretical alternatives, not ACCEPTED or INTEGRATED**  
 [Hungarian primary version](README.md)
 
@@ -83,6 +87,8 @@ P0 = foundation/source map, P1 = economic engine, P2 = integration/benchmark, P3
 **Verified anchors / candidate technology:** T01 KT02–KT03, KT08 and T02 AT01; Bitcoin Core GetBlockSubsidy, CAmount, consensus halving parameters. New economic clock and reserve state.
 
 **Development tasks:** Parameterized SB=normal, SA=activity, SR=renewable, SP=community backing, SF=owned/free or reserved. Invariant Smax=SB+SA+SR+SP+SF; claims and their backing not double-counted. T01 comparison: 180bn, 70/30 (80/20 alternative), 1 UCSN=10 atoms, nominal 126m-second halving, 1.33 activity multiplier and eight steps as research configuration. Fixed epoch budgets; cumulative differences, checked int64/128 or exact arithmetic, no floats. Fractional atomic levies at 0.25%/0.5% require approved rounding/remainder backing. Normal exhaustion, M08 deferral, M09 last step, M06 30-day collection/re-mining, pauses and historical split preservation. MTP or other consensus time, monotone on canonical branch, 30/365-day boundaries and event order. Signed 32-bit height reaches its upper limit in about 6.8 years at 10 BPS; if such full-block rates are selected audit height/index/serialization/locktime/RPC/DAA/mining types for 64-bit/appropriate ranges. Tailstorm subblock counter is separate from block height.
+
+> [Updated unit for this example · 0.00000001 UCSN](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8)
 
 **Acceptance criteria:** Boundary/long-time/epoch/pause tests; zero supply discrepancy; exact first/last atom; same nominal issuance curve across block rates under selected rules.
 

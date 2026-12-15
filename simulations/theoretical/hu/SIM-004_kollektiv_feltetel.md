@@ -1,5 +1,7 @@
 # SIM-004 – Kollektív kibocsátási feltételek
 
+> **Irányadó döntések** · [Jutalék, aktivitási kibocsátás és szezonhatár](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+
 Dátum: 2026-12-03–04
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: RESEARCHING; korábbi változat meghaladott jelölt / earlier candidate superseded in direction.

@@ -1,5 +1,7 @@
 # SIM-011 – Dynamic minimum balance
 
+> **Applicable decisions** · [Eligibility independent of wealth](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility) · [Cost-of-living index](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m04-index). The minimum balance assumption has been superseded.
+
 Date: 2026-12-05
 Research status: THEORETICAL – no executed simulation.
 Concept status: ACCEPTED; korábbi devizás megközelítés / earlier FX approach SUPERSEDED.

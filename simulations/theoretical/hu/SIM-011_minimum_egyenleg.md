@@ -1,5 +1,7 @@
 # SIM-011 – Dinamikus minimális egyenleg
 
+> **Irányadó döntések** · [Egyenlegtől független jogosultság](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m05-eligibility) · [Létfenntartási index](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m04-index). Az egyenlegminimumot a későbbi döntés felülírta.
+
 Dátum: 2026-12-05
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: ACCEPTED; korábbi devizás megközelítés / earlier FX approach SUPERSEDED.

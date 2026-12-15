@@ -1,5 +1,7 @@
 # SIM-010 – Community subsistence index
 
+> **Applicable decisions** · [Cost-of-living index](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m04-index)
+
 Date: 2026-12-05
 Research status: THEORETICAL – no executed simulation.
 Concept status: ACCEPTED; ±50% kutatási kiindulópont / research baseline.

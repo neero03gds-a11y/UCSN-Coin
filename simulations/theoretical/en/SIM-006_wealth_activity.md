@@ -1,5 +1,7 @@
 # SIM-006 – Earlier wealth and activity models
 
+> **Applicable decisions** · [Eligibility independent of wealth](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility)
+
 Date: 2026-12-05
 Research status: THEORETICAL – no executed simulation.
 Concept status: SUPERSEDED.

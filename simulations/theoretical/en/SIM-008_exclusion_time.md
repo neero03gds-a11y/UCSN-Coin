@@ -1,5 +1,7 @@
 # SIM-008 – Turnover-proportional exclusion
 
+> **Applicable decisions** · [Proportional exclusion](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m03-exclusion)
+
 Date: 2026-12-05
 Research status: THEORETICAL – no executed simulation.
 Concept status: ACCEPTED.

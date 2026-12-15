@@ -1,5 +1,9 @@
 # Aktuális forrástérkép és dokumentációs rend
 
+[Díjválasztás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m01-fee) · [Referenciaforgalom](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m02-reference) · [Időarányos kizárás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m03-exclusion) · [Létfenntartási index](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m04-index) · [Egyenlegtől független jogosultság](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m05-eligibility)
+
+[Felezés és aktivitási szorzó](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m07-m08) · [Fenntarthatósági vizsgálat](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-coverage)
+
 **2026-12-15 · [A jutalék és az aktivitási kibocsátás szétválasztása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)**
 
 A jutalék a normál és az aktivitási keret együttes kifutásáig teljes egészében a jogosult felhasználóké. A kifutás után 33% a bányászoké és 67% a jogosultaké. Az aktivitási kibocsátás az első lépcsőtől 33/67 arányú. A 10%-os feltétel és az eltolás csak az aktivitási lépcsőkre vonatkozik.
@@ -10,6 +14,7 @@ A történeti tanulmányokat megőrizzük. Az elfogadott gazdasági döntések n
 
 | Téma | Irányadó forrás és státusz |
 |---|---|
+| Elfogadott oszthatóság és kutatási készlet | [8 tizedesjegy](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [DAG-méretezés](../../simulations/computational/block_geometry/DAG_ECONOMIC_SCALING.md#dag-hu) |
 | Tulajdon, tárcakapacitás, aktivitás, díjválasztás, referencia | [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md) (G01, G14, M02–M05); [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) |
 | Megújuló jutalék, két ciklus, kibocsátás és fenntarthatóság | [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) (M06–M10); M06 a szezon alatt 0/100, utána 33/67, M08 33/67, díj- és készletparaméterek nyitottak |
 | Közösségi elsámolás | G09 alapváltozat; M06 A/B/C és 2026-12-09-i tartozásalapú, részleges, sorrendi, időablakos PROPOSED változat: [Gazdasági konszenzusok](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md), [M01–M10](../../research/hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) |

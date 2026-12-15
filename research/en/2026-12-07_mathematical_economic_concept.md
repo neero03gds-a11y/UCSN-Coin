@@ -1,5 +1,9 @@
 # UCSN Coin – Mathematical and economic concept study
 
+[8 decimal places](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference)
+
+The 30 million and 210,000-block examples below retain the original BTC timing. The DAG comparison uses 180 billion UCSN and 1,260,000,000 reward-bearing blocks per period.
+
 **2026-12-15 · [Separate levies from activity issuance](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)**
 
 All levies belong to eligible users until both the normal and activity reserves are exhausted. Thereafter miners receive 33% and eligible users 67%. Activity issuance uses 33/67 starting with its first stage. Only activity stages use the 10% growth condition and deferral.
@@ -35,7 +39,7 @@ This study consolidates previously accepted principles while distinguishing agre
 
 ```mermaid
 flowchart TD
-    S["Finite original supply: preferred 30 M UCSN"] --> B["Normal mining: 21 M"]
+    S["Finite original supply: historical 30 M UCSN"] --> B["Normal mining: 21 M"]
     S --> A["Activity issuance: 9 M"]
     B --> V["Economic circulation"]
     A --> V
@@ -48,6 +52,8 @@ flowchart TD
 ```
 
 ## 2. M01 – Transactions and levy accounting
+
+[Fee options](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m01-fee) · [8 decimal places](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8)
 
 All economic participants have equal conditions, whether individuals, companies, humanitarian organizations or states. Senders can choose a standard, discounted or voluntarily increased levy for each transaction. The discounted levy entails time-proportional exclusion from community rewards; voluntarily paying more does not create additional rights. Donations alone confer no special discount. There is no role-specific fee choice, mandatory payment request, prescribed minimum transaction amount or cross-border surcharge.
 
@@ -85,6 +91,8 @@ $$
 Eliminating the separate dynamic operating fee $U$ is an accepted research direction, not a validated sustainability result. Simulations must compare fixed and dynamic levy rates. Protocol community distributions remain fee-free. Joint sender/recipient levy payment is a separate theoretical alternative requiring both parties' consent ([ECO-R004](2026-12-05_joint_levy.md)), not part of the accepted M01 rule.
 
 ## 3. M02 – Rolling reference turnover
+
+[Reference turnover](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m02-reference)
 
 The rolling reference turnover makes the consequences of choosing a discounted levy proportional to the participant's own economic turnover rather than a universal amount. The same relative economic burden can therefore have the same consequence irrespective of the transaction's absolute value.
 
@@ -131,6 +139,8 @@ Outgoing reference turnover includes only the amounts intended for recipients, e
 
 ## 4. M03 – Time-proportional eligibility exclusion
 
+[Proportional exclusion](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m03-exclusion)
+
 When a discounted levy is selected, the sender's eligibility for community rewards is suspended for a specified period. The duration follows from the ratio of the discounted transfer to the applicable reference turnover and the actual reference period.
 
 $$
@@ -157,6 +167,8 @@ $$
 Elapsed time is not charged again, previously acquired community rewards are not clawed back, and the owner's right to dispose of property is not restricted. [Interactive exclusion calculator](../tools/2026-12-07_M01-M10_calculators.html#exclusion).
 
 ## 5. M04 – Community subsistence index
+
+[Cost-of-living index](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m04-index)
 
 The subsistence index examines UCSN purchasing power through community input, without a mandatory external exchange rate feed. The reference is the cost in UCSN of one person's basic food for one day. Each participant may voluntarily submit one value per 30-day cycle free of charge, with all submissions weighted equally. Optional use of external economic information is not prohibited.
 
@@ -202,6 +214,8 @@ A single valid submission is sufficient, and the number of contributors must be 
 
 ## 6. M05 – Activity-based eligibility
 
+[Eligibility independent of wealth](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility)
+
 Eligibility does not depend on wealth. The former minimum-balance requirement was discarded, leaving economic activity and the time exclusion from discounted transactions as the two determinants of individual community eligibility. Let $a_i(t)$ be the time since the last owner-initiated economic activity, $d_i(t)$ the remaining exclusion and $E_i(t)$ the eligibility state.
 
 $$
@@ -222,6 +236,8 @@ $$
 Thirty continuous days of inactivity suspend eligibility. New owner-initiated economic activity restores it if no exclusion remains. Automatic community credits alone do not constitute owner activity. There is no holding fee, wallet capacity cap or minimum balance requirement, and suspension does not confiscate property. The precise qualifying activity event and initial eligibility state require technological specification.
 
 ## 7. M06 – Renewable mineable levy reserve
+
+[Levies, activity issuance and season boundary](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) · [Eligibility independent of wealth](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility)
 
 The system returns levies collected from transactions to a mineable reserve, from which they can re-enter economic circulation through new block production. This is not new original monetary issuance but the temporary separation and recirculation of previously issued UCSN. The renewable reserve is not halved because its purpose is ongoing economic circulation and network maintenance.
 
@@ -355,7 +371,9 @@ A uses staggered 30-day payouts measured from wallet creation, with a community 
 
 ## 8. M07 – Normal mining issuance
 
-The original monetary supply is divided between two issuance mechanisms. The preferred baseline is 30 million UCSN at a 70/30 split: 21 million for normal mining and 9 million for collective activity. The 80/20 variant (24 and 6 million) is also to be studied; final supply parameters are not selected before simulation.
+[180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Halving and activity multiplier](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m07-m08)
+
+The original monetary supply is divided between two issuance mechanisms. The historical BTC baseline is 30 million UCSN at a 70/30 split: 21 million for normal mining and 9 million for collective activity. The 80/20 variant (24 and 6 million) is also to be studied; final supply parameters are not selected before simulation.
 
 | Reserve | Preferred amount | Share |
 |---|---:|---:|
@@ -410,6 +428,8 @@ After eight cycles, 99.609375% of the normal reserve is theoretically issued. Th
 
 ## 9. M08 – Collective activity issuance
 
+[Levies, activity issuance and season boundary](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) · [180 billion DAG reference](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference)
+
 The collective activity reserve forms part of the finite original monetary supply. Its purpose is to enable growing conditional community issuance alongside declining normal mining rewards. Actual timing of the predetermined issuance sequence depends on economic performance.
 
 ### 9.1. Opposite-direction issuance
@@ -456,7 +476,7 @@ The first bar series shows normal issuance and the second activity stages. The c
 
 ### 9.2. Collective activation and continuous issuance
 
-The first stage of the finite reserve starts during the first 210,000-block cycle, proportionally per block. Miners receive 33% and the community 67% even at zero turnover. First-cycle levies also provide the baseline for cycle two. From cycle two onward, growth of at least 10% activates the next unused stage for the following cycle.
+In the historical BTC model, the first stage of the finite reserve starts during the first 210,000-block cycle, proportionally per block. Miners receive 33% and the community 67% even at zero turnover. First-cycle levies also provide the baseline for cycle two. From cycle two onward, growth of at least 10% activates the next unused stage for the following cycle.
 
 $$
 j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1},\qquad a_b=\frac{A_k}{210000}
@@ -465,6 +485,8 @@ $$
 Here $W_j$ denotes total levies in a completed block-count cycle. Miners receive 33% of each activated stage. All wallets share the opening 67%, then eligible wallets including eligible miners share subsequent community amounts. This 210,000-block clock is independent of the M06 30-day clock.
 
 ## 10. M09 – Issuance cycle transitions
+
+[Levies, activity issuance and season boundary](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
 
 ### 10.1. Unsuccessful cycles and deferral
 
@@ -500,6 +522,8 @@ flowchart LR
 ```
 
 ## 11. M10 – Economic self-sustainability
+
+[Sustainability study](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-coverage)
 
 Network economic sustainability depends on the balance between actual economic turnover, the applicable levy rate, the mining share and operating costs. The renewable reserve connects economic activity directly to maintenance remuneration, but its existence alone does not demonstrate sustainability.
 

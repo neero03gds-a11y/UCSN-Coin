@@ -1,5 +1,7 @@
 # SIM-005 – Készletarányok és mérföldkövek
 
+> **Irányadó döntések** · [180 milliárdos DAG-referencia](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [8 tizedesjegy](../../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8)
+
 Dátum: 2026-12-03–04
 Kutatási állapot: ELMÉLETI – nem futtatott szimuláció.
 Koncepcionális állapot: RESEARCHING; történeti változatok / historical alternatives.

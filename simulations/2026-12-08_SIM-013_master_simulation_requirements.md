@@ -1,5 +1,9 @@
 # UCSN Coin – SIM-013 teljes szimulációs követelményjegyzék / Master simulation requirements
 
+[8 tizedesjegy](../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+
+[8 decimal places](../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)
+
 [2026-12-15 · M06/M08 döntés](../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · A korábbi mérési eredményeket az eredeti szabályokkal kell értelmezni.
 
 **Verzió / Version:** 0.1 · **Dátum / Date:** 2026-12-08

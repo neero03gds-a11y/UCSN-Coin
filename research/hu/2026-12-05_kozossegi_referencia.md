@@ -1,4 +1,7 @@
 # ECO-R003 – Közösségi létfenntartási referencia
+
+[Díjválasztás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m01-fee) · [Egyenlegtől független jogosultság](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m05-eligibility) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+
 Dátum: 2026-12-05 | Állapot: ACCEPTED – integrálásra vár.
 [English](../en/2026-12-05_community_reference.md)
 

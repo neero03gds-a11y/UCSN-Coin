@@ -1,5 +1,7 @@
 # SIM-005 – Supply ratios and milestones
 
+> **Applicable decisions** · [180 billion DAG reference](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [8 decimal places](../../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8)
+
 Date: 2026-12-03–04
 Research status: THEORETICAL – no executed simulation.
 Concept status: RESEARCHING; történeti változatok / historical alternatives.

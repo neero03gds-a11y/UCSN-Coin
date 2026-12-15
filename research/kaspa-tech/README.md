@@ -1,5 +1,9 @@
 # UCSN Coin – Kaspa Tech: technológiai követelmény- és fejlesztési tanulmány
 
+> **Aktuális szabályok** · [8 tizedesjegy](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
+>
+> Az alábbi egytizedes példák az eredeti tanulmányt őrzik. Új számításoknál 1 UCSN = 100 000 000 atom.
+
 **T01 / T01.10 · v0.2 · 2026. december 8. · RESEARCHING (elméleti lehetőség, nem ACCEPTED/INTEGRATED)**  
 [English mirror](README.en.md)
 
@@ -10,6 +14,8 @@ A T01 önálló kutatási ág: egy esetleges Rusty Kaspa-alapú UCSN natív, dec
 Belső források: [filozófia](../../docs/hu/01_FILOZOFIA.md), [eredeti technológiai tanulmány](../../docs/hu/05_TECHNOLOGIAI_KONCEPCIO.md), [K01–K12](../../docs/hu/06_KOMPATIBILITASI_KUTATAS.md), [M01–M10, 2026-12-07](../hu/2026-12-07_matematikai_gazdasagi_koncepcio.md), [SIM-013 követelmények](../../simulations/2026-12-08_SIM-013_master_simulation_requirements.md). Az M01–M10 kutatási alap az irányadó a technikai leképezéshez, nem integrált végleges specifikáció.
 
 Kutatási feltételezés: 10 BPS, 180 milliárd UCSN 70/30% arányban, 1 tizedesjegy, 50 UCSN kezdeti névleges blokkjutalom, 126 000 000 másodperc névleges felezési idő, 1,33 aktivitási szorzó és 8 vizsgált aktivitási lépcső. A 80/20%-os, egyéb készlet- és jutalékkulcs-változatok megmaradnak paraméterezett összehasonlításnak. A teljes készlet, a kerekítés, az időalap és az oszthatóság gyakorlati alkalmazhatósága még igazolandó. Egyik érték sem változtatja meg az eredeti gazdasági tanulmányt.
+
+> [A példa aktuális alapegysége · 0,00000001 UCSN](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8)
 
 ## 2. Technológiai választék: átvétel, adaptáció, saját fejlesztés
 

@@ -1,5 +1,9 @@
 # UCSN Coin – Matematikai és gazdasági koncepciótanulmány
 
+[8 tizedesjegy](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference)
+
+Az alábbi 30 milliós, 210 000 blokkos példák a régi BTC-időalapot követik. A DAG-összehasonlításban 180 milliárd UCSN és ciklusonként 1 260 000 000 jogosító blokk szerepel.
+
 **2026-12-15 · [A jutalék és az aktivitási kibocsátás szétválasztása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)**
 
 A jutalék a normál és az aktivitási keret együttes kifutásáig teljes egészében a jogosult felhasználóké. A kifutás után 33% a bányászoké és 67% a jogosultaké. Az aktivitási kibocsátás az első lépcsőtől 33/67 arányú. A 10%-os feltétel és az eltolás csak az aktivitási lépcsőkre vonatkozik.
@@ -35,7 +39,7 @@ A tanulmány az eddigi elfogadott elveket egységes rendszerbe foglalja. Az elfo
 
 ```mermaid
 flowchart TD
-    S["Véges eredeti készlet: preferált 30 M UCSN"] --> B["Normál bányászat: 21 M"]
+    S["Véges eredeti készlet: történeti 30 M UCSN"] --> B["Normál bányászat: 21 M"]
     S --> A["Aktivitási kibocsátás: 9 M"]
     B --> V["Gazdasági körforgás"]
     A --> V
@@ -48,6 +52,8 @@ flowchart TD
 ```
 
 ## 2. M01 – Tranzakciók és jutalékelszámolás
+
+[Díjválasztás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m01-fee) · [8 tizedesjegy](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8)
 
 Valamennyi gazdasági szereplő azonos feltételek mellett vehet részt, függetlenül attól, hogy magánszemély, vállalat, segélyszervezet vagy állam. A küldő tranzakciónként szabadon választhat normál, kedvezményes vagy önkéntesen megemelt jutalékot. A kedvezményes jutalék időarányos közösségi jogosultságkizárással jár, az önkéntesen megemelt jutalék viszont nem biztosít többletjogosultságot. Az adományozás önmagában nem keletkeztet külön kedvezményt; nincs szerepkörhöz kötött díjválasztás, kötelező fizetési kérelem, előírt minimum tranzakciós összeg vagy nemzetközi felár.
 
@@ -85,6 +91,8 @@ $$
 Az $U$ külön dinamikus üzemeltetési díj elhagyása elfogadott vizsgálati irány, nem igazolt fenntarthatósági eredmény. A szimulációkban állandó és dinamikus jutalékkulccsal egyaránt számolni kell. A protokoll közösségi visszaosztásai díjmentesek. A küldő és a fogadó által közösen vállalt jutalék külön, mindkét fél hozzájárulását megkövetelő elméleti alternatíva ([ECO-R004](2026-12-05_kozos_jutalek.md)), amely nem része az elfogadott M01 szabálynak.
 
 ## 3. M02 – Gördülő referenciaforgalom
+
+[Referenciaforgalom](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m02-reference)
 
 A gördülő referenciaforgalom célja, hogy a kedvezményes jutalék választásának következménye az adott szereplő saját gazdasági forgalmához igazodjon, ne egy mindenkire azonos összeghez. Azonos relatív gazdasági terhelés azonos következménnyel járhat, függetlenül a tranzakció abszolút értékétől.
 
@@ -131,6 +139,8 @@ A kimenő referenciaforgalomba kizárólag a címzetteknek szánt tranzakciós �
 
 ## 4. M03 – Időarányos jogosultsági kizárás
 
+[Időarányos kizárás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m03-exclusion)
+
 A kedvezményes jutalék választásakor a küldő közösségi részesedési jogosultsága meghatározott időre szünetel. A kizárás időtartama a kedvezményesen végrehajtott utalás és az alkalmazandó referenciaforgalom arányából, valamint a tényleges referenciaidőszakból következik.
 
 $$
@@ -157,6 +167,8 @@ $$
 A letelt idő nem számítandó fel ismét, a korábban megszerzett közösségi jutalom nem vonható vissza, és a tulajdonosi rendelkezés nem korlátozható. [Interaktív kizárási kalkulátor](../tools/2026-12-07_M01-M10_calculators.html#exclusion).
 
 ## 5. M04 – Közösségi létfenntartási index
+
+[Létfenntartási index](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m04-index)
 
 A létfenntartási index célja az UCSN vásárlóerejének közösségi vizsgálata kötelező külső árfolyamforrás nélkül. Referenciája egy ember egynapi alapvető élelmezésének UCSN-ben kifejezett költsége. A felhasználók önkéntesen, díjmentesen, 30 napos ciklusonként egy alkalommal közölhetik saját értéküket, és minden adatközlés egyenlő súlyú. A külső gazdasági információk önkéntes felhasználása nem kizárt.
 
@@ -202,6 +214,8 @@ Már egyetlen érvényes adatközlés elegendő, és az adatközlők számát a 
 
 ## 6. M05 – Aktivitásalapú jogosultság
 
+[Egyenlegtől független jogosultság](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m05-eligibility)
+
 A közösségi részesedés nem függ a vagyoni helyzettől. A korábban vizsgált minimális egyenlegfeltételt elvetettük, így a gazdasági aktivitás és a kedvezményes jutalékból származó kizárás az egyéni jogosultság két meghatározó feltétele. Legyen $a_i(t)$ az utolsó tulajdonosi gazdasági aktivitás óta eltelt idő, $d_i(t)$ a fennmaradó kizárási idő és $E_i(t)$ a jogosultsági állapot.
 
 $$
@@ -222,6 +236,8 @@ $$
 A 30 napos folyamatos inaktivitás a jogosultság szünetelését eredményezi; újabb tulajdonosi aktivitás helyreállítja azt, ha nincs fennmaradó kizárási idő. Automatikus közösségi jóváírás önmagában nem tulajdonosi aktivitás. Nincs tartási díj, tárcakapacitás-korlát vagy minimális egyenlegkövetelmény, és a jogosultságszünet nem jelent vagyonelvonást. Az aktivitás pontos eseménydefiníciója és az induló jogosultsági állapot technológiai konkretizálást igényel.
 
 ## 7. M06 – Megújuló bányászható jutalékkészlet
+
+[Jutalék, aktivitási kibocsátás és szezonhatár](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · [Egyenlegtől független jogosultság](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m05-eligibility)
 
 A tranzakciók során összegyűjtött jutalékokat a rendszer visszahelyezi a bányászható készletbe, ahonnan újabb blokktermeléssel ismét a gazdasági szereplőkhöz juthatnak. Ez nem új eredeti pénzkibocsátás, hanem korábban kibocsátott UCSN átmeneti elkülönítése és visszaforgatása. A megújuló készlet nem feleződik, mivel rendeltetése a gazdasági körforgás és a hálózat fenntartása.
 
@@ -355,7 +371,9 @@ Az A változat a tárca létrehozásától számított eltolt 30 napos kifizeté
 
 ## 8. M07 – Normál bányászati kibocsátás
 
-Az eredeti pénzkészlet két külön kibocsátási mechanizmus között oszlik meg. A preferált kiinduló modell 30 millió UCSN, 70–30%-os aránnyal: 21 millió normál bányászati és 9 millió kollektív aktivitási készlet. A 80–20%-os modell (24 és 6 millió) szintén vizsgálandó; a végleges készletparamétereket nem határozzuk meg a szimulációk előtt.
+[180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Felezés és aktivitási szorzó](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m07-m08)
+
+Az eredeti pénzkészlet két külön kibocsátási mechanizmus között oszlik meg. A történeti BTC-alapmodell 30 millió UCSN, 70–30%-os aránnyal: 21 millió normál bányászati és 9 millió kollektív aktivitási készlet. A 80–20%-os modell (24 és 6 millió) szintén vizsgálandó; a végleges készletparamétereket nem határozzuk meg a szimulációk előtt.
 
 | Készlet | Preferált mennyiség | Arány |
 |---|---:|---:|
@@ -410,6 +428,8 @@ Nyolc ciklus után a normál készlet elméletileg 99,609375%-ban kerül kibocs�
 
 ## 9. M08 – Kollektív aktivitási kibocsátás
 
+[Jutalék, aktivitási kibocsátás és szezonhatár](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · [180 milliárdos DAG-referencia](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference)
+
 A kollektív aktivitási készlet az eredeti véges pénzmennyiség része. Célja, hogy a normál bányászati jutalom csökkenésével párhuzamosan növekvő, feltételes közösségi kibocsátás váljon elérhetővé. Az előre meghatározott kibocsátási sorrend tényleges időzítése a gazdasági teljesítménytől függ.
 
 ### 9.1. Fordított irányú kibocsátás
@@ -456,7 +476,7 @@ Az első oszlopsor a normál, a második az aktivitási kibocsátási lépcső. 
 
 ### 9.2. Kollektív aktiválás és folyamatos kibocsátás
 
-Az első 210 000 blokkos ciklusban a véges keret első lépcsője azonnal indul, blokkonként arányosan. A bányászati hányad 33%, a közösségi 67%, nulla forgalomnál is. Az első ciklus jutaléka egyúttal a második ciklus viszonyítási alapja. A második ciklustól legalább 10%-os növekedés aktiválja a következő még fel nem használt lépcsőt a következő ciklusra.
+A történeti BTC-modell első 210 000 blokkos ciklusában a véges keret első lépcsője azonnal indul, blokkonként arányosan. A bányászati hányad 33%, a közösségi 67%, nulla forgalomnál is. Az első ciklus jutaléka egyúttal a második ciklus viszonyítási alapja. A második ciklustól legalább 10%-os növekedés aktiválja a következő még fel nem használt lépcsőt a következő ciklusra.
 
 $$
 j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1},\qquad a_b=\frac{A_k}{210000}
@@ -465,6 +485,8 @@ $$
 A $W_j$ a lezárt blokkszámciklus teljes jutaléka. Minden aktivált lépcső 33%-a bányászati jutalom. A 67%-os közösségi részből induláskor minden tárca, később minden jogosult tárca részesül, beleértve a bányászok jogosult tárcáit. Az értékelési időszak 210 000 blokk, az M06 saját időszaka 30 nap.
 
 ## 10. M09 – Kibocsátási ciklusátmenetek
+
+[Jutalék, aktivitási kibocsátás és szezonhatár](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
 
 ### 10.1. Sikertelen ciklus és eltolódás
 
@@ -500,6 +522,8 @@ flowchart LR
 ```
 
 ## 11. M10 – Gazdasági önfenntartás
+
+[Fenntarthatósági vizsgálat](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-coverage)
 
 A hálózat gazdasági önfenntartása a tényleges gazdasági forgalom, az alkalmazott jutalékkulcs, a bányászati részesedés és a hálózat működési költsége közötti egyensúlytól függ. A megújuló készlet közvetlen kapcsolatot teremt a gazdasági aktivitás és a fenntartásért járó ellenérték között, azonban önmagában nem igazolja a hálózat fenntarthatóságát.
 
