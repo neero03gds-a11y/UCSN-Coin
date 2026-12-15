@@ -44,6 +44,14 @@ Research direct and intermediary conversion, coordination of payment and network
 
 **Official starting references (2026-12-14):** [Open Banking API](https://developer.revolut.com/docs/api/open-banking), [access requirements](https://developer.revolut.com/docs/guides/build-banking-apps/introduction-to-the-open-banking-api/who-can-access-the-api), [Crypto Ramp API](https://developer.revolut.com/docs/api/crypto-ramp), [partner integration](https://developer.revolut.com/docs/guides/crypto-ramp/get-started/integrate-with-revolut-ramp).
 
+<a id="provider-api-extensibility"></a>
+
+### 2.3. Provider-independent API extensibility (2026-12-15)
+
+ACCEPTED design requirement – project owner's clarification in line with [UCSN-Wallet W09.1](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w091--external-provider-apis-and-interoperability). Design the wallet and associated interfaces to allow optional, provider-independent API connections to other service providers. A shared versioned UCSN API/SDK and separate adapters are proposed: the wallet may access external services and external applications may access separately authorized UCSN functions. Examples include financial, merchant and accounting services. User access is purpose-limited and revocable; private keys and disposal rights stay with the owner, and providers receive no consensus rights. Essential operation and consensus must not depend on these optional connections.
+
+This is an architectural extensibility requirement, not a concrete API standard, verified partnership or new implementation task. Specific provider integration research and development remain deferred until after a working core version under POST-R001's sequencing.
+
 ## Reconciliation with the first study
 
 [Philosophical concept](../../docs/en/01_PHILOSOPHY.md)

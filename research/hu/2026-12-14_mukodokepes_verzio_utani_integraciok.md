@@ -44,6 +44,14 @@ Kutatandó a közvetlen és köztes szolgáltatón keresztüli átváltás, a fi
 
 **Hivatalos kiinduló források (2026-12-14):** [Open Banking API](https://developer.revolut.com/docs/api/open-banking), [hozzáférési feltételek](https://developer.revolut.com/docs/guides/build-banking-apps/introduction-to-the-open-banking-api/who-can-access-the-api), [Crypto Ramp API](https://developer.revolut.com/docs/api/crypto-ramp), [partneri integráció](https://developer.revolut.com/docs/guides/crypto-ramp/get-started/integrate-with-revolut-ramp).
 
+<a id="provider-api-extensibility"></a>
+
+### 2.3. Szolgáltatófüggetlen API-bővíthetőség (2026-12-15)
+
+ACCEPTED design requirement – projektgazdai pontosítás, összhangban az [UCSN-Wallet W09.1 követelménnyel](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w091--külső-szolgáltatói-api-k-és-interoperabilitás). A tárca és a kapcsolódó interfészek kialakítása tegye lehetővé más szolgáltatók opcionális, API-alapú csatlakozását, szolgáltatófüggetlenül. Javasolt a közös, verziózott UCSN API/SDK és elkülönített adapterek: a tárca elérhessen külső szolgáltatásokat, külső alkalmazások pedig külön engedélyezett UCSN-funkciókat. Például pénzügyi, kereskedői és könyvelési szolgáltatások. A felhasználói hozzáférés célhoz kötött, visszavonható; a privát kulcs és a rendelkezési jog a tulajdonosnál marad, szolgáltató nem kap konszenzusjogot. Az alapműködés és a konszenzus nem függhet ezektől az opcionális kapcsolatoktól.
+
+Ez architekturális bővíthetőségi követelmény, nem konkrét API-szabvány, igazolt partnerkapcsolat vagy új implementációs feladat. A konkrét szolgáltatói integrációs kutatás és fejlesztés továbbra is csak a működőképes alapverzió után, a POST-R001 sorrend szerint történhet.
+
 ## Összefésülés az első tanulmánnyal
 
 [Filozófiai koncepció](../../docs/hu/01_FILOZOFIA.md)
