@@ -1,0 +1,128 @@
+[
+  {
+    "variant": "r2_v1",
+    "faults": false,
+    "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2",
+    "vectors": [
+      {
+        "kind": "payments",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631004686b2b17813c951c3fcc438640e6e21a9ffab381209cfbd0ecbbcde7759d3017fc7df2683dde1eb3f4317b96c5c81f8c21d0a68bbef55b129c61353f770f7b5000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "6c79b9c7b990d9881d3d05b07419839bc0daaae66a218ea1c98fc82f12ef3cf100000000000002c3",
+        "nonce": 707,
+        "sha256d": "000d32de6ed0513accb1ef328f9f06ab37e9ef4031ee1ffba7f5f469974a787b"
+      },
+      {
+        "kind": "profile",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631004686b2b17813c951c3fcc438640e6e21a9ffab381209cfbd0ecbbcde7759d301231ce537dc5320401c345bc66954a6118dd9f66e39de52107725c07bef0890de000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "29fae6775c59224fd42948074c2d308d9bd1c6f0d43dd191087e3db09d66a2b00000000000000338",
+        "nonce": 824,
+        "sha256d": "000d56c46324fffa26d4633a54e5d57031461819ebbcce8f166be73a46d91906"
+      }
+    ]
+  },
+  {
+    "variant": "r2_v2",
+    "faults": false,
+    "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2",
+    "vectors": [
+      {
+        "kind": "payments",
+        "header": "5543534e2d5330342d4c41422d534841323536442d763100f2140355bc913adb34a7bd3a0641b1e006e0a92f564bdc0541f81f441ae73e391016d9d46bd04e5d1901e3a37b77b7345dac2241ce3fef85992fd211d7eebd67000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "c1bce3db16d7cd51d861eb1af09cbabd3c5964df29f718eb41ea34071d1a8eda0000000000000b57",
+        "nonce": 2903,
+        "sha256d": "000046c0bb281d0ce2dc3d7b6b9eb9b4ae9d139132ac226b2356b4dd635566ef"
+      },
+      {
+        "kind": "profile",
+        "header": "5543534e2d5330342d4c41422d534841323536442d763100f2140355bc913adb34a7bd3a0641b1e006e0a92f564bdc0541f81f441ae73e3993d7a86da7656c541e98d377b922856186ade97a041a3e144b9d425627dbdfcc000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "a37bb8cf0ba58e94925a1201b2e92fd14f2cd5ecc80f94f86a6d45d77d4351a50000000000000157",
+        "nonce": 343,
+        "sha256d": "000132c4f2867317b27dc16c9ad4aab5b2115ccb974eadb68c97ab18cb2c4064"
+      }
+    ]
+  },
+  {
+    "variant": "dag2",
+    "faults": false,
+    "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2",
+    "vectors": [
+      {
+        "kind": "payments",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631005bd0f4c5583c800ef7d148af203ab0761eeb8ab1fd7faafd8a1bae321f24239c9c454f1578e8ee963063162bc8bdd341808e3bd2d134a67350eb1785a2bf7363000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "462e638c71876522b3bf4d52fefde33d6c442afe0a363565444fdaa5b3bf2a4900000000000019b3",
+        "nonce": 6579,
+        "sha256d": "000adddcbcb069aa993a588e9f8c78cff33a033db44d10603f212023ee461719"
+      },
+      {
+        "kind": "profile",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631005bd0f4c5583c800ef7d148af203ab0761eeb8ab1fd7faafd8a1bae321f24239c937113243273fbc1246bc4c7824c01eff21389ce4e214b6cdac1f02acb3bab26000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "19525630dbfcbb4218e87f6c1cd66e6bba32bb3e38646c1496d96e363c54d6a400000000000028e9",
+        "nonce": 10473,
+        "sha256d": "000d5757c40a27a5723dc6eb9b078b8ed1d03ce4c0c25755d3f5846c1817da3e"
+      }
+    ]
+  },
+  {
+    "variant": "r2_v1",
+    "faults": true,
+    "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2",
+    "vectors": [
+      {
+        "kind": "payments",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631004686b2b17813c951c3fcc438640e6e21a9ffab381209cfbd0ecbbcde7759d30179c2d7808bab9af757f8e1f01e46f392bdd066b8e6f1482537c12b4c7ddca909000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "9436300ad3873d4a6d04a1dad5c17c4de1ab052148438f0e38d9a8d08f174a1800000000000016ea",
+        "nonce": 5866,
+        "sha256d": "000701a73ce71352c3677808c5d97df6f5b6877c33f8c4cf038f0f95023b2089"
+      },
+      {
+        "kind": "profile",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631004686b2b17813c951c3fcc438640e6e21a9ffab381209cfbd0ecbbcde7759d3012218630d5ec811c047b322f1338f8da43c6c063715e8b3ec794fbd882edf90e5000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "1c5b1ecf358041363883f6303912eb0a9e3afe9ae26e1adf41327ecfb3f938ad000000000000218f",
+        "nonce": 8591,
+        "sha256d": "00007ddb68a469a1d642a7fe4a2275ce018832ed7ac3fb6927e8321cab18648b"
+      }
+    ]
+  },
+  {
+    "variant": "r2_v2",
+    "faults": true,
+    "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2",
+    "vectors": [
+      {
+        "kind": "payments",
+        "header": "5543534e2d5330342d4c41422d534841323536442d763100f2140355bc913adb34a7bd3a0641b1e006e0a92f564bdc0541f81f441ae73e395ba0bf03f4eb4a0103d8c5911c2572f56b1f8fc17c6e0244709c4fb3f1724b82000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "be6fb59289b36f84e1844c7f07afd74e03cf6d2fb1632f0bdbc86c5bf0c3aa780000000000000b01",
+        "nonce": 2817,
+        "sha256d": "000d9780ac754b30e63f81dcbc9d840d0ef00638cac87ee21c24d3e283deb139"
+      },
+      {
+        "kind": "profile",
+        "header": "5543534e2d5330342d4c41422d534841323536442d763100f2140355bc913adb34a7bd3a0641b1e006e0a92f564bdc0541f81f441ae73e3966163940d48d3afd371f62cc5ab69b4db874c5758b7820895d9928370fe39c70000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "c486142020c1d1061e8f3e4a03f400b208b9f1b5063201710ad335251d5305340000000000000389",
+        "nonce": 905,
+        "sha256d": "000fc32efd9ca043078c1c1a7b32077956e4a655636d1f66e341938333af919e"
+      }
+    ]
+  },
+  {
+    "variant": "dag2",
+    "faults": true,
+    "state": "91cc6aa120921778ff17a9865db3ed0d18bdff4512764e345aa4ece4820c19b2",
+    "vectors": [
+      {
+        "kind": "payments",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631005bd0f4c5583c800ef7d148af203ab0761eeb8ab1fd7faafd8a1bae321f24239ce805dadd83f06f6f74c8dd76431331a6ac7a8826361f081e6c560c0c1b0a9ce9000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "332cfd13d188562046879000a4d532772dc3241d1a2d6b2b1ebfe64afb89f31e00000000000009a3",
+        "nonce": 2467,
+        "sha256d": "000a8af4cf44a37827d43763a3ebcf2e1a73ca6b6a87d9dd751dd7f12e59c19a"
+      },
+      {
+        "kind": "profile",
+        "header": "5543534e2d5330342d4c41422d534841323536442d7631005bd0f4c5583c800ef7d148af203ab0761eeb8ab1fd7faafd8a1bae321f24239c50887e7b113abd90264810aee84b2e3f48af62ce1fa45a46085a6a93ce46b678000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "proof": "2ed9ed30c5e8482496c95a49f10739c24a2b19e987514a06fa2ea9f7da6c7bc10000000000000bba",
+        "nonce": 3002,
+        "sha256d": "0007c1604d87eb4fe0bf6f0771b6271a670c3ad9754090260f7091322cb32ef4"
+      }
+    ]
+  }
+]

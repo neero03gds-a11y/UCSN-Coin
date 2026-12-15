@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Hol tartunk? · 2026. december 15.
 
-**Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) alapján az R2-P9 v2 az elsődleges fejlesztési jelölt. A végleges választás az S07 hardvermérései után következik. A következő sprint az [S04, bányászat és blokkjogosultság](#s04).** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
+**Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) alapján az R2-P9 v2 az elsődleges fejlesztési jelölt. A végleges választás az S07 hardvermérései után következik. Az [S04, bányászat és blokkjogosultság](#s04) folyamatban van. Az első zárt próba eljárásáról a [Q15](QUESTIONS.md#q15) szerint döntés szükséges.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
 | Sprint | Jelenlegi állás |
 |---|---|
@@ -18,6 +18,7 @@
 | W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
 | [S02 · Laboreredmény](BOUNDED.md) | Replikánként 12 várakozó hellyel mind a hat futásban azonosítónként egyezett az eredmény a kontrollal. Futásonként 480 jóváírás és 240 foglalás előtti elutasítás történt. A sorok kiürültek. |
 | [S03 · Azonos erőforrások](../../experiments/equal_capacity/S03.md) | Hat tartós futás, 32 érzékenységi próba, 66 üzenetköltség-mérés és hat telítési konfiguráció. Mindegyik hosszú futásban ugyanaz a 480 fizetés teljesült, és ugyanaz a 240 kérelem kapott elutasítást. Mindhárom prototípus megmaradt. |
+| [S04 · Munkabizonyíték](../../experiments/mining/README.md) | 12 SHA-256d tesztvektor a három prototípusból. 36 helyes ellenőrzés és 132 elutasított idegen párosítás. A blokkelfogadás és a jutalomszabály változatlan. |
 
 <details>
 <summary>Korábbi S02-próbák és kontrollok</summary>
@@ -134,7 +135,9 @@ Azonos kérelmek, időzítés, gazdasági profil, CPU-, port- és összesített 
 <a id="s04"></a>
 ### S04 · Bányászat és blokkjogosultság
 
-**Állapot** – tervezett. [Q15–Q19](QUESTIONS.md#q15)
+**Állapot** – folyamatban. [Q15–Q19](QUESTIONS.md#q15)
+
+[December 15. · SHA-256d próba](../../experiments/mining/README.md). Az ellenőrző a helyi hálózatazonosítóból, az aláírt blokkból és a célértékből indult ki. A mérés a közzététel után történt. A Q15 döntési javaslata szerint az első zárt próbában önálló SHA-256d-t használjunk, az AuxPoW maradjon kutatási lehetőség. A blokk elfogadása előtti ellenőrzés, a nehézség, a lejárat, a jutalmazás és a hardvermérés hátravan.
 
 Rögzítsük a munkafeladatot, bizonyítékot, célértéket, nehézségállítást, párhuzamos munkák felosztását, blokkelfogadást és jutalmazást. Legyen közös ellenőrző tesztvektor és egyszerű referencia-bányász. A CPU, GPU és együttes végrehajtás mérendő lehetőségek.
 

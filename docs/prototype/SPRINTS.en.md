@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Current sprint · 15 December 2026
 
-**[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) gives R2-P9 v2 development priority. The final choice follows S07 hardware measurements. Next comes [S04, mining and block eligibility](#s04).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
+**[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) gives R2-P9 v2 development priority. The final choice follows S07 hardware measurements. [S04, mining and block eligibility](#s04) is under way. [Q15](QUESTIONS.en.md#q15) awaits a decision on the first closed trial.** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
 
 | Sprint | Current position |
 |---|---|
@@ -18,6 +18,7 @@
 | W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). [18 additional trials](READ_REPLICA_CATCHUP.md) measured reader catch-up with profile queries during settlement. |
 | [S02 · Lab results](BOUNDED.md#english) | All six runs with 12 pending places per replica matched the control for every ID. Each run credited 480 transfers and rejected 240 before HOLD. All queues drained. |
 | [S03 · Equal resources](../../experiments/equal_capacity/S03.md#english) | Six sustained runs, 32 sensitivity checks, 66 message trials and six saturation configurations. Every long run credited the same 480 and rejected the same 240 requests. All three prototypes remain available. |
+| [S04 · Proof of work](../../experiments/mining/README.md#english) | 12 SHA-256d vectors from three prototypes. Journal checks passed in 36 cases. All 132 mismatched pairs were rejected. Block acceptance and rewards are unchanged. |
 
 <details>
 <summary>Earlier S02 trials and controls</summary>
@@ -134,7 +135,9 @@ Match requests, arrival times, economic profile, CPU, port and aggregate link bu
 <a id="s04"></a>
 ### S04 · Mining and block eligibility
 
-**Status** – planned. [Q15–Q19](QUESTIONS.en.md#q15)
+**Status** – in progress. [Q15–Q19](QUESTIONS.en.md#q15)
+
+[15 December · SHA-256d trial](../../experiments/mining/README.md#english). The verifier uses the local network identity, signed block and target. The experiment ran after publication. Proposal pending owner approval under Q15. Use standalone SHA-256d in the first closed trial and keep AuxPoW under research. Candidate validation before acceptance, difficulty, expiry, rewards and hardware measurements remain open.
 
 Specify work, proof, target, difficulty adjustment, independent work ranges, block acceptance and reward rules. Provide shared test vectors and a reference miner. Evaluate CPU, GPU and combined execution.
 

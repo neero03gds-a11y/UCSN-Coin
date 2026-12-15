@@ -81,6 +81,8 @@ A következő lépcsőben különálló csomópontfolyamatokat, csomópontonkén
 
 > **[S02 zárómérés](BOUNDED.md) · [d6cea666](https://github.com/neero03gds-a11y/UCSN-Coin/tree/d6cea666935370eb5569d47e13b8bc72c05e317d).** A replikák egyenként legfeljebb 12 függő kérelmet fogadtak. A torlódás miatt elhalasztott példányokat a kliens az eredeti aláírással küldte újra. Hat futásban külön ellenőriztük a töredék lejáratát, a tárolási nyugta elvesztését és a könyvelés utáni ismétlést. A kieséses futásokban a felzárkózás után is mind a 720 azonosító pénzügyi eredménye egyezett a kontrollal. A küldőoldali tárolás nőhet. A több kötegen át tartó elszigetelés és a tartós adatvesztés további vizsgálatot igényel.
 
+> **[S04 · A konszenzus határa](../../experiments/mining/README.md) · 2026. december 15.** A három replika naplójából utólag ellenőriztük a munkabizonyítékot. A feladatot a hálózati leíró és az aláírt blokk lenyomatához kötöttük. Mind a 36 egyező eset sikerült, a 132 eltérő feladathoz adott bizonyítékot elutasítottuk. A mérés egyetlen folyamatban történt. A különálló node-ok, saját kulcsok és az elfogadás előtti ellenőrzés továbbra is nyitottak.
+
 ### 2.4. A 10 blokk/másodperces referencia időkezelése
 
 A gazdasági motor egész másodpercekben számol, és blokkonként szigorúan növekvő időértéket követel. Így egy logikai másodpercen belül legfeljebb egy blokkot tud időbélyegezni. A DAG-referencia másodpercenként tíz kibocsátásra jogosító blokkot feltételez. A készlet- és felezésszámítás ettől még helyes lehet, az ilyen ütemű időbeli működés viszont külön igazolást igényel.

@@ -61,8 +61,8 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 
 | ID | Type | Open item |
 |---|---|---|
-| <a id="q15"></a>Q15 | D | Which proof of work, inputs and verification rules should be used? Assess earlier SHA-256d and AuxPoW ideas with test vectors. |
-| <a id="q16"></a>Q16 | M | CPU, GPU or combined execution? Partition work without overlap, measure stale work and preserve node resources. Validate on hardware in S07. |
+| <a id="q15"></a>Q15 | D | Which proof of work, inputs and verification rules should be used? Assess earlier SHA-256d and AuxPoW ideas with test vectors. [2026-12-15](../../experiments/mining/README.md#english) **Open.** Standalone SHA-256d proposed for the first closed trial. The post-publication experiment validates 12 vectors. No AuxPoW validation or final protocol choice. |
+| <a id="q16"></a>Q16 | M | CPU, GPU or combined execution? Partition work without overlap, measure stale work and preserve node resources. Validate on hardware in S07. [2026-12-15](../../experiments/mining/README.md#english) One, two and seven disjoint lanes found the same minimum for all 12 jobs. Sequential execution only. Device performance remains unmeasured. |
 | <a id="q17"></a>Q17 | D | What block interval, retarget window, limits and restart rules apply? Test abrupt capacity changes and long pauses. |
 | <a id="q18"></a>Q18 | D | Which concurrent or competing blocks earn rewards? Resolve final order, reorganisations and orphan blocks without double issuance or fees. |
 | <a id="q19"></a>Q19 | D | How should solo and pool mining, work distribution, shares and payouts operate? Decide the initial test scope. |

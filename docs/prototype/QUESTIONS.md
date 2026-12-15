@@ -61,8 +61,8 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 
 | ID | Típus | Nyitott tétel |
 |---|---|---|
-| <a id="q15"></a>Q15 | D | Mi legyen a munkabizonyíték algoritmusa, bemenete és ellenőrzési szabálya? A korábbi SHA-256d és AuxPoW ötletek státuszát is tisztázzuk tesztvektorokkal. |
-| <a id="q16"></a>Q16 | M | CPU, GPU vagy együttes végrehajtás célszerű? Hogyan osztjuk fel átfedés nélkül a keresési tartományt, mérjük az elavult munkát és védjük a node erőforrásait? S07-ben kell hardveren igazolni. |
+| <a id="q15"></a>Q15 | D | Mi legyen a munkabizonyíték algoritmusa, bemenete és ellenőrzési szabálya? A korábbi SHA-256d és AuxPoW ötletek státuszát is tisztázzuk tesztvektorokkal. [2026-12-15](../../experiments/mining/README.md) **Nyitott.** Az első zárt próbára önálló SHA-256d a javaslat. A közzététel utáni kísérlet 12 tesztvektort igazolt. Az AuxPoW ellenőrzése és a végleges protokollválasztás hátravan. |
+| <a id="q16"></a>Q16 | M | CPU, GPU vagy együttes végrehajtás célszerű? Hogyan osztjuk fel átfedés nélkül a keresési tartományt, mérjük az elavult munkát és védjük a node erőforrásait? S07-ben kell hardveren igazolni. [2026-12-15](../../experiments/mining/README.md) Egy, két és hét átfedésmentes keresési tartományból mind a 12 feladathoz ugyanazt a legkisebb megoldást kaptuk. A futtatás soros volt, a hardveres teljesítmény nyitott. |
 | <a id="q17"></a>Q17 | D | Mi a célzott blokköz, a nehézségállítás ablaka, határa és újraindítási szabálya? Vizsgáljuk hirtelen kapacitásváltozás és hosszú leállás mellett. |
 | <a id="q18"></a>Q18 | D | Mely párhuzamos vagy versengő blokkok jogosítanak jutalomra? Hogyan hat a végleges sorrend, átszervezés és árva blokk az egyszeri kibocsátásra és tranzakciós díjakra? |
 | <a id="q19"></a>Q19 | D | Hogyan működjön az önálló és a közös bányászat, a munkamegosztás, a részmunka igazolása és a pool elszámolása? Mely funkciók kellenek az első tesztverzióhoz? |

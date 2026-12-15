@@ -70,6 +70,21 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S04 · Q15–Q16 · Munkabizonyíték / Proof of work
+
+[Coin 861e1196](https://github.com/neero03gds-a11y/UCSN-Coin/tree/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c) · [Wallet 763f2ee0](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/763f2ee0951f0a1dab58f6fc63cbdec550dd8060/docs/hu/08_CAKE_KOMPATIBILITAS.md) · [Mérés és parancsok / Results and commands](../../experiments/mining/README.md) · [Vektorok / Vectors](../../experiments/mining/vectors.json)
+
+A SHA-256d jelöltet a már elfogadott blokkokon mértük, így a gráf nonce mezője és a pénzügyi szabályok változatlanok. R2-P9 v1, R2-P9 v2 és DAG-2 egyenként négy vektort adott. A Q15 döntés, az AuxPoW vizsgálata és a hardvermérés nyitott. A Wallet új kompatibilitási jelentése az S05 felületét érinti. A bányászati próba nem módosítja a tárcakapcsolatot.
+
+Each of R2-P9 v1, R2-P9 v2 and DAG-2 supplied four vectors. Testing SHA-256d on accepted blocks preserves the graph nonce and monetary rules. Q15, AuxPoW research and hardware measurements remain open. The updated Wallet compatibility review concerns the S05 interface, which this experiment leaves unchanged.
+
+6 bányászati, 9 kapcsolódó rendszer- és 3 dokumentációs teszt sikerült. Az OpenSSL 12 eredményt igazolt. / 6 mining, 9 system and 3 documentation tests passed. OpenSSL verified 12 results.
+
+```sh
+(cd simulations/computational/system_lab && python -B -m unittest -v test_wallet_baseline test_s021 test_system_address)
+python -B -m unittest discover -s docs/prototype -v
+```
+
 ### 2026-12-15 · Q14 és a Wallet alapváltozata / Q14 and the Wallet base version
 
 [Coin b6e68cb6](https://github.com/neero03gds-a11y/UCSN-Coin/tree/b6e68cb66ef62dbb63b06c3322ae79bf60ee1105) · [Wallet 45c2a17a](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin) · [Próba / Test](../../simulations/computational/system_lab/test_wallet_baseline.py)
