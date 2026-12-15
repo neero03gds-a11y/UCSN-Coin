@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Wallet register](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Open items](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md)
 
-[Ten sprints to testnet preparation](SPRINTS.en.md) · [Decision and verification register](QUESTIONS.en.md) · [New equal capacity comparison](../../experiments/equal_capacity/README.md)
+[Ten sprints to testnet preparation](SPRINTS.en.md) · [Decision and verification register](QUESTIONS.en.md) · [S03 equal capacity measurements](../../experiments/equal_capacity/S03.md#english)
 
 [Magyar](README.md) · [Source branches and change tracking](SOURCES.md) · [Run guide](../../simulations/computational/system_lab/README.en.md) · [Decision map](../en/09_CURRENT_SOURCES.md)
 
@@ -90,6 +90,7 @@ In the [acknowledgement and failover trial](../../experiments/hold_notice/FALLBA
 - [S02.3](PARTITION_SETTLEMENT.md#english) isolates both ordering and wallet endpoints. With all signed requests, the pair can settle at L2 before rejoin. The returning peer verifies certificates in local dependency order. Publication waits for agreement.
 - [Sustained load](SUSTAINED.md#english) measures local queues, voting during propagation and rejoin across 720 signed payment requests. The [results](../../experiments/system_address/sustained/summary.json) separate arrivals from final drain.
 - The [S02 results](BOUNDED.md#english) track backpressure, retries and final posting per ID. The 12-place limit applies to pending requests at each receiver in this experiment.
+- [S03](../../experiments/equal_capacity/S03.md#english) applies a rotating limit on v2 while keeping 1,072 aggregate frame opportunities. Queues, CPU, storage and recovery are measured separately. Physical costs remain open.
 - **Separate workload.** The [720-request C6 experiment](../../simulations/computational/block_geometry/T05_integrated_scheduling/C6_RETRY.md) restores edge 1 → 2 at tick 165 instead of 300 to exercise contention on the shared routes. It has its own [execution and comparison results](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584). Its historical fees and sequential stages require separate interpretation.
 - **Network work ahead.** The [I4–I7 plan](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md) covers continuous parallel load, the full fault matrix, matched resources, sustained scaling measurements and then simplification. The short trial requires 1–3 requests per predefined window and at least one successful transfer. The lab runs no live payments, multi-host network or CPU/GPU miner.
 - **Accounting questions.** Sub-atom levies and the final halving remainder are open. The [precision test](../../simulations/computational/system_lab/test_precision.py) accounts for the full normal reserve, but average rewards increase from 1 to 11 atoms in cycle 34.

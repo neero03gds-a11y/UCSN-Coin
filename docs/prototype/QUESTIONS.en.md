@@ -51,11 +51,11 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 
 | ID | Type | Open item |
 |---|---|---|
-| <a id="q11"></a>Q11 | M | Which topology wins under which load? Beyond aggregate slots, match latency, physical cost, faults and resource distribution. |
-| <a id="q12"></a>Q12 | M | Which sizes, traffic patterns, durations, seeds and repetitions are representative? Measure saturation, steady throughput, queue growth and tail latency. |
-| <a id="q13"></a>Q13 | M | What block size, parent candidate set, route count and redundancy level work? Check P9 rank equivalence and missing-parent recovery. |
-| <a id="q14"></a>Q14 | D | Which performance, cost and reliability criteria select the default? Record weights and disqualifiers before selection and revisit in S09. |
-| <a id="q63"></a>Q63 | M | What does each message type add under equal capacity? Separate serialized size, hop bytes, retries, recovery, latency and CPU per payment and per operation. |
+| <a id="q11"></a>Q11 | M | Which topology wins under which load? Beyond aggregate slots, match latency, physical cost, faults and resource distribution. [S03 · 2026-12-15](../../experiments/equal_capacity/S03.md#english) S03 used two physical graphs, 64 nodes and 1,072 directed frame opportunities with matched port and CPU limits. Deployment costs remain for S06–S07. |
+| <a id="q12"></a>Q12 | M | Which sizes, traffic patterns, durations, seeds and repetitions are representative? Measure saturation, steady throughput, queue growth and tail latency. [S03 · 2026-12-15](../../experiments/equal_capacity/S03.md#english) Tested 720 requests, 48-request sensitivity and 139-tick congestion. Larger populations and long-run stability remain open. |
+| <a id="q13"></a>Q13 | M | What block size, parent candidate set, route count and redundancy level work? Check P9 rank equivalence and missing-parent recovery. [S03 · 2026-12-15](../../experiments/equal_capacity/S03.md#english) Checked the reference P9 ranking on every R2 block and missing parents on all variants. The report lists observed sizes and parent counts. Optimal bounds remain open. |
+| <a id="q14"></a>Q14 | D | Which performance, cost and reliability criteria select the default? Record weights and disqualifiers before selection and revisit in S09. [S03 · 2026-12-15](../../experiments/equal_capacity/S03.md#english) No aggregate score or default selected. The proposal requires financial correctness, complete recovery and compliance with resource limits before considering costs and performance. Owner decision pending. |
+| <a id="q63"></a>Q63 | M | What does each message type add under equal capacity? Separate serialized size, hop bytes, retries, recovery, latency and CPU per payment and per operation. [S03 · 2026-12-15](../../experiments/equal_capacity/S03.md#english) 66 paired runs report encoded bytes, traffic, latency, CPU, duplicate and repair counters and normalized costs. W04 request, accept, decline and receipt are synthetic. Repeat after final encoding. |
 
 ## [S04 · Mining and block eligibility](SPRINTS.en.md#s04)
 

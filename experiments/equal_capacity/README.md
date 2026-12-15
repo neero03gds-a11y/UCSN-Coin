@@ -1,5 +1,9 @@
 # UCSN-Coin · Azonos összkapacitás / Equal aggregate capacity
 
+**[S03 · Tartós mérés és telítés](S03.md)** · **[S03 · Sustained and saturation results](S03.md#english)**
+
+Az alábbi 56 rövid futás és a C6 történeti kontroll. Az S02 folyamatos terhelését az új jelentés vizsgálja. The following 56 runs and C6 remain historical controls. The new report covers concurrent S02 traffic.
+
 2026-12-15 · [S03](../../docs/prototype/SPRINTS.md#s03) · [Q11–Q14](../../docs/prototype/QUESTIONS.md#q11) · [English](#english) · [short.json](short.json) · [C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747)
 
 **Kérdés.** Megmarad-e a v2 előnye, ha a húsz külön irányított kapcsolat kapacitását ugyanabból a keretből kell biztosítani? A rövid próbákban és a 720 kéréses C6 mérésben is megmaradt. Az előny mértéke függ attól, hogy melyik kapcsolatra mennyi kapacitás jut.

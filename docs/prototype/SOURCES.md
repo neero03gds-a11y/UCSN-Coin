@@ -70,6 +70,14 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S03 · Azonos erőforrások / Equal resources
+
+[Alap / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/3ee9ecd8c73d33f65f49eafef6ae6ec457fbddd7) · [Kód és adatok / Code and data](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd/experiments/equal_capacity) · [Jelentés és reprodukció / Report and commands](../../experiments/equal_capacity/S03.md) · [Sprint](SPRINTS.md#s03) · [Wallet](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/0937dbbaf5a699aba476d0ddccc6768fa0950545)
+
+Az S02 terhelését a korábbi sávkorlátozóval futtattuk. A kapcsolatok elrendezése, a terhelés, az induló állapot és az üzenettípusok hatását külön vizsgáltuk. A telítési kontroll külön ellenőrzi a kiosztható és a ténylegesen használt portkeretet. A Wallet profil- és szavazási döntéseihez itt csak forgalmi próba tartozik.
+
+We reused the S02 workload with the existing capacity limiter. Graph, arrival, opening and message effects were measured separately. Saturation checks distinguish achievable and observed port use. Wallet profile and voting decisions are represented only as traffic here.
+
 ### 2026-12-15 · S02 · Korlátozott befogadás és laboreredmény / Bounded admission and lab results
 
 [Kód és adatok / Code and data](https://github.com/neero03gds-a11y/UCSN-Coin/tree/d6cea666935370eb5569d47e13b8bc72c05e317d/experiments/system_address) · [Alap / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/bfb744b94419f1498ca709b4e3c5ce289a0a962a) · [Mérés, parancsok, határok / Results, commands and scope](BOUNDED.md) · [Sprint](SPRINTS.md#s02)

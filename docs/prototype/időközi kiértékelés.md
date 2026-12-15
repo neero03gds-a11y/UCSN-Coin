@@ -192,6 +192,8 @@ Mindhárom változatot megtartanám. Az R2-P9 v2 lenne a fejlesztés fő jelölt
 
 > **Az adatok ellenőrizve · [S03](SPRINTS.md#s03) és [Q14](QUESTIONS.md#q14).** Lefuttattam a [C6 összesítő ellenőrzését](../../experiments/equal_capacity/verify_c6.py), és a nyers számlálókból újraszámoltam a három százalékos eltérést. Mindhárom érték egyezik. A v2 protokollforgalma a v1-hez képest 80,12%-kal kisebb, a blokkforgalma 1,01%-kal nagyobb volt. A teljes C6 szimulációt most nem ismételtem meg. Az alapértelmezett architektúra kiválasztása nyitott, mindhárom prototípus megmaradt.
 
+> **[S03 · Új mérés](../../experiments/equal_capacity/S03.md) · [399b4711](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd).** A v2 húsz külön iránya a közös 1072 kerethelyből kapott kapacitást. A 720 kérelmes párhuzamos terhelésben a v2 a v1-hez képest 45,30%-kal kevesebb időrést használt, további kiesésekkel 45,41%-kal kevesebbet. A hat hosszú futásban minden azonosító pénzügyi eredménye egyezett. A C6 más terhelést és ütemezést használt. A mostani mérés támogatja a v2 további vizsgálatát. A tényleges hardverköltség és a Q14 döntés nyitott.
+
 ## 5. Javasolt fejlesztési sorrend
 
 | Prioritás | Feladat | Ellenőrzött állapot · 2026. december 15. |

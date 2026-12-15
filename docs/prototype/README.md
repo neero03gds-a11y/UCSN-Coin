@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Tárcadöntések](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Nyitott tételek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md)
 
-[Tíz sprint a teszthálózatig](SPRINTS.md) · [Döntési és mérési feladatok](QUESTIONS.md) · [Új összevetés azonos összkapacitással](../../experiments/equal_capacity/README.md)
+[Tíz sprint a teszthálózatig](SPRINTS.md) · [Döntési és mérési feladatok](QUESTIONS.md) · [S03 mérések azonos összkerettel](../../experiments/equal_capacity/S03.md)
 
 [English](README.en.md) · [Forráságak és változáskövetés](SOURCES.md) · [Futtatási útmutató](../../simulations/computational/system_lab/README.md) · [Döntéstérkép](../hu/09_AKTUALIS_FORRASOK.md)
 
@@ -90,6 +90,7 @@ A [nyugtázott közvetlen értesítés és tartalékút](../../experiments/hold_
 - Az [S02.3 próba](PARTITION_SETTLEMENT.md) a sorrendképző és a pénzügyi végpontot együtt választja le. Az elérhető páros a teljes, aláírt köteg alapján már a szakadás alatt elszámolhat. A visszatérő replika a helyi állapotából következő műveletek tanúsítványait ellenőrzi. A blokkot az egyezés után tesszük közzé.
 - A [tartós terhelési próba](SUSTAINED.md) 720 fizetési kérés mellett méri a helyi sorokat, a blokkterjesztéssel átfedő szavazást és a felzárkózást. A [mérési naplók](../../experiments/system_address/sustained/summary.json) külön mutatják az érkezés végét és az utolsó könyvelést.
 - Az [S02 zárómérése](BOUNDED.md) azonosítónként követi a torlódás miatti halasztást, az újraküldést és a könyvelést. A 12 helyes korlát a kísérletben a replikánként várakozó kérelmekre vonatkozik.
+- Az [S03](../../experiments/equal_capacity/S03.md) 1072 közös kerethellyel mérte a három változatot. A v2 forgó korlátozást kapott. A sorokat, a CPU-igényt, a tárolást és a helyreállítást külön mértük. A fizikai költségek még nyitottak.
 - **Külön terhelés** a [720 kéréses C6](../../simulations/computational/block_geometry/T05_integrated_scheduling/C6_RETRY.md). A korábbi 300 helyett a 165. időrésben áll helyre az 1 → 2 él, így a közös útvonalakon előáll a vizsgált versenyhelyzet. A [futás és az összehasonlító lépés](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) saját eredménye alapján értékelhető. A történeti díjak és a soros végrehajtási szakaszok miatt a rövid próbától elkülönítve kezeljük.
 - **A következő hálózati feladatok** az [I4–I7 terv](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md) szerint a folyamatos párhuzamos terhelés, a teljes hibamátrix, azonos erőforrások, tartós skálázási mérés, majd az egyszerűsítés. A rövid próba előre megadott ablakonként 1–3 kérelmet és legalább egy sikeres utalást igényel. Éles pénzforgalmat, többgépes hálózatot és CPU/GPU-bányászt ez a labor nem működtet.
 - **Nyitott elszámolási részletek** az atom alatti jutalék és az utolsó felezési maradvány. A [pontossági próba](../../simulations/computational/system_lab/test_precision.py) szerint a normál keret összege pontos, de a 34. ciklusban az átlagos jutalom 1-ről 11 atomra nő.

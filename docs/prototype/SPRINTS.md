@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Hol tartunk? · 2026. december 15.
 
-**Az [S02](#s02) laborpróbái lezárultak. Az [S03](#s03) következik azonos erőforrásokkal.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
+**Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) még nyitott. A következő sprint az [S04, bányászat és blokkjogosultság](#s04).** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
 | Sprint | Jelenlegi állás |
 |---|---|
@@ -17,6 +17,7 @@
 | S01 · Elfogadva és tesztelve | A visszatérő címzett a végleges jóváírást kapja. A korábbi foglalási értesítés újraküldése nyugta nélkül is lezárul. A bizonyíték megőrzése külön kérdés. |
 | W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
 | [S02 · Laboreredmény](BOUNDED.md) | Replikánként 12 várakozó hellyel mind a hat futásban azonosítónként egyezett az eredmény a kontrollal. Futásonként 480 jóváírás és 240 foglalás előtti elutasítás történt. A sorok kiürültek. |
+| [S03 · Azonos erőforrások](../../experiments/equal_capacity/S03.md) | Hat tartós futás, 32 érzékenységi próba, 66 üzenetköltség-mérés és hat telítési konfiguráció. Mindegyik hosszú futásban ugyanaz a 480 fizetés teljesült, és ugyanaz a 240 kérelem kapott elutasítást. Mindhárom prototípus megmaradt. |
 
 <details>
 <summary>Korábbi S02-próbák és kontrollok</summary>
@@ -40,7 +41,7 @@
 
 - A [három prototípus](README.md) közös, egyfolyamatos laborban fut. Az I1–I2 eredményei a vizsgált modellben érvényesek. Az I3–I6 teljes lezárásához még kell egyidejű terhelés, teljes hibavizsgálat, mért hardverköltség és skálázási adat. [I1–I7 eredeti terv](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 - A [korábbi C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) mindhárom ága, összevetése és I4b2a ellenőrzése sikerült. Rendszerenként 720 kérelem, 649 teljesítés, 71 elutasítás. A C5 sorrend és a C6 végrehajtás külön szakasz. A [24 rövid gazdasági próba](../../simulations/computational/system_lab/evidence/comparison.md) terhelése eltér.
-- A [21 értesítési](../../experiments/hold_notice/README.md) és [36 tartalékút-próba](../../experiments/hold_notice/FALLBACK.md) külön kísérlet. Az [S01 közös mérése](../../experiments/hold_notice/INTEGRATED.md) ezekre épül. Az [azonos összkapacitású összevetés](../../experiments/equal_capacity/README.md) előrehozott S03-részmérés. Az [azonos összkeretű C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) sikeres. A v2 94 241, a v1 és a DAG-2 egyenként 205 955 szimulációs időegységet használt. A teljes S03-hoz az S02 terhelését is meg kell ismételni.
+- A [21 értesítési](../../experiments/hold_notice/README.md) és [36 tartalékút-próba](../../experiments/hold_notice/FALLBACK.md) külön kísérlet. Az [S01 közös mérése](../../experiments/hold_notice/INTEGRATED.md) ezekre épül. Az [azonos összkapacitású összevetés](../../experiments/equal_capacity/README.md) előrehozott S03-részmérés. Az [azonos összkeretű C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) sikeres. A v2 94 241, a v1 és a DAG-2 egyenként 205 955 szimulációs időegységet használt. Az [S03 zárómérésében](../../experiments/equal_capacity/S03.md) az S02 terhelését is megismételtük.
 - A [gazdasági döntések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) és a [nyitott kérdések](QUESTIONS.md) elkülönülnek. Egy mérés önmagában nem módosítja az elfogadott szabályokat.
 
 ## Tíz sprint
@@ -122,9 +123,9 @@ Közben érkező új kérelmek mellett működjön együtt a sorrendképzés, fo
 <a id="s03"></a>
 ### S03 · Összevetés azonos erőforrásokkal
 
-**Állapot** – előrehozott szimuláció, a tartós párhuzamos összevetés nyitott. I4 és I6 előkészítése. [Q11–Q14](QUESTIONS.md#q11) · [Q63](QUESTIONS.md#q63)
+**Állapot** – [Az S03 laborfeltételei teljesültek](../../experiments/equal_capacity/S03.md) a [399b4711](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd) változaton. [Q11–Q14](QUESTIONS.md#q11) · [Q63](QUESTIONS.md#q63)
 
-**Kiegészítő próba.** Azonos alapforgalom mellett mérjünk kikapcsolt, egyenként engedélyezett és együttes tárcaüzenetekkel. Mindhárom architektúrához közöljük a többletköltséget típusonként. A korábbi 56 futás és a C6 az eredeti kontroll, a vegyes terhelés még mérendő.
+Az R2-P9 v2 az alapgráfon, azonos összkeret mellett 45,30%-kal, további kiesésekkel 45,41%-kal kevesebb időrést használt a v1-nél. A [költségtábla](../../experiments/equal_capacity/s03/costs.json) külön mutatja az aláírt üzeneteket és a szimulált borítékokat. A korábbi 56 futás és a C6 kontroll megmaradt. A fizikai költségek és az alapértelmezett architektúra kiválasztása nyitott. Az S04 első kérdése a [Q15](QUESTIONS.md#q15).
 
 Azonos kérelmek, időzítés, gazdasági profil, CPU-, port- és összesített hálózati keret. A hálózati geometriát és az eltérő hibákat külön közöljük. Az S02 után több topológiával, növekvő terheléssel, azonos kiesésekkel és eltérő induló állapotokkal is ismételjük meg.
 

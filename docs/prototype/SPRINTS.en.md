@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Current sprint · 15 December 2026
 
-**[S02](#s02) passed the laboratory criteria. Next is [S03, equal resources](#s03).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
+**[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) remains open. Next comes [S04, mining and block eligibility](#s04).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
 
 | Sprint | Current position |
 |---|---|
@@ -17,6 +17,7 @@
 | S01 · Accepted and tested | Final credit is available by recipient ID. An unacknowledged hold notice is retired. Proof retention is separate. |
 | W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). [18 additional trials](READ_REPLICA_CATCHUP.md) measured reader catch-up with profile queries during settlement. |
 | [S02 · Lab results](BOUNDED.md#english) | All six runs with 12 pending places per replica matched the control for every ID. Each run credited 480 transfers and rejected 240 before HOLD. All queues drained. |
+| [S03 · Equal resources](../../experiments/equal_capacity/S03.md#english) | Six sustained runs, 32 sensitivity checks, 66 message trials and six saturation configurations. Every long run credited the same 480 and rejected the same 240 requests. All three prototypes remain available. |
 
 <details>
 <summary>Earlier S02 trials and controls</summary>
@@ -40,7 +41,7 @@
 
 - [Three prototypes](README.en.md) share a single-process lab. I1–I2 results apply to the model tested. Completing I3–I6 requires simultaneous load, full failure testing, hardware costs and scaling data. [Original I1–I7 plan](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 - [Original C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) passed all three arms, comparison and I4b2a regression. Each variant processed 720 requests with 649 successes and 71 rejections. C5 ordering and C6 execution are separate stages. The [24 short economic trials](../../simulations/computational/system_lab/evidence/comparison.md) use a different load.
-- The [21 notice trials](../../experiments/hold_notice/README.md) and [36 fallback trials](../../experiments/hold_notice/FALLBACK.md) are separate experiments. S01 integrates them. The [equal aggregate capacity comparison](../../experiments/equal_capacity/README.md) covers part of S03 early. [Matched C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) passed with 94,241 ticks for v2 and 205,955 each for v1 and DAG-2. Repeat with the continuous S02 workload to complete S03.
+- The [21 notice trials](../../experiments/hold_notice/README.md) and [36 fallback trials](../../experiments/hold_notice/FALLBACK.md) are separate experiments. S01 integrates them. The [equal aggregate capacity comparison](../../experiments/equal_capacity/README.md) covers part of S03 early. [Matched C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) passed with 94,241 ticks for v2 and 205,955 each for v1 and DAG-2. The [S03 trials](../../experiments/equal_capacity/S03.md#english) repeated the concurrent S02 workload.
 - [Economic decisions](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215) and [open items](QUESTIONS.en.md) are separate. A trial alone cannot amend a decision.
 
 ## Ten sprints
@@ -122,9 +123,9 @@ Run ordering, holds, settlement, proof handling and block propagation together w
 <a id="s03"></a>
 ### S03 · Equal resource comparison
 
-**Status** – preliminary simulation, sustained comparison pending. Preparation for I4 and I6. [Q11–Q14](QUESTIONS.en.md#q11) · [Q63](QUESTIONS.en.md#q63)
+**Status** – [S03 laboratory criteria met](../../experiments/equal_capacity/S03.md#english) at [399b4711](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd). [Q11–Q14](QUESTIONS.en.md#q11) · [Q63](QUESTIONS.en.md#q63)
 
-**Additional test.** Keep base traffic fixed and switch wallet messages off, on separately and on together. Report incremental costs by type for each architecture. Retain the 56 short runs and C6 as controls. Mixed traffic still needs testing.
+R2-P9 v2 used 45.30% fewer ticks than v1 with the common link budget on the base graph and 45.41% fewer with additional outages. The [cost table](../../experiments/equal_capacity/s03/costs.json) separates signed messages and simulated envelopes. Earlier 56-run and C6 controls remain available. Physical deployment costs and default selection remain open. S04 starts with [Q15](QUESTIONS.en.md#q15).
 
 Match requests, arrival times, economic profile, CPU, port and aggregate link budgets. Publish network geometry and differences in faults separately. Repeat after S02 with multiple topologies, growing load, matched failures and varied initial states.
 
