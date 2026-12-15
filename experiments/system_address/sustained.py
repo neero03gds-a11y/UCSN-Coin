@@ -430,14 +430,14 @@ class Continuous(NoticeProtocol):
         return metrics
 
 
-def run(job):
+def run(job, protocol=Continuous):
     folder, variant, mode, count = job
     data, arrivals = workload(count)
     report = {}
     trial = f"{variant}-{mode}"
     partitions = {h: tuple(i for i in old.MEMBERS if i != offline)
                   for h, offline in PARTITIONS.items() if h <= len(data["blocks"]) and mode == "outage"}
-    factory = partial(Continuous, data=data, arrivals=arrivals, mode=mode, report=report)
+    factory = partial(protocol, data=data, arrivals=arrivals, mode=mode, report=report)
     with TemporaryDirectory() as work:
         base = Path(work)
         row = execute(data, variant, base/"journal", mode == "outage", notice_state=base/"state",

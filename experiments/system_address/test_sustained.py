@@ -91,6 +91,23 @@ class ArchiveTest(unittest.TestCase):
             self.node.archive(1)
         self.assertEqual(self.node.load(), altered)
 
+    def test_stale_certificate_after_next_decision(self):
+        data, _ = workload(15)
+        block = data["blocks"][1]
+        req = opening(data).requests(block, block["clock"][1])
+        for node in self.protocol.replicas.values():
+            node.archive(1)
+        self.protocol.agree(2, req)
+        for node in self.protocol.replicas.values():
+            state = node.load()
+            before = node.load()
+            self.assertEqual(state["epoch"], 2)
+            self.assertEqual(node.commit(state, self.cert), [])
+            stale = dict(self.cert, epoch=2)
+            self.assertEqual(node.commit(state, stale), [])
+            self.assertEqual(state, before)
+            self.assertEqual(node.load(), before)
+
     def test_later_round_survives_archival(self):
         self.node.tick(100)
         before = self.node.load()["rounds"]["2"]
