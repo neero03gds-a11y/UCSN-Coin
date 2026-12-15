@@ -4,7 +4,7 @@
 
 [8 decimal places](#ucsn-8) · [180 billion DAG reference](#dag-reference) · [Levies, activity issuance and season boundary](#m06-m08-20261215)
 
-[Fee options](#m01-fee) · [Reference turnover](#m02-reference) · [Proportional exclusion](#m03-exclusion) · [Cost-of-living index](#m04-index) · [Eligibility independent of wealth](#m05-eligibility) · [Halving and activity multiplier](#m07-m08) · [Sustainability study](#m10-coverage)
+[Fee options](#m01-fee) · [Reference turnover](#m02-reference) · [Proportional exclusion](#m03-exclusion) · [Cost-of-living index](#m04-index) · [Eligibility independent of wealth](#m05-eligibility) · [Halving and activity multiplier](#m07-m08) · [Sustainability study](#m10-coverage) · [Test-network cost measurement](#m10-testnet-miner-cost)
 
 <a id="ucsn-8"></a>
 
@@ -51,6 +51,18 @@ The owner's clarification supersedes inconsistent M06, M08, M09 and G11/G12 desc
 **M09.** The season ends when both normal and activity reserves reach zero. Pending payments have already been issued. Block production continues.
 
 **Simulation conventions.** Entitlement follows collection time. Transfers in the last issuing block still belong to the season. In a mixed 30-day period only subsequent collections contribute to the 33% miner share. The prototype keeps deferring missed activity stages after normal depletion, without consuming an unconditional extra stage. After a zero reference only positive levies qualify. Miner shares round down to whole atoms. User remainders stay reserved separately.
+
+<a id="m10-testnet-miner-cost"></a>
+
+## 2026-12-15 – M10/G12: test-network data-packet and transaction costs, conditional operating fee (ACCEPTED research task)
+
+Project owner's requirement: measure the actual network costs of processing and propagating transactions/data packets on the test network. If, following depletion of both issuance reserves, the 33% M06 miner levy share fails to cover necessary mining/network operating costs, investigate a supplemental operating fee on top of the community levy covering the shortfall. The supplemental fee goes entirely to mining/network maintenance and is not allocated again under the 33/67 community levy split. If coverage is sufficient, no separate fee is needed for this reason. The 67% community share is not reduced. The in-season M06 0/100 allocation and M08 issuance split remain unchanged; assess in-season sustainability and any reward-free intervals separately with other direct mining revenue.
+
+**Measurement requirement:** record serialized transaction size in bytes, actual network traffic (propagation, messages, retries and recovery), CPU, memory, disk and energy use of validation/state updates, baseline idle-network/empty-block production costs, incremental cost per transaction, throughput, latency, and hardware/network operating costs of maintaining nodes. Measure ordinary, more complex and differently sized transactions separately, as well as workload from wallet profile, voting and payment request messages if implemented. Use idle and multiple load levels, repeated measurements and equal network capacity; distinguish fee-bearing and fee-free protocol operations. Convert physical resource cost to monetary cost, then to UCSN using separate price scenarios; nominal test coins have no market price.
+
+**Illustrative coverage model (PROPOSED):** for a common accounting period let C be necessary operating cost and R be actually available direct mining revenue (after the season, the released 33% M06 levy share, respecting settlement delay), in the same currency. Shortfall H=max(0,C−R). H is an initial estimate of the aggregate supplemental fee needed. Per-transaction allocation (data size, actual resource requirements, load), minimum/maximum, time window, rounding, incentive/security buffer, zero transaction volume treatment, and verifiable fee parameters remain open. This is not a validated cost or automatically enforced protocol rule. Under M01, the final approved operating fee U, if any, must be shown separately from the community levy in the user's total debit.
+
+Measurement has not yet been performed; physical test-network measurement and economic evaluation are future tasks. The 33/67 allocation is unchanged; no new fee algorithm accepted and no integration.
 
 ## Earlier entries
 
