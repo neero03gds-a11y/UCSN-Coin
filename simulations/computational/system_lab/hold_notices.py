@@ -212,6 +212,44 @@ class NoticeProtocol(Protocol):
         self.mesh.stats["order_reannouncements"] += len(saved)
         self.mesh.stats["order_copies_restored"] += len(states) - len(saved)
 
+    def mark_submission(self, epoch):
+        # A lab restart must not act as a fresh client if all packets were in flight.
+        # This marker is neither evidence of admission nor an authorization to pay.
+        (self.path / f"submitted-{epoch}").touch()
+
+    def recover_admission(self, epoch, requests, states):
+        """Reannounce surviving signed envelopes before any local vote."""
+        key = str(epoch)
+        expected = set(map(request_ref, requests.values()))
+        previous = sorted(request_ref(r) for tx, r in self.requests.items() if tx not in requests)
+        require(0 < len(expected) == len(requests) <= batch.CAP
+                and not (self.path / f"window{epoch}").exists()
+                and set(states) == set(self.replicas), "unexpected admission window")
+        holders = {ref: [] for ref in expected}
+        for n, state in states.items():
+            require(state["epoch"] == epoch - 1 and state["root"] == self.root
+                    and set(state["certs"]) == {str(k) for k in range(1, epoch)}
+                    and sorted(state["done"]) == previous and key not in state["rounds"]
+                    and not state["deferred"], "wrong admission history or voting already started")
+            pending = state["pending"]
+            ids = sorted(pending)
+            value = encode([pending[ref] for ref in ids]).decode()
+            require(expected.issuperset(ids) and batch.batch_ids(value, self.verify) == ids,
+                    "invalid signed admission")
+            for ref in ids:
+                holders[ref].append(n)
+        require(all(holders.values()), "missing original signed request")
+        # No elected sender. Each holder can relay its own copy using the existing
+        # wire signature, receiver validation, deduplication and forwarding rules.
+        for ref, nodes in sorted(holders.items()):
+            if len(nodes) < len(states):
+                for n in nodes:
+                    body = states[n]["pending"][ref]
+                    self.dispatch(self.replicas, self.replicas[n].all("request", body=body))
+                    self.mesh.stats["admission_reannouncements"] += 1
+        self.mesh.drain()
+        return {n: node.load() for n, node in self.replicas.items()}
+
     def resume_unfinished_order(self, epoch, requests, states):
         """Continue a fixed, fully admitted batch with no durable decision yet."""
         key = str(epoch)
@@ -281,9 +319,15 @@ class NoticeProtocol(Protocol):
             if not all(have):
                 self.repair_partial_order(epoch, requests, states)
             return self.read_order(epoch, requests, replay=True)
-        if any(s["pending"] or str(epoch) in s["rounds"] or s["deferred"] for s in states.values()):
+        submitted = (self.path / f"submitted-{epoch}").exists()
+        if submitted or any(s["pending"] or str(epoch) in s["rounds"] or s["deferred"]
+                            for s in states.values()):
             self.requests.update(requests)
+            if any(len(s["pending"]) != len(requests) for s in states.values()):
+                states = self.recover_admission(epoch, requests, states)
             return self.resume_unfinished_order(epoch, requests, states)
+        if requests:
+            self.mark_submission(epoch)
         return super().agree(epoch, requests)
 
     def open_actor(self, node, directory):

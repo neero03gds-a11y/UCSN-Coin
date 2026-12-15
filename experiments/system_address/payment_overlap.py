@@ -152,6 +152,7 @@ class PaymentProbe:
                 require(tx not in self.requests, "reused payment ID")
                 self.requests[tx] = request
                 signed = decode(request_proof(old.OWNERS[src], request))
+                self.mark_submission(4)
                 for n, node in self.replicas.items():
                     def accept(packet, node=node, n=n):
                         replies = node.ingest(packet)

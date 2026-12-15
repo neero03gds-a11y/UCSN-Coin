@@ -38,7 +38,7 @@ Az R, A és B a meglévő L2-szavazás egymást követő szakaszai. A JSON `phas
 
 **Hatókör.** A futtató az ép állományok másolatából, azonos forgatókönyvvel és friss auditnaplókba dolgozik. A három helyi adatbázis elérhető. A vizsgálat nem állítja vissza a félbeszakadt névjegylekéréseket. A változó kötegtartalom, eltérő szavazási javaslatok, hálózati szakadás, tárhelyvesztés és a 720 fizetéses terhelés külön vizsgálatot igényel.
 
-**Következő próba.** A leállás a befogadás közben történjen. Vizsgáljuk, hogyan pótolható egy helyben hiányzó, de máshol már tartósan tárolt aláírt kérelem. Külön eset, ha egyetlen példány sem maradt fenn.
+**Folytatás.** A [megszakított befogadás próbája](ADMISSION_RECOVERY.md) a szavazás megkezdése előtt pótolja a helyben hiányzó kérelmeket. A már megkezdett szavazás itt ismertetett ellenőrzése változatlan.
 
 ## English
 
@@ -50,7 +50,7 @@ All 21 recoveries and 21 further replays matched the uninterrupted order, econom
 
 All 197 shared tests and four publication tests passed. The 33 notice scenarios, partial-certificate recovery suite and 24 default economic runs reproduced their respective reference files byte for byte.
 
-The runner uses copies of intact stores, the same scenario and fresh audit journals. It does not resume interrupted profile queries. Changing batch membership, competing proposals, partitions, data loss and sustained 720-payment testing remain open. Next, interrupt admission before all three queues hold the full batch. Distinguish requests retained by another replica from those with no surviving signed copy.
+The runner uses copies of intact stores, the same scenario and fresh audit journals. It does not resume interrupted profile queries. Changing batch membership, competing proposals, partitions, data loss and sustained 720-payment testing remain open. The [interrupted admission trial](ADMISSION_RECOVERY.md) now covers unequal queues before voting. The checks for a round already in progress remain in place.
 
 ## Megismétlés / Reproduction
 

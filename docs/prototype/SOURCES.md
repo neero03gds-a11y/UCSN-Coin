@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S02 · Q10 · Megszakított befogadás / Interrupted admission
+
+[Aláírt kérelmek pótlása, kliensoldali újraküldés és ismételt megszakítás / Signed request recovery, client retries and repeated interruption](ADMISSION_RECOVERY.md).
+
+S10 · [Q51–Q52](QUESTIONS.md#q51) · [W03.17–19 HU](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/cd67c6f92a2164af633355802a637244ca780046/docs/hu/01_OTLETJEGYZEK.md#w03-17) · [EN](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/cd67c6f92a2164af633355802a637244ca780046/docs/en/01_IDEA_REGISTER.md#w03-17). Magánszemélyek és szervezeti források a teszttervben / Individual profiles and organizational sources in the test plan.
+
 ### 2026-12-15 · Q51 · W03.16
 
 A [Q51](QUESTIONS.md#q51) és az [S10](SPRINTS.md#s10) követi az elfogadott egyidejű státuszkorlátot. A tárca kódja nem változott. [Q51](QUESTIONS.en.md#q51) and [S10](SPRINTS.en.md#s10) now reference the accepted single-status rule. No Wallet code changed.
