@@ -1,5 +1,7 @@
 # UCSN-Coin
 
+[Coin ↔ Wallet · Magyar](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [English](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [UCSN-Wallet](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Nyitott kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md)
+
 [Prototípus ág / Prototype branch](https://github.com/neero03gds-a11y/UCSN-Coin/tree/prototype) · [R2-P9 v1, R2-P9 v2 és DAG-2 összehasonlítása / Comparison](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/simulations/computational/system_lab/evidence/comparison.md)
 
 [8 tizedesjegy](decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)

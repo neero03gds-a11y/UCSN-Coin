@@ -1,5 +1,7 @@
 # Current source map and documentation policy
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Wallet register](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Open items](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost)
+
 [Fee options](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m01-fee) · [Reference turnover](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m02-reference) · [Proportional exclusion](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m03-exclusion) · [Cost-of-living index](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m04-index) · [Eligibility independent of wealth](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m05-eligibility)
 
 [Halving and activity multiplier](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m07-m08) · [Sustainability study](../../decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-coverage)

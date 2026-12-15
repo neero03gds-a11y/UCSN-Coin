@@ -1,5 +1,7 @@
 # Aktuális forrástérkép és dokumentációs rend
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Tárcadöntések](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Nyitott tételek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-testnet-miner-cost)
+
 [Díjválasztás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m01-fee) · [Referenciaforgalom](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m02-reference) · [Időarányos kizárás](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m03-exclusion) · [Létfenntartási index](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m04-index) · [Egyenlegtől független jogosultság](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m05-eligibility)
 
 [Felezés és aktivitási szorzó](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m07-m08) · [Fenntarthatósági vizsgálat](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-coverage)
