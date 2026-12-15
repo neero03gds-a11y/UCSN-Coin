@@ -33,7 +33,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q03"></a>Q03 | M | Which timeout, retry count and message lifetime work? Compare 6, 16, 21 and adaptive ticks, the 44-tick second wait and offline recipients. [Preliminary comparison](../../experiments/hold_notice/PARALLEL.md) |
 | <a id="q04"></a>Q04 | M | Which gateway and route survive a shared link, node or region failure? Measure route discovery, validation and maintenance. |
 | <a id="q05"></a>Q05 | M | Who detects and requests missing evidence? Specify durable IDs, ACK, time data, retention and deduplication at the recipient and any relays. Measure competing repairs. |
-| <a id="q61"></a>Q61 | D | W04.2–3. Define identifiers, addressing, versions, signers, evidence and disclosable fields for requests, acceptance, rejection, holds, receipts, repair and profile replies. |
+| <a id="q61"></a>Q61 | D | W04.2–3. Define identifiers, addressing, versions, signers, evidence and disclosable fields for requests, acceptance, rejection, holds, receipts, repair and profile replies. W03.12: signed data messages targeting the system address, message type, subject wallet, fee, routing, ordering/replay protection and unknown-type rejection; not a payment destination. |
 | <a id="q64"></a>Q64 | D | W04.2. Define expiry, cancellation and ordering of competing acceptance and withdrawal. How do both approvals bind the same amount and terms with at most one payment? Cancellation applies only before commitment under W04.6. |
 
 ## [S02 · Continuous concurrent processing](SPRINTS.en.md#s02)
@@ -71,14 +71,14 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 
 | ID | Type | Open item |
 |---|---|---|
-| <a id="q20"></a>Q20 | D | Which runtime, language and portable formats should the node use? Specify network ID, genesis, configuration, versions and variant isolation. |
+| <a id="q20"></a>Q20 | D | Which runtime, language and portable formats should the node use? Specify network ID, genesis, configuration, versions and variant isolation. W03.12: genesis-bound reserved non-payment system address known to every unit on joining; format and join-time verification, genesis encoding or deterministic derivation, network/variant isolation and address-collision rejection remain open. |
 | <a id="q21"></a>Q21 | D | How is wallet creation proved? Define address mapping, signatures, backup, recovery, address privacy and key rotation. Retire shared fixture keys. |
 | <a id="q22"></a>Q22 | D | What roles, membership rules and thresholds apply? Which open-network trust model replaces the lab assumption of two agreeing replicas out of three? |
 | <a id="q23"></a>Q23 | M | How should discovery, reconnect, message authentication, versioning, clock sync and bootstrap work? Define endpoints and interfaces. |
 | <a id="q24"></a>Q24 | M | What history must be retained for verified recovery? Test journals, snapshots, pruning, partial sync, storage migration and corruption. |
 | <a id="q25"></a>Q25 | D | Which API/SDK version, commands, events, proofs and errors should all three variants expose? Separate available, held, pending, credited, earned and paid amounts. When does a network quote expire? |
 | <a id="q65"></a>Q65 | M | W08.2. Can a pinned Cake Wallet release use the common API? Check licensing, dependencies, key format, addresses, signed sends, status and custom code. Measure fallback candidates where necessary. |
-| <a id="q66"></a>Q66 | D | W03.1–11 accepted: Info request button; signed, retrievable public profile as a transaction-like message in certified graph state, with publisher bearing publication/update data costs. Retrievable from graph state even when the recipient is offline. Open: fields/size, address/revision and community tally proof, direct/graph route ordering, storage, revocation, fee formula and costs for R2-P9/DAG2. |
+| <a id="q66"></a>Q66 | D | W03.1–12 accepted: Info request button; signed, retrievable public profile as a transaction-like message in certified graph state, with publisher bearing publication/update data costs. Retrievable from graph state even when the recipient is offline. W03.12: publication messages target the genesis-bound logical system address; subject wallet is a separate field. Open: fields/size, address/revision and community tally proof, direct/graph route ordering, storage, revocation, fee formula and costs for R2-P9/DAG2. |
 
 ## [S06 · Private physical testnet](SPRINTS.en.md#s06)
 
