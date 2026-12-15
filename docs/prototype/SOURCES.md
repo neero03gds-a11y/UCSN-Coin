@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Erőforrásigény / Resource use
+
+A [24 futás egységköltségei](RESOURCES.md) a fenti három változat teljes hálózati forgalmát és modellezett CPU-munkáját vetik össze sikeres utalásonként. A mérés alapja a [rögzített eredmény](https://github.com/neero03gds-a11y/UCSN-Coin/blob/d46a60ade471e9ab73e466417a640d65d461b889/simulations/computational/system_lab/evidence/comparison.json). A tényleges energia- és tárhelyigényt külön kell mérni.
+
+The [24-trial breakdown](RESOURCES.md) compares link traffic and modelled CPU work per successful transfer for all three variants. Energy and storage measurements remain open.
+
 ### 2026-12-15 · Közös kiindulópont / Shared baseline
 
 A [d125989a](https://github.com/neero03gds-a11y/UCSN-Coin/commit/d125989a4d322e729c0ecd1526e980746ed57bfd) verzió [közös tesztjében](../../simulations/computational/system_lab/suite.py) a cél a pénzügyi eredmény megőrzése útvonal- és blokkválasztás mellett. A `python ucsn.py suite --out ucsn-check` négy profilt vizsgál két üzemmódban. R2-P9 v1 **8/8**, R2-P9 v2 **8/8**, DAG-2 **8/8**. A [mérési adatok](../../simulations/computational/system_lab/evidence/comparison.json) profilon belüli egyezést igazolnak. Azonos fizikai kapacitású mérés még szükséges.

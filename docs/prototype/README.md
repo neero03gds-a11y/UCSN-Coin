@@ -55,7 +55,7 @@ A kieséses próbában 12 időrésig szünetel a kezdeti forgalom, majd az 1., 2
 
 A `dag8` mérésben a normál és a kieséses időrésigény v1-nél 8866 / 9056, v2-nél 4545 / 4653, DAG-2-nél 8866 / 9056 volt. Ezek szimulált időrések. Azonos fizikai kapacitású sebességmérés még szükséges.
 
-[Mérési táblázat](../../simulations/computational/system_lab/evidence/comparison.md) · [Nyers adatok](../../simulations/computational/system_lab/evidence/comparison.json) · [GitHub-futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49460752219) · [Automatikus összevetés](../../.github/workflows/ucsn-system-lab-comparison.yml)
+[CPU és adatforgalom utalásonként](RESOURCES.md) · [Mérési táblázat](../../simulations/computational/system_lab/evidence/comparison.md) · [Nyers adatok](../../simulations/computational/system_lab/evidence/comparison.json) · [GitHub-futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49460752219) · [Automatikus összevetés](../../.github/workflows/ucsn-system-lab-comparison.yml)
 
 ### Megismétlés
 

@@ -55,7 +55,7 @@ The fault trial pauses initial traffic for 12 ticks and drops a different wallet
 
 In `dag8` the clean and fault tick counts were 8866 / 9056 for v1, 4545 / 4653 for v2 and 8866 / 9056 for DAG-2. These are simulation ticks. Measuring speed at equal physical capacity remains open.
 
-[Results](../../simulations/computational/system_lab/evidence/comparison.md) · [Raw data](../../simulations/computational/system_lab/evidence/comparison.json) · [GitHub run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49460752219) · [Automated comparison](../../.github/workflows/ucsn-system-lab-comparison.yml)
+[CPU work and traffic per transfer](RESOURCES.md) · [Results](../../simulations/computational/system_lab/evidence/comparison.md) · [Raw data](../../simulations/computational/system_lab/evidence/comparison.json) · [GitHub run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49460752219) · [Automated comparison](../../.github/workflows/ucsn-system-lab-comparison.yml)
 
 ### Reproduce
 
