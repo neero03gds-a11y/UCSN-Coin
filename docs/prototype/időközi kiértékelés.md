@@ -194,6 +194,8 @@ Mindhárom változatot megtartanám. Az R2-P9 v2 lenne a fejlesztés fő jelölt
 
 > **[S03 · Új mérés](../../experiments/equal_capacity/S03.md) · [399b4711](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd).** A v2 húsz külön iránya a közös 1072 kerethelyből kapott kapacitást. A 720 kérelmes párhuzamos terhelésben a v2 a v1-hez képest 45,30%-kal kevesebb időrést használt, további kiesésekkel 45,41%-kal kevesebbet. A hat hosszú futásban minden azonosító pénzügyi eredménye egyezett. A C6 más terhelést és ütemezést használt. A mostani mérés támogatja a v2 további vizsgálatát. A tényleges hardverköltség és a Q14 döntés nyitott.
 
+> **[Q14 · Döntés a mérés után](QUESTIONS.md#q14) · 2026. december 15.** Az összehasonlítás alapján a projektgazda az R2-P9 v2-t fogadta el elsődleges fejlesztési jelöltnek. A v1, a v2 és a DAG-2 fejlesztése és mérése folytatódik. Az alapértelmezett változatról az S07 hardvermérései után döntünk. A [tárcapróba pénzügyi eredménye](../../simulations/computational/system_lab/test_wallet_baseline.py) mindhárom változaton egyezett normál és hibaszimulációs beállítással is.
+
 ## 5. Javasolt fejlesztési sorrend
 
 | Prioritás | Feladat | Ellenőrzött állapot · 2026. december 15. |

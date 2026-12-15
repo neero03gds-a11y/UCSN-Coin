@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Hol tartunk? · 2026. december 15.
 
-**Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) még nyitott. A következő sprint az [S04, bányászat és blokkjogosultság](#s04).** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
+**Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) alapján az R2-P9 v2 az elsődleges fejlesztési jelölt. A végleges választás az S07 hardvermérései után következik. A következő sprint az [S04, bányászat és blokkjogosultság](#s04).** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
 | Sprint | Jelenlegi állás |
 |---|---|
@@ -125,7 +125,7 @@ Közben érkező új kérelmek mellett működjön együtt a sorrendképzés, fo
 
 **Állapot** – [Az S03 laborfeltételei teljesültek](../../experiments/equal_capacity/S03.md) a [399b4711](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd) változaton. [Q11–Q14](QUESTIONS.md#q11) · [Q63](QUESTIONS.md#q63)
 
-Az R2-P9 v2 az alapgráfon, azonos összkeret mellett 45,30%-kal, további kiesésekkel 45,41%-kal kevesebb időrést használt a v1-nél. A [költségtábla](../../experiments/equal_capacity/s03/costs.json) külön mutatja az aláírt üzeneteket és a szimulált borítékokat. A korábbi 56 futás és a C6 kontroll megmaradt. A fizikai költségek és az alapértelmezett architektúra kiválasztása nyitott. Az S04 első kérdése a [Q15](QUESTIONS.md#q15).
+Az R2-P9 v2 az alapgráfon, azonos összkeret mellett 45,30%-kal, további kiesésekkel 45,41%-kal kevesebb időrést használt a v1-nél. A [költségtábla](../../experiments/equal_capacity/s03/costs.json) külön mutatja az aláírt üzeneteket és a szimulált borítékokat. A korábbi 56 futás és a C6 kontroll megmaradt. A projektgazda december 15-én elfogadta az R2-P9 v2 elsődleges fejlesztési szerepét. Mindhárom változatot tovább fejlesztjük és összehasonlítjuk. Az S07 valós hardvermérései után külön döntünk az alapértelmezett architektúráról. Az S04 első kérdése a [Q15](QUESTIONS.md#q15).
 
 Azonos kérelmek, időzítés, gazdasági profil, CPU-, port- és összesített hálózati keret. A hálózati geometriát és az eltérő hibákat külön közöljük. Az S02 után több topológiával, növekvő terheléssel, azonos kiesésekkel és eltérő induló állapotokkal is ismételjük meg.
 
@@ -146,6 +146,8 @@ Rögzítsük a munkafeladatot, bizonyítékot, célértéket, nehézségállít�
 [A közös futtatóban igazolt részfeladat: genezisazonosítás, csatlakozás, aláírt közzététel, blokkellenőrzés és helyreállítás.](GENESIS_SYSTEM_ADDRESS.md)
 
 **Állapot** – tervezett. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
+
+**[Cake Wallet alapváltozat · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin).** A tárca fejlesztése párhuzamosan indulhat, egyértelműen jelölt helyi tesztadatokkal. Az aláírás maradjon a készüléken, a Coin elérését közös modul kezelje. Az első közös próbához egyeztetett tesztcímek és aláírási példák ([Q21](QUESTIONS.md#q21)), valamint verziózott felület ([Q25](QUESTIONS.md#q25)) kell a hálózat azonosításához, az egyenleg, az előzmények és a díjak lekéréséhez, az aláírt utalás beküldéséhez és az állapot újracsatlakozás utáni egyeztetéséhez. A [Coin belső A → B próbája](../../simulations/computational/system_lab/test_wallet_baseline.py) összehasonlítási alapot ad az egyenlegekhez és az igazolt jóváíráshoz. A labor maga ír alá. A külső beküldés és a közös Cake-próba még hátravan. A sprint sorrendje változatlan.
 
 **Közös Wallet Core és API.** Azonos tesztkliens kérjen címet, egyenleget, jogosultságot, kifizetési állapotot, igazolást és hálózati díjelőnézetet mindhárom rendszertől. Küldjön aláírt próbautalást és ellenőrizze a végállapotot újracsatlakozáskor. A hálózat az összeg, a jutalék, az esetleges U és a teljes terhelés hiteles forrása. A W08.2 kompatibilitási próba és a végleges tárcaválasztás külön feladat.
 

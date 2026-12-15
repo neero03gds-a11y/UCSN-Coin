@@ -4,6 +4,8 @@
 
 [Ten sprints to testnet preparation](SPRINTS.en.md) · [Decision and verification register](QUESTIONS.en.md) · [S03 equal capacity measurements](../../experiments/equal_capacity/S03.md#english)
 
+**[Q14](QUESTIONS.en.md#q14) · 2026-12-15.** R2-P9 v2 leads development. All three variants remain under comparison. The final choice follows S07 hardware measurements. [Cake Wallet integration and the Coin reference test](SPRINTS.en.md#s05)
+
 [Magyar](README.md) · [Source branches and change tracking](SOURCES.md) · [Run guide](../../simulations/computational/system_lab/README.en.md) · [Decision map](../en/09_CURRENT_SOURCES.md)
 
 **Does changing the block structure or the message routes change the financial outcome?** We test this with three configurations that share wallet logic and an economic engine. In the short trials the same inputs produced the same transaction order and balances, including after recovery.

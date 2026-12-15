@@ -4,6 +4,8 @@
 
 [Tíz sprint a teszthálózatig](SPRINTS.md) · [Döntési és mérési feladatok](QUESTIONS.md) · [S03 mérések azonos összkerettel](../../experiments/equal_capacity/S03.md)
 
+**[Q14](QUESTIONS.md#q14) · 2026. december 15.** Az R2-P9 v2 az elsődleges fejlesztési jelölt. Mindhárom változatot tovább mérjük. A végleges választás az S07 hardvermérései után következik. [A Cake Wallet bekötése és a Coin összehasonlító próbája](SPRINTS.md#s05)
+
 [English](README.en.md) · [Forráságak és változáskövetés](SOURCES.md) · [Futtatási útmutató](../../simulations/computational/system_lab/README.md) · [Döntéstérkép](../hu/09_AKTUALIS_FORRASOK.md)
 
 **Megtartja-e ugyanazt a pénzügyi eredményt a hálózat, ha megváltozik a blokk felépítése vagy az üzenetek útvonala?** Ezt vizsgáljuk három összeállítással. Mindegyik ugyanazt a tárcakezelést és gazdasági motort használja. A rövid próbában azonos bemenetből kiesés után is azonos tranzakciós sorrend és egyenleg jött ki.

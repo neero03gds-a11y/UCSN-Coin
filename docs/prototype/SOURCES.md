@@ -70,6 +70,28 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Q14 és a Wallet alapváltozata / Q14 and the Wallet base version
+
+[Coin b6e68cb6](https://github.com/neero03gds-a11y/UCSN-Coin/tree/b6e68cb66ef62dbb63b06c3322ae79bf60ee1105) · [Wallet 45c2a17a](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin) · [Próba / Test](../../simulations/computational/system_lab/test_wallet_baseline.py)
+
+A projektgazda az S03 azonos erőforrású mérése után az R2-P9 v2-t fogadta el elsődleges fejlesztési jelöltnek. A [Q14](QUESTIONS.md#q14) szerinti végleges választás az S07 után következik. A [W08.3 és S05](SPRINTS.md#s05) összekapcsolásához egy normál utalás eredményét rögzítettük. A bányász külön számlát használ. A és B egyenként 90 000 000 atommal indul. Az utalás 100 000 atom, a jutalék 500 atom, a laborban U = 0. Mindhárom replikán a tárolt bizonyítékból pontosan egy jóváírást olvastunk vissza. A labor saját kulcsaival ír alá. A tárca helyi fejlesztése indulhat, a külső beküldést és a Cake alkalmazást még nem teszteltük együtt.
+
+After the equal-resource S03 comparison the owner approved R2-P9 v2 as development lead. The final [Q14](QUESTIONS.en.md#q14) choice follows S07. To support [W08.3 and S05](SPRINTS.en.md#s05), the test isolates a normal payment from mining rewards. A and B start with 90,000,000 atoms each. The transfer is 100,000 atoms with a 500-atom levy and lab U = 0. Each replica returned exactly one certified credit from storage. The lab signs internally. Local Wallet development can begin. External submission from Cake remains untested.
+
+| Változat / Variant | Normál / Normal · A, B | Hibamód / Fault mode · A, B |
+|---|---|---|
+| R2-P9 v1 | 89 899 500, 90 100 000 | 89 899 500, 90 100 000 |
+| R2-P9 v2 | 89 899 500, 90 100 000 | 89 899 500, 90 100 000 |
+| DAG-2 | 89 899 500, 90 100 000 | 89 899 500, 90 100 000 |
+
+Python 3.12 · 9 + 38 + 3 sikeres teszt / passing tests
+
+```sh
+(cd simulations/computational/system_lab && python -B -m unittest -v test_wallet_baseline test_s021 test_system_address)
+python -B -m unittest discover -s experiments/system_address -v
+python -B -m unittest discover -s docs/prototype -v
+```
+
 ### 2026-12-15 · S03 · Azonos erőforrások / Equal resources
 
 [Alap / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/3ee9ecd8c73d33f65f49eafef6ae6ec457fbddd7) · [Kód és adatok / Code and data](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd/experiments/equal_capacity) · [Jelentés és reprodukció / Report and commands](../../experiments/equal_capacity/S03.md) · [Sprint](SPRINTS.md#s03) · [Wallet](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/0937dbbaf5a699aba476d0ddccc6768fa0950545)

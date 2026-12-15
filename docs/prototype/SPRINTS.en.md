@@ -9,7 +9,7 @@
 <a id="sprint-status"></a>
 ## Current sprint · 15 December 2026
 
-**[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) remains open. Next comes [S04, mining and block eligibility](#s04).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
+**[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) gives R2-P9 v2 development priority. The final choice follows S07 hardware measurements. Next comes [S04, mining and block eligibility](#s04).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
 
 | Sprint | Current position |
 |---|---|
@@ -125,7 +125,7 @@ Run ordering, holds, settlement, proof handling and block propagation together w
 
 **Status** – [S03 laboratory criteria met](../../experiments/equal_capacity/S03.md#english) at [399b4711](https://github.com/neero03gds-a11y/UCSN-Coin/tree/399b47111bb9bdcd014dcc034938d1d33b20f0fd). [Q11–Q14](QUESTIONS.en.md#q11) · [Q63](QUESTIONS.en.md#q63)
 
-R2-P9 v2 used 45.30% fewer ticks than v1 with the common link budget on the base graph and 45.41% fewer with additional outages. The [cost table](../../experiments/equal_capacity/s03/costs.json) separates signed messages and simulated envelopes. Earlier 56-run and C6 controls remain available. Physical deployment costs and default selection remain open. S04 starts with [Q15](QUESTIONS.en.md#q15).
+R2-P9 v2 used 45.30% fewer ticks than v1 with the common link budget on the base graph and 45.41% fewer with additional outages. The [cost table](../../experiments/equal_capacity/s03/costs.json) separates signed messages and simulated envelopes. Earlier 56-run and C6 controls remain available. On 15 December the owner approved R2-P9 v2 as the lead development candidate. Continue developing and comparing all three variants until a separate decision after S07 hardware measurements. S04 starts with [Q15](QUESTIONS.en.md#q15).
 
 Match requests, arrival times, economic profile, CPU, port and aggregate link budgets. Publish network geometry and differences in faults separately. Repeat after S02 with multiple topologies, growing load, matched failures and varied initial states.
 
@@ -146,6 +146,8 @@ Specify work, proof, target, difficulty adjustment, independent work ranges, blo
 [Implemented and tested in the shared runner: genesis identity, join, signed publications, block validation and replay.](GENESIS_SYSTEM_ADDRESS.md)
 
 **Status** – planned. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20) · [Q65](QUESTIONS.en.md#q65) · [Q66](QUESTIONS.en.md#q66)
+
+**[Cake Wallet base version · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/en/07_CAKE_INTEGRATION_SPRINT.md#coin).** Wallet development can start in parallel using clearly labelled local test data. Keep signing on the device and isolate Coin access behind the same module. For the first joint trial, agree on test addresses and signatures ([Q21](QUESTIONS.en.md#q21)) and a versioned interface ([Q25](QUESTIONS.en.md#q25)) for network identity, balances, history, quotes, signed submission and status after reconnect. The [Coin-only A → B test](../../simulations/computational/system_lab/test_wallet_baseline.py) provides expected balances and a durable credit for comparison. The lab signs internally. External submission and the Cake trial remain unverified. Sprint order is unchanged.
 
 **Common Wallet Core and API.** Use the same test client to request addresses, balances, eligibility, payout state, proofs and quotes from all variants. Send a signed test payment and verify final state after reconnecting. The network supplies authoritative amount, levy, any U and total debit. W08.2 compatibility and final wallet selection remain separate.
 
