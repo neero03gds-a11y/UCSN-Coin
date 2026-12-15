@@ -6,9 +6,9 @@ from functools import partial
 from checkpoint import quorum
 from h3_wallet_replica import digest
 from model import require
-from network import (Protocol, USER, SYSTEM, old, i1, batch, encode,
+from network import (Protocol, POLL, USER, SYSTEM, old, i1, batch, encode,
                      decode, request_ref, decision_ref)
-from h3_l2_replica import verify_certificate
+from h3_l2_replica import valid_wire, verify_certificate
 from h3_transfer_proofs import ProofVerifier
 from notice_transport import paths, transmit, receipt_ack, authentic
 
@@ -212,6 +212,66 @@ class NoticeProtocol(Protocol):
         self.mesh.stats["order_reannouncements"] += len(saved)
         self.mesh.stats["order_copies_restored"] += len(states) - len(saved)
 
+    def resume_unfinished_order(self, epoch, requests, states):
+        """Continue a fixed, fully admitted batch with no durable decision yet."""
+        key = str(epoch)
+        ids = sorted(map(request_ref, requests.values()))
+        previous = sorted(request_ref(r) for tx, r in self.requests.items() if tx not in requests)
+        require(ids and len(ids) <= batch.CAP and not (self.path / f"window{epoch}").exists(),
+                "unexpected unfinished financial window")
+        # Validate all stores before scheduling even the first retransmission.
+        for n, state in states.items():
+            require(state["epoch"] == epoch - 1 and state["root"] == self.root
+                    and set(state["certs"]) == {str(k) for k in range(1, epoch)}
+                    and sorted(state["done"]) == previous and sorted(state["pending"]) == ids,
+                    "incomplete admission or wrong order history")
+            value = encode([state["pending"][ref] for ref in ids]).decode()
+            require(batch.batch_ids(value, self.verify) == ids, "invalid signed pending requests")
+            r = state["rounds"].get(key)
+            if r is not None:
+                require(r["prev"] == self.root and r["done"] == state["done"]
+                        and r["decided"] is False and r["v"] == value
+                        and r["phase"] in ("R", "A", "B")
+                        and type(r["rank"]) is int and r["rank"] >= 0
+                        and type(r["token"]) is int and r["token"] > 0
+                        and (r["phase"] != "B" or type(r.get("flag")) is bool),
+                        "invalid unfinished round")
+                require(all(type(rank) is int and rank >= 0 and v == value for rank, v in r["R"])
+                        and all(v == value for group in r["A"].values() for v in group)
+                        and all(type(flag) is bool and v == value
+                                for group in r["B"].values() for flag, v in group),
+                        "inconsistent saved vote history")
+            for msg in state["deferred"]:
+                require(r is None and msg["protocol"] == batch.DOMAIN and msg["kind"] == "req"
+                        and msg["epoch"] == epoch and msg["prev"] == self.root and msg["dst"] == n
+                        and valid_wire(old.KEYS, old.MEMBERS, msg), "unexpected deferred vote")
+
+        def resume(node):
+            state = node.load()
+            if state["epoch"] == epoch:
+                return
+            r = state["rounds"].get(key)
+            if r is None:
+                # The local replica never opened this round. tick also drains its inbox.
+                messages = node.tick(50 * epoch)
+                self.mesh.stats["order_late_starts"] += 1
+            else:
+                # Keep the accepted R/A/B history and rank. broadcast renews the
+                # token and empties the previous response set before any send.
+                messages = node.broadcast(epoch, r)
+                node.save(state)
+                self.mesh.stats["order_rounds_resumed"] += 1
+            self.dispatch(self.replicas, messages)
+
+        for n, node in self.replicas.items():
+            self.mesh.cpu.add(n, "poll", POLL, partial(resume, node))
+        self.mesh.drain()
+        for node in self.replicas.values():
+            state = node.load()
+            require(key in state["certs"] and sorted(state["done"]) == sorted(previous + ids),
+                    "unfinished voting after recovery")
+        return self.read_order(epoch, requests)
+
     def agree(self, epoch, requests):
         self.parent = self.root
         states = {n: node.load() for n, node in self.replicas.items()}
@@ -221,6 +281,9 @@ class NoticeProtocol(Protocol):
             if not all(have):
                 self.repair_partial_order(epoch, requests, states)
             return self.read_order(epoch, requests, replay=True)
+        if any(s["pending"] or str(epoch) in s["rounds"] or s["deferred"] for s in states.values()):
+            self.requests.update(requests)
+            return self.resume_unfinished_order(epoch, requests, states)
         return super().agree(epoch, requests)
 
     def open_actor(self, node, directory):

@@ -18,7 +18,8 @@
 | W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
 | S02 · Q06, Q07, Q62 | [36 próba](PAYMENT_OVERLAP.md) során mértük a befogadást és az elszámolást. Mindhárom replika tartósan rögzítette a következő köteget az elszámolás alatt. Sűrű terhelésnél a helyi ütemezés mindkét jóváírást előrehozta. Az olvasó felzárkózása a szakaszos kontrollhoz képest 19 időréssel hosszabb lett. |
 | S02 · Q06, Q10, Q62 | [27 próbában](PUBLICATION_OVERLAP.md) vizsgáltuk a blokkterjesztést és a sorrendképzést. Mind a kilenc párhuzamos esetben a terjesztés alatt indult a szavazás. Az elszámolás megvárta az előző könyvelést. |
-| S02 · Q10 | [Hat megszakított futás](PARTIAL_ORDER.md) helyreállt a teljes tanúsítvány egy vagy két mentett példányából. A helyreállítás közbeni újabb megszakítást is mindhárom változaton teszteltük. Következik a megszakítás az első teljes tanúsítvány mentése előtt. |
+| S02 · Q10 | [Hat megszakított futás](PARTIAL_ORDER.md) helyreállt a teljes tanúsítvány egy vagy két mentett példányából. A helyreállítás közbeni újabb megszakítást is mindhárom változaton teszteltük. |
+| S02 · Q10 | [21 leállítás a tanúsítvány előtt](UNFINISHED_ORDER.md) a befogadás után, az indításkor, az R/A/B szakaszban és a szakaszváltásoknál. A három replikán már megvolt az összes aláírt kérelem. Következik a leállítás a befogadás közben, amikor még eltérhet a replikák függő sora. |
 
 ## Kiinduló állapot
 
@@ -55,7 +56,7 @@ A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követ�
 <a id="s02"></a>
 ### S02 · Folyamatos, párhuzamos feldolgozás
 
-**Állapot** – a [Q62 olvasói felzárkózási részmérés](READ_REPLICA_CATCHUP.md) elkészült. Az [elszámolás alatti befogadást](PAYMENT_OVERLAP.md) két egymást követő köteggel vizsgáltuk. A [terjesztés alatti szavazást](PUBLICATION_OVERLAP.md) mindhárom prototípuson kipróbáltuk. Megszakított naplóírás után a teljesen mentett sorrend visszajátszása a kontrollal azonos pénzügyi eredményt adott. A [sorrend helyreállítása](PARTIAL_ORDER.md) mindhárom változaton sikerült legalább egy teljes tanúsítvánnyal és ép tárolókkal. Az első tanúsítvány előtti megszakítás, a hálózati szakadás és a tartós terhelés még nyitott. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
+**Állapot** – a [Q62 olvasói felzárkózási részmérés](READ_REPLICA_CATCHUP.md) elkészült. Az [elszámolás alatti befogadást](PAYMENT_OVERLAP.md) két egymást követő köteggel vizsgáltuk. A [terjesztés alatti szavazást](PUBLICATION_OVERLAP.md) mindhárom prototípuson kipróbáltuk. Megszakított naplóírás után a teljesen mentett sorrend visszajátszása a kontrollal azonos pénzügyi eredményt adott. A [sorrend helyreállítása](PARTIAL_ORDER.md) mindhárom változaton sikerült legalább egy teljes tanúsítvánnyal és ép tárolókkal. A [félbeszakadt szavazás](UNFINISHED_ORDER.md) teljes függő sorokból folytatódott. A részleges befogadás, a hálózati szakadás és a tartós terhelés még nyitott. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
 
 **Q09 · Korábbi bizonyítékok.** Az [L2.1](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/48991686759) 88 tárcapróbája és az [L2.3b](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49001106964) 56 önálló sorrendképzési próbája sikerült. Utóbbi külön vizsgálta mindhárom replika egyenkénti kiesését. Az [I4a](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49161227574) alatt a többi résztvevő a pénzügyi folyamat szünetelése közben is haladt. A [rövid tesztsor](../../simulations/computational/system_lab/evidence/comparison.json) mind a 12 hibás körülmények között végzett futásában három replikafelzárkózás és 21 tanúsítványismétlés történt a három változat négy profilján. A [futtató](../../simulations/computational/system_lab/network.py#L262-L298) váltogatja a kieső replikát és ellenőrzi az állapot változatlanságát az ismételt kézbesítés után. Ezek a kontrollok megmaradnak. A [rögzített értesítésküldő](../../experiments/hold_notice/notice.py#L22) a külön kísérlet része. A Q09 ennek kiesését vizsgálja az S02 egyidejű forgalma mellett. Egy útvonal kiesése önmagában ezt nem modellezi.
 
@@ -142,6 +143,8 @@ Azonosítjuk a költséges vagy egymást átfedő elemeket. Először egyenként
 ### S10 · Nyilvános teszthálózat előkészítése
 
 **Állapot** – tervezett. [Q49–Q56](QUESTIONS.md#q49) · [Q70](QUESTIONS.md#q70) · [Q71](QUESTIONS.md#q71) · [Q72](QUESTIONS.md#q72)
+
+**Nyilvános státusz · [Q51](QUESTIONS.md#q51).** A W03.16 szerint külön teszteljük az egyszeres kijelölést, a piszkozat módosítását, a közzétételt és a korábbi változat visszakeresését. A nyilvános státusz közzétételkor változzon meg, a bizalmi index maradjon meg.
 
 **Szavazási jogosultság · [Q52](QUESTIONS.md#q52).** A W03.13–15 ellenőrzésekor vizsgáljuk a teljesült utalást, a 30 napos aktivitási határt, az újraaktiválást és a névjegyverziókat. Új változat közzététele után csak az adathitelesítés induljon újra. Az S02 terhelési próbája tesztszavazatokat használ.
 

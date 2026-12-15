@@ -1,0 +1,956 @@
+[
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pending",
+    "late_starts": 3,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      null,
+      null,
+      null
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature"
+    ],
+    "repeat_unchanged": true,
+    "responses": 0,
+    "resumed": 0,
+    "stale_ignored": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pending",
+    "late_starts": 3,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      null,
+      null,
+      null
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature"
+    ],
+    "repeat_unchanged": true,
+    "responses": 0,
+    "resumed": 0,
+    "stale_ignored": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pending",
+    "late_starts": 3,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      null,
+      null,
+      null
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature"
+    ],
+    "repeat_unchanged": true,
+    "responses": 0,
+    "resumed": 0,
+    "stale_ignored": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "opening",
+    "late_starts": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      null,
+      null
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 0,
+    "resumed": 1,
+    "stale_ignored": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "opening",
+    "late_starts": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      null,
+      null
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 0,
+    "resumed": 1,
+    "stale_ignored": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "opening",
+    "late_starts": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      null,
+      null
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 0,
+    "resumed": 1,
+    "stale_ignored": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "R",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      "R",
+      "R"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "R",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      "R",
+      "R"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "R",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      "R",
+      "R"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "A",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "A",
+      "A",
+      "A"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "A",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "A",
+      "A",
+      "A"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "A",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "A",
+      "A",
+      "A"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "B",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "B",
+      "B",
+      "B"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "second_restart": true,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "B",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "B",
+      "B",
+      "B"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "second_restart": true,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "B",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "B",
+      "B",
+      "B"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 1,
+    "resumed": 3,
+    "second_restart": true,
+    "stale_ignored": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "first_A",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      "A",
+      "R"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 2,
+    "resumed": 3,
+    "stale_ignored": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "first_A",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      "A",
+      "R"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 2,
+    "resumed": 3,
+    "stale_ignored": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "first_A",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "R",
+      "A",
+      "R"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 2,
+    "resumed": 3,
+    "stale_ignored": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "first_B",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "A",
+      "B",
+      "A"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 2,
+    "resumed": 3,
+    "stale_ignored": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "first_B",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "A",
+      "A",
+      "B"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 2,
+    "resumed": 3,
+    "stale_ignored": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "first_B",
+    "late_starts": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "phases": [
+      "A",
+      "B",
+      "A"
+    ],
+    "rejected": 4,
+    "rejected_controls": [
+      "wrong_parent",
+      "wrong_history",
+      "missing_pending",
+      "bad_signature",
+      "wrong_phase",
+      "wrong_token",
+      "wrong_decided",
+      "wrong_v",
+      "wrong_snapshot"
+    ],
+    "repeat_unchanged": true,
+    "responses": 2,
+    "resumed": 3,
+    "stale_ignored": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  }
+]
