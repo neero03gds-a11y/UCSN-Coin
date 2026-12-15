@@ -28,9 +28,9 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 
 | ID | Típus | Nyitott tétel |
 |---|---|---|
-| <a id="q01"></a>Q01 | D | Mikor válhat a tartósan fogadott foglalás fizetési garanciává, és mikor költhető el? A mentés, a nyugta, a terhelés, a jóváírás és a véglegesség állapotait külön rögzítsük. |
+| <a id="q01"></a>Q01 | D | [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5) A nyugtától független párhuzamos indítás eldőlt. Mikor válhat a tartósan fogadott foglalás fizetési garanciává, és mikor költhető el? A mentés, a nyugta, a terhelés, a jóváírás és a véglegesség állapotait külön rögzítsük. |
 | <a id="q02"></a>Q02 | D | Milyen igazolás alapján oldható fel vagy szakítható meg a foglalás, ha a küldő eltűnik vagy a címzett tartósan elérhetetlen? Késői teljesítés és visszavonás együtt ne legyen lehetséges. |
-| <a id="q03"></a>Q03 | M | Mekkora nyugtahatár, újrapróbálkozási szám és üzenetélettartam megfelelő? Hasonlítsuk össze a 6, 16 és adaptív időrést, a második 44 időréses határt és az offline esetet. |
+| <a id="q03"></a>Q03 | M | Mekkora nyugtahatár, újrapróbálkozási szám és üzenetélettartam megfelelő? Hasonlítsuk össze a 6, 16, 21 és adaptív időrést, a második 44 időréses határt és az offline esetet. [Előzetes mérés](../../experiments/hold_notice/PARALLEL.md) |
 | <a id="q04"></a>Q04 | M | Milyen útvonal és átjáró marad elérhető közös él, csomópont vagy régió kiesésekor? Mennyibe kerül a tartalékút keresése, igazolása és fenntartása? |
 | <a id="q05"></a>Q05 | M | Ki észleli és kéri a hiányzó bizonyítékot? Milyen tartós azonosító, nyugta, időadat, megőrzési idő és ismétlésvédelem kell a fogadónál és az esetleges köztes tárolóknál? Mérjük a versengő javításokat. |
 | <a id="q61"></a>Q61 | D | W04.2–3. Milyen azonosító, címzés, verzió, aláíró és bizonyíték tartozzon a kérelemhez, elfogadáshoz, elutasításhoz, foglaláshoz, nyugtához, helyreállításhoz és profilválaszhoz? Mely adatokat szabad továbbítani? |

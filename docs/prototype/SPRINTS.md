@@ -22,6 +22,10 @@ A mindenkori új képességet R2-P9 v1, R2-P9 v2 és DAG-2 rendszeren ugyanazokk
 
 **Állapot** – külön kísérletek igazolva, közös integráció nyitott. I3–I5. [Q01–Q05](QUESTIONS.md#q01) · [Q61](QUESTIONS.md#q61) · [Q64](QUESTIONS.md#q64)
 
+**Elfogadott indítási sorrend · [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5).** A fizető jóváhagyása és az ellenőrzés után az első pénzügyi lépés a teljes terhelés azonnali lefoglalása. Normál M01 utalásnál ez az összeg, a jutalék és az esetleges U együtt. Az igazolt foglaláskor párhuzamosan indítjuk a hiteles tranzakciós adatok küldését és az elszámolást. A fizetés nem vár kézbesítésre vagy tárolási nyugtára. A fizetési kérelem önmagában nem foglal. Sikertelen foglalásról nem küldhető sikeres jelzés. Újraküldéskor az azonosító változatlan.
+
+A [21 különálló próba](../../experiments/hold_notice/PARALLEL.md) sikerült. Mind az 504 foglalásnál azonos időrésben indult mindkét feladat ütemezése. A közös integráció és a végleges nyugtaidő még nyitott.
+
 W04.2–3. Vizsgáljuk a gyors csatornán a hitelesített kérelmet, elfogadást, elutasítást és profilkérést is. A tárolási nyugta nem fizetési jóváhagyás. **Kiegészítő próba.** A kérelem, az elutasítás, a lejárat és a profilolvasás nem okozhat pénzmozgást. Minden esemény azonosítható, az ismétlés nem indít új fizetést. Az ECO-R004 külön kísérlet marad.
 
 A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követő közvetlen értesítést, a tartós nyugtát, a kapcsolataiban elkülönülő tartalékutat és a fogadótól visszaolvasható bizonyítékot. A tárca külön mutassa a foglalt, függő és elkölthető összegeket.

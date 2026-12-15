@@ -28,9 +28,9 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 
 | ID | Type | Open item |
 |---|---|---|
-| <a id="q01"></a>Q01 | D | When can a persisted hold become a payment guarantee and when are funds spendable? Define distinct storage, ACK, debit, credit and finality states. |
+| <a id="q01"></a>Q01 | D | [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) Concurrent launch without waiting for ACK is agreed. When can a persisted hold become a payment guarantee and when are funds spendable? Define distinct storage, ACK, debit, credit and finality states. |
 | <a id="q02"></a>Q02 | D | What evidence permits release or abort if a party disappears? Exclude races between cancellation and late settlement. |
-| <a id="q03"></a>Q03 | M | Which timeout, retry count and message lifetime work? Compare 6, 16 and adaptive ticks, the 44-tick second wait and offline recipients. |
+| <a id="q03"></a>Q03 | M | Which timeout, retry count and message lifetime work? Compare 6, 16, 21 and adaptive ticks, the 44-tick second wait and offline recipients. [Preliminary comparison](../../experiments/hold_notice/PARALLEL.md) |
 | <a id="q04"></a>Q04 | M | Which gateway and route survive a shared link, node or region failure? Measure route discovery, validation and maintenance. |
 | <a id="q05"></a>Q05 | M | Who detects and requests missing evidence? Specify durable IDs, ACK, time data, retention and deduplication at the recipient and any relays. Measure competing repairs. |
 | <a id="q61"></a>Q61 | D | W04.2–3. Define identifiers, addressing, versions, signers, evidence and disclosable fields for requests, acceptance, rejection, holds, receipts, repair and profile replies. |

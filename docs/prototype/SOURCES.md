@@ -8,7 +8,7 @@ The first column follows each branch. The second pins the baseline used by the c
 
 | Élő ág / Live branch | Alap / Baseline | Szerep / Purpose |
 |---|---|---|
-| [main](https://github.com/neero03gds-a11y/UCSN-Coin/tree/main) | [6a225461](https://github.com/neero03gds-a11y/UCSN-Coin/tree/6a2254613a2390502d3eab646c486fedcf74b5d9) | Elfogadott elvek és aktuális döntések / Accepted rules and decisions |
+| [main](https://github.com/neero03gds-a11y/UCSN-Coin/tree/main) | [3c6d7711](https://github.com/neero03gds-a11y/UCSN-Coin/tree/3c6d7711f1601a515a4c8f91bc99012bfc1649e1) | Elfogadott elvek és aktuális döntések / Accepted rules and decisions |
 | [research/t05-integrated-scheduling](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/t05-integrated-scheduling) | [549ea843](https://github.com/neero03gds-a11y/UCSN-Coin/tree/549ea8431b0d9026f9d0ff62cff482d083e3c8b7) | Integráció és hálózati mérések / Integration and network experiments |
 | [sim-013/daily-simulator-v0](https://github.com/neero03gds-a11y/UCSN-Coin/tree/sim-013/daily-simulator-v0) | [32f7fb8f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/32f7fb8f210ff706e622390860e6e5b651e2e299) | A napi modell eredete / Daily model methodology |
 | [research/ucsn-system-lab](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/ucsn-system-lab) | [6d8decba](https://github.com/neero03gds-a11y/UCSN-Coin/tree/6d8decba541307b9a78e9daaa7940d3a073dbbe9) | Az integrált labor előzménye / Earlier integrated lab |
@@ -69,6 +69,12 @@ R2-P9 v2  …
 DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
+
+### 2026-12-15 · S01 párhuzamos indítás / Concurrent launch
+
+- [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5) · [S01](SPRINTS.md#s01) · [Q01](QUESTIONS.md#q01) · [Q03](QUESTIONS.md#q03) · [Kód, eredmény és futtatás / Evidence and commands](../../experiments/hold_notice/PARALLEL.md).
+- R2-P9 v1, R2-P9 v2, DAG-2. 21/21 külön próba. 504/504 azonos időrésben ütemezett értesítés és terhelés. A 16 és 21 időréses határ kísérleti. / 21/21 isolated trials, 504/504 simultaneous enqueue events. Both timeouts are experimental.
+- A [POST-R001 2.3](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md#provider-api-extensibility) szerinti opcionális külső API nem előfeltétele a fizetésnek. / External provider APIs remain optional and outside the payment path.
 
 ### 2026-12-15 · Tárca és hálózat / Wallet and network
 

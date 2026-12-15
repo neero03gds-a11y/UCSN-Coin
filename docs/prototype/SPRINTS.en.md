@@ -22,6 +22,10 @@ Test every new capability on R2-P9 v1, R2-P9 v2 and DAG-2 with the same inputs. 
 
 **Status** – separate experiments verified, integration open. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01) · [Q61](QUESTIONS.en.md#q61) · [Q64](QUESTIONS.en.md#q64)
 
+**Accepted launch order · [W04.5](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5).** The first financial action after payer authorization and validation is to reserve the full debit immediately. For ordinary M01 transfers this includes the amount, levy and any U. On certified hold, enqueue the authenticated transaction details and start settlement in parallel. Neither delivery nor a storage acknowledgement is a prerequisite. A payment request alone reserves nothing. Failed holds cannot trigger positive notices. A retry retains the same transaction ID.
+
+[21 isolated trials](../../experiments/hold_notice/PARALLEL.md) passed. All 504 holds triggered both queues in the same slot. Full integration and a final timeout remain open.
+
 W04.2–3. Evaluate the fast channel for authenticated requests, acceptance, rejection and profile lookup. A storage receipt cannot authorize payment. **Additional test.** Requests, rejection, expiry and profile lookup move no funds. Correlate each event and prevent replay from starting another payment. Keep ECO-R004 experimental.
 
 Add switches to the common runner for direct notice after verified reservation, durable acknowledgement, edge-disjoint fallback and proof readback from the receiver. Show held, pending and spendable balances separately.
