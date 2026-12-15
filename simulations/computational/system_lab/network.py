@@ -71,7 +71,7 @@ class Mesh:
         for raw in pieces:
             self.cpu.add(s, "poll", POLL, partial(self.packet, kind, path, raw, accept))
 
-    def drain(self):
+    def drain(self, *, until=None):
         def send(edge, item, kind):
             _, path, raw, deliver = item
             self.stats[("user", "system", "block")[kind] + "_hops"] += 1
@@ -85,6 +85,8 @@ class Mesh:
 
         start = self.t
         while self.cpu.pending() or any(self.queues.values()):
+            if until is not None and until():
+                break
             self.t += 1
             require(self.t - start < 100000, "transport timeout")
             self.cpu.tick(self.t, subticks=1)
@@ -171,22 +173,29 @@ class Protocol:
             self.mesh.message(SYSTEM, m["src"], dst, m,
                               partial(deliver, dst=dst))
 
-    def synchronize(self, epoch, previous, votes):
-        """Exchange three signed logical time samples and use the local median."""
-        views = {n: {} for n in old.MEMBERS}
+    def send_clock(self, epoch, votes, source, views, on_ready=None):
+        """One replica sends its sample, bound to the current certified order."""
+        parent = self.root
 
         def receive(msg, dst):
             require(valid_wire(old.KEYS, old.MEMBERS, msg) and msg["dst"] == dst and
-                    msg["epoch"] == epoch and msg["parent"] == self.root and
-                    msg["src"] not in views[dst], "invalid clock message")
-            views[dst][msg["src"]] = msg["time"]
+                    msg["epoch"] == epoch and msg["parent"] == parent == self.root and
+                    msg["src"] == source and source not in views[dst], "invalid clock message")
+            views[dst][source] = msg["time"]
+            if on_ready is not None and len(views[dst]) == len(old.MEMBERS):
+                on_ready(dst)
 
+        for d in old.MEMBERS:
+            body = dict(protocol="system-lab-time-v1", epoch=epoch, parent=parent,
+                        time=votes[source], src=source, dst=d)
+            self.mesh.message(SYSTEM, source, d, signed(old.KEYS, source, body),
+                              lambda msg, d=d: receive(msg, d))
+
+    def synchronize(self, epoch, previous, votes):
+        """Exchange three signed logical time samples and use the local median."""
+        views = {n: {} for n in old.MEMBERS}
         for n in old.MEMBERS:
-            for d in old.MEMBERS:
-                body = dict(protocol="system-lab-time-v1", epoch=epoch, parent=self.root,
-                            time=votes[n], src=n, dst=d)
-                self.mesh.message(SYSTEM, n, d, signed(old.KEYS, n, body),
-                                  lambda msg, d=d: receive(msg, d))
+            self.send_clock(epoch, votes, n, views)
         self.mesh.drain()
         times = [clock(previous, list(view.values())) for view in views.values()]
         require(len(set(times)) == 1, "clock divergence")
@@ -202,10 +211,14 @@ class Protocol:
         self.mesh.drain()
         return self.vote_order(epoch, requests)
 
+    def enqueue_vote(self, epoch, n):
+        node = self.replicas[n]
+        self.mesh.cpu.add(n, "poll", POLL,
+                          lambda: self.dispatch(self.replicas, node.tick(50 * epoch)))
+
     def vote_order(self, epoch, requests):
-        for n, node in self.replicas.items():
-            self.mesh.cpu.add(n, "poll", POLL,
-                              lambda node=node: self.dispatch(self.replicas, node.tick(50 * epoch)))
+        for n in self.replicas:
+            self.enqueue_vote(epoch, n)
         self.mesh.drain()
         return self.read_order(epoch, requests)
 

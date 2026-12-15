@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S02 · Q06, Q10, Q62 · Szavazás blokkterjesztés közben / Voting during block dissemination
+
+[27 mérés, megszakított naplóírás, visszajátszás és kontrollok / 27 trials, interrupted posting, replay and controls](PUBLICATION_OVERLAP.md).
+
 ### 2026-12-15 · S02 · Q06, Q07, Q62 · Fizetések befogadása elszámolás közben / Admission during settlement
 
 [36 futás, a mérési hibák javítása, kontrollok és következő ellenőrzés / 36 trials, instrumentation fixes, controls and next check](PAYMENT_OVERLAP.md).
