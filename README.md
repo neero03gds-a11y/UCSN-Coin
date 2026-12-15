@@ -1,5 +1,11 @@
 # UCSN-Coin
 
+**`prototype` · R2-P9 v1 · R2-P9 v2 · DAG-2**
+
+A három rendszer közös fejlesztési és összehasonlítási ága. A teljes tesztcsomag mindhárom változaton ugyanazokat a gazdasági forgatókönyveket futtatja.
+
+This branch keeps all three prototypes together and runs the same economic scenarios on each system.
+
 [8 tizedesjegy](decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#ucsn-8) · [180 milliárdos DAG-referencia](decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215)
 
 [8 decimal places](decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#ucsn-8) · [180 billion DAG reference](decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#dag-reference) · [Levies, activity issuance and season boundary](decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m06-m08-20261215)

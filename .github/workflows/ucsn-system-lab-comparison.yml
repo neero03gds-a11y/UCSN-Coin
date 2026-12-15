@@ -1,7 +1,7 @@
 name: UCSN R2-P9 v1, R2-P9 v2 and DAG-2 comparison
 on:
   push:
-    branches: [research/ucsn-system-lab]
+    branches: [prototype]
     paths:
       - 'ucsn.py'
       - 'simulations/computational/**/*.py'

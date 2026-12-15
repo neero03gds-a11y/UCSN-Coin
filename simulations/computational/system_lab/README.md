@@ -20,7 +20,7 @@ A fejlesztés során minden közös funkciót az **R2-P9 v1, az R2-P9 v2 és a D
 
 A [közös teszt](suite.py) a 180 milliárdos DAG-referenciát, a történeti 30 milliós modellt, a 10%-os aktiválási küszöböt és a gyorsított készletkifutást méri. Mindegyik próbát normál üzemben és kieséssel is végrehajtja. Profilonként azonos a bemenet, a gazdasági szabály, a tranzakciós sorrend és a hibaforgatókönyv a három rendszeren. A teszt minden blokk pénzügyi eredményét és a visszaállított egyenlegeket összeveti. Hibánál a többi változat eredménye megmarad, a teljes összehasonlítás sikertelen.
 
-A [GitHub-ellenőrzés](../../../.github/workflows/ucsn-system-lab-comparison.yml) a laborág kódváltozásainál automatikusan lefut. A [mérési táblázat](evidence/comparison.md) és a [részletes adatok](evidence/comparison.json) a 2026. december 15-i helyi futást őrzik. Az új futások saját eredményt készítenek. A 14 blokkos próba és a [720 kéréses C6](../block_geometry/T05_integrated_scheduling/C6_RETRY.md) eltérő terhelést használ.
+A [GitHub-ellenőrzés](../../../.github/workflows/ucsn-system-lab-comparison.yml) a `prototype` ág kódváltozásainál automatikusan lefut. A [mérési táblázat](evidence/comparison.md) és a [részletes adatok](evidence/comparison.json) a 2026. december 15-i helyi futást őrzik. Az új futások saját eredményt készítenek. A 14 blokkos próba és a [720 kéréses C6](../block_geometry/T05_integrated_scheduling/C6_RETRY.md) eltérő terhelést használ.
 
 ## DAG-referencia nyolc tizedesjeggyel
 
