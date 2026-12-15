@@ -1,0 +1,57 @@
+name: UCSN C6 equal aggregate capacity
+on:
+  push:
+    branches: [prototype]
+    paths:
+      - '.github/workflows/ucsn-equal-capacity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: h3-l2-integrated-i4b2b1
+          run-id: 49214905056
+          github-token: ${{ github.token }}
+          path: /tmp/ucsn-i4b2b1-prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: h3-l2-integrated-i4b2b3c5-full-live
+          run-id: 49410204493
+          github-token: ${{ github.token }}
+          path: /tmp/ucsn-i4b2b3c5
+      - run: python -m pip install networkx==3.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ucsn-c6-arm-r2_v1
+          run-id: 49454001584
+          github-token: ${{ github.token }}
+          path: /tmp/equal/ucsn-c6-arm-r2_v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ucsn-c6-arm-dag2
+          run-id: 49454001584
+          github-token: ${{ github.token }}
+          path: /tmp/equal/ucsn-c6-arm-dag2
+      - run: python -B experiments/equal_capacity/budget.py
+      - run: >-
+          python -Bu experiments/equal_capacity/c6_budget.py --variant r2_v2
+          --prior /tmp/ucsn-i4b2b1-prior
+          --fresh /tmp/ucsn-i4b2b3c5/ucsn-i4b2b3c5-witness
+          --out /tmp/equal/ucsn-c6-arm-r2_v2/result.jsonl
+          --witness-dir /tmp/equal/ucsn-c6-arm-r2_v2/witness
+      - run: python -Bu experiments/equal_capacity/c6_budget.py --compare-dir /tmp/equal
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ucsn-c6-equal
+          path: /tmp/equal/
