@@ -1,0 +1,278 @@
+[
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "copies_restored": 2,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": {
+      "cert.1": 507
+    },
+    "journal_height": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "rejected": 4,
+    "rejected_controls": [
+      "one_vote",
+      "bad_signature",
+      "old_order",
+      "wrong_parent",
+      "incomplete_pending",
+      "different_history"
+    ],
+    "repeat_unchanged": true,
+    "saved": [
+      1
+    ],
+    "second_restart": {
+      "copies_restored": 1,
+      "matched": true,
+      "saved": [
+        0,
+        1
+      ]
+    },
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "copies_restored": 1,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": {
+      "cert.1": 507,
+      "cert.2": 509
+    },
+    "journal_height": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "rejected": 4,
+    "rejected_controls": [
+      "one_vote",
+      "bad_signature",
+      "old_order",
+      "wrong_parent",
+      "incomplete_pending",
+      "different_history"
+    ],
+    "repeat_unchanged": true,
+    "saved": [
+      1,
+      2
+    ],
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "copies_restored": 2,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": {
+      "cert.0": 272
+    },
+    "journal_height": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "rejected": 4,
+    "rejected_controls": [
+      "one_vote",
+      "bad_signature",
+      "old_order",
+      "wrong_parent",
+      "incomplete_pending",
+      "different_history"
+    ],
+    "repeat_unchanged": true,
+    "saved": [
+      0
+    ],
+    "second_restart": {
+      "copies_restored": 1,
+      "matched": true,
+      "saved": [
+        0,
+        1
+      ]
+    },
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "copies_restored": 1,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": {
+      "cert.0": 272,
+      "cert.2": 272
+    },
+    "journal_height": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "rejected": 4,
+    "rejected_controls": [
+      "one_vote",
+      "bad_signature",
+      "old_order",
+      "wrong_parent",
+      "incomplete_pending",
+      "different_history"
+    ],
+    "repeat_unchanged": true,
+    "saved": [
+      0,
+      2
+    ],
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "copies_restored": 2,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": {
+      "cert.1": 507
+    },
+    "journal_height": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "rejected": 4,
+    "rejected_controls": [
+      "one_vote",
+      "bad_signature",
+      "old_order",
+      "wrong_parent",
+      "incomplete_pending",
+      "different_history"
+    ],
+    "repeat_unchanged": true,
+    "saved": [
+      1
+    ],
+    "second_restart": {
+      "copies_restored": 1,
+      "matched": true,
+      "saved": [
+        0,
+        1
+      ]
+    },
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "copies_restored": 1,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": {
+      "cert.1": 507,
+      "cert.2": 509
+    },
+    "journal_height": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "rejected": 4,
+    "rejected_controls": [
+      "one_vote",
+      "bad_signature",
+      "old_order",
+      "wrong_parent",
+      "incomplete_pending",
+      "different_history"
+    ],
+    "repeat_unchanged": true,
+    "saved": [
+      1,
+      2
+    ],
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  }
+]

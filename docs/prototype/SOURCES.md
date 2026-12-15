@@ -70,6 +70,14 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · Q52 · W03.13–15
+
+A [kérdésjegyzék](QUESTIONS.md#q52) és az [S10](SPRINTS.md#s10) követi az elfogadott tárcadöntéseket. Az S02 próbáiban a szavazatok csak terhelést modelleznek. The [register](QUESTIONS.en.md#q52) and [S10](SPRINTS.en.md#s10) now reference accepted Wallet decisions. The S02 vote fixture only models traffic.
+
+### 2026-12-15 · S02 · Q10 · Sorrendi tanúsítványok pótlása / Restoring order certificates
+
+[Hat folyamatleállás, három ismételt megszakítás, elutasítási próbák és kontrollok / Six process exits, three repeat interruptions, rejection checks and controls](PARTIAL_ORDER.md).
+
 ### 2026-12-15 · S02 · Q06, Q10, Q62 · Szavazás blokkterjesztés közben / Voting during block dissemination
 
 [27 mérés, megszakított naplóírás, visszajátszás és kontrollok / 27 trials, interrupted posting, replay and controls](PUBLICATION_OVERLAP.md).

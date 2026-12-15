@@ -174,12 +174,52 @@ class NoticeProtocol(Protocol):
                     db.execute("INSERT OR IGNORE INTO final_credits VALUES(?,?,?,?)",
                                (self.root, ref, dest, block_hash))
 
+    def repair_partial_order(self, epoch, requests, states):
+        """Reannounce an existing quorum decision before opening this financial window."""
+        key = str(epoch)
+        saved = {n: s["certs"][key] for n, s in states.items() if key in s["certs"]}
+        require(0 < len(saved) < len(states) and not (self.path / f"window{epoch}").exists(),
+                "partial order outside the unopened financial window")
+        ids = sorted(map(request_ref, requests.values()))
+        previous = sorted(request_ref(r) for tx, r in self.requests.items() if tx not in requests)
+        # One durable copy is useful only if it already contains a full signed quorum.
+        # Check every source and recipient before transmitting anything.
+        for cert in saved.values():
+            require(batch.verify_cert(cert, old.MEMBERS, old.KEYS, self.verify)
+                    and cert["prev"] == self.root and cert["epoch"] == epoch
+                    and batch.batch_ids(cert["value"], self.verify) == ids,
+                    "invalid saved order or membership")
+        require(len({c["value"] for c in saved.values()}) == 1, "conflicting saved orders")
+        value = next(iter(saved.values()))["value"]
+        pending = dict(zip(ids, decode(value), strict=True))
+        root = batch.batch_root(self.root, epoch, value, self.verify)
+        for n, state in states.items():
+            complete = n in saved
+            height = epoch if complete else epoch - 1
+            require(state["epoch"] == height and state["root"] == (root if complete else self.root)
+                    and set(state["certs"]) == {str(k) for k in range(1, height + 1)}
+                    and sorted(state["done"]) == (sorted(previous + ids) if complete else previous)
+                    and state["pending"] == ({} if complete else pending),
+                    "inconsistent order store")
+        for n, cert in saved.items():
+            self.dispatch(self.replicas, self.replicas[n].all("cert", cert=cert))
+        self.mesh.drain()
+        for node in self.replicas.values():
+            state = node.load()
+            require(state["epoch"] == epoch and state["root"] == root
+                    and not state["pending"] and sorted(state["done"]) == sorted(previous + ids),
+                    "order recovery incomplete")
+        self.mesh.stats["order_reannouncements"] += len(saved)
+        self.mesh.stats["order_copies_restored"] += len(states) - len(saved)
+
     def agree(self, epoch, requests):
         self.parent = self.root
-        have = [str(epoch) in replica.load()["certs"] for replica in self.replicas.values()]
+        states = {n: node.load() for n, node in self.replicas.items()}
+        have = [str(epoch) in state["certs"] for state in states.values()]
         if any(have) or (self.path / f"window{epoch}").exists():
-            require(all(have), "incomplete saved batch; quorum recovery required")
             self.requests.update(requests)
+            if not all(have):
+                self.repair_partial_order(epoch, requests, states)
             return self.read_order(epoch, requests, replay=True)
         return super().agree(epoch, requests)
 
