@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · C6 azonos kerettel / C6 with matched capacity
+
+- [S03](SPRINTS.md#s03) · [Mérés és parancsok / Report and commands](../../experiments/equal_capacity/README.md) · [kód / code](https://github.com/neero03gds-a11y/UCSN-Coin/commit/42e59bfb95a6480efc8c24ea3b869fac66b4a1b3) · [adatok / data](../../experiments/equal_capacity/c6.json) · [ellenőrző / verifier](../../experiments/equal_capacity/verify_c6.py)
+- [C6 kontroll / controls](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) és [új v2 / matched v2](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747). Sikeres / passed. 720 kérelem / requests, 649 teljesítés / successes, 71 elutasítás / rejections. Azonos sorrend és egyenlegek. / Same order and balances.
+- R2-P9 v1 205 955, R2-P9 v2 94 241, DAG-2 205 955. Szimulált idő, külön C5 és C6 szakasz, eltérő útvonalak és hibahelyek. Egyidejű ismétlés az S02 után. / Simulated ticks, separate C5 and C6 stages, different paths and fault locations. Repeat under concurrent load after S02.
+
 ### 2026-12-15 · Tíz sprint és azonos összkapacitás / Ten sprints and equal aggregate capacity
 
 - [S01–S10](SPRINTS.md) · [English](SPRINTS.en.md) · [Q01–Q60](QUESTIONS.md) · [English](QUESTIONS.en.md). A sorrend elfogadva, a lezárási feltételek munkatervként szerepelnek. / Sequence approved, completion criteria proposed.

@@ -2,7 +2,7 @@
 
 2026-12-15 · [S03](../../docs/prototype/SPRINTS.md#s03) · [Q11–Q14](../../docs/prototype/QUESTIONS.md#q11) · [English](#english) · [short.json](short.json) · [C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747)
 
-**Kérdés.** Megmarad-e a v2 előnye, ha a húsz külön irányított kapcsolat kapacitását ugyanabból a keretből kell biztosítani? A rövid próbákban igen. Az előny mértéke függ attól, hogy melyik kapcsolatra mennyi kapacitás jut.
+**Kérdés.** Megmarad-e a v2 előnye, ha a húsz külön irányított kapcsolat kapacitását ugyanabból a keretből kell biztosítani? A rövid próbákban és a 720 kéréses C6 mérésben is megmaradt. Az előny mértéke függ attól, hogy melyik kapcsolatra mennyi kapacitás jut.
 
 ## 56 rövid futás
 
@@ -22,14 +22,25 @@ A hibamentes v2 a v1-hez képest 48,5%-kal kevesebb időrést, 47,1%-kal keveseb
 
 - 64 csomópont. Csomópontonként és elemi időrésenként 4 küldés, 4 fogadás és 8 000 msu CPU-keret. A rövid modellben egy adatkeret mérete legfeljebb 1 000 bájt. A portok együttes küldési plafonja 256 keret. A linkkeret a lehetőségek összege, nem a ténylegesen átvihető csomagok száma.
 - A v1 és a DAG-2 536 irányított kapcsolatán kétszer 536, azaz 1 072 kerethely van. A v2 megtartja az 556 kapcsolatot. A [korlátozó](budget.py) időrésenként előre kijelöl 40 kapcsolatot, amelyek kettő helyett egy csomagot küldhetnek. A többi 516 kapcsolaton kettő marad. A választás független a várólistától. A kihasználatlan keret nem vihető tovább.
-- Forgó kiosztásban minden irány 139 normál időrés alatt pontosan 268 kerethelyet kap. Az induló eltolások 0, 139, 278 és 417. A szigorúbb tartalékpróbában a húsz közvetlen link és a rendezett alaphálózat húsz egyenletesen kiválasztott linkje végig egy-egy keretet kap. A tényleges küldést korlátozzuk. A telítési próba egy és két keret engedélyezését külön ellenőrzi.
+- Forgó kiosztásban minden irány 139 normál időrés alatt pontosan 268 kerethelyet kap. Az induló eltolások 0, 139, 278 és 417. Az állandó kiosztású próbában a húsz közvetlen link és a rendezett alaphálózat húsz egyenletesen kiválasztott linkje végig egy-egy keretet kap. A tényleges küldést korlátozzuk. A telítési próba egy és két keret engedélyezését külön ellenőrzi.
 - Eltér a kapcsolatok elrendezése. A v2 a rendszerüzeneteket közvetlen szakaszokon küldi, a másik kettő a közös hálózaton juttatja el őket. A többlépéses forgalomban minden továbbítás számít. Azonos összkeret mellett is eltérhet a legrövidebb út, a torlódás és a fizikai kiépítés költsége.
 
 ## 720 kérelem · C6
 
 A [korábbi C6](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49454001584) v1 és DAG-2 kontrollja változatlan. A [módosított v2](c6_budget.py) ugyanazt a B1 bemenetet és C5 tanúsítványokat használja. A közös hálózat 1 → 2 irányának kiesése alatt az első 165 × 12 elemi időrésben 42 helyet vonunk le a v2-ből, így az elérhető összkeret 1 070, utána 1 072. A kieső útvonal és az útjavítás terhe különbözik. A nyers v2-nyilvántartás 1 112 helyet jelez, az érvényesített keret a `budget_slots` és `budget_fault_slots` alapján ellenőrizhető. A C6 időegysége 12 elemi időrést fog össze, ezért a rövid próbák számaival nem adható össze.
 
-Az [új futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) eredménye az ellenőrzés lezárása után kerül ide.
+Az [új futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/49471601747) és a három változat közös ellenőrzése sikerült. [Adatok és sorrend](c6.json) · [Ellenőrzés](verify_c6.py)
+
+| Változat / Variant | C6 idő / Ticks | Összes bájt / Total | Protokoll / Protocol | Blokk / Block | Kérelem / User | CPU (msu) |
+|---|---:|---:|---:|---:|---:|---:|
+| R2-P9 v1 | 205 955 | 2 482 530 009 | 2 152 680 228 | 328 877 703 | 972 078 | 31 648 773 600 |
+| R2-P9 v2 | 94 241 | 761 053 083 | 427 882 950 | 332 198 055 | 972 078 | 9 937 771 600 |
+| DAG-2 | 205 955 | 2 481 659 601 | 2 152 680 228 | 328 007 295 | 972 078 | 31 648 669 760 |
+| Korábbi v2 / Original v2 | 94 102 | 762 065 769 | 428 900 676 | 332 193 015 | 972 078 | 9 950 081 600 |
+
+Rendszerenként 720 kérelem, 649 teljesítés, 71 elutasítás, 649 blokk és 2 018 tárcaműveleti hely. A sorrend, a tanúsítványhivatkozások, a pénzügyi összegek és a végállapot egyeznek. A korlátozott kapcsolatokon 66 800 keret ment át. A v1-hez képest a v2 54,24%-kal kevesebb szimulációs időt, 69,34%-kal kevesebb továbbított bájtot és 68,60%-kal kevesebb modellezett CPU-munkát használt. A korábbi v2-höz képest 139 időegységgel, 0,15%-kal nőtt a szimulációs idő. A forgalmi előnyt a protokollüzenetek adják. A kérésforgalom egyezik, a v2 blokkforgalma nagyobb.
+
+A táblázat utolsó sora a korábbi, nagyobb sávkeretű kontroll. A [kivonat](c6.json) csak az összevetéshez szükséges mezőket és a közös sorrendet őrzi. Az ellenőrző mindkét összevetést megismétli, a nyers tanúsítványokat és tárcanaplókat a teljes munkafolyamat ellenőrzi.
 
 ## Korlátok
 
@@ -44,6 +55,8 @@ All 64 nodes have four TX, four RX and 8,000 CPU units per native slot. The shor
 
 C6 reuses the unchanged v1 and DAG-2 results and reruns v2 with the same B1 inputs and C5 certificates. For the first 165 × 12 native slots v2 loses 42 opportunities to match the total of 1,070 during the control outage on 1 → 2. Afterwards it loses 40 for 1,072. The physical registry still lists 1,112. Inspect `budget_slots` and `budget_fault_slots` for the enforced service limit. C6 uses twelve native slots per tick and follows ordering. Geometry and repair work differ. S02–S03 cover continuous concurrency and S06–S07 cover real hardware. These tests establish no real-world TPS, energy bill, mining rate or transaction price.
 
+C6 passed the three-way check. Each variant completed 720 requests with 649 successes, 71 rejections, 649 blocks and 2,018 wallet slots. Request order, certificate references, accounting totals and final state agree. Relative to v1, matched v2 used 54.24% fewer ticks, 69.34% fewer hop bytes and 68.60% less simulated CPU work. Its tick change from unrestricted v2 was 0.15%. Protocol traffic accounts for the byte savings. User traffic matches and v2 block traffic is higher. The final row is the original v2 control. The compact evidence stores comparison fields and the common order. Verification repeats both comparisons. Replaying full certificates and wallet logs requires the upstream artifacts.
+
 ## Futtatás / Reproduction
 
 Python 3.12.16 (rövid / short), 3.11 (C6) · NetworkX 3.4.2 · a tároló gyökeréből, új könyvtárral / from the repository root with a new output directory
@@ -51,6 +64,7 @@ Python 3.12.16 (rövid / short), 3.11 (C6) · NetworkX 3.4.2 · a tároló gyök
 ```bash
 python -m pip install -r simulations/computational/system_lab/requirements.txt
 python -B experiments/equal_capacity/budget.py
+python -B experiments/equal_capacity/verify_c6.py
 python -B experiments/equal_capacity/compare.py trial-equal
 python -B experiments/equal_capacity/compare.py trial-equal --audit-only
 ```
