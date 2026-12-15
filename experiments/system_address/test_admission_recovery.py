@@ -10,13 +10,15 @@ from checkpoint import opening
 from network import decode, old, request_proof, request_ref
 
 
-class Admission(unittest.TestCase):
+class AdmissionCase(unittest.TestCase):
+    variant = "r2_v1"
+
     def setUp(self):
         stack = ExitStack()
         self.addCleanup(stack.close)
         root = Path(stack.enter_context(TemporaryDirectory()))
-        data = scenario("r2_v1")
-        self.protocol = NoticeProtocol(stack, root, "r2_v1", 1, False, len(data["opening"]),
+        data = scenario(self.variant)
+        self.protocol = NoticeProtocol(stack, root, self.variant, 1, False, len(data["opening"]),
                                        settlement_path=root)
         block = data["blocks"][0]
         self.requests = opening(data).requests(block, block["clock"][1])
@@ -32,6 +34,8 @@ class Admission(unittest.TestCase):
             self.nodes[n].ingest(packet)
         return [node.load() for node in self.nodes.values()]
 
+
+class Admission(AdmissionCase):
     def test_marker_blocks_accidental_fresh_submission_after_total_loss(self):
         self.protocol.mark_submission(1)
         with self.assertRaisesRegex(ValueError, "missing original signed request"):

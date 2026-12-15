@@ -1,0 +1,1298 @@
+[
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      30
+    ],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 113,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 113,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      33
+    ],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 113,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      30
+    ],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 62,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 62,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      33
+    ],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 62,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      30
+    ],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 113,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 113,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "split",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      33
+    ],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 113,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 82,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 50,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 89,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 44,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 98,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 51,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 45,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 24,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 45,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 22,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 45,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 24,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 82,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 50,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 89,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 44,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "pairs",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 98,
+    "pending": [
+      [
+        27,
+        33
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        27,
+        30
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 51,
+    "repeat_unchanged": true,
+    "restart_before_rejoin": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 10,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 82,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 52,
+    "repeat_unchanged": true,
+    "restored_requests": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 109,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 98,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 51,
+    "repeat_unchanged": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v1"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 10,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 45,
+    "pending": [
+      [],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 28,
+    "repeat_unchanged": true,
+    "restored_requests": 3,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 63,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 14,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 47,
+    "pending": [
+      [],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 24,
+    "repeat_unchanged": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "r2_v2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 10,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 0,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 82,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 52,
+    "repeat_unchanged": true,
+    "restored_requests": 2,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 0,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": false,
+    "duplicates_ignored": true,
+    "missing": [
+      27
+    ],
+    "offline": 1,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 0,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 109,
+    "repeat_unchanged": true,
+    "restored_requests": 0,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  },
+  {
+    "accepted": 8,
+    "balances": [
+      10301852052,
+      5249087146,
+      5248761583,
+      550000,
+      100000
+    ],
+    "blocked_messages": 12,
+    "credited": [
+      0,
+      3,
+      10,
+      13,
+      20,
+      23,
+      27,
+      30
+    ],
+    "cut": "covered",
+    "decided_before_rejoin": true,
+    "duplicates_ignored": true,
+    "missing": [],
+    "offline": 2,
+    "order": "1dbec3f719306e44a17662c75f6a4be8953b39d0047feac52756b6b221a9c3a0",
+    "partition_ticks": 98,
+    "pending": [
+      [
+        30
+      ],
+      [
+        27,
+        30,
+        33
+      ],
+      [
+        30,
+        33
+      ]
+    ],
+    "rejected": 4,
+    "rejoin_ticks": 51,
+    "repeat_unchanged": true,
+    "restored_requests": 1,
+    "state": "3e3d884d727cc29201104703ecb742c5e67a9ea0f4211acfc4d3f3684fa3b9d7",
+    "variant": "dag2"
+  }
+]

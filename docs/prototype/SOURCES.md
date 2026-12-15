@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S02 · Q10 · Hálózati szakadás / Network partition
+
+[Egy sorrendképző replika leválasztása, felzárkózás, ismételt megszakítás / Isolating one ordering replica, catch-up and repeated interruption](PARTITION_RECOVERY.md).
+
+S10 · [Q51](QUESTIONS.md#q51) · [W03.19–22 HU](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ec06e4d21966bfbdb204e9af3b4119cdd6d6ae72/docs/hu/01_OTLETJEGYZEK.md#w03-19) · [EN](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ec06e4d21966bfbdb204e9af3b4119cdd6d6ae72/docs/en/01_IDEA_REGISTER.md#w03-19). Szervezeti azonosítók és állami névjegy a teszttervben / Organizational identifiers and State card in the test plan.
+
 ### 2026-12-15 · S02 · Q10 · Megszakított befogadás / Interrupted admission
 
 [Aláírt kérelmek pótlása, kliensoldali újraküldés és ismételt megszakítás / Signed request recovery, client retries and repeated interruption](ADMISSION_RECOVERY.md).

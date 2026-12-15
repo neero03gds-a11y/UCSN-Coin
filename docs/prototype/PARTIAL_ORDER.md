@@ -2,6 +2,8 @@
 
 2026-12-15 · [Sprint](SPRINTS.md#s02) · [Q10](QUESTIONS.md#q10) · [Előzmény / Baseline](PUBLICATION_OVERLAP.md) · [Megvalósítás / Implementation](../../simulations/computational/system_lab/hold_notices.py) · [Futtató / Driver](../../experiments/system_address/partial_order.py) · [Eredmények / Results](../../experiments/system_address/partial_order.json)
 
+**Későbbi kiegészítés / Follow-up.** A [hálózati szakadás próbája](PARTITION_RECOVERY.md) külön kezeli a szavazás előtt leválasztott replikát és a már mentett javaslatot. The [partition trial](PARTITION_RECOVERY.md) distinguishes a replica isolated before voting from one with a saved proposal.
+
 ## Miért lehet elég egy mentett példány?
 
 A sorrendi tanúsítvány már két különböző replika aláírt, azonos értéket igazoló szavazatát tartalmazza. Ha a terjesztés közben leáll a folyamat, ettől még csak egyetlen példány lehet lemezen. A korábbi [futtató](https://github.com/neero03gds-a11y/UCSN-Coin/blob/05ced5d16635c3624f723f969f9a184c89febe21/simulations/computational/system_lab/hold_notices.py) ilyenkor megállt. Ezt a v1-en egy és két példánnyal is megismételtük.

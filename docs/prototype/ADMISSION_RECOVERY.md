@@ -2,6 +2,8 @@
 
 2026-12-15 · [Sprint](SPRINTS.md#s02) · [Q10](QUESTIONS.md#q10) · [Előzmény / Previous trial](UNFINISHED_ORDER.md) · [Protokoll / Protocol](../../simulations/computational/system_lab/hold_notices.py) · [Beküldés / Submission](../../experiments/system_address/payment_overlap.py) · [Kísérlet / Driver](../../experiments/system_address/admission_recovery.py) · [Eredmények / Results](../../experiments/system_address/admission_recovery.json)
 
+**Későbbi kiegészítés / Follow-up.** A [hálózati szakadás próbája](PARTITION_RECOVERY.md) külön kezeli a szavazás előtt leválasztott replikát és a már mentett javaslatot. The [partition trial](PARTITION_RECOVERY.md) distinguishes a replica isolated before voting from one with a saved proposal.
+
 ## Mire elegendő egyetlen példány?
 
 Ha **minden kérelemből legalább egy ép, aláírt példány** megmaradt valahol a három elérhető replikán, a közös labor helyre tudta állítani a rögzített köteget. Ez akkor is sikerült, amikor mindhárom replika másik kérelmet tárolt, és egyikük sem ismerte a teljes köteget. Egyetlen aláírt kérelem önmagában még nem jelent igazolt foglalást.

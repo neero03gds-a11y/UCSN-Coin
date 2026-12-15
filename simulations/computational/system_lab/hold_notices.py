@@ -193,14 +193,36 @@ class NoticeProtocol(Protocol):
         value = next(iter(saved.values()))["value"]
         pending = dict(zip(ids, decode(value), strict=True))
         root = batch.batch_root(self.root, epoch, value, self.verify)
+        gaps = {}
         for n, state in states.items():
             complete = n in saved
             height = epoch if complete else epoch - 1
+            local = state["pending"]
+            if not complete and encode(local) != encode(pending):
+                # A peer isolated before voting may never have seen the full batch.
+                # A peer with voting history must still have its complete proposal.
+                require(key not in state["rounds"] and not state["deferred"]
+                        and set(local) < set(pending)
+                        and all(encode(body) == encode(pending[ref]) for ref, body in local.items()),
+                        "invalid returning admission")
+                gaps[n] = sorted(set(pending) - set(local))
             require(state["epoch"] == height and state["root"] == (root if complete else self.root)
                     and set(state["certs"]) == {str(k) for k in range(1, height + 1)}
                     and sorted(state["done"]) == (sorted(previous + ids) if complete else previous)
-                    and state["pending"] == ({} if complete else pending),
-                    "inconsistent order store")
+                    and (not complete or local == {}), "inconsistent order store")
+        if gaps:
+            # Relay only owner-signed originals contained in the verified decision.
+            # Finish normal ingestion on every returning peer before certificate replay.
+            for src in saved:
+                for dst, missing in gaps.items():
+                    messages = [self.replicas[src].packet(dst, "request", body=pending[ref])
+                                for ref in missing]
+                    self.dispatch(self.replicas, messages)
+            self.mesh.drain()
+            for n in gaps:
+                require(self.replicas[n].load() == dict(states[n], pending=pending),
+                        "incomplete returning admission")
+            self.mesh.stats["returning_requests"] += sum(map(len, gaps.values()))
         for n, cert in saved.items():
             self.dispatch(self.replicas, self.replicas[n].all("cert", cert=cert))
         self.mesh.drain()
@@ -218,19 +240,33 @@ class NoticeProtocol(Protocol):
         (self.path / f"submitted-{epoch}").touch()
 
     def recover_admission(self, epoch, requests, states):
-        """Reannounce surviving signed envelopes before any local vote."""
+        """Restore incomplete queues without modifying an existing proposal."""
+        require(set(states) == set(self.replicas), "missing admission store")
+        require(self.relay_admission(epoch, requests, states, self.replicas),
+                "missing original signed request")
+        return {n: node.load() for n, node in self.replicas.items()}
+
+    def relay_admission(self, epoch, requests, states, nodes):
+        """Exchange originals only within the reachable group. False means wait."""
         key = str(epoch)
         expected = set(map(request_ref, requests.values()))
         previous = sorted(request_ref(r) for tx, r in self.requests.items() if tx not in requests)
         require(0 < len(expected) == len(requests) <= batch.CAP
                 and not (self.path / f"window{epoch}").exists()
-                and set(states) == set(self.replicas), "unexpected admission window")
+                and set(states) == set(nodes), "unexpected admission window")
+        # A second interruption may leave full proposals on the connected side
+        # and a partial queue on a peer that has not voted. Never change a proposal.
+        started = {n: s for n, s in states.items() if key in s["rounds"]}
+        if started:
+            require(set(nodes) == set(self.replicas)
+                    and all(s["rounds"][key] for s in started.values()), "invalid mixed recovery")
+            self.validate_unfinished_order(epoch, requests, started)
         holders = {ref: [] for ref in expected}
         for n, state in states.items():
             require(state["epoch"] == epoch - 1 and state["root"] == self.root
                     and set(state["certs"]) == {str(k) for k in range(1, epoch)}
-                    and sorted(state["done"]) == previous and key not in state["rounds"]
-                    and not state["deferred"], "wrong admission history or voting already started")
+                    and sorted(state["done"]) == previous and not state["deferred"],
+                    "wrong admission history or deferred vote")
             pending = state["pending"]
             ids = sorted(pending)
             value = encode([pending[ref] for ref in ids]).decode()
@@ -238,20 +274,55 @@ class NoticeProtocol(Protocol):
                     "invalid signed admission")
             for ref in ids:
                 holders[ref].append(n)
-        require(all(holders.values()), "missing original signed request")
+        if not all(holders.values()):
+            return False
         # No elected sender. Each holder can relay its own copy using the existing
         # wire signature, receiver validation, deduplication and forwarding rules.
-        for ref, nodes in sorted(holders.items()):
-            if len(nodes) < len(states):
-                for n in nodes:
+        for ref, sources in sorted(holders.items()):
+            if len(sources) < len(states):
+                for n in sources:
                     body = states[n]["pending"][ref]
-                    self.dispatch(self.replicas, self.replicas[n].all("request", body=body))
+                    self.dispatch(nodes, nodes[n].all("request", body=body))
                     self.mesh.stats["admission_reannouncements"] += 1
         self.mesh.drain()
-        return {n: node.load() for n, node in self.replicas.items()}
+        return True
 
-    def resume_unfinished_order(self, epoch, requests, states):
-        """Continue a fixed, fully admitted batch with no durable decision yet."""
+    def advance_partition(self, epoch, requests, reachable):
+        """Try ordering on the connected side before rejoin. Never open settlement."""
+        members = set(reachable)
+        require(members and members < set(self.replicas) and all(type(n) is int for n in members),
+                "expected a proper partition")
+        if len(members) < 2:
+            return False
+        nodes = {n: node for n, node in self.replicas.items() if n in members}
+        self.requests.update(requests)
+        states = {n: node.load() for n, node in nodes.items()}
+        if not self.relay_admission(epoch, requests, states, nodes):
+            return False
+        ids = sorted(map(request_ref, requests.values()))
+        for node in nodes.values():
+            pending = node.load()["pending"]
+            value = encode([pending[ref] for ref in sorted(pending)]).decode()
+            if sorted(pending) != ids or batch.batch_ids(value, self.verify) != ids:
+                return False
+        # The L2 roster and quorum are unchanged. Only dispatch is restricted.
+        for n, node in nodes.items():
+            self.mesh.cpu.add(n, "poll", POLL,
+                              lambda node=node: self.dispatch(nodes, node.tick(50 * epoch)))
+        self.mesh.drain()
+        for node in nodes.values():
+            state = node.load()
+            cert = state["certs"].get(str(epoch))
+            require(cert and batch.verify_cert(cert, old.MEMBERS, old.KEYS, self.verify)
+                    and cert["prev"] == self.root and cert["epoch"] == epoch
+                    and batch.batch_ids(cert["value"], self.verify) == ids
+                    and {m["src"] for m in cert["responses"]} == members
+                    and state["root"] == batch.batch_root(self.root, epoch, cert["value"], self.verify)
+                    and not state["pending"], "incomplete partition order")
+        return True
+
+    def validate_unfinished_order(self, epoch, requests, states):
+        """Validate complete queues and saved voting history without sending."""
         key = str(epoch)
         ids = sorted(map(request_ref, requests.values()))
         previous = sorted(request_ref(r) for tx, r in self.requests.items() if tx not in requests)
@@ -283,6 +354,13 @@ class NoticeProtocol(Protocol):
                 require(r is None and msg["protocol"] == batch.DOMAIN and msg["kind"] == "req"
                         and msg["epoch"] == epoch and msg["prev"] == self.root and msg["dst"] == n
                         and valid_wire(old.KEYS, old.MEMBERS, msg), "unexpected deferred vote")
+
+        return previous, ids
+
+    def resume_unfinished_order(self, epoch, requests, states):
+        """Continue a fixed, fully admitted batch with no durable decision yet."""
+        key = str(epoch)
+        previous, ids = self.validate_unfinished_order(epoch, requests, states)
 
         def resume(node):
             state = node.load()
