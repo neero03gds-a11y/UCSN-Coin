@@ -78,7 +78,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q24"></a>Q24 | M | What history must be retained for verified recovery? Test journals, snapshots, pruning, partial sync, storage migration and corruption. |
 | <a id="q25"></a>Q25 | D | Which API/SDK version, commands, events, proofs and errors should all three variants expose? Separate available, held, pending, credited, earned and paid amounts. When does a network quote expire? |
 | <a id="q65"></a>Q65 | M | W08.2. Can a pinned Cake Wallet release use the common API? Check licensing, dependencies, key format, addresses, signed sends, status and custom code. Measure fallback candidates where necessary. |
-| <a id="q66"></a>Q66 | D | W03.1–9. Accepted: Info request button and direct request to the recipient wallet. What binds an address to a profile revision and community tally evidence? How are offline recipients, outdated facts and the boundaries between queryable, local and consensus data handled? |
+| <a id="q66"></a>Q66 | D | W03.1–10. Accepted: Info request button and direct request to the recipient wallet. Research signed profile changes as transaction-like messages in the certified graph; minimal full payload versus revision/hash. What binds an address to a profile revision and community tally evidence? Offline recipients, outdated facts, storage, ordering and cost remain open for R2-P9 and DAG2. |
 
 ## [S06 · Private physical testnet](SPRINTS.en.md#s06)
 
@@ -133,7 +133,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q49"></a>Q49 | D | W08.2. Which of the five targets will be supported and in what order after testing? Define host requirements, installers, upgrades, diagnostics and tester package. The owner can handle Apple releases. Builds still need verification. |
 | <a id="q50"></a>Q50 | D | Define testnet address space, valueless supply, genesis, bootstrap peers, reset and retention policy. |
 | <a id="q51"></a>Q51 | D | Which public statuses can coexist in the unified wallet? Specify storage, revision and withdrawal of links, company data, attachments and the separate verification badge. |
-| <a id="q52"></a>Q52 | D | W03.3, W03.5–8. Independent percentage tallies and majority-based verification are agreed. Define voter eligibility, validity, revision, quorum, ties, consent, dispute, revocation, rotation and privacy. |
+| <a id="q52"></a>Q52 | D | W03.3, W03.5–8. Independent percentage tallies and majority-based verification are agreed. W03.10: owners cannot overwrite their own community tallies, which derive from valid network votes. Define voter eligibility, validity, revision, quorum, ties, consent, dispute, revocation, rotation and privacy. |
 | <a id="q53"></a>Q53 | D | W04.3. Normal incoming transfers are automatic. Receive is reserved for shared-levy requests. What appears while ECO-R004 is inactive? Scope sending, QR, levy, fee preview, eligibility, redistribution, backup, automation and offline operation for the first test build. |
 | <a id="q54"></a>Q54 | M | How can testers verify provenance, installer integrity, migration and rollback? Can an external machine reproduce the full workflow? |
 | <a id="q55"></a>Q55 | D | Which public metrics, issue process, data boundaries and stop conditions govern the trial? Who reviews reports? |
