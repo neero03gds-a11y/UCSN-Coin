@@ -6,6 +6,17 @@
 
 **A projektgazda az alábbi tíz lépés sorrendjét fogadta el.** A sprintenkénti felosztás, a lezárási feltételek és a mérési eljárások munkatervként szolgálnak. Az egyes sprintek időtartama a mérés és az eredmény függvénye. Az S10 végén egy külső résztvevő számára telepíthető tesztverziót és dokumentált indítási próbát várunk. Az éles hálózat indításáról külön döntés szükséges.
 
+<a id="sprint-status"></a>
+## Hol tartunk? · 2026. december 15.
+
+**Aktív sprint: [S01 – fizetési értesítés](#s01).** A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
+
+| S01 | Jelenlegi állás |
+|---|---|
+| Igazolt külön próbában | Mindhárom prototípuson vizsgáltuk. A [párhuzamos indításnál](../../experiments/hold_notice/PARALLEL.md) 504/504 foglaláskor ugyanabban az időrésben került sorba az értesítés és a terhelés. A [helyreállítási próbákban](../../experiments/hold_notice/COMMITMENT.md) ép tartós adatokból 15/15 esetben a kontrollal egyező végállapot állt helyre. |
+| Következő fejlesztés | A közös futtatóban ugyanahhoz a fizetési azonosítóhoz tartósan kapcsoljuk a hitelesített foglalást, az értesítés indítását és az elszámolás indítását. Megszakítás után automatikusan a hiányzó lépést kell folytatni. |
+| Még igazolandó | A fogadó önállóan ellenőrzi a kötelezettség bizonyítékát. Az értesítésküldő kiesése és egyidejű újrapróbálkozás mellett is pontosan egy terhelés és egy jóváírás történik mindhárom változaton. [S01 lezárási feltételei](#s01) · [Q09 folyamatos terhelés mellett](QUESTIONS.md#q09) |
+
 ## Kiinduló állapot
 
 - A [három prototípus](README.md) közös, egyfolyamatos laborban fut. Az I1–I2 eredményei a vizsgált modellben érvényesek. Az I3–I6 teljes lezárásához még kell egyidejű terhelés, teljes hibavizsgálat, mért hardverköltség és skálázási adat. [I1–I7 eredeti terv](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
@@ -138,5 +149,7 @@ Kiadásjelölt node, bányász és egységes teszttárca, elkülönített teszt�
 Az S05 célja egy fejlesztő által futtatható node. Az S06 célja egy működő, zárt hálózat. Az S10 célja telepíthető nyilvános tesztverzió és a megnyitás feltételeinek tisztázása. **Éles indulás előtt** szükséges a nyilvános próba kiértékelése, a végleges protokoll és induló paraméterek rögzítése, független felülvizsgálat, a kiadási és helyreállítási folyamat igazolása, valamint külön indulási döntés. Lásd [Q57–Q60](QUESTIONS.md#q57). A felhasználói üzenetküldés és külső pénzügyi kapcsolatok a [POST-R001](../../research/hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md) szerint későbbi kutatás.
 
 ## A terv karbantartása
+
+Minden fejlesztési lépésnél, új döntésnél vagy mérési eredménynél frissítsük mindkét nyelven a [jelenlegi állást](#sprint-status) és az érintett sprintet. Rögzítsük, mi változott, mi igazolt, mi nyitott és mi következik. A már elfogadott Wallet-döntésre a W-azonosítójával hivatkozzunk, a mérési állításhoz kapcsoljuk az eredményt. A „Hol tartunk?” kérdésre ebből a tervből válaszolunk.
 
 Egy sprint lezárásakor rögzítendő a commit, a futtatási parancs, az érintett változatok, a bemenet és az eredmény, az eltérés és a visszaellenőrzés. A [közös naplóban](SOURCES.md#updates) szerepeljen a változás, mindkét nyelvű leírásban a tényleges képesség. A [kérdésjegyzékben](QUESTIONS.md) legyen látható az elfogadott döntés és külön annak megvalósítása.

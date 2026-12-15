@@ -6,6 +6,17 @@
 
 **The project owner approved the sequence of ten steps below.** The split into sprints, completion criteria and measurement procedures are a working plan. Duration depends on evidence and results. The intended outcome of S10 is an installable test release for external participants and a documented launch rehearsal. Mainnet requires a separate decision.
 
+<a id="sprint-status"></a>
+## Current sprint · 15 December 2026
+
+**Active sprint: [S01 – payment notices](#s01).** The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
+
+| S01 | Current position |
+|---|---|
+| Verified in isolated trials | All three prototypes were tested. In the [concurrent launch trials](../../experiments/hold_notice/PARALLEL.md), notice and debit were queued in the same slot for 504/504 certified holds. In the [recovery trials](../../experiments/hold_notice/COMMITMENT.md), 15/15 cases recovered the control state from intact durable data. |
+| Next implementation step | In the shared runner, persist the certified hold and the scheduling of both notification and settlement under the same payment ID. After interruption, automatically resume the missing step. |
+| Evidence still needed | The recipient independently verifies the commitment. With the notifier offline and retries racing, each variant still posts exactly one debit and one credit. [S01 completion criteria](#s01) · [Q09 under continuous load](QUESTIONS.en.md#q09) |
+
 ## Starting point
 
 - [Three prototypes](README.en.md) share a single-process lab. I1–I2 results apply to the model tested. Completing I3–I6 requires simultaneous load, full failure testing, hardware costs and scaling data. [Original I1–I7 plan](../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
@@ -138,5 +149,7 @@ Prepare release candidates for node, miner and unified test wallet. Include isol
 S05 targets a developer-run node. S06 targets a functional private network. S10 targets an installable public test build with entry criteria. **Before mainnet**, evaluate public testing, freeze protocol and genesis parameters, obtain independent review, verify release and recovery procedures and record a launch decision. See [Q57–Q60](QUESTIONS.en.md#q57). User messaging and external financial integrations remain later research under [POST-R001](../../research/en/2026-12-14_post_working_version_integrations.md).
 
 ## Maintaining this plan
+
+At each development step, decision or new measurement, update the [current sprint](#sprint-status) and the affected sprint in both languages. Record what changed, what the evidence establishes, what remains open and the next step. Link existing Wallet decisions by W identifier and link measured outcomes to their evidence. Use this plan for project status reports.
 
 Record the commit, command, variants, inputs, outputs, discrepancies and regression check for each completed sprint. Update the [shared log](SOURCES.md#updates) and both language guides with actual capabilities. Track adoption and implementation separately in the [register](QUESTIONS.en.md).
