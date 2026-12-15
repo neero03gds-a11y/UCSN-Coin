@@ -157,7 +157,10 @@ class Background:
 
 def run_trial(block, trace, start, request, trial_id, variant, load):
     mesh = MeasuredMesh(variant)
-    background = Background(mesh, block)
+    return drive(mesh, Background(mesh, block), trace, start, request, trial_id, load)
+
+
+def drive(mesh, background, trace, start, request, trial_id, load):
     mesh.t = start - WARM
     until = start + previous.DEADLINE
     probe = None

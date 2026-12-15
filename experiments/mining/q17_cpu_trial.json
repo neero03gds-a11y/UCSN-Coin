@@ -1,0 +1,3517 @@
+{
+  "deadline": 120,
+  "policy": {
+    "fifo": {},
+    "reserve_3.125": {
+      "period": 16
+    },
+    "reserve_6.25": {
+      "period": 8
+    },
+    "reserve_12.5": {
+      "period": 4
+    },
+    "reserve_25": {
+      "period": 2
+    },
+    "reserve_50": {
+      "period": 1
+    },
+    "q17_first": {
+      "period": 0
+    },
+    "system_first": {
+      "period": 0,
+      "system_first": true
+    },
+    "own_route": {
+      "own_route": true
+    }
+  },
+  "summary": {
+    "fifo": {
+      "status": {
+        "unresolved": 12
+      },
+      "arrivals": null,
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 73.669,
+            "median": 64.0,
+            "p95": 182,
+            "maximum": 191
+          },
+          "paired_delta": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0,
+            "maximum": 0
+          },
+          "mean_change_pct": 0.0,
+          "slower": 0,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 88.864,
+            "median": 82.0,
+            "p95": 182,
+            "maximum": 192
+          },
+          "paired_delta": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0,
+            "maximum": 0
+          },
+          "mean_change_pct": 0.0,
+          "slower": 0,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.617,
+            "median": 455.0,
+            "p95": 470,
+            "maximum": 471
+          },
+          "paired_delta": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0,
+            "maximum": 0
+          },
+          "mean_change_pct": 0.0,
+          "slower": 0,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0,
+        "median": 0.0,
+        "p95": 0,
+        "maximum": 0
+      }
+    },
+    "reserve_3.125": {
+      "status": {
+        "late": 12
+      },
+      "arrivals": {
+        "mean": 148.5,
+        "median": 148.0,
+        "p95": 164,
+        "maximum": 164
+      },
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 74.633,
+            "median": 66.0,
+            "p95": 184,
+            "maximum": 193
+          },
+          "paired_delta": {
+            "mean": 0.964,
+            "median": 1.0,
+            "p95": 3,
+            "maximum": 7
+          },
+          "mean_change_pct": 1.308,
+          "slower": 1670,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 89.954,
+            "median": 84.0,
+            "p95": 184,
+            "maximum": 195
+          },
+          "paired_delta": {
+            "mean": 1.09,
+            "median": 1.0,
+            "p95": 3,
+            "maximum": 9
+          },
+          "mean_change_pct": 1.226,
+          "slower": 2160,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.733,
+            "median": 455.0,
+            "p95": 470,
+            "maximum": 471
+          },
+          "paired_delta": {
+            "mean": 0.117,
+            "median": 0.0,
+            "p95": 1,
+            "maximum": 1
+          },
+          "mean_change_pct": 0.026,
+          "slower": 33,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0.25,
+        "median": 0.0,
+        "p95": 1,
+        "maximum": 1
+      }
+    },
+    "reserve_6.25": {
+      "status": {
+        "on_time": 12
+      },
+      "arrivals": {
+        "mean": 82.333,
+        "median": 81.0,
+        "p95": 104,
+        "maximum": 104
+      },
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 74.754,
+            "median": 66.0,
+            "p95": 184,
+            "maximum": 193
+          },
+          "paired_delta": {
+            "mean": 1.085,
+            "median": 1.0,
+            "p95": 3,
+            "maximum": 8
+          },
+          "mean_change_pct": 1.472,
+          "slower": 1800,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 90.196,
+            "median": 84.0,
+            "p95": 185,
+            "maximum": 195
+          },
+          "paired_delta": {
+            "mean": 1.332,
+            "median": 1.0,
+            "p95": 5,
+            "maximum": 11
+          },
+          "mean_change_pct": 1.499,
+          "slower": 2283,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.683,
+            "median": 455.0,
+            "p95": 470,
+            "maximum": 472
+          },
+          "paired_delta": {
+            "mean": 0.067,
+            "median": 0.0,
+            "p95": 1,
+            "maximum": 1
+          },
+          "mean_change_pct": 0.015,
+          "slower": 27,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0.083,
+        "median": 0.0,
+        "p95": 1,
+        "maximum": 1
+      }
+    },
+    "reserve_12.5": {
+      "status": {
+        "on_time": 12
+      },
+      "arrivals": {
+        "mean": 61,
+        "median": 58.0,
+        "p95": 96,
+        "maximum": 96
+      },
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 74.809,
+            "median": 66.0,
+            "p95": 184,
+            "maximum": 193
+          },
+          "paired_delta": {
+            "mean": 1.14,
+            "median": 1.0,
+            "p95": 4,
+            "maximum": 8
+          },
+          "mean_change_pct": 1.547,
+          "slower": 1834,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 90.218,
+            "median": 85.0,
+            "p95": 185,
+            "maximum": 195
+          },
+          "paired_delta": {
+            "mean": 1.354,
+            "median": 1.0,
+            "p95": 5,
+            "maximum": 10
+          },
+          "mean_change_pct": 1.523,
+          "slower": 2325,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.75,
+            "median": 455.0,
+            "p95": 470,
+            "maximum": 472
+          },
+          "paired_delta": {
+            "mean": 0.133,
+            "median": 0.0,
+            "p95": 1,
+            "maximum": 2
+          },
+          "mean_change_pct": 0.029,
+          "slower": 27,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0.083,
+        "median": 0.0,
+        "p95": 1,
+        "maximum": 1
+      }
+    },
+    "reserve_25": {
+      "status": {
+        "on_time": 12
+      },
+      "arrivals": {
+        "mean": 51.917,
+        "median": 49.0,
+        "p95": 84,
+        "maximum": 84
+      },
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 74.856,
+            "median": 66.0,
+            "p95": 184,
+            "maximum": 193
+          },
+          "paired_delta": {
+            "mean": 1.187,
+            "median": 1.0,
+            "p95": 4,
+            "maximum": 7
+          },
+          "mean_change_pct": 1.611,
+          "slower": 1870,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 90.199,
+            "median": 85.0,
+            "p95": 185,
+            "maximum": 195
+          },
+          "paired_delta": {
+            "mean": 1.335,
+            "median": 1.0,
+            "p95": 5,
+            "maximum": 10
+          },
+          "mean_change_pct": 1.502,
+          "slower": 2310,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.767,
+            "median": 455.0,
+            "p95": 470,
+            "maximum": 472
+          },
+          "paired_delta": {
+            "mean": 0.15,
+            "median": 0.0,
+            "p95": 1,
+            "maximum": 2
+          },
+          "mean_change_pct": 0.033,
+          "slower": 27,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0.083,
+        "median": 0.0,
+        "p95": 1,
+        "maximum": 1
+      }
+    },
+    "reserve_50": {
+      "status": {
+        "on_time": 12
+      },
+      "arrivals": {
+        "mean": 43.583,
+        "median": 41.5,
+        "p95": 79,
+        "maximum": 79
+      },
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 74.839,
+            "median": 66.0,
+            "p95": 185,
+            "maximum": 193
+          },
+          "paired_delta": {
+            "mean": 1.17,
+            "median": 1.0,
+            "p95": 4,
+            "maximum": 10
+          },
+          "mean_change_pct": 1.588,
+          "slower": 1855,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 90.188,
+            "median": 85.0,
+            "p95": 185,
+            "maximum": 195
+          },
+          "paired_delta": {
+            "mean": 1.324,
+            "median": 1.0,
+            "p95": 5,
+            "maximum": 10
+          },
+          "mean_change_pct": 1.49,
+          "slower": 2286,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.667,
+            "median": 455.0,
+            "p95": 470,
+            "maximum": 471
+          },
+          "paired_delta": {
+            "mean": 0.05,
+            "median": 0.0,
+            "p95": 1,
+            "maximum": 1
+          },
+          "mean_change_pct": 0.011,
+          "slower": 33,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0.167,
+        "median": 0.0,
+        "p95": 1,
+        "maximum": 1
+      }
+    },
+    "q17_first": {
+      "status": {
+        "on_time": 12
+      },
+      "arrivals": {
+        "mean": 41.917,
+        "median": 39.5,
+        "p95": 78,
+        "maximum": 78
+      },
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 74.846,
+            "median": 66.0,
+            "p95": 185,
+            "maximum": 193
+          },
+          "paired_delta": {
+            "mean": 1.177,
+            "median": 1.0,
+            "p95": 4,
+            "maximum": 10
+          },
+          "mean_change_pct": 1.597,
+          "slower": 1848,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 90.203,
+            "median": 84.0,
+            "p95": 185,
+            "maximum": 195
+          },
+          "paired_delta": {
+            "mean": 1.338,
+            "median": 1.0,
+            "p95": 5,
+            "maximum": 10
+          },
+          "mean_change_pct": 1.506,
+          "slower": 2304,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.767,
+            "median": 455.0,
+            "p95": 471,
+            "maximum": 472
+          },
+          "paired_delta": {
+            "mean": 0.15,
+            "median": 0.0,
+            "p95": 1,
+            "maximum": 2
+          },
+          "mean_change_pct": 0.033,
+          "slower": 42,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0.167,
+        "median": 0.0,
+        "p95": 1,
+        "maximum": 1
+      }
+    },
+    "system_first": {
+      "status": {
+        "on_time": 12
+      },
+      "arrivals": {
+        "mean": 47.083,
+        "median": 43.0,
+        "p95": 87,
+        "maximum": 87
+      },
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 120.078,
+            "median": 116.0,
+            "p95": 238,
+            "maximum": 247
+          },
+          "paired_delta": {
+            "mean": 46.409,
+            "median": 31.5,
+            "p95": 156,
+            "maximum": 174
+          },
+          "mean_change_pct": 62.996,
+          "slower": 2768,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 5.573,
+            "median": 5.0,
+            "p95": 11,
+            "maximum": 16
+          },
+          "paired_delta": {
+            "mean": -83.292,
+            "median": -76.0,
+            "p95": 0,
+            "maximum": 2
+          },
+          "mean_change_pct": -93.729,
+          "slower": 118,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 470.083,
+            "median": 549.0,
+            "p95": 571,
+            "maximum": 573
+          },
+          "paired_delta": {
+            "mean": 17.467,
+            "median": 104.0,
+            "p95": 119,
+            "maximum": 119
+          },
+          "mean_change_pct": 3.859,
+          "slower": 120,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 112.5,
+        "median": 115.0,
+        "p95": 119,
+        "maximum": 119
+      }
+    },
+    "own_route": {
+      "status": {
+        "unresolved": 12
+      },
+      "arrivals": null,
+      "background": {
+        "USER": {
+          "latency": {
+            "mean": 73.679,
+            "median": 64.0,
+            "p95": 182,
+            "maximum": 191
+          },
+          "paired_delta": {
+            "mean": 0.01,
+            "median": 0.0,
+            "p95": 0,
+            "maximum": 1
+          },
+          "mean_change_pct": 0.014,
+          "slower": 37,
+          "count": 3060
+        },
+        "L2": {
+          "latency": {
+            "mean": 88.855,
+            "median": 82.0,
+            "p95": 182,
+            "maximum": 192
+          },
+          "paired_delta": {
+            "mean": -0.009,
+            "median": 0.0,
+            "p95": 0,
+            "maximum": 2
+          },
+          "mean_change_pct": -0.01,
+          "slower": 54,
+          "count": 3552
+        },
+        "BLOCK": {
+          "latency": {
+            "mean": 452.733,
+            "median": 455.0,
+            "p95": 470,
+            "maximum": 471
+          },
+          "paired_delta": {
+            "mean": 0.117,
+            "median": 0.0,
+            "p95": 1,
+            "maximum": 1
+          },
+          "mean_change_pct": 0.026,
+          "slower": 21,
+          "count": 180
+        }
+      },
+      "drain_delta": {
+        "mean": 0,
+        "median": 0.0,
+        "p95": 0,
+        "maximum": 0
+      }
+    }
+  },
+  "runs": {
+    "fifo": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 45,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 45,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 45,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 45,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 45,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 45,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 45,
+          "pool_request": 214
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 52,
+          "pool_request": 231
+        },
+        "hops": 6,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 505,
+        "dedicated_links": 6,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73596000,
+        "q17_jobs": 8
+      }
+    ],
+    "reserve_3.125": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "late",
+        "latency": 148,
+        "stages": {
+          "neighbor_request": 24,
+          "pool_request": 57,
+          "share_ready": 60,
+          "neighbor_reply": 104,
+          "observer_reply": 148
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 513,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "late",
+        "latency": 146,
+        "stages": {
+          "neighbor_request": 22,
+          "pool_request": 55,
+          "share_ready": 61,
+          "neighbor_reply": 102,
+          "observer_reply": 146
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 509,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "late",
+        "latency": 148,
+        "stages": {
+          "neighbor_request": 24,
+          "pool_request": 57,
+          "share_ready": 61,
+          "neighbor_reply": 104,
+          "observer_reply": 148
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 513,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "late",
+        "latency": 151,
+        "stages": {
+          "neighbor_request": 27,
+          "pool_request": 60,
+          "share_ready": 60,
+          "neighbor_reply": 107,
+          "observer_reply": 151
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 513,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "late",
+        "latency": 152,
+        "stages": {
+          "neighbor_request": 28,
+          "pool_request": 61,
+          "share_ready": 65,
+          "neighbor_reply": 108,
+          "observer_reply": 152
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 513,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "late",
+        "latency": 164,
+        "stages": {
+          "neighbor_request": 33,
+          "pool_request": 66,
+          "share_ready": 83,
+          "neighbor_reply": 129,
+          "observer_reply": 164
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 513,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "late",
+        "latency": 133,
+        "stages": {
+          "neighbor_request": 18,
+          "pool_request": 51,
+          "share_ready": 56,
+          "neighbor_reply": 98,
+          "observer_reply": 133
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 509,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "late",
+        "latency": 144,
+        "stages": {
+          "neighbor_request": 20,
+          "pool_request": 53,
+          "share_ready": 59,
+          "neighbor_reply": 100,
+          "observer_reply": 144
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "late",
+        "latency": 146,
+        "stages": {
+          "neighbor_request": 22,
+          "pool_request": 55,
+          "share_ready": 61,
+          "neighbor_reply": 102,
+          "observer_reply": 146
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 509,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "late",
+        "latency": 145,
+        "stages": {
+          "neighbor_request": 21,
+          "pool_request": 54,
+          "share_ready": 69,
+          "neighbor_reply": 101,
+          "observer_reply": 145
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 509,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "late",
+        "latency": 148,
+        "stages": {
+          "neighbor_request": 24,
+          "pool_request": 57,
+          "share_ready": 64,
+          "neighbor_reply": 104,
+          "observer_reply": 148
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 513,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "late",
+        "latency": 157,
+        "stages": {
+          "neighbor_request": 18,
+          "pool_request": 51,
+          "share_ready": 71,
+          "neighbor_reply": 114,
+          "observer_reply": 157
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 507,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      }
+    ],
+    "reserve_6.25": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 95,
+        "stages": {
+          "neighbor_request": 16,
+          "pool_request": 33,
+          "share_ready": 55,
+          "neighbor_reply": 72,
+          "observer_reply": 95
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 507,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "on_time",
+        "latency": 73,
+        "stages": {
+          "neighbor_request": 14,
+          "pool_request": 31,
+          "share_ready": 31,
+          "neighbor_reply": 54,
+          "observer_reply": 73
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "on_time",
+        "latency": 79,
+        "stages": {
+          "neighbor_request": 16,
+          "pool_request": 33,
+          "share_ready": 38,
+          "neighbor_reply": 56,
+          "observer_reply": 79
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "on_time",
+        "latency": 70,
+        "stages": {
+          "neighbor_request": 11,
+          "pool_request": 28,
+          "share_ready": 34,
+          "neighbor_reply": 51,
+          "observer_reply": 70
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "on_time",
+        "latency": 72,
+        "stages": {
+          "neighbor_request": 12,
+          "pool_request": 29,
+          "share_ready": 34,
+          "neighbor_reply": 52,
+          "observer_reply": 72
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "on_time",
+        "latency": 95,
+        "stages": {
+          "neighbor_request": 17,
+          "pool_request": 34,
+          "share_ready": 50,
+          "neighbor_reply": 73,
+          "observer_reply": 95
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 507,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "on_time",
+        "latency": 70,
+        "stages": {
+          "neighbor_request": 10,
+          "pool_request": 27,
+          "share_ready": 29,
+          "neighbor_reply": 50,
+          "observer_reply": 70
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 511,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "on_time",
+        "latency": 83,
+        "stages": {
+          "neighbor_request": 12,
+          "pool_request": 29,
+          "share_ready": 42,
+          "neighbor_reply": 60,
+          "observer_reply": 83
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "on_time",
+        "latency": 73,
+        "stages": {
+          "neighbor_request": 14,
+          "pool_request": 31,
+          "share_ready": 34,
+          "neighbor_reply": 54,
+          "observer_reply": 73
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "on_time",
+        "latency": 104,
+        "stages": {
+          "neighbor_request": 13,
+          "pool_request": 30,
+          "share_ready": 69,
+          "neighbor_reply": 85,
+          "observer_reply": 104
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 511,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 87,
+        "stages": {
+          "neighbor_request": 16,
+          "pool_request": 33,
+          "share_ready": 46,
+          "neighbor_reply": 64,
+          "observer_reply": 87
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 507,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "on_time",
+        "latency": 87,
+        "stages": {
+          "neighbor_request": 10,
+          "pool_request": 27,
+          "share_ready": 49,
+          "neighbor_reply": 66,
+          "observer_reply": 87
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      }
+    ],
+    "reserve_12.5": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 55,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 17,
+          "share_ready": 32,
+          "neighbor_reply": 40,
+          "observer_reply": 55
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "on_time",
+        "latency": 61,
+        "stages": {
+          "neighbor_request": 10,
+          "pool_request": 23,
+          "share_ready": 31,
+          "neighbor_reply": 46,
+          "observer_reply": 61
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "on_time",
+        "latency": 47,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 17,
+          "share_ready": 24,
+          "neighbor_reply": 36,
+          "observer_reply": 47
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 508,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "on_time",
+        "latency": 62,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 16,
+          "share_ready": 34,
+          "neighbor_reply": 47,
+          "observer_reply": 62
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "on_time",
+        "latency": 47,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 17,
+          "share_ready": 23,
+          "neighbor_reply": 36,
+          "observer_reply": 47
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "on_time",
+        "latency": 52,
+        "stages": {
+          "neighbor_request": 9,
+          "pool_request": 18,
+          "share_ready": 24,
+          "neighbor_reply": 37,
+          "observer_reply": 52
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "on_time",
+        "latency": 53,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 15,
+          "share_ready": 26,
+          "neighbor_reply": 38,
+          "observer_reply": 53
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "on_time",
+        "latency": 70,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 17,
+          "share_ready": 42,
+          "neighbor_reply": 56,
+          "observer_reply": 70
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "on_time",
+        "latency": 61,
+        "stages": {
+          "neighbor_request": 10,
+          "pool_request": 23,
+          "share_ready": 34,
+          "neighbor_reply": 46,
+          "observer_reply": 61
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "on_time",
+        "latency": 96,
+        "stages": {
+          "neighbor_request": 9,
+          "pool_request": 18,
+          "share_ready": 69,
+          "neighbor_reply": 81,
+          "observer_reply": 96
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 511,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 55,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 17,
+          "share_ready": 31,
+          "neighbor_reply": 40,
+          "observer_reply": 55
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "on_time",
+        "latency": 73,
+        "stages": {
+          "neighbor_request": 10,
+          "pool_request": 19,
+          "share_ready": 49,
+          "neighbor_reply": 62,
+          "observer_reply": 73
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      }
+    ],
+    "reserve_25": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 49,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 32,
+          "neighbor_reply": 40,
+          "observer_reply": 49
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 515,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "on_time",
+        "latency": 49,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 31,
+          "neighbor_reply": 40,
+          "observer_reply": 49
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 515,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "on_time",
+        "latency": 41,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 24,
+          "neighbor_reply": 32,
+          "observer_reply": 41
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "on_time",
+        "latency": 50,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 12,
+          "share_ready": 34,
+          "neighbor_reply": 43,
+          "observer_reply": 50
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 517,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "on_time",
+        "latency": 41,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 23,
+          "neighbor_reply": 32,
+          "observer_reply": 41
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 508,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "on_time",
+        "latency": 42,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 12,
+          "share_ready": 24,
+          "neighbor_reply": 33,
+          "observer_reply": 42
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "on_time",
+        "latency": 43,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 26,
+          "neighbor_reply": 34,
+          "observer_reply": 43
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "on_time",
+        "latency": 59,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 42,
+          "neighbor_reply": 50,
+          "observer_reply": 59
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 517,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "on_time",
+        "latency": 49,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 34,
+          "neighbor_reply": 42,
+          "observer_reply": 49
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 520,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "on_time",
+        "latency": 84,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 12,
+          "share_ready": 69,
+          "neighbor_reply": 77,
+          "observer_reply": 84
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 511,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 49,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 31,
+          "neighbor_reply": 40,
+          "observer_reply": 49
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 515,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "on_time",
+        "latency": 67,
+        "stages": {
+          "neighbor_request": 6,
+          "pool_request": 11,
+          "share_ready": 49,
+          "neighbor_reply": 58,
+          "observer_reply": 67
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 508,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      }
+    ],
+    "reserve_50": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 42,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 32,
+          "neighbor_reply": 37,
+          "observer_reply": 42
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "on_time",
+        "latency": 41,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 31,
+          "neighbor_reply": 36,
+          "observer_reply": 41
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "on_time",
+        "latency": 34,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 24,
+          "neighbor_reply": 29,
+          "observer_reply": 34
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 515,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "on_time",
+        "latency": 44,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 34,
+          "neighbor_reply": 39,
+          "observer_reply": 44
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 511,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "on_time",
+        "latency": 33,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 23,
+          "neighbor_reply": 28,
+          "observer_reply": 33
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "on_time",
+        "latency": 34,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 24,
+          "neighbor_reply": 29,
+          "observer_reply": 34
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "on_time",
+        "latency": 20,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 10,
+          "neighbor_reply": 15,
+          "observer_reply": 20
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "on_time",
+        "latency": 52,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 42,
+          "neighbor_reply": 47,
+          "observer_reply": 52
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 511,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "on_time",
+        "latency": 44,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 34,
+          "neighbor_reply": 39,
+          "observer_reply": 44
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "on_time",
+        "latency": 79,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 69,
+          "neighbor_reply": 74,
+          "observer_reply": 79
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 507,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 41,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 31,
+          "neighbor_reply": 36,
+          "observer_reply": 41
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 514,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "on_time",
+        "latency": 59,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 9,
+          "share_ready": 49,
+          "neighbor_reply": 54,
+          "observer_reply": 59
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 509,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      }
+    ],
+    "q17_first": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 40,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 32,
+          "neighbor_reply": 36,
+          "observer_reply": 40
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "on_time",
+        "latency": 39,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 31,
+          "neighbor_reply": 35,
+          "observer_reply": 39
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 515,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "on_time",
+        "latency": 32,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 24,
+          "neighbor_reply": 28,
+          "observer_reply": 32
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 515,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "on_time",
+        "latency": 43,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 34,
+          "neighbor_reply": 39,
+          "observer_reply": 43
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 511,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "on_time",
+        "latency": 31,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 23,
+          "neighbor_reply": 27,
+          "observer_reply": 31
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "on_time",
+        "latency": 32,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 24,
+          "neighbor_reply": 28,
+          "observer_reply": 32
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "on_time",
+        "latency": 18,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 10,
+          "neighbor_reply": 14,
+          "observer_reply": 18
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 510,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "on_time",
+        "latency": 51,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 42,
+          "neighbor_reply": 47,
+          "observer_reply": 51
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 517,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 551,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "on_time",
+        "latency": 42,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 34,
+          "neighbor_reply": 38,
+          "observer_reply": 42
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "on_time",
+        "latency": 78,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 69,
+          "neighbor_reply": 73,
+          "observer_reply": 78
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 507,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 39,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 31,
+          "neighbor_reply": 35,
+          "observer_reply": 39
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 516,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "on_time",
+        "latency": 58,
+        "stages": {
+          "neighbor_request": 4,
+          "pool_request": 7,
+          "share_ready": 49,
+          "neighbor_reply": 54,
+          "observer_reply": 58
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 512,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 550,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      }
+    ],
+    "system_first": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 45,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 13,
+          "share_ready": 32,
+          "neighbor_reply": 39,
+          "observer_reply": 45
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 666,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "on_time",
+        "latency": 41,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 22,
+          "share_ready": 31,
+          "neighbor_reply": 36,
+          "observer_reply": 41
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 660,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "on_time",
+        "latency": 34,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 22,
+          "share_ready": 24,
+          "neighbor_reply": 29,
+          "observer_reply": 34
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 655,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "on_time",
+        "latency": 46,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 13,
+          "share_ready": 34,
+          "neighbor_reply": 40,
+          "observer_reply": 46
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 669,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "on_time",
+        "latency": 33,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 13,
+          "share_ready": 23,
+          "neighbor_reply": 28,
+          "observer_reply": 33
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 669,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "on_time",
+        "latency": 33,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 13,
+          "share_ready": 24,
+          "neighbor_reply": 28,
+          "observer_reply": 33
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 669,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "on_time",
+        "latency": 39,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 13,
+          "share_ready": 26,
+          "neighbor_reply": 32,
+          "observer_reply": 39
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 669,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "on_time",
+        "latency": 57,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 13,
+          "share_ready": 42,
+          "neighbor_reply": 51,
+          "observer_reply": 57
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 664,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "on_time",
+        "latency": 46,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 22,
+          "share_ready": 34,
+          "neighbor_reply": 40,
+          "observer_reply": 46
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 655,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "on_time",
+        "latency": 87,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 22,
+          "share_ready": 69,
+          "neighbor_reply": 76,
+          "observer_reply": 87
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 655,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "on_time",
+        "latency": 41,
+        "stages": {
+          "neighbor_request": 7,
+          "pool_request": 13,
+          "share_ready": 31,
+          "neighbor_reply": 36,
+          "observer_reply": 41
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 0,
+        "drained_at": 669,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "on_time",
+        "latency": 63,
+        "stages": {
+          "neighbor_request": 8,
+          "pool_request": 22,
+          "share_ready": 49,
+          "neighbor_reply": 58,
+          "observer_reply": 63
+        },
+        "hops": 18,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 459,
+        "dedicated_links": 9,
+        "max_system_link_wait": 1,
+        "drained_at": 650,
+        "cpu_work": 73660000,
+        "q17_jobs": 24
+      }
+    ],
+    "own_route": [
+      {
+        "seed": 402,
+        "trial": 0,
+        "trigger": 329,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 402,
+        "trial": 1,
+        "trigger": 315,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 42,
+          "pool_request": 203
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 402,
+        "trial": 2,
+        "trigger": 345,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 42,
+          "pool_request": 203
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 402,
+        "trial": 3,
+        "trigger": 326,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 403,
+        "trial": 0,
+        "trigger": 341,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 403,
+        "trial": 1,
+        "trigger": 416,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 403,
+        "trial": 2,
+        "trigger": 431,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 403,
+        "trial": 3,
+        "trigger": 461,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 404,
+        "trial": 0,
+        "trigger": 411,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 42,
+          "pool_request": 203
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 404,
+        "trial": 1,
+        "trigger": 444,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 42,
+          "pool_request": 203
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 503,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 404,
+        "trial": 2,
+        "trigger": 329,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 504,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      },
+      {
+        "seed": 404,
+        "trial": 3,
+        "trigger": 367,
+        "status": "unresolved",
+        "latency": null,
+        "stages": {
+          "neighbor_request": 44,
+          "pool_request": 208
+        },
+        "hops": 2,
+        "payment_control_messages": 296,
+        "payment_control_hops": 918,
+        "user_hops": 639,
+        "block_hops": 16065,
+        "transfers": 85,
+        "broadcasts": 15,
+        "cpu_peak": 502,
+        "dedicated_links": 0,
+        "max_system_link_wait": 0,
+        "drained_at": 550,
+        "cpu_work": 73580000,
+        "q17_jobs": 4
+      }
+    ]
+  }
+}

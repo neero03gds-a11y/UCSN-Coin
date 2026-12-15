@@ -290,3 +290,7 @@ The goal at this revision was to preserve financial outcomes across routing and 
 ### 2026-12-16 · Q17 · V2 rendszerútvonal / V2 system route
 
 [A kétirányú Q17 bekötése és terhelése / Q17 round trip and load](../../experiments/mining/Q17_V2_LOAD.md) · [Adatok / Results](../../experiments/mining/q17_v2_load.json). Azonos észlelések, három változat, öt forgalmi profil, 180 futás. Paired H3 queries across three variants and five traffic profiles, including competing payment-protocol messages.
+
+### 2026-12-16 · Q17 · Csomóponti CPU / Endpoint CPU
+
+[V2 CPU-mérés / V2 CPU trial](../../experiments/mining/Q17_CPU.md) · [Adatok / Results](../../experiments/mining/q17_cpu_trial.json). Kilenc változat, tizenkét párosított bemenet, az eredeti FIFO kontroll egyezésével. Nine policies over twelve matched v2 traces, including per-class delivery and block dissemination delays.

@@ -38,10 +38,13 @@ class Mesh:
         require(len(self.extra) == 20 and not any(self.base.has_edge(*e) for e in self.extra),
                 "unexpected physical registry")
 
+    def frame_job(self, node, stage, cost, callback, raw):
+        self.cpu.add(node, stage, cost, callback)
+
     def packet(self, kind, path, raw, deliver):
         require(0 < len(raw) <= PACKET_BYTES, "frame size")
         if len(path) == 1:
-            self.cpu.add(path[0], "receive", RECEIVE, partial(deliver, raw))
+            self.frame_job(path[0], "receive", RECEIVE, partial(deliver, raw), raw)
         else:
             edge = tuple(path[:2])
             require(self.base.has_edge(*edge) or (self.separate and kind == SYSTEM and
@@ -68,7 +71,7 @@ class Mesh:
                 require(decoded == body, "reassembly")
                 deliver(decoded)
         for raw in pieces:
-            self.cpu.add(s, "poll", POLL, partial(self.packet, kind, path, raw, accept))
+            self.frame_job(s, "poll", POLL, partial(self.packet, kind, path, raw, accept), raw)
 
     def drain(self, *, until=None):
         def send(edge, item, kind):
@@ -77,10 +80,10 @@ class Mesh:
             self.stats["hop_bytes"] += len(raw)
             if len(path) == 2:
                 cost = BLOCK_RECEIVE if kind == BLOCK else RECEIVE
-                self.cpu.add(edge[1], "receive", cost, partial(deliver, raw))
+                self.frame_job(edge[1], "receive", cost, partial(deliver, raw), raw)
             else:
-                self.cpu.add(edge[1], "receive", RECEIVE,
-                             partial(self.packet, kind, path[1:], raw, deliver))
+                self.frame_job(edge[1], "receive", RECEIVE,
+                               partial(self.packet, kind, path[1:], raw, deliver), raw)
 
         start = self.t
         while self.cpu.pending() or any(self.queues.values()):
