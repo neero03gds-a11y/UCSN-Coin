@@ -29,7 +29,7 @@ A DAG-referencia 18 000 000 000 000 000 000 atom. Az elszámoláshoz pontos egé
 
 **A prototípus pontossági próbája.** A 180 milliárdos modellben 70/30-as felosztás, 1 260 000 000 blokkos ciklus és a nulladik blokktól induló jutalom mellett a normál kibocsátás összege pontosan 126 milliárd UCSN. A 34. ciklusban a maradvány szétosztása miatt a blokkonkénti átlag 1 atomról 11-re emelkedik. A próba a készletkorlátot igazolja. A végig csökkenő jutalom külön megoldást igényel. Utalásonként lefelé kerekítve 0,50%-nál 200, 0,25%-nál 400 elküldött atomra jut először egy egész atom jutalék. Ennél kisebb összegek is átutalhatók.
 
-[Számítás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/ucsn-system-lab/simulations/computational/daily_simulator/economy.py) · [Tesztek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/ucsn-system-lab/simulations/computational/system_lab/test_precision.py)
+[Számítás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/simulations/computational/daily_simulator/economy.py) · [Tesztek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/simulations/computational/system_lab/test_precision.py)
 
 <a id="m06-m08-20261215"></a>
 

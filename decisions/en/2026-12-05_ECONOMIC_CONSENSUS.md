@@ -29,7 +29,7 @@ The DAG reference has 18,000,000,000,000,000,000 atoms. Use exact integers throu
 
 **Precision check in the prototype.** With 180 billion UCSN, a 70/30 split, 1,260,000,000 blocks per period and rewards starting at height zero, the current calculation preserves the 126 billion normal cap. When the remaining amount is distributed in period 34, the average rises from 1 to 11 atoms per block. The test checks the cap. A monotone final reward schedule is still unresolved. With per-transfer rounding down, the first whole atom of levy appears at 200 atoms sent at 0.50% or 400 at 0.25%. These are rounding thresholds, not minimum transfer amounts.
 
-[Calculation](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/ucsn-system-lab/simulations/computational/daily_simulator/economy.py) · [Tests](https://github.com/neero03gds-a11y/UCSN-Coin/blob/research/ucsn-system-lab/simulations/computational/system_lab/test_precision.py)
+[Calculation](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/simulations/computational/daily_simulator/economy.py) · [Tests](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/simulations/computational/system_lab/test_precision.py)
 
 <a id="m06-m08-20261215"></a>
 
