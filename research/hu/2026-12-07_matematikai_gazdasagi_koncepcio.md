@@ -1,6 +1,6 @@
 # UCSN Coin – Matematikai és gazdasági koncepciótanulmány
 
-**2026-12-15** · [M06 és M08 módosítása](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · Mindkét első ciklusban 33% a bányászoké, 67% a közösségé, előzetes aktivitás nélkül is. A későbbi aktiváláshoz legalább 10% jutaléknövekedés kell.
+**2026-12-15** · [M06 és M08 döntés](../../decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m06-m08-20261215) · Az első és minden későbbi sikeres ciklusban mindkét forrásból 33% jár a bányászoknak és 67% a közösségnek. Csak az első ciklus mentes az aktivitási feltétel alól. Utána legalább 10% jutaléknövekedés szükséges.
 
 **Verzió:** 0.1 · **Dátum:** 2026. december 7. · **Azonosító:** M01–M10  
 **Státusz:** elfogadott elvek szintézise, szimuláció előtti kutatási alap; nem INTEGRATED.  
@@ -251,15 +251,14 @@ $$
 
 | Feltétel / modell | Bányászok | Jogosult felhasználók |
 |---|---:|---:|
-| Növekedés, A változat (kiinduló) | 50% | 50% |
-| Növekedés, B változat (alternatíva) | 33% | 67% |
+| Későbbi sikeres ciklus | 33% | 67% |
 | Első ciklus | 33% | 67% |
 | Későbbi ciklus küszöb alatt | 100% | 0% |
 
-A későbbi sikeres ciklusok végleges aránya szimulációs döntés. Legyen $p$ a bányászati hányad sikeres ciklusnál, $B_n$ és $C_n$ pedig az adott begyűjtési ciklushoz rendelt bányászati és közösségi készlet.
+A bányászati rész $B_n$, a közösségi rész $C_n$. A nyitó ciklusban a megosztás feltétel nélkül érvényes.
 
 $$
-p\in\{0.50,0.33\},\quad
+p=0.33,\quad
 B_n=\begin{cases}0.33J_n,&n=1\\pJ_n,&n\ge2,\ G_n=1\\J_n,&n\ge2,\ G_n=0\end{cases}
 $$
 
@@ -315,17 +314,17 @@ $$
 | 100 000 | 23,1481 |
 | 1 000 000 | 231,4815 |
 
-Az alábbi szemléltető folyamat az 50–50%-os változattal számol, folyamatos blokktermelést és teljes felszabadítást feltételezve. A begyűjtési ciklus értékelése a következő ciklusban újrabányászott készletre érvényes.
+Az alábbi szemléltető folyamat az 33–67%-os változattal számol, folyamatos blokktermelést és teljes felszabadítást feltételezve. A begyűjtési ciklus értékelése a következő ciklusban újrabányászott készletre érvényes.
 
 | Ciklus | Begyűjtött | Újrabányászott | Bányászok | Közösség |
 | --- | --- | --- | --- | --- |
 | 1 | 1 000 | 0 | 0 | 0 |
 | 2 | 1 200 | 1 000 | 330 | 670 |
-| 3 | 900 | 1 200 | 600 | 600 |
+| 3 | 900 | 1 200 | 396 | 804 |
 | 4 | 1 100 | 900 | 900 | 0 |
-| 5 | 1 300 | 1 100 | 550 | 550 |
-| 6 | 1 500 | 1 300 | 650 | 650 |
-| 7 | 1 400 | 1 500 | 750 | 750 |
+| 5 | 1 300 | 1 100 | 363 | 737 |
+| 6 | 1 500 | 1 300 | 429 | 871 |
+| 7 | 1 400 | 1 500 | 495 | 1005 |
 | 8 | 1 600 | 1 400 | 1 400 | 0 |
 
 ```mermaid
@@ -333,8 +332,8 @@ xychart-beta
     title "Megújuló jutalék elosztása"
     x-axis [1, 2, 3, 4, 5, 6, 7, 8]
     y-axis "UCSN" 0 --> 1500
-    bar [0, 330, 600, 900, 550, 650, 750, 1400]
-    bar [0, 670, 600, 0, 550, 650, 750, 0]
+    bar [0, 330, 396, 900, 363, 429, 495, 1400]
+    bar [0, 670, 804, 0, 737, 871, 1005, 0]
 ```
 
 Az első oszlopsor a bányászati, a második a közösségi részesedés.
@@ -492,7 +491,7 @@ $$
 j\ge2,\ W_j>0,\ 10W_j\ge11W_{j-1},\qquad a_b=\frac{A_k}{210000}
 $$
 
-A $W_j$ a lezárt blokkszámciklus teljes jutaléka. Az induló lépcső utáni feltételes aktivitási kibocsátás minden egyénileg jogosult szereplő közös jutalma, beleértve a jogosult bányászokat is. Az eredeti aktivitási készlet 210 000 blokkos értékelési ciklusa elkülönül a megújuló jutalékkészlet 30 napos gazdasági ciklusától. A jogosultak közötti tényleges elszámolás az M06 közösségi követelményeivel hangolandó össze.
+A $W_j$ a lezárt blokkszámciklus teljes jutaléka. Minden aktivált lépcső 33%-a bányászati jutalom. A 67%-os közösségi részből induláskor minden tárca, később minden jogosult tárca részesül, beleértve a bányászok jogosult tárcáit. Az értékelési időszak 210 000 blokk, az M06 saját időszaka 30 nap.
 
 ## 10. M09 – Kibocsátási ciklusátmenetek
 
@@ -515,18 +514,18 @@ $$
 
 ### 10.2. Normál blokkjutalom kifutása
 
-A normál blokkjutalom megszűnése nem jelenti a blokktermelés végét. Amennyiben több fel nem használt aktivitási lépcső áll rendelkezésre, a következő lépcső kizárólagos bányászati jutalomként, feltétel nélkül használható fel. Ha a kollektív feltétel is teljesül, az ezt követő lépcső valamennyi jogosult, a jogosult bányászokat is beleértve, közös jutalma lesz. A két keret ugyanazon véges készlet különböző lépcsőiből származik, mindkettő 210 000 blokk alatt bocsátandó ki, kettős elszámolás nélkül.
+A prototípus a normál jutalom kifutása után a meglévő M09 szerinti lépcsőszámot használja. Sikeres ciklusban a teljes aktivált keretre egyszer alkalmazza a 33/67 arányt. A sikertelen ciklusban a következő lépcső a bányászoké.
 
 | Fennmaradó lépcsők | Kollektív feltétel | Bányászati kibocsátás | Közösségi kibocsátás |
 |---|---|---|---|
 | A6, A7, A8 | Nem teljesül | A6 | – |
-| A6, A7, A8 | Teljesül | A6 | A7 |
+| A6, A7, A8 | Teljesül | 33% × (A6 + A7) | 67% × (A6 + A7) |
 | A7, A8 | Nem teljesül | A7 | – |
-| A7, A8 | Teljesül | A7 | A8 |
+| A7, A8 | Teljesül | 33% × (A7 + A8) | 67% × (A7 + A8) |
 | A8 | Nem teljesül | A8 | – |
-| A8 | Teljesül | – | A8, minden jogosultnak |
+| A8 | Teljesül | 33% × A8 | 67% × A8 |
 
-Ha csak egyetlen lépcső maradt, sikeres kollektív feltételkor a közösségi kibocsátás élvez elsőbbséget, sikertelenségkor a bányászok kapják. Ez a korábbi elfogadott szabály változatlan; a megújuló jutalékkészlet bevezetése után a gazdasági hatását is szimulálni kell. A normál kifutási pont és ciklushatárok technikai illesztése még nyitott.
+Minden lépcsőt egyszer számolunk el. A normál bányászat kifutásának pontos időpontja továbbra is szimulációs kérdés.
 
 ### 10.3. Teljes eredeti készlet kifutása
 
@@ -568,29 +567,18 @@ $$
 
 A tényleges bevétel csak az érvényes blokktermeléssel történő újrabányászás során keletkezik. A képletek a megújuló készlet bevételi hányadait jelölik, nem a bányászok esetleges külön közösségi jogosultsági bevételét.
 
-### 11.2. A két elosztási arány összevetése
+### 11.2. A rögzített megosztás
 
 A táblázat 0,5%-os átlagos jutalékkulccsal, sikeres kollektív feltétellel és teljes újrabányászással számol.
 
-| 30 napos forgalom | Teljes jutalék | Bányászok 50% | Bányászok 33% |
+| 30 napos forgalom | Teljes jutalék | Bányászok 33% | Közösség 67% |
 | --- | --- | --- | --- |
-| 100 000 | 500 | 250 | 165 |
-| 1 000 000 | 5 000 | 2 500 | 1 650 |
-| 10 000 000 | 50 000 | 25 000 | 16 500 |
-| 100 000 000 | 500 000 | 250 000 | 165 000 |
+| 100 000 | 500 | 165 | 335 |
+| 1 000 000 | 5 000 | 1 650 | 3 350 |
+| 10 000 000 | 50 000 | 16 500 | 33 500 |
+| 100 000 000 | 500 000 | 165 000 | 335 000 |
 
-50 000 UCSN jutaléknál az 50–50%-os modell 25 000 UCSN-t ad mindkét csoportnak, a 33–67%-os pedig 16 500 UCSN-t a bányászoknak és 33 500 UCSN-t a közösségnek. Az utóbbi esetben a bányászati hányad 34%-kal csökken, a közösségi hányad 34%-kal nő az első modellhez képest.
-
-```mermaid
-xychart-beta
-    title "50 000 UCSN elosztásának összevetése"
-    x-axis [50-50, 33-67]
-    y-axis "UCSN" 0 --> 35000
-    bar [25000, 16500]
-    bar [25000, 33500]
-```
-
-Az első oszlopsor a bányászok, a második a közösség.
+50 000 UCSN jutalékból 16 500 UCSN a bányászoké, 33 500 UCSN a közösségé.
 
 ### 11.3. Fenntarthatósági feltétel
 
@@ -606,7 +594,7 @@ $$
 V_{\min}=\frac{C_H}{r_{\mathrm{eff}}p_{\mathrm{eff}}P_{\mathrm{UCSN}}}
 $$
 
-A $p_{\mathrm{eff}}$ az első ciklusnál 0,33, későbbi sikeres ciklusnál 0,50 vagy 0,33, egyébként 1. Ez szükséges, de nem elégséges feltétel a hálózat megfelelő technológiai biztonságához és decentralizáltságához. A működési költség, érték és forgalom nem tekinthető igazolt előrejelzésnek. A kalkulátor szemléltető alapértékei: 10 millió UCSN forgalom, 0,5%-os kulcs, 10 000 jogosult, feltételezett 100 Ft/UCSN és 2 millió Ft költség. [Interaktív fenntarthatósági kalkulátor](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
+A $p_{\mathrm{eff}}$ az első és a későbbi sikeres ciklusoknál 0,33, egyébként 1. Ez szükséges, de nem elégséges feltétel a hálózat megfelelő technológiai biztonságához és decentralizáltságához. A működési költség, érték és forgalom nem tekinthető igazolt előrejelzésnek. A kalkulátor szemléltető alapértékei: 10 millió UCSN forgalom, 0,5%-os kulcs, 10 000 jogosult, feltételezett 100 Ft/UCSN és 2 millió Ft költség. [Interaktív fenntarthatósági kalkulátor](../tools/2026-12-07_M01-M10_calculators.html#sustainability).
 
 ### 11.4. Állandó és dinamikus jutalékkulcs
 
@@ -614,12 +602,10 @@ Az állandó kulcs kiszámíthatóságot biztosít, a dinamikus kulcs alkalmazko
 
 | Modell | Jutalékkulcs | Bányászok növekedéskor | Közösség növekedéskor |
 |---|---|---:|---:|
-| A1 | Állandó | 50% | 50% |
 | A2 | Állandó | 33% | 67% |
-| B1 | Dinamikus | 50% | 50% |
 | B2 | Dinamikus | 33% | 67% |
 
-A négy modellt azonos gazdasági pályák mellett kell összehasonlítani. A végleges kulcs és elosztási arány csak a szimulációk után választandó ki.
+A két jutalékkulcsot azonos gazdasági pályák mellett, rögzített 33/67 megosztással kell vizsgálni.
 
 ## 12. A teljes pénzkészlet matematikai egyensúlya
 
@@ -661,7 +647,7 @@ A vizsgálat célja nem egy előre kiválasztott modell igazolása, hanem a vál
 | Gazdasági fejlődés | Lassú, egyenletes, gyors növekedés |
 | Gazdasági visszaesés | Átmeneti, tartós, stagnáló pályák |
 | Jutalékkulcs | Állandó és dinamikus |
-| Megújuló jutalék | 50–50%, 33–67% |
+| Megújuló jutalék | 33/67 az induló és sikeres ciklusokban |
 | Felhasználók | Eltérő létszám és jogosultsági arány |
 | Kedvezményes tranzakciók | Eltérő forgalmi részarányok |
 | Bányászat | Kibocsátás alatt és kifutás után |
@@ -705,7 +691,7 @@ A végleges technológiai megoldás kiválasztása a gazdasági szimulációkat 
 | M03 | Elfogadott időarányos képlet; technikai időfelbontás nyitott |
 | M04 | Elfogadott alapmodell; üres szűrési eredmény kezelése nyitott |
 | M05 | Elfogadott aktivitási jogosultság; eseménydefiníció nyitott |
-| M06 | Elfogadott megújuló mechanizmus; végleges arány, kerekítés, elszámolás nyitott |
+| M06 | 33/67 elfogadva az első és sikeres ciklusokra, a kerekítés és az elszámolás részletei nyitottak |
 | M07 | Elfogadott felezés és kiinduló ciklushossz; végleges készletparaméterek nyitottak |
 | M08 | Elfogadott aktiválás, eltolás, 1,33-as szorzó; lépcsőszám vizsgálandó |
 | M09 | Elfogadott alapátmenetek; pontos határesetek vizsgálandók |
@@ -735,7 +721,7 @@ Az UCSN Coin matematikai és gazdasági koncepciója egy véges pénzkészletű,
 
 A megújuló készlet közvetlenül összekapcsolja a gazdasági forgalmat a hálózatfenntartással és a közösségi értékelosztással. A pénzmennyiség véges marad, miközben a korábban kibocsátott értékek visszakerülhetnek a bányászható készletbe, majd újabb blokktermeléssel a gazdasági szereplőkhöz. A közösségi részesedés alapja nem a vagyon birtoklása, hanem a tényleges gazdasági részvétel; az egyéni jogosultságot az aktivitás és a kedvezményes döntések következményei szabályozzák.
 
-A következő szakasz a gazdasági szimuláció, amely a készletarányok, lépcsőszámok, jutalékkulcsok, elosztási arányok és fenntarthatósági feltételek összehasonlítására irányul. A technológiai kutatás ezt követően olyan infrastruktúrát kereshet, amely az elfogadott matematikai szabályokat hatékonyan és autonóm módon képes végrehajtani.
+A következő szakasz a gazdasági szimuláció, amely a készletarányok, lépcsőszámok, jutalékkulcsok és fenntarthatósági feltételek összehasonlítására irányul. A technológiai kutatás ezt követően olyan infrastruktúrát kereshet, amely az elfogadott matematikai szabályokat hatékonyan és autonóm módon képes végrehajtani.
 
 **A rendszer célja nem a pénzmennyiség folyamatos növelése, hanem a meglévő érték folyamatos gazdasági körforgása, a közösségi részesedés és a hálózat önfenntartása.**
 

@@ -2,6 +2,14 @@
 
 <a id="m06-m08-20261215"></a>
 
+## 2026-12-15 – M06 and M08 split in every successful cycle (ACCEPTED)
+
+The owner fixed both renewable levies and activated activity issuance at **33% for miners and 67% for the community** in the opening cycle and every later successful cycle. This resolves the earlier comparison with 50/50. Each source retains its own clock and reference total.
+
+Only the opening cycle waives prior activity. Subsequent cycles use ordinary individual eligibility and require at least 10% collective levy growth. On failure, miners receive all renewable levies and the activity stage is deferred during normal issuance. Normal halving and the supply cap are unchanged.
+
+**M09 simulation convention.** After normal subsidy exhaustion the number of stages consumed stays the same. Success applies 33/67 to the combined budget of the next two stages or the single remaining stage. Failure still assigns one available stage to miners. Every stage is counted once. The miner share rounds down to whole atoms, with the balance assigned to the community.
+
 ## 2026-12-15 – M06 and M08 opening shares and the 10% threshold (ACCEPTED)
 
 The project owner's decision supersedes the first-cycle 100/0 split, the reference-only first activity cycle and the previous any-growth condition.
@@ -9,7 +17,7 @@ The project owner's decision supersedes the first-cycle 100/0 split, the referen
 - **M06.** Miners receive 33% and the community 67% of actual levies collected in the first 30 days. Time-based release over the next 30 days remains in effect. Zero collections give zero to both groups.
 - **M08.** The first block-count cycle releases the first stage of the finite activity reserve even with no economic activity. Miners receive 33% and the community 67%. Count this stage once. The first cycle also provides a baseline. The first conditional activation can be evaluated at the end of cycle two for cycle three.
 - **Community share.** All wallets, including miners' wallets, participate equally in the initial 67% without any prior payment or balance requirement. Automatic credits do not constitute owner activity.
-- **Later cycles.** Actual levies must exceed the preceding period of the same kind by at least 10%. Compare 30-day and 210,000-block periods independently. After 1000, 1099 fails and 1100 qualifies. Later M06 ratio experiments, M08 deferral, M09 end-of-supply rules and normal mining remain unchanged.
+- **Later cycles.** Actual levies must exceed the preceding period of the same kind by at least 10%. Compare 30-day and 210,000-block periods independently. After 1000, 1099 fails and 1100 qualifies. The clarification above fixes the split.
 
 Simulation conventions for edge cases follow. From zero, another zero fails and any positive amount qualifies. Opening allocations use wallets already created at release. Remainder atoms rotate separately by source.
 
