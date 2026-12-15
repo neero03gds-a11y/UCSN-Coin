@@ -9,13 +9,20 @@
 <a id="sprint-status"></a>
 ## Hol tartunk? · 2026. december 15.
 
-**Most az [S02 párhuzamos feldolgozási próbáin](#s02) dolgozunk.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
+**Az [S02](#s02) laborpróbái lezárultak. Az [S03](#s03) következik azonos erőforrásokkal.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
 | Sprint | Jelenlegi állás |
 |---|---|
 | S01 · Közös futtató | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
 | S01 · Elfogadva és tesztelve | A visszatérő címzett a végleges jóváírást kapja. A korábbi foglalási értesítés újraküldése nyugta nélkül is lezárul. A bizonyíték megőrzése külön kérdés. |
 | W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
+| [S02 · Laboreredmény](BOUNDED.md) | Replikánként 12 várakozó hellyel mind a hat futásban azonosítónként egyezett az eredmény a kontrollal. Futásonként 480 jóváírás és 240 foglalás előtti elutasítás történt. A sorok kiürültek. |
+
+<details>
+<summary>Korábbi S02-próbák és kontrollok</summary>
+
+| Próba | Eredmény |
+|---|---|
 | [S02.4 · Tartós terhelés](#s02-4) | Három ütemezés mindhárom változaton. Futásonként 720 kérelemből 480 teljesült, 240 elutasítást kapott. Mind a 120 versengő párból pontosan az első igazolt kérelem teljesült. A sorok kiürültek. |
 | [S02.3 · Q10](#s02-3) | A két elérhető replika 15 esetben már szakadás alatt elszámolt. 12 esetben hiányzott egy eredeti kérelem. Mind a 27 végállapot egyezett a kontrollal, és kilenc folyamatleállás után is sikerült a helyreállítás. |
 | [S02.2 · Codi 3–6. pontja](#s02-2) | A milliszekundumos óra, a tartós rendszerállapot, a kumulatív elszámolás és a közös futtató leválasztása elkészült a laborban. |
@@ -26,6 +33,8 @@
 | S02 · Q10 | [21 leállítás a tanúsítvány előtt](UNFINISHED_ORDER.md) a befogadás után, az indításkor, az R/A/B szakaszban és a szakaszváltásoknál. A három replikán már megvolt az összes aláírt kérelem. |
 | S02 · Q10 | [21 leállítás befogadás közben](ADMISSION_RECOVERY.md). 12 esetben együtt minden eredeti kérelem megvolt a replikákon. 9 esetben csak a hiányzó eredetik kliensoldali újraküldése után indult szavazás. |
 | S02 · Q10 | [27 hálózati szakadás](PARTITION_RECOVERY.md). Az elérhető páros 15 esetben már visszakapcsolás előtt igazolta a sorrendet. 12 esetben egy eredeti kérelem hiányzott. Az elszámolás mind a 27 esetben felzárkózás után indult. |
+
+</details>
 
 ## Kiinduló állapot
 
@@ -62,7 +71,7 @@ A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követ�
 <a id="s02"></a>
 ### S02 · Folyamatos, párhuzamos feldolgozás
 
-**Állapot** – a [Q62 olvasói felzárkózási részmérés](READ_REPLICA_CATCHUP.md) elkészült. Az [elszámolás alatti befogadást](PAYMENT_OVERLAP.md) két egymást követő köteggel vizsgáltuk. A [terjesztés alatti szavazást](PUBLICATION_OVERLAP.md) mindhárom prototípuson kipróbáltuk. Megszakított naplóírás után a teljesen mentett sorrend visszajátszása a kontrollal azonos pénzügyi eredményt adott. A [sorrend helyreállítása](PARTIAL_ORDER.md) mindhárom változaton sikerült legalább egy teljes tanúsítvánnyal és ép tárolókkal. A [félbeszakadt szavazás](UNFINISHED_ORDER.md) teljes függő sorokból folytatódott. Az [eltérő függő sorokat](ADMISSION_RECOVERY.md) három elérhető tárolóval teszteltük. A [sorrend helyreállítását egy leválasztott replikával](PARTITION_RECOVERY.md) is vizsgáltuk. Az [S02.3](#s02-3) a pénzügyi végrehajtásra is kiterjesztette a próbát. A [tartós terhelési mérés](#s02-4) elkészült. A következő próba a várakozási sor méretkorlátját és a torlódás alatti újraküldést vizsgálja. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
+**Állapot** – [A laborfeltételek teljesültek](BOUNDED.md) a [d6cea666](https://github.com/neero03gds-a11y/UCSN-Coin/tree/d6cea666935370eb5569d47e13b8bc72c05e317d) változaton. Az idővonalak igazolják a párhuzamos befogadást, a terjesztés közbeni szavazást, a szünetet, a túlterhelést és a felzárkózást. Futásonként mind a 120 versengő pár sorsát a tanúsított sorrend döntötte el. Halasztáskor az eredeti kérelmet a kliens őrizte meg. Több kötegen át tartó szakadás, végleges adatvesztés és független kliensek méretezése még nyitott. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
 
 **2026. december 15. · [Codi időközi kiértékelésének](id%C5%91k%C3%B6zi%20ki%C3%A9rt%C3%A9kel%C3%A9s.md) ellenőrzése.** A célzott próbák a `197cb2cc` változatot, a `scenario.json` első blokkját és az értesítéses futtatót használták. Az R2-P9 v1, a v2 és a DAG-2 eredménye egyezett.
 

@@ -9,13 +9,20 @@
 <a id="sprint-status"></a>
 ## Current sprint · 15 December 2026
 
-**Current work · [S02 parallel processing trials](#s02).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
+**[S02](#s02) passed the laboratory criteria. Next is [S03, equal resources](#s03).** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
 
 | Sprint | Current position |
 |---|---|
 | S01 · Shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |
 | S01 · Accepted and tested | Final credit is available by recipient ID. An unacknowledged hold notice is retired. Proof retention is separate. |
 | W03.12 · S05 | [Genesis system address](GENESIS_SYSTEM_ADDRESS.md) implemented and tested on all three prototypes. 15 mixed-load configurations measured (Q62). [18 additional trials](READ_REPLICA_CATCHUP.md) measured reader catch-up with profile queries during settlement. |
+| [S02 · Lab results](BOUNDED.md#english) | All six runs with 12 pending places per replica matched the control for every ID. Each run credited 480 transfers and rejected 240 before HOLD. All queues drained. |
+
+<details>
+<summary>Earlier S02 trials and controls</summary>
+
+| Trial | Evidence |
+|---|---|
 | [S02.4 · Sustained load](#s02-4) | Three schedules on all three variants. Each run settled 480 requests and rejected 240 of 720. Only the first in certified order succeeded in each of 120 competing pairs. All queues drained. |
 | [S02.3 · Q10](#s02-3) | The pair settled during isolation in 15 cases and waited for one original in 12. All 27 final states matched their controls. All nine hard stops recovered. |
 | [S02.2 · Codi items 3–6](#s02-2) | Millisecond time, durable incremental state, cumulative allocation and driver independence tested in the lab. |
@@ -26,6 +33,8 @@
 | S02 · Q10 | [21 stops before certification](UNFINISHED_ORDER.md) covered admission, local start, R/A/B votes and mixed phases. Recovery used the signed requests already present on all three replicas. |
 | S02 · Q10 | [21 stops during admission](ADMISSION_RECOVERY.md). In 12 runs the replicas held all originals between them. In 9 runs voting waited for explicit client retransmission of missing originals. |
 | S02 · Q10 | [27 partition trials](PARTITION_RECOVERY.md). The connected pair certified 15 orders before reconnection. In 12 cases one original was unavailable. All 27 settled after rejoin. |
+
+</details>
 
 ## Starting point
 
@@ -62,7 +71,7 @@ Add switches to the common runner for direct notice after verified reservation, 
 <a id="s02"></a>
 ### S02 · Continuous concurrent processing
 
-**Status** – [Q62 read replica catch-up](READ_REPLICA_CATCHUP.md) measured. [Admission during settlement](PAYMENT_OVERLAP.md) tested for one pair of batches. [Voting during propagation](PUBLICATION_OVERLAP.md) tested on all three prototypes. Replaying a complete saved order after a failed journal write matched the financial control. [Order recovery](PARTIAL_ORDER.md) succeeded on each prototype with at least one complete certificate and intact stores. [Unfinished voting](UNFINISHED_ORDER.md) resumed with complete pending sets. [Unequal pending sets](ADMISSION_RECOVERY.md) tested with three accessible stores. [One ordering replica isolated during recovery](PARTITION_RECOVERY.md) tested. [S02.3](#s02-3) extended isolation through financial execution. [Sustained load](#s02-4) tested. Next, bound the queues and test retries under congestion. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06) · [Q62](QUESTIONS.en.md#q62)
+**Status** – [Laboratory criteria met](BOUNDED.md#english) at [d6cea666](https://github.com/neero03gds-a11y/UCSN-Coin/tree/d6cea666935370eb5569d47e13b8bc72c05e317d). The traces cover concurrent admission, voting during propagation, the quiet interval, overload and rejoin. All 120 competing pairs per run resolved in certified order. The client retained the originals when replicas deferred admission. Longer partitions, permanent data loss and sizing for independent clients remain open. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06) · [Q62](QUESTIONS.en.md#q62)
 
 **15 December 2026 · Review of [Codi’s interim assessment](id%C5%91k%C3%B6zi%20ki%C3%A9rt%C3%A9kel%C3%A9s.md).** Focused checks used revision `197cb2cc`, the first block of `scenario.json` and the notice-enabled runner. R2-P9 v1, v2 and DAG-2 agreed.
 

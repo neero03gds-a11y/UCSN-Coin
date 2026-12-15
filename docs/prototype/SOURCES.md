@@ -70,6 +70,14 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S02 · Korlátozott befogadás és laboreredmény / Bounded admission and lab results
+
+[Kód és adatok / Code and data](https://github.com/neero03gds-a11y/UCSN-Coin/tree/d6cea666935370eb5569d47e13b8bc72c05e317d/experiments/system_address) · [Alap / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/bfb744b94419f1498ca709b4e3c5ce289a0a962a) · [Mérés, parancsok, határok / Results, commands and scope](BOUNDED.md) · [Sprint](SPRINTS.md#s02)
+
+A 96 kérelmes roham alatt a korábbi korlátlan sor helyett replikánként 12 függő helyet vizsgáltunk. Az eredetiek a kliensnél várták az újraküldést. Mindhárom változat mindkét módban egyezett a kontrollal. Az S03 azonos erőforrásokkal folytatódik. / We limited each receiver to 12 pending places during the 96-request burst. The client kept deferred originals for retry. Both modes matched their controls on all three variants. S03 will compare equal resource budgets.
+
+[Wallet main · f9430cb9](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/f9430cb968c2b8e0c4bce034a18a73633a17718b) · A mérés közben frissült a profilok és a gazdasági jogosultságok dokumentációja. A W04.5–6 szerinti indítás és az egyszeri teljesítés változatlan. Az S02 csak a profilüzenetek forgalmát vizsgálja. / Wallet profile and entitlement documentation changed during measurement. W04.5–6 launch and once-only settlement are unchanged. S02 models profile traffic only.
+
 ### 2026-12-15 · S02.4 · Q06–Q10 · Tartós terhelés / Sustained load
 
 [Alap / Base](https://github.com/neero03gds-a11y/UCSN-Coin/tree/4c10ead20c5fc52c0713e8cdb9849e802ef3c98a) · [Kód, mérések és reprodukció / Code, results and reproduction](SUSTAINED.md) · [Sprint](SPRINTS.md#s02-4)

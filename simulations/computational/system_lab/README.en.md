@@ -8,6 +8,8 @@
 
 The lab runs a local, single-process network simulation. Public fixture keys authenticate simulated messages. Use test balances only. No public payment network, real mining, exchange service or multi-machine deployment is involved.
 
+The [S02 results](../../../docs/prototype/BOUNDED.md#english) track backpressure, retries and final posting per ID. The 12-place limit applies to pending requests at each receiver in this experiment.
+
 **[S02.4 · Sustained load](../../../docs/prototype/SUSTAINED.md#english)** A dedicated experiment uses the shared economic and financial implementation. Persistent ingress queues and archiving of completed voting rounds are enabled only in the experiment. Default execution is unchanged.
 
 **[S02.3 · Settlement during isolation](../../../docs/prototype/PARTITION_SETTLEMENT.md#english)** The dedicated experiment isolates one ordering and wallet endpoint after clock agreement. The shared runner uses saved signed requests. Block publication follows verified certificate replay and returnee catch-up.

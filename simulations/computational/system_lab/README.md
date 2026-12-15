@@ -8,6 +8,8 @@ Ez az ág egy ismételhető helyi futásban kapcsolja össze az L2 sorrendi kons
 
 [English](README.en.md) · [Három rendszer eredményei](evidence/comparison.md) · [Korábbi mérés](evidence/summary.json) · [Források és döntések](../../../docs/hu/09_AKTUALIS_FORRASOK.md) · [Integrációs terv](../block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md)
 
+Az [S02 zárómérése](../../../docs/prototype/BOUNDED.md) azonosítónként követi a torlódás miatti halasztást, az újraküldést és a könyvelést. A 12 helyes korlát a kísérletben a replikánként várakozó kérelmekre vonatkozik.
+
 **[S02.4 · Tartós terhelés](../../../docs/prototype/SUSTAINED.md)** A külön futtató a közös gazdasági és pénzügyi kódot használja. Az elkülönített, tartós beérkezési sor és a lezárt szavazások archiválása csak a mérésben aktív. Az alapfuttatás változatlan.
 
 **[S02.3 · Elszámolás szakadás alatt](../../../docs/prototype/PARTITION_SETTLEMENT.md)** A külön mérés az időegyeztetés után egy sorrendképző és pénzügyi végpontot választ le. A közös futtató a mentett aláírt kérelmekből indul. A tanúsítványok ellenőrzése és a lemaradt replika felzárkózása után teszi közzé a blokkot.
