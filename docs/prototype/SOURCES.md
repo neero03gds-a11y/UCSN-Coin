@@ -282,3 +282,7 @@ The goal at this revision was to preserve financial outcomes across routing and 
 ### 2026-12-15 · Q17 · Poolkapacitás / Pool capacity
 
 [A hárommagos mérés és ismétlési parancs / Three-seed trial and reproduction](../../experiments/mining/Q17_TELEMETRY.md) · [JSON](../../experiments/mining/q17_telemetry.json). Az elkülönített modell a korai jelzés idejét és forgalmát, a késés okozta téves jelzést és a blokkalapú igazítást méri. Standalone model of warning latency, traffic, delivery delays and block-only retargeting.
+
+### 2026-12-15 · Q17 · Szomszédfigyelés / Neighbor monitoring
+
+[H3-próba és ismétlési parancs / H3 monitor trial and reproduction](../../experiments/mining/Q17_NEIGHBOR_PROBE.md) · [Adatok / Results](../../experiments/mining/q17_neighbor_probe.json). Három véletlenmag, kilenc párosított eset és egyetlen, gyanúra indított kérés epizódonként. Three seeds, nine paired cases and at most one alternate-path query per episode.
