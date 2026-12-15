@@ -2,7 +2,7 @@
 
 [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Tárcadöntések](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Nyitott tételek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md)
 
-[Tíz sprint a teszthálózatig](SPRINTS.md) · [Döntési és mérési feladatok](QUESTIONS.md) · [S03 mérések azonos összkerettel](../../experiments/equal_capacity/S03.md) · [S04 bányászati próba](../../experiments/mining/README.md)
+[Tíz sprint a teszthálózatig](SPRINTS.md) · [Döntési és mérési feladatok](QUESTIONS.md) · [S03 mérések azonos összkerettel](../../experiments/equal_capacity/S03.md) · [S04 bányászati próba](../../experiments/mining/README.md) · [Bányászati rangsor](../../experiments/mining/README.md#rangsor)
 
 **[Q14](QUESTIONS.md#q14) · 2026. december 15.** Az R2-P9 v2 az elsődleges fejlesztési jelölt. Mindhárom változatot tovább mérjük. A végleges választás az S07 hardvermérései után következik. [A Cake Wallet bekötése és a Coin összehasonlító próbája](SPRINTS.md#s05)
 

@@ -1,8 +1,28 @@
 # S04 · A munkabizonyíték első próbája
 
-2026-12-15 · [English](#english) · [Sprint](../../docs/prototype/SPRINTS.md#s04) · [Q15–Q19](../../docs/prototype/QUESTIONS.md#q15) · [Mérési alap](https://github.com/neero03gds-a11y/UCSN-Coin/tree/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c)
+2026-12-15 · [English](#english) · [K01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/hu/06_KOMPATIBILITASI_KUTATAS.md) · [Sprint](../../docs/prototype/SPRINTS.md#s04) · [Q15–Q19](../../docs/prototype/QUESTIONS.md#q15) · [Mérési alap](https://github.com/neero03gds-a11y/UCSN-Coin/tree/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c)
 
-**Döntési javaslat.** Az első zárt próbában önálló SHA-256d munkabizonyítékot használjunk. Így a három változat azonos eljárással, külső szülőhálózat nélkül mérhető. Az egyesített bányászat (AuxPoW) külön [K01 kutatási kérdés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/hu/06_KOMPATIBILITASI_KUTATAS.md). A [korábbi koncepció](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/hu/04_INFRASTRUKTURA.md) egyik lehetőséget sem véglegesítette. A próba nem mérte a két megoldás relatív teljesítményét.
+<a id="rangsor"></a>
+## Q15 · Bányászati lehetőségek sorrendje
+
+**2026-12-15 · Rögzített irány.** A projektgazda kérésére az egyesített bányászat (merged mining) mindegyik változatban megmarad. A Bitcoinhoz kapcsolódó [AuxPoW](https://www.namecoin.org/2018/07/01/electrum-nmc-auxpow.html) révén ugyanaz a munka igazolhat egy szülőhálózati és egy UCSN-blokkjelöltet. A bányász választhatná az önálló UCSN-bányászatot is. A pool több bányász munkáját szervezi, és mindkét módban használható. A pool elszámolása a [Q19](../../docs/prototype/QUESTIONS.md#q19) kérdése.
+
+**Javasolt vizsgálati sorrend.** Elsőbbséget kap a szülőhálózattól független működés és a külön hardverkvóták nélküli ellenőrizhetőség. Ezután a meglévő otthoni gépek és GPU-parkok bevonhatósága, majd a megvalósítás és ellenőrzés költsége számít. Az algoritmusválasztás és az aktiválás ideje nyitott. A rangsor műszaki becslés, hardvermérés az S07-ben lesz.
+
+| Hely | Önálló mód a Bitcoin-AuxPoW mellett | Előny | Korlát |
+|---|---|---|---|
+| 1. | SHA-256d | Egy hashfüggvény, két bizonyítékforma. A meglévő laboreredmények használhatók kontrollként. | A nagy SHA-256d kapacitás mellett az otthoni gépek részesedése kicsi lehet. A közvetlen ASIC-kompatibilitást mérni kell. |
+| 2. | [KAWPOW](https://ravencoin.org/about/) | Fogyasztói GPU-kra tervezték. Az otthoni videokártyák és korábbi GPU-parkok miatt ez a legerősebb alternatíva. | A GPU-s és a SHA-256d munka relatív súlyát külön szabályozni kell. A GPU-k versenyképessége mérendő. |
+| 3. | [RandomX](https://github.com/tevador/RandomX) | Általános célú CPU-kat céloz. Külön videokártya nélkül is vizsgálható. | Kevésbé szolgálja a GPU-parkok bevonását. Mérendő a memóriaigény és a node többi feladatára jutó kapacitás. |
+| 4. | Ethash vagy Etchash | Régi GPU-parkok hasznosíthatók, ha a memória és a szoftver megfelel. | [Mindkettőhöz létezik ASIC](https://support.bitmain.com/hc/en-us/articles/17663380855833-E9-Pro-Specifications). A második algoritmus bevezetése önmagában kevés előnyt ígér a kis GPU-knak. |
+
+Ha a GPU-s részvétel kap elsőbbséget, a 2. változatot érdemes előre venni. A 2–4. változat mindegyikében két eltérő algoritmus versenyezne. A nyers hash/s értékeket nem lehet közvetlenül összeadni. A külön nehézségállítás céljai közvetve meghatározhatják a blokkarányokat. Az alacsony induló nehézség azonos algoritmuson belül minden résztvevő esélyét emeli próbálkozásonként, a lassabb gép relatív hátránya megmarad.
+
+**Az első helyezett próbája.** Az [önálló referencia](work.py) 120 + 8 bájtos bemenetét a 12 vektoron ellenőriztük. A [Bitcoin bányászati felülete](https://developer.bitcoin.org/devguide/mining.html) 80 bájtos fejlécet használ. Azonos hashfüggvény mellett is külön ellenőrzendő a [szülőblokk és az UCSN-jelölt kapcsolata](https://github.com/namecoin/namecoin-core/blob/master/src/auxpow.cpp), valamint az UCSN saját célértéke. A két út tényleges számítási és ellenőrzési költségét külön mérjük.
+
+A következő próbában mindhárom prototípus ugyanazokat az önálló, egyesített és vegyes eseteket kapja. Legyen köztük hibás szülőbizonyíték, másik hálózathoz tartozó blokk, két bizonyíték ugyanarra a jelöltre, valamint a külső kapacitás hirtelen belépése és kiesése. Az elfogadás előtt ellenőrizzük a bizonyítékot. Egy jogosult blokkért egyszer járhat UCSN-jutalom, a meglévő keretből. Mérjük a blokközt, a helyreállást, az ellenőrzési költséget és a jutalmak koncentrációját. A Bitcoin-bányászok részvétele és a két hálózat gazdasági hatása mérendő feltételezés.
+
+## Eddigi SHA-256d próba
 
 A [közös futtató](../../simulations/computational/system_lab/run.py) először a változatlan pénzügyi, blokkellenőrzési és helyreállítási utat járja végig. A [mérőprogram](trial.py) ezután a három replika saját naplójából, csak olvasással állítja elő a munkát. Az első blokk fizetéseket, a második kizárólag aláírt névjegyet tartalmaz. A normál és a hibaszimulációs futások végső pénzügyi állapota mind a hat esetben azonos. A munkabizonyíték egyelőre nem feltétele a blokk elfogadásának. Nem módosítja a sorrendet, a tárcaegyenleget vagy a jutalmat.
 
@@ -31,7 +51,29 @@ A [labor meglévő kódolása](../../simulations/computational/block_geometry/T0
 <a id="english"></a>
 ## English
 
-**Proposal for Q15.** Use standalone SHA-256d for the first closed trial. All three variants can use the same procedure without a parent network. Keep merged mining (AuxPoW) in [K01](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/en/06_COMPATIBILITY_RESEARCH.md). The [earlier concept](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/en/04_INFRASTRUCTURE.md) left selection open. This trial did not compare the two approaches.
+<a id="ranking"></a>
+### Q15 · Mining options in order of investigation
+
+[Earlier compatibility plan](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/en/06_COMPATIBILITY_RESEARCH.md) · [Infrastructure](https://github.com/neero03gds-a11y/UCSN-Coin/blob/c9ba66fada6bc00f6749adb5a85beadf3e6bcd69/docs/en/04_INFRASTRUCTURE.md)
+
+**2026-12-15 · Owner direction.** Retain merged mining in every option. [AuxPoW](https://www.namecoin.org/2018/07/01/electrum-nmc-auxpow.html) allows the same work to cover a Bitcoin parent candidate and a UCSN candidate. The proposal keeps independent UCSN mining available. Pools can organize miners in either mode. Pool accounting belongs to [Q19](../../docs/prototype/QUESTIONS.en.md#q19).
+
+**Proposed priority.** Independent operation and verification without hardware quotas come first, followed by access for households and existing GPU farms, then implementation and verification costs. Algorithm choice and activation timing are open. Hardware tests belong to S07.
+
+| Rank | Independent mode alongside Bitcoin AuxPoW | Benefit | Limitation |
+|---|---|---|---|
+| 1 | SHA-256d | One hash function, two proof formats. Reuse the lab baseline. | Large miners may leave little work share for home devices. Direct ASIC compatibility needs testing. |
+| 2 | [KAWPOW](https://ravencoin.org/about/) | Targets consumer GPUs. Strongest alternative for home graphics cards and former GPU farms. | Requires a relative work rule between GPU and SHA-256d paths. GPU competitiveness needs measurement. |
+| 3 | [RandomX](https://github.com/tevador/RandomX) | Targets general-purpose CPUs without a dedicated GPU. | Less suitable for GPU farms. Measure memory demand and contention with node tasks. |
+| 4 | Ethash or Etchash | May reuse existing farms with suitable memory and software. | [ASICs exist for both](https://support.bitmain.com/hc/en-us/articles/17663380855833-E9-Pro-Specifications). The extra algorithm brings limited assurance for small GPU miners. |
+
+If GPU access takes priority, test option 2 first. Options 2–4 each mix two algorithms. Their raw hash rates cannot be summed meaningfully. Separate difficulty targets can indirectly allocate block shares. Lower initial difficulty improves the odds per attempt for every miner on the same algorithm and preserves the relative disparity.
+
+**First proposal to test.** All 12 standalone vectors use 120 + 8 bytes. [Bitcoin mining](https://developer.bitcoin.org/devguide/mining.html) uses an 80-byte header. Verify the [parent commitment to the UCSN candidate](https://github.com/namecoin/namecoin-core/blob/master/src/auxpow.cpp) and the UCSN target independently. Measure the actual work and verification costs of each path.
+
+Test standalone, merged and mixed work on all three prototypes. Include invalid parent proofs, foreign networks, two proofs for the same candidate and sudden arrival and loss of external capacity. Verify before acceptance. An eligible block may earn only one UCSN reward from the existing budget. Compare intervals, recovery, verification cost and reward concentration. Bitcoin miner participation and economic effects on both networks remain hypotheses.
+
+### Existing SHA-256d experiment
 
 After ordinary validation, posting and recovery, [trial.py](trial.py) reads three local journals per run. Each holds a payment block and a signed profile-only block. All six final economic states match. Work does not gate block acceptance or change order, balances or rewards. The table shows first successful nonces. Different headers preclude speed comparisons. All 36 matching journal checks passed, and all 132 mismatched vector pairs failed. One, two and seven disjoint lanes, evaluated sequentially, produced the same minimum. OpenSSL independently recalculated the 12 results.
 

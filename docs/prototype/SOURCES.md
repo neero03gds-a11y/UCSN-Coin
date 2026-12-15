@@ -70,6 +70,21 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-15 · S04 · Q15 · Egyesített bányászat / Merged mining
+
+[Coin 9f3071f8](https://github.com/neero03gds-a11y/UCSN-Coin/tree/9f3071f8f5eec77b89ec03d9914422801793f9cf) · [Wallet 3f947e12](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/3f947e122af163b7b5e4ce5d9f821eddfe5f5f45/docs/hu/09_HELYI_FIZETESI_PROBA.md) · [Rangsor](../../experiments/mining/README.md#rangsor) · [Ranking](../../experiments/mining/README.md#ranking)
+
+A projektgazda kéri az egyesített bányászat megtartását. Az első javaslat az önálló SHA-256d és a Bitcoin-AuxPoW együttes vizsgálata. A rangsor nyitott, a sprint sorrendje változatlan. Az R2-P9 v1, az R2-P9 v2 és a DAG-2 négy-négy önálló vektora újra előállt. Az AuxPoW és a hardverkompatibilitás továbbra is mérendő. A Wallet helyi fizetési próbája külön futott.
+
+The owner retained merged mining. The proposal prioritizes testing standalone SHA-256d alongside Bitcoin AuxPoW. Ranking is open and sprint order is unchanged. R2-P9 v1, R2-P9 v2 and DAG-2 reproduced four standalone vectors each. AuxPoW and hardware compatibility remain untested. The Wallet payment trial ran separately.
+
+6 + 3 sikeres teszt, 12 OpenSSL-egyezés / 6 + 3 passing tests, 12 OpenSSL matches
+
+```sh
+(cd experiments/mining && python -B -m unittest -v test_work && python -B check_vectors.py)
+python -B -m unittest discover -s docs/prototype -v
+```
+
 ### 2026-12-15 · S04 · Q15–Q16 · Munkabizonyíték / Proof of work
 
 [Coin 861e1196](https://github.com/neero03gds-a11y/UCSN-Coin/tree/861e11966331caf6d7cc8c2d4c88b8dd1b0d323c) · [Wallet 763f2ee0](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/763f2ee0951f0a1dab58f6fc63cbdec550dd8060/docs/hu/08_CAKE_KOMPATIBILITAS.md) · [Mérés és parancsok / Results and commands](../../experiments/mining/README.md) · [Vektorok / Vectors](../../experiments/mining/vectors.json)
