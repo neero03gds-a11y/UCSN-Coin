@@ -1,0 +1,434 @@
+[
+  {
+    "flood": {
+      "active": 35066,
+      "balanced": 256,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 536,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "drain": 779,
+      "graph": "fcc",
+      "left_at_stop": 113942,
+      "max_wait": 869,
+      "offered": 149008,
+      "peak": 253,
+      "served": {
+        "0": 49669,
+        "1": 49670,
+        "2": 49669
+      },
+      "variant": "r2_v1"
+    },
+    "overload": {
+      "active": 6784,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 536,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "cpu": 142336001,
+      "drain": 140,
+      "graph": "fcc",
+      "left_at_stop": 11008,
+      "offered": 17792,
+      "peak_cpu": 8000,
+      "rate": 2,
+      "variant": "r2_v1"
+    },
+    "steady": {
+      "active": 8832,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 536,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "cpu": 71168001,
+      "drain": 1,
+      "graph": "fcc",
+      "left_at_stop": 64,
+      "offered": 8896,
+      "peak_cpu": 8000,
+      "rate": 1,
+      "variant": "r2_v1"
+    }
+  },
+  {
+    "flood": {
+      "active": 34894,
+      "balanced": 256,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_calls": 1188,
+        "budget_fault_slots": 0,
+        "budget_limited_active": 20648,
+        "budget_limited_sent": 10126,
+        "budget_phase": 0,
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 556,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "drain": 1048,
+      "graph": "fcc",
+      "left_at_stop": 119674,
+      "max_wait": 1136,
+      "offered": 154568,
+      "peak": 254,
+      "served": {
+        "0": 51523,
+        "1": 51523,
+        "2": 51522
+      },
+      "variant": "r2_v2"
+    },
+    "overload": {
+      "active": 6784,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_calls": 226,
+        "budget_fault_slots": 0,
+        "budget_limited_active": 721,
+        "budget_limited_sent": 721,
+        "budget_phase": 0,
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 556,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "cpu": 142336001,
+      "drain": 140,
+      "graph": "fcc",
+      "left_at_stop": 11008,
+      "offered": 17792,
+      "peak_cpu": 8000,
+      "rate": 2,
+      "variant": "r2_v2"
+    },
+    "steady": {
+      "active": 8832,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_calls": 139,
+        "budget_fault_slots": 0,
+        "budget_limited_active": 640,
+        "budget_limited_sent": 640,
+        "budget_phase": 0,
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 556,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "cpu": 71168001,
+      "drain": 1,
+      "graph": "fcc",
+      "left_at_stop": 64,
+      "offered": 8896,
+      "peak_cpu": 8000,
+      "rate": 1,
+      "variant": "r2_v2"
+    }
+  },
+  {
+    "flood": {
+      "active": 35066,
+      "balanced": 256,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 536,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "drain": 779,
+      "graph": "fcc",
+      "left_at_stop": 113942,
+      "max_wait": 869,
+      "offered": 149008,
+      "peak": 253,
+      "served": {
+        "0": 49669,
+        "1": 49670,
+        "2": 49669
+      },
+      "variant": "dag2"
+    },
+    "overload": {
+      "active": 6784,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 536,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "cpu": 142336001,
+      "drain": 140,
+      "graph": "fcc",
+      "left_at_stop": 11008,
+      "offered": 17792,
+      "peak_cpu": 8000,
+      "rate": 2,
+      "variant": "dag2"
+    },
+    "steady": {
+      "active": 8832,
+      "budget": {
+        "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+        "budget_slots": 1072,
+        "diameter": 5,
+        "directed_edges": 536,
+        "graph": "fcc",
+        "graph_seed": 402,
+        "swaps": 0
+      },
+      "cpu": 71168001,
+      "drain": 1,
+      "graph": "fcc",
+      "left_at_stop": 64,
+      "offered": 8896,
+      "peak_cpu": 8000,
+      "rate": 1,
+      "variant": "dag2"
+    }
+  },
+  {
+    "flood": {
+      "active": 32090,
+      "balanced": 256,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 536,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "drain": 785,
+      "graph": "free",
+      "left_at_stop": 116918,
+      "max_wait": 864,
+      "offered": 149008,
+      "peak": 234,
+      "served": {
+        "0": 49669,
+        "1": 49670,
+        "2": 49669
+      },
+      "variant": "r2_v1"
+    },
+    "overload": {
+      "active": 6784,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 536,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "cpu": 142336001,
+      "drain": 140,
+      "graph": "free",
+      "left_at_stop": 11008,
+      "offered": 17792,
+      "peak_cpu": 8000,
+      "rate": 2,
+      "variant": "r2_v1"
+    },
+    "steady": {
+      "active": 8832,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 536,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "cpu": 71168001,
+      "drain": 1,
+      "graph": "free",
+      "left_at_stop": 64,
+      "offered": 8896,
+      "peak_cpu": 8000,
+      "rate": 1,
+      "variant": "r2_v1"
+    }
+  },
+  {
+    "flood": {
+      "active": 31875,
+      "balanced": 256,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_calls": 1189,
+        "budget_fault_slots": 0,
+        "budget_limited_active": 21400,
+        "budget_limited_sent": 9930,
+        "budget_phase": 0,
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 556,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "drain": 1049,
+      "graph": "free",
+      "left_at_stop": 122693,
+      "max_wait": 1136,
+      "offered": 154568,
+      "peak": 234,
+      "served": {
+        "0": 51523,
+        "1": 51523,
+        "2": 51522
+      },
+      "variant": "r2_v2"
+    },
+    "overload": {
+      "active": 6784,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_calls": 226,
+        "budget_fault_slots": 0,
+        "budget_limited_active": 710,
+        "budget_limited_sent": 710,
+        "budget_phase": 0,
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 556,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "cpu": 142336001,
+      "drain": 140,
+      "graph": "free",
+      "left_at_stop": 11008,
+      "offered": 17792,
+      "peak_cpu": 8000,
+      "rate": 2,
+      "variant": "r2_v2"
+    },
+    "steady": {
+      "active": 8832,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_calls": 139,
+        "budget_fault_slots": 0,
+        "budget_limited_active": 640,
+        "budget_limited_sent": 640,
+        "budget_phase": 0,
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 556,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "cpu": 71168001,
+      "drain": 1,
+      "graph": "free",
+      "left_at_stop": 64,
+      "offered": 8896,
+      "peak_cpu": 8000,
+      "rate": 1,
+      "variant": "r2_v2"
+    }
+  },
+  {
+    "flood": {
+      "active": 32090,
+      "balanced": 256,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 536,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "drain": 785,
+      "graph": "free",
+      "left_at_stop": 116918,
+      "max_wait": 864,
+      "offered": 149008,
+      "peak": 234,
+      "served": {
+        "0": 49669,
+        "1": 49670,
+        "2": 49669
+      },
+      "variant": "dag2"
+    },
+    "overload": {
+      "active": 6784,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 536,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "cpu": 142336001,
+      "drain": 140,
+      "graph": "free",
+      "left_at_stop": 11008,
+      "offered": 17792,
+      "peak_cpu": 8000,
+      "rate": 2,
+      "variant": "dag2"
+    },
+    "steady": {
+      "active": 8832,
+      "budget": {
+        "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+        "budget_slots": 1072,
+        "diameter": 4,
+        "directed_edges": 536,
+        "graph": "free",
+        "graph_seed": 403,
+        "swaps": 5774
+      },
+      "cpu": 71168001,
+      "drain": 1,
+      "graph": "free",
+      "left_at_stop": 64,
+      "offered": 8896,
+      "peak_cpu": 8000,
+      "rate": 1,
+      "variant": "dag2"
+    }
+  }
+]

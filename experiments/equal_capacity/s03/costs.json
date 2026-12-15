@@ -1,0 +1,5746 @@
+[
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "off",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 0,
+      "hop_bytes": 0,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {},
+    "operations": 0,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": null,
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 0.0,
+      "hop_bytes": 0.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19665,
+      "cpu_used": 46640800,
+      "hop_bytes": 7788900,
+      "storage": 6758632,
+      "ticks": 1275
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 632,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 343,
+      "budget_limited_sent": 321,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "off",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 0,
+      "hop_bytes": 0,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {},
+    "operations": 0,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": null,
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 0.0,
+      "hop_bytes": 0.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19662,
+      "cpu_used": 27200800,
+      "hop_bytes": 4114188,
+      "storage": 6758632,
+      "ticks": 660
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "off",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 0,
+      "hop_bytes": 0,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {},
+    "operations": 0,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": null,
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 0.0,
+      "hop_bytes": 0.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19574,
+      "cpu_used": 46640480,
+      "hop_bytes": 7781088,
+      "storage": 6758631,
+      "ticks": 1275
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "profile",
+    "delta": {
+      "block_bytes": 984,
+      "cpu_used": 576000,
+      "hop_bytes": 103008,
+      "storage": 266688,
+      "ticks": 14
+    },
+    "faults": false,
+    "input": "95cbbd900680f793063ce61be0ac626c0ea08422272b66e19169198faa2fc2c7",
+    "legs": {
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          3,
+          4,
+          4
+        ],
+        "wire": 5988
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 492.0,
+      "cpu_used": 288000.0,
+      "hop_bytes": 51504.0,
+      "storage": 133344.0,
+      "ticks": 7.0
+    },
+    "per_payment": {
+      "block_bytes": 246.0,
+      "cpu_used": 144000.0,
+      "hop_bytes": 25752.0,
+      "storage": 66672.0,
+      "ticks": 3.5
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20649,
+      "cpu_used": 47216800,
+      "hop_bytes": 7891908,
+      "storage": 7025320,
+      "ticks": 1289
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 649,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 348,
+      "budget_limited_sent": 327,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "profile",
+    "delta": {
+      "block_bytes": 983,
+      "cpu_used": 576000,
+      "hop_bytes": 102756,
+      "storage": 266688,
+      "ticks": 17
+    },
+    "faults": false,
+    "input": "95cbbd900680f793063ce61be0ac626c0ea08422272b66e19169198faa2fc2c7",
+    "legs": {
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          3,
+          4,
+          4
+        ],
+        "wire": 5988
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 491.5,
+      "cpu_used": 288000.0,
+      "hop_bytes": 51378.0,
+      "storage": 133344.0,
+      "ticks": 8.5
+    },
+    "per_payment": {
+      "block_bytes": 245.75,
+      "cpu_used": 144000.0,
+      "hop_bytes": 25689.0,
+      "storage": 66672.0,
+      "ticks": 4.25
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20645,
+      "cpu_used": 27776800,
+      "hop_bytes": 4216944,
+      "storage": 7025320,
+      "ticks": 677
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "profile",
+    "delta": {
+      "block_bytes": 984,
+      "cpu_used": 576000,
+      "hop_bytes": 103008,
+      "storage": 266688,
+      "ticks": 14
+    },
+    "faults": false,
+    "input": "95cbbd900680f793063ce61be0ac626c0ea08422272b66e19169198faa2fc2c7",
+    "legs": {
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          3,
+          4,
+          4
+        ],
+        "wire": 5988
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 492.0,
+      "cpu_used": 288000.0,
+      "hop_bytes": 51504.0,
+      "storage": 133344.0,
+      "ticks": 7.0
+    },
+    "per_payment": {
+      "block_bytes": 246.0,
+      "cpu_used": 144000.0,
+      "hop_bytes": 25752.0,
+      "storage": 66672.0,
+      "ticks": 3.5
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20558,
+      "cpu_used": 47216480,
+      "hop_bytes": 7884096,
+      "storage": 7025319,
+      "ticks": 1289
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "data_vote",
+    "delta": {
+      "block_bytes": 974,
+      "cpu_used": 584000,
+      "hop_bytes": 102942,
+      "storage": 266685,
+      "ticks": 14
+    },
+    "faults": false,
+    "input": "ba2145799cdd62bb1d92a8f961f81b212b6e514a49afa35a9776adbea0bf5240",
+    "legs": {
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 6930
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 487.0,
+      "cpu_used": 292000.0,
+      "hop_bytes": 51471.0,
+      "storage": 133342.5,
+      "ticks": 7.0
+    },
+    "per_payment": {
+      "block_bytes": 243.5,
+      "cpu_used": 146000.0,
+      "hop_bytes": 25735.5,
+      "storage": 66671.25,
+      "ticks": 3.5
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20639,
+      "cpu_used": 47224800,
+      "hop_bytes": 7891842,
+      "storage": 7025317,
+      "ticks": 1289
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 649,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 348,
+      "budget_limited_sent": 327,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "data_vote",
+    "delta": {
+      "block_bytes": 972,
+      "cpu_used": 584000,
+      "hop_bytes": 102690,
+      "storage": 266685,
+      "ticks": 17
+    },
+    "faults": false,
+    "input": "ba2145799cdd62bb1d92a8f961f81b212b6e514a49afa35a9776adbea0bf5240",
+    "legs": {
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 6930
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 486.0,
+      "cpu_used": 292000.0,
+      "hop_bytes": 51345.0,
+      "storage": 133342.5,
+      "ticks": 8.5
+    },
+    "per_payment": {
+      "block_bytes": 243.0,
+      "cpu_used": 146000.0,
+      "hop_bytes": 25672.5,
+      "storage": 66671.25,
+      "ticks": 4.25
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20634,
+      "cpu_used": 27784800,
+      "hop_bytes": 4216878,
+      "storage": 7025317,
+      "ticks": 677
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "data_vote",
+    "delta": {
+      "block_bytes": 973,
+      "cpu_used": 584000,
+      "hop_bytes": 102942,
+      "storage": 266685,
+      "ticks": 14
+    },
+    "faults": false,
+    "input": "ba2145799cdd62bb1d92a8f961f81b212b6e514a49afa35a9776adbea0bf5240",
+    "legs": {
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 6930
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 486.5,
+      "cpu_used": 292000.0,
+      "hop_bytes": 51471.0,
+      "storage": 133342.5,
+      "ticks": 7.0
+    },
+    "per_payment": {
+      "block_bytes": 243.25,
+      "cpu_used": 146000.0,
+      "hop_bytes": 25735.5,
+      "storage": 66671.25,
+      "ticks": 3.5
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20547,
+      "cpu_used": 47224480,
+      "hop_bytes": 7884030,
+      "storage": 7025316,
+      "ticks": 1289
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "trust_vote",
+    "delta": {
+      "block_bytes": 979,
+      "cpu_used": 600000,
+      "hop_bytes": 105426,
+      "storage": 266688,
+      "ticks": 16
+    },
+    "faults": false,
+    "input": "165dc11ad7273702e9c98f24a798bc2b26c805e61f8f27552b547c6dd7cd6bf9",
+    "legs": {
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          4,
+          5,
+          5
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 489.5,
+      "cpu_used": 300000.0,
+      "hop_bytes": 52713.0,
+      "storage": 133344.0,
+      "ticks": 8.0
+    },
+    "per_payment": {
+      "block_bytes": 244.75,
+      "cpu_used": 150000.0,
+      "hop_bytes": 26356.5,
+      "storage": 66672.0,
+      "ticks": 4.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20644,
+      "cpu_used": 47240800,
+      "hop_bytes": 7894326,
+      "storage": 7025320,
+      "ticks": 1291
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 649,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 322,
+      "budget_limited_sent": 301,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "trust_vote",
+    "delta": {
+      "block_bytes": 978,
+      "cpu_used": 600000,
+      "hop_bytes": 105174,
+      "storage": 266688,
+      "ticks": 17
+    },
+    "faults": false,
+    "input": "165dc11ad7273702e9c98f24a798bc2b26c805e61f8f27552b547c6dd7cd6bf9",
+    "legs": {
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          4,
+          5,
+          5
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 489.0,
+      "cpu_used": 300000.0,
+      "hop_bytes": 52587.0,
+      "storage": 133344.0,
+      "ticks": 8.5
+    },
+    "per_payment": {
+      "block_bytes": 244.5,
+      "cpu_used": 150000.0,
+      "hop_bytes": 26293.5,
+      "storage": 66672.0,
+      "ticks": 4.25
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20640,
+      "cpu_used": 27800800,
+      "hop_bytes": 4219362,
+      "storage": 7025320,
+      "ticks": 677
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "trust_vote",
+    "delta": {
+      "block_bytes": 978,
+      "cpu_used": 600000,
+      "hop_bytes": 105426,
+      "storage": 266688,
+      "ticks": 16
+    },
+    "faults": false,
+    "input": "165dc11ad7273702e9c98f24a798bc2b26c805e61f8f27552b547c6dd7cd6bf9",
+    "legs": {
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          4,
+          5,
+          5
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 489.0,
+      "cpu_used": 300000.0,
+      "hop_bytes": 52713.0,
+      "storage": 133344.0,
+      "ticks": 8.0
+    },
+    "per_payment": {
+      "block_bytes": 244.5,
+      "cpu_used": 150000.0,
+      "hop_bytes": 26356.5,
+      "storage": 66672.0,
+      "ticks": 4.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20552,
+      "cpu_used": 47240480,
+      "hop_bytes": 7886514,
+      "storage": 7025319,
+      "ticks": 1291
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "request",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19665,
+      "cpu_used": 46672800,
+      "hop_bytes": 7789734,
+      "storage": 6758632,
+      "ticks": 1275
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 632,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 343,
+      "budget_limited_sent": 321,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "request",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19662,
+      "cpu_used": 27232800,
+      "hop_bytes": 4115022,
+      "storage": 6758632,
+      "ticks": 660
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "request",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19574,
+      "cpu_used": 46672480,
+      "hop_bytes": 7781922,
+      "storage": 6758631,
+      "ticks": 1275
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "accept",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19665,
+      "cpu_used": 46672800,
+      "hop_bytes": 7789734,
+      "storage": 6758632,
+      "ticks": 1275
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 632,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 343,
+      "budget_limited_sent": 321,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "accept",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19662,
+      "cpu_used": 27232800,
+      "hop_bytes": 4115022,
+      "storage": 6758632,
+      "ticks": 660
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "accept",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19574,
+      "cpu_used": 46672480,
+      "hop_bytes": 7781922,
+      "storage": 6758631,
+      "ticks": 1275
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "decline",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19665,
+      "cpu_used": 46672800,
+      "hop_bytes": 7789734,
+      "storage": 6758632,
+      "ticks": 1275
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 632,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 343,
+      "budget_limited_sent": 321,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "decline",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19662,
+      "cpu_used": 27232800,
+      "hop_bytes": 4115022,
+      "storage": 6758632,
+      "ticks": 660
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "decline",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19574,
+      "cpu_used": 46672480,
+      "hop_bytes": 7781922,
+      "storage": 6758631,
+      "ticks": 1275
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "receipt",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19665,
+      "cpu_used": 46672800,
+      "hop_bytes": 7789734,
+      "storage": 6758632,
+      "ticks": 1275
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 632,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 343,
+      "budget_limited_sent": 321,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "receipt",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19662,
+      "cpu_used": 27232800,
+      "hop_bytes": 4115022,
+      "storage": 6758632,
+      "ticks": 660
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "receipt",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19574,
+      "cpu_used": 46672480,
+      "hop_bytes": 7781922,
+      "storage": 6758631,
+      "ticks": 1275
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "lookup",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 588,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 294.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 147.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19665,
+      "cpu_used": 46672800,
+      "hop_bytes": 7789488,
+      "storage": 6758632,
+      "ticks": 1275
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 632,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 343,
+      "budget_limited_sent": 321,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "lookup",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 588,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 294.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 147.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19662,
+      "cpu_used": 27232800,
+      "hop_bytes": 4114776,
+      "storage": 6758632,
+      "ticks": 660
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "lookup",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 588,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 294.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 147.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19574,
+      "cpu_used": 46672480,
+      "hop_bytes": 7781676,
+      "storage": 6758631,
+      "ticks": 1275
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "notice",
+    "delta": {
+      "block_bytes": -2,
+      "cpu_used": 1360000,
+      "hop_bytes": 204288,
+      "storage": 245760,
+      "ticks": 6
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "hold": {
+        "body": 47334,
+        "count": 12,
+        "cpu": 1232000,
+        "latency": [
+          7,
+          12,
+          12
+        ],
+        "wire": 189724
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 176000,
+        "latency": [
+          4,
+          6,
+          6
+        ],
+        "wire": 14816
+      }
+    },
+    "operations": 4,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": -0.5,
+      "cpu_used": 340000.0,
+      "hop_bytes": 51072.0,
+      "storage": 61440.0,
+      "ticks": 1.5
+    },
+    "per_payment": {
+      "block_bytes": -0.5,
+      "cpu_used": 340000.0,
+      "hop_bytes": 51072.0,
+      "storage": 61440.0,
+      "ticks": 1.5
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19663,
+      "cpu_used": 48000800,
+      "hop_bytes": 7993188,
+      "storage": 7004392,
+      "ticks": 1281
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 651,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 356,
+      "budget_limited_sent": 337,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "notice",
+    "delta": {
+      "block_bytes": -4,
+      "cpu_used": 1360000,
+      "hop_bytes": 204036,
+      "storage": 245760,
+      "ticks": 17
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "hold": {
+        "body": 47334,
+        "count": 12,
+        "cpu": 1232000,
+        "latency": [
+          9,
+          19,
+          19
+        ],
+        "wire": 189724
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 176000,
+        "latency": [
+          5,
+          8,
+          8
+        ],
+        "wire": 14816
+      }
+    },
+    "operations": 4,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": -1.0,
+      "cpu_used": 340000.0,
+      "hop_bytes": 51009.0,
+      "storage": 61440.0,
+      "ticks": 4.25
+    },
+    "per_payment": {
+      "block_bytes": -1.0,
+      "cpu_used": 340000.0,
+      "hop_bytes": 51009.0,
+      "storage": 61440.0,
+      "ticks": 4.25
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19658,
+      "cpu_used": 28560800,
+      "hop_bytes": 4318224,
+      "storage": 7004392,
+      "ticks": 677
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "notice",
+    "delta": {
+      "block_bytes": -2,
+      "cpu_used": 1360000,
+      "hop_bytes": 204540,
+      "storage": 245760,
+      "ticks": 6
+    },
+    "faults": false,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "hold": {
+        "body": 47334,
+        "count": 12,
+        "cpu": 1232000,
+        "latency": [
+          7,
+          12,
+          12
+        ],
+        "wire": 189724
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 176000,
+        "latency": [
+          4,
+          6,
+          6
+        ],
+        "wire": 14816
+      }
+    },
+    "operations": 4,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": -0.5,
+      "cpu_used": 340000.0,
+      "hop_bytes": 51135.0,
+      "storage": 61440.0,
+      "ticks": 1.5
+    },
+    "per_payment": {
+      "block_bytes": -0.5,
+      "cpu_used": 340000.0,
+      "hop_bytes": 51135.0,
+      "storage": 61440.0,
+      "ticks": 1.5
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19572,
+      "cpu_used": 48000480,
+      "hop_bytes": 7985628,
+      "storage": 7004391,
+      "ticks": 1281
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "all",
+    "delta": {
+      "block_bytes": 2183,
+      "cpu_used": 2776000,
+      "hop_bytes": 442476,
+      "storage": 570441,
+      "ticks": 27
+    },
+    "faults": false,
+    "input": "14cb143ec0ecb01f1aa8f541f8dc74b54424ded62255935cc9a87d43d28df264",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          5,
+          5
+        ],
+        "wire": 6930
+      },
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "hold": {
+        "body": 47334,
+        "count": 12,
+        "cpu": 1232000,
+        "latency": [
+          7,
+          12,
+          12
+        ],
+        "wire": 189724
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 176000,
+        "latency": [
+          4,
+          6,
+          6
+        ],
+        "wire": 14816
+      },
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      },
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          3,
+          4,
+          4
+        ],
+        "wire": 5988
+      },
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 834
+      },
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 20,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 109.15,
+      "cpu_used": 138800.0,
+      "hop_bytes": 22123.8,
+      "storage": 28522.05,
+      "ticks": 1.35
+    },
+    "per_payment": {
+      "block_bytes": 545.75,
+      "cpu_used": 694000.0,
+      "hop_bytes": 110619.0,
+      "storage": 142610.25,
+      "ticks": 6.75
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 21848,
+      "cpu_used": 49416800,
+      "hop_bytes": 8231376,
+      "storage": 7329073,
+      "ticks": 1302
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 669,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 370,
+      "budget_limited_sent": 346,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "all",
+    "delta": {
+      "block_bytes": 2183,
+      "cpu_used": 2776000,
+      "hop_bytes": 442224,
+      "storage": 570441,
+      "ticks": 34
+    },
+    "faults": false,
+    "input": "14cb143ec0ecb01f1aa8f541f8dc74b54424ded62255935cc9a87d43d28df264",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          5,
+          5
+        ],
+        "wire": 6930
+      },
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "hold": {
+        "body": 47334,
+        "count": 12,
+        "cpu": 1232000,
+        "latency": [
+          9,
+          19,
+          19
+        ],
+        "wire": 189724
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 176000,
+        "latency": [
+          5,
+          8,
+          8
+        ],
+        "wire": 14816
+      },
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      },
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          3,
+          4,
+          4
+        ],
+        "wire": 5988
+      },
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 834
+      },
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 20,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 109.15,
+      "cpu_used": 138800.0,
+      "hop_bytes": 22111.2,
+      "storage": 28522.05,
+      "ticks": 1.7
+    },
+    "per_payment": {
+      "block_bytes": 545.75,
+      "cpu_used": 694000.0,
+      "hop_bytes": 110556.0,
+      "storage": 142610.25,
+      "ticks": 8.5
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 21845,
+      "cpu_used": 29976800,
+      "hop_bytes": 4556412,
+      "storage": 7329073,
+      "ticks": 694
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "all",
+    "delta": {
+      "block_bytes": 2183,
+      "cpu_used": 2776000,
+      "hop_bytes": 442476,
+      "storage": 570441,
+      "ticks": 27
+    },
+    "faults": false,
+    "input": "14cb143ec0ecb01f1aa8f541f8dc74b54424ded62255935cc9a87d43d28df264",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          5,
+          5
+        ],
+        "wire": 6930
+      },
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "hold": {
+        "body": 47334,
+        "count": 12,
+        "cpu": 1232000,
+        "latency": [
+          7,
+          12,
+          12
+        ],
+        "wire": 189724
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 176000,
+        "latency": [
+          4,
+          6,
+          6
+        ],
+        "wire": 14816
+      },
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      },
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          3,
+          4,
+          4
+        ],
+        "wire": 5988
+      },
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 834
+      },
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 20,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 109.15,
+      "cpu_used": 138800.0,
+      "hop_bytes": 22123.8,
+      "storage": 28522.05,
+      "ticks": 1.35
+    },
+    "per_payment": {
+      "block_bytes": 545.75,
+      "cpu_used": 694000.0,
+      "hop_bytes": 110619.0,
+      "storage": 142610.25,
+      "ticks": 6.75
+    },
+    "recovery": {
+      "healed_actors": 0,
+      "notice_backup": 0,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 0
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 21757,
+      "cpu_used": 49416480,
+      "hop_bytes": 8223564,
+      "storage": 7329072,
+      "ticks": 1302
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "off",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 0,
+      "hop_bytes": 0,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {},
+    "operations": 0,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": null,
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 0.0,
+      "hop_bytes": 0.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19663,
+      "cpu_used": 31584800,
+      "hop_bytes": 5287786,
+      "storage": 6607080,
+      "ticks": 1401
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 667,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 252,
+      "budget_limited_sent": 230,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "off",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 0,
+      "hop_bytes": 0,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {},
+    "operations": 0,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": null,
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 0.0,
+      "hop_bytes": 0.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19661,
+      "cpu_used": 20136800,
+      "hop_bytes": 3181164,
+      "storage": 6607080,
+      "ticks": 733
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "off",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 0,
+      "hop_bytes": 0,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {},
+    "operations": 0,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": null,
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 0.0,
+      "hop_bytes": 0.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19572,
+      "cpu_used": 31584480,
+      "hop_bytes": 5280226,
+      "storage": 6607079,
+      "ticks": 1401
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "profile",
+    "delta": {
+      "block_bytes": 987,
+      "cpu_used": 576000,
+      "hop_bytes": 103260,
+      "storage": 266688,
+      "ticks": 14
+    },
+    "faults": true,
+    "input": "95cbbd900680f793063ce61be0ac626c0ea08422272b66e19169198faa2fc2c7",
+    "legs": {
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          4,
+          15,
+          15
+        ],
+        "wire": 5988
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 493.5,
+      "cpu_used": 288000.0,
+      "hop_bytes": 51630.0,
+      "storage": 133344.0,
+      "ticks": 7.0
+    },
+    "per_payment": {
+      "block_bytes": 246.75,
+      "cpu_used": 144000.0,
+      "hop_bytes": 25815.0,
+      "storage": 66672.0,
+      "ticks": 3.5
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20650,
+      "cpu_used": 32160800,
+      "hop_bytes": 5391046,
+      "storage": 6873768,
+      "ticks": 1415
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 683,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 263,
+      "budget_limited_sent": 240,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "profile",
+    "delta": {
+      "block_bytes": 982,
+      "cpu_used": 576000,
+      "hop_bytes": 102756,
+      "storage": 266688,
+      "ticks": 20
+    },
+    "faults": true,
+    "input": "95cbbd900680f793063ce61be0ac626c0ea08422272b66e19169198faa2fc2c7",
+    "legs": {
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          4,
+          15,
+          15
+        ],
+        "wire": 5988
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 491.0,
+      "cpu_used": 288000.0,
+      "hop_bytes": 51378.0,
+      "storage": 133344.0,
+      "ticks": 10.0
+    },
+    "per_payment": {
+      "block_bytes": 245.5,
+      "cpu_used": 144000.0,
+      "hop_bytes": 25689.0,
+      "storage": 66672.0,
+      "ticks": 5.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20643,
+      "cpu_used": 20712800,
+      "hop_bytes": 3283920,
+      "storage": 6873768,
+      "ticks": 753
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "profile",
+    "delta": {
+      "block_bytes": 987,
+      "cpu_used": 576000,
+      "hop_bytes": 103260,
+      "storage": 266688,
+      "ticks": 14
+    },
+    "faults": true,
+    "input": "95cbbd900680f793063ce61be0ac626c0ea08422272b66e19169198faa2fc2c7",
+    "legs": {
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          4,
+          15,
+          15
+        ],
+        "wire": 5988
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 493.5,
+      "cpu_used": 288000.0,
+      "hop_bytes": 51630.0,
+      "storage": 133344.0,
+      "ticks": 7.0
+    },
+    "per_payment": {
+      "block_bytes": 246.75,
+      "cpu_used": 144000.0,
+      "hop_bytes": 25815.0,
+      "storage": 66672.0,
+      "ticks": 3.5
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20559,
+      "cpu_used": 32160480,
+      "hop_bytes": 5383486,
+      "storage": 6873767,
+      "ticks": 1415
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "data_vote",
+    "delta": {
+      "block_bytes": 977,
+      "cpu_used": 584000,
+      "hop_bytes": 103446,
+      "storage": 266685,
+      "ticks": 15
+    },
+    "faults": true,
+    "input": "ba2145799cdd62bb1d92a8f961f81b212b6e514a49afa35a9776adbea0bf5240",
+    "legs": {
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          16,
+          16
+        ],
+        "wire": 6930
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 488.5,
+      "cpu_used": 292000.0,
+      "hop_bytes": 51723.0,
+      "storage": 133342.5,
+      "ticks": 7.5
+    },
+    "per_payment": {
+      "block_bytes": 244.25,
+      "cpu_used": 146000.0,
+      "hop_bytes": 25861.5,
+      "storage": 66671.25,
+      "ticks": 3.75
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20640,
+      "cpu_used": 32168800,
+      "hop_bytes": 5391232,
+      "storage": 6873765,
+      "ticks": 1416
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 683,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 262,
+      "budget_limited_sent": 239,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "data_vote",
+    "delta": {
+      "block_bytes": 974,
+      "cpu_used": 584000,
+      "hop_bytes": 103194,
+      "storage": 266685,
+      "ticks": 20
+    },
+    "faults": true,
+    "input": "ba2145799cdd62bb1d92a8f961f81b212b6e514a49afa35a9776adbea0bf5240",
+    "legs": {
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          16,
+          16
+        ],
+        "wire": 6930
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 487.0,
+      "cpu_used": 292000.0,
+      "hop_bytes": 51597.0,
+      "storage": 133342.5,
+      "ticks": 10.0
+    },
+    "per_payment": {
+      "block_bytes": 243.5,
+      "cpu_used": 146000.0,
+      "hop_bytes": 25798.5,
+      "storage": 66671.25,
+      "ticks": 5.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20635,
+      "cpu_used": 20720800,
+      "hop_bytes": 3284358,
+      "storage": 6873765,
+      "ticks": 753
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "data_vote",
+    "delta": {
+      "block_bytes": 976,
+      "cpu_used": 584000,
+      "hop_bytes": 103194,
+      "storage": 266685,
+      "ticks": 15
+    },
+    "faults": true,
+    "input": "ba2145799cdd62bb1d92a8f961f81b212b6e514a49afa35a9776adbea0bf5240",
+    "legs": {
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          4,
+          16,
+          16
+        ],
+        "wire": 6930
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 488.0,
+      "cpu_used": 292000.0,
+      "hop_bytes": 51597.0,
+      "storage": 133342.5,
+      "ticks": 7.5
+    },
+    "per_payment": {
+      "block_bytes": 244.0,
+      "cpu_used": 146000.0,
+      "hop_bytes": 25798.5,
+      "storage": 66671.25,
+      "ticks": 3.75
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20548,
+      "cpu_used": 32168480,
+      "hop_bytes": 5383420,
+      "storage": 6873764,
+      "ticks": 1416
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "trust_vote",
+    "delta": {
+      "block_bytes": 980,
+      "cpu_used": 600000,
+      "hop_bytes": 105678,
+      "storage": 266688,
+      "ticks": 17
+    },
+    "faults": true,
+    "input": "165dc11ad7273702e9c98f24a798bc2b26c805e61f8f27552b547c6dd7cd6bf9",
+    "legs": {
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          17,
+          17
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 490.0,
+      "cpu_used": 300000.0,
+      "hop_bytes": 52839.0,
+      "storage": 133344.0,
+      "ticks": 8.5
+    },
+    "per_payment": {
+      "block_bytes": 245.0,
+      "cpu_used": 150000.0,
+      "hop_bytes": 26419.5,
+      "storage": 66672.0,
+      "ticks": 4.25
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20643,
+      "cpu_used": 32184800,
+      "hop_bytes": 5393464,
+      "storage": 6873768,
+      "ticks": 1418
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 682,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 255,
+      "budget_limited_sent": 232,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "trust_vote",
+    "delta": {
+      "block_bytes": 979,
+      "cpu_used": 600000,
+      "hop_bytes": 105426,
+      "storage": 266688,
+      "ticks": 20
+    },
+    "faults": true,
+    "input": "165dc11ad7273702e9c98f24a798bc2b26c805e61f8f27552b547c6dd7cd6bf9",
+    "legs": {
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          17,
+          17
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 489.5,
+      "cpu_used": 300000.0,
+      "hop_bytes": 52713.0,
+      "storage": 133344.0,
+      "ticks": 10.0
+    },
+    "per_payment": {
+      "block_bytes": 244.75,
+      "cpu_used": 150000.0,
+      "hop_bytes": 26356.5,
+      "storage": 66672.0,
+      "ticks": 5.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20640,
+      "cpu_used": 20736800,
+      "hop_bytes": 3286590,
+      "storage": 6873768,
+      "ticks": 753
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "trust_vote",
+    "delta": {
+      "block_bytes": 979,
+      "cpu_used": 600000,
+      "hop_bytes": 105426,
+      "storage": 266688,
+      "ticks": 17
+    },
+    "faults": true,
+    "input": "165dc11ad7273702e9c98f24a798bc2b26c805e61f8f27552b547c6dd7cd6bf9",
+    "legs": {
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          17,
+          17
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 489.5,
+      "cpu_used": 300000.0,
+      "hop_bytes": 52713.0,
+      "storage": 133344.0,
+      "ticks": 8.5
+    },
+    "per_payment": {
+      "block_bytes": 244.75,
+      "cpu_used": 150000.0,
+      "hop_bytes": 26356.5,
+      "storage": 66672.0,
+      "ticks": 4.25
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 20551,
+      "cpu_used": 32184480,
+      "hop_bytes": 5385652,
+      "storage": 6873767,
+      "ticks": 1418
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "request",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19663,
+      "cpu_used": 31616800,
+      "hop_bytes": 5288620,
+      "storage": 6607080,
+      "ticks": 1401
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 667,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 252,
+      "budget_limited_sent": 230,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "request",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19661,
+      "cpu_used": 20168800,
+      "hop_bytes": 3181998,
+      "storage": 6607080,
+      "ticks": 733
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "request",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19572,
+      "cpu_used": 31616480,
+      "hop_bytes": 5281060,
+      "storage": 6607079,
+      "ticks": 1401
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "accept",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19663,
+      "cpu_used": 31616800,
+      "hop_bytes": 5288620,
+      "storage": 6607080,
+      "ticks": 1401
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 667,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 252,
+      "budget_limited_sent": 230,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "accept",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19661,
+      "cpu_used": 20168800,
+      "hop_bytes": 3181998,
+      "storage": 6607080,
+      "ticks": 733
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "accept",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19572,
+      "cpu_used": 31616480,
+      "hop_bytes": 5281060,
+      "storage": 6607079,
+      "ticks": 1401
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "decline",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19663,
+      "cpu_used": 31616800,
+      "hop_bytes": 5288620,
+      "storage": 6607080,
+      "ticks": 1401
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 667,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 252,
+      "budget_limited_sent": 230,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "decline",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19661,
+      "cpu_used": 20168800,
+      "hop_bytes": 3181998,
+      "storage": 6607080,
+      "ticks": 733
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "decline",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19572,
+      "cpu_used": 31616480,
+      "hop_bytes": 5281060,
+      "storage": 6607079,
+      "ticks": 1401
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "receipt",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19663,
+      "cpu_used": 31616800,
+      "hop_bytes": 5288620,
+      "storage": 6607080,
+      "ticks": 1401
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 667,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 252,
+      "budget_limited_sent": 230,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "receipt",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19661,
+      "cpu_used": 20168800,
+      "hop_bytes": 3181998,
+      "storage": 6607080,
+      "ticks": 733
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "receipt",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 834,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 417.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 208.5,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19572,
+      "cpu_used": 31616480,
+      "hop_bytes": 5281060,
+      "storage": 6607079,
+      "ticks": 1401
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "lookup",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 588,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 294.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 147.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19663,
+      "cpu_used": 31616800,
+      "hop_bytes": 5288374,
+      "storage": 6607080,
+      "ticks": 1401
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 667,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 252,
+      "budget_limited_sent": 230,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "lookup",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 588,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 294.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 147.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19661,
+      "cpu_used": 20168800,
+      "hop_bytes": 3181752,
+      "storage": 6607080,
+      "ticks": 733
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "lookup",
+    "delta": {
+      "block_bytes": 0,
+      "cpu_used": 32000,
+      "hop_bytes": 588,
+      "storage": 0,
+      "ticks": 0
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      }
+    },
+    "operations": 2,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.0,
+      "cpu_used": 16000.0,
+      "hop_bytes": 294.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "per_payment": {
+      "block_bytes": 0.0,
+      "cpu_used": 8000.0,
+      "hop_bytes": 147.0,
+      "storage": 0.0,
+      "ticks": 0.0
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 0,
+      "notice_duplicate": 0,
+      "recipient_repairs": 0,
+      "recipient_replays": 0,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19572,
+      "cpu_used": 31616480,
+      "hop_bytes": 5280814,
+      "storage": 6607079,
+      "ticks": 1401
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "notice",
+    "delta": {
+      "block_bytes": 2,
+      "cpu_used": 3264000,
+      "hop_bytes": 523244,
+      "storage": 253952,
+      "ticks": 102
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "hold": {
+        "body": 94668,
+        "count": 24,
+        "cpu": 3052000,
+        "latency": [
+          6,
+          19,
+          24
+        ],
+        "wire": 503873
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 184000,
+        "latency": [
+          3,
+          6,
+          6
+        ],
+        "wire": 15742
+      },
+      "repair_query": {
+        "body": 632,
+        "count": 4,
+        "cpu": 60000,
+        "latency": [
+          3,
+          5,
+          5
+        ],
+        "wire": 3377
+      }
+    },
+    "operations": 4,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.5,
+      "cpu_used": 816000.0,
+      "hop_bytes": 130811.0,
+      "storage": 63488.0,
+      "ticks": 25.5
+    },
+    "per_payment": {
+      "block_bytes": 0.5,
+      "cpu_used": 816000.0,
+      "hop_bytes": 130811.0,
+      "storage": 63488.0,
+      "ticks": 25.5
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 4,
+      "notice_duplicate": 8,
+      "recipient_repairs": 3,
+      "recipient_replays": 1,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19665,
+      "cpu_used": 34848800,
+      "hop_bytes": 5811030,
+      "storage": 6861032,
+      "ticks": 1503
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 762,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 264,
+      "budget_limited_sent": 243,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "notice",
+    "delta": {
+      "block_bytes": -1,
+      "cpu_used": 2704000,
+      "hop_bytes": 404452,
+      "storage": 253952,
+      "ticks": 95
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "hold": {
+        "body": 94668,
+        "count": 24,
+        "cpu": 2492000,
+        "latency": [
+          8,
+          14,
+          14
+        ],
+        "wire": 385333
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 184000,
+        "latency": [
+          4,
+          5,
+          5
+        ],
+        "wire": 15742
+      },
+      "repair_query": {
+        "body": 632,
+        "count": 4,
+        "cpu": 60000,
+        "latency": [
+          3,
+          5,
+          5
+        ],
+        "wire": 3377
+      }
+    },
+    "operations": 4,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": -0.25,
+      "cpu_used": 676000.0,
+      "hop_bytes": 101113.0,
+      "storage": 63488.0,
+      "ticks": 23.75
+    },
+    "per_payment": {
+      "block_bytes": -0.25,
+      "cpu_used": 676000.0,
+      "hop_bytes": 101113.0,
+      "storage": 63488.0,
+      "ticks": 23.75
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 4,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 4,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19660,
+      "cpu_used": 22840800,
+      "hop_bytes": 3585616,
+      "storage": 6861032,
+      "ticks": 828
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "notice",
+    "delta": {
+      "block_bytes": 2,
+      "cpu_used": 3264000,
+      "hop_bytes": 522992,
+      "storage": 253952,
+      "ticks": 102
+    },
+    "faults": true,
+    "input": "25ebba2fe871727f161837914b7dc18c5e8d3d3e1232814e73ed3aeb92c1bf8f",
+    "legs": {
+      "hold": {
+        "body": 94668,
+        "count": 24,
+        "cpu": 3052000,
+        "latency": [
+          6,
+          19,
+          24
+        ],
+        "wire": 503873
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 184000,
+        "latency": [
+          3,
+          6,
+          6
+        ],
+        "wire": 15742
+      },
+      "repair_query": {
+        "body": 632,
+        "count": 4,
+        "cpu": 60000,
+        "latency": [
+          3,
+          5,
+          5
+        ],
+        "wire": 3377
+      }
+    },
+    "operations": 4,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 0.5,
+      "cpu_used": 816000.0,
+      "hop_bytes": 130748.0,
+      "storage": 63488.0,
+      "ticks": 25.5
+    },
+    "per_payment": {
+      "block_bytes": 0.5,
+      "cpu_used": 816000.0,
+      "hop_bytes": 130748.0,
+      "storage": 63488.0,
+      "ticks": 25.5
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 4,
+      "notice_duplicate": 8,
+      "recipient_repairs": 3,
+      "recipient_replays": 1,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 19574,
+      "cpu_used": 34848480,
+      "hop_bytes": 5803218,
+      "storage": 6861031,
+      "ticks": 1503
+    },
+    "variant": "dag2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "all",
+    "delta": {
+      "block_bytes": 2187,
+      "cpu_used": 4680000,
+      "hop_bytes": 761180,
+      "storage": 578633,
+      "ticks": 125
+    },
+    "faults": true,
+    "input": "14cb143ec0ecb01f1aa8f541f8dc74b54424ded62255935cc9a87d43d28df264",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          5,
+          16,
+          16
+        ],
+        "wire": 6930
+      },
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "hold": {
+        "body": 94668,
+        "count": 24,
+        "cpu": 3052000,
+        "latency": [
+          6,
+          19,
+          24
+        ],
+        "wire": 503873
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 184000,
+        "latency": [
+          3,
+          6,
+          6
+        ],
+        "wire": 15742
+      },
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      },
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          4,
+          15,
+          15
+        ],
+        "wire": 5988
+      },
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 834
+      },
+      "repair_query": {
+        "body": 632,
+        "count": 4,
+        "cpu": 60000,
+        "latency": [
+          3,
+          5,
+          5
+        ],
+        "wire": 3377
+      },
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          17,
+          17
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 20,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 109.35,
+      "cpu_used": 234000.0,
+      "hop_bytes": 38059.0,
+      "storage": 28931.65,
+      "ticks": 6.25
+    },
+    "per_payment": {
+      "block_bytes": 546.75,
+      "cpu_used": 1170000.0,
+      "hop_bytes": 190295.0,
+      "storage": 144658.25,
+      "ticks": 31.25
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 4,
+      "notice_duplicate": 8,
+      "recipient_repairs": 3,
+      "recipient_replays": 1,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 21850,
+      "cpu_used": 36264800,
+      "hop_bytes": 6048966,
+      "storage": 7185713,
+      "ticks": 1526
+    },
+    "variant": "r2_v1"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 781,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 319,
+      "budget_limited_sent": 292,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "all",
+    "delta": {
+      "block_bytes": 2184,
+      "cpu_used": 4120000,
+      "hop_bytes": 642388,
+      "storage": 578633,
+      "ticks": 117
+    },
+    "faults": true,
+    "input": "14cb143ec0ecb01f1aa8f541f8dc74b54424ded62255935cc9a87d43d28df264",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          5,
+          16,
+          16
+        ],
+        "wire": 6930
+      },
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "hold": {
+        "body": 94668,
+        "count": 24,
+        "cpu": 2492000,
+        "latency": [
+          8,
+          14,
+          14
+        ],
+        "wire": 385333
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 184000,
+        "latency": [
+          3,
+          7,
+          7
+        ],
+        "wire": 15742
+      },
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      },
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          4,
+          15,
+          15
+        ],
+        "wire": 5988
+      },
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 834
+      },
+      "repair_query": {
+        "body": 632,
+        "count": 4,
+        "cpu": 60000,
+        "latency": [
+          3,
+          5,
+          5
+        ],
+        "wire": 3377
+      },
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          17,
+          17
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 20,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 109.2,
+      "cpu_used": 206000.0,
+      "hop_bytes": 32119.4,
+      "storage": 28931.65,
+      "ticks": 5.85
+    },
+    "per_payment": {
+      "block_bytes": 546.0,
+      "cpu_used": 1030000.0,
+      "hop_bytes": 160597.0,
+      "storage": 144658.25,
+      "ticks": 29.25
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 4,
+      "notice_duplicate": 8,
+      "recipient_repairs": 0,
+      "recipient_replays": 4,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 21845,
+      "cpu_used": 24256800,
+      "hop_bytes": 3823552,
+      "storage": 7185713,
+      "ticks": 850
+    },
+    "variant": "r2_v2"
+  },
+  {
+    "balances": [
+      5142991281,
+      5143141407,
+      89949625,
+      100000,
+      0
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "all",
+    "delta": {
+      "block_bytes": 2186,
+      "cpu_used": 4680000,
+      "hop_bytes": 760928,
+      "storage": 578633,
+      "ticks": 125
+    },
+    "faults": true,
+    "input": "14cb143ec0ecb01f1aa8f541f8dc74b54424ded62255935cc9a87d43d28df264",
+    "legs": {
+      "accept": {
+        "body": 62,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "data_vote": {
+        "body": 1788,
+        "count": 6,
+        "cpu": 80000,
+        "latency": [
+          5,
+          16,
+          16
+        ],
+        "wire": 6930
+      },
+      "decline": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "hold": {
+        "body": 94668,
+        "count": 24,
+        "cpu": 3052000,
+        "latency": [
+          6,
+          19,
+          24
+        ],
+        "wire": 503873
+      },
+      "hold_ack": {
+        "body": 3312,
+        "count": 12,
+        "cpu": 184000,
+        "latency": [
+          3,
+          6,
+          6
+        ],
+        "wire": 15742
+      },
+      "lookup": {
+        "body": 150,
+        "count": 4,
+        "cpu": 32000,
+        "latency": [
+          1,
+          2,
+          2
+        ],
+        "wire": 588
+      },
+      "profile": {
+        "body": 1818,
+        "count": 6,
+        "cpu": 72000,
+        "latency": [
+          4,
+          15,
+          15
+        ],
+        "wire": 5988
+      },
+      "receipt": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          5,
+          5,
+          5
+        ],
+        "wire": 834
+      },
+      "repair_query": {
+        "body": 632,
+        "count": 4,
+        "cpu": 60000,
+        "latency": [
+          3,
+          5,
+          5
+        ],
+        "wire": 3377
+      },
+      "request": {
+        "body": 64,
+        "count": 2,
+        "cpu": 32000,
+        "latency": [
+          4,
+          4,
+          4
+        ],
+        "wire": 834
+      },
+      "trust_vote": {
+        "body": 1800,
+        "count": 6,
+        "cpu": 96000,
+        "latency": [
+          5,
+          17,
+          17
+        ],
+        "wire": 8910
+      }
+    },
+    "operations": 20,
+    "order": "7a0f5aa46baa2bd85ab8f0d1cd3f21b529e338542a5fda9629de485fbda35f32",
+    "payments": 4,
+    "per_operation": {
+      "block_bytes": 109.3,
+      "cpu_used": 234000.0,
+      "hop_bytes": 38046.4,
+      "storage": 28931.65,
+      "ticks": 6.25
+    },
+    "per_payment": {
+      "block_bytes": 546.5,
+      "cpu_used": 1170000.0,
+      "hop_bytes": 190232.0,
+      "storage": 144658.25,
+      "ticks": 31.25
+    },
+    "recovery": {
+      "healed_actors": 2,
+      "notice_backup": 4,
+      "notice_duplicate": 8,
+      "recipient_repairs": 3,
+      "recipient_replays": 1,
+      "replayed_certificates": 14
+    },
+    "results": "badc9905b2c32d9e2389e39fa3c118f5e62dd3d98318e8b0614955bfec847b39",
+    "state": "47b608f8b6d534f3deb2fdb5968e599910ef60e3884a527319140b96f1f35d67",
+    "totals": {
+      "block_bytes": 21758,
+      "cpu_used": 36264480,
+      "hop_bytes": 6041154,
+      "storage": 7185712,
+      "ticks": 1526
+    },
+    "variant": "dag2"
+  }
+]

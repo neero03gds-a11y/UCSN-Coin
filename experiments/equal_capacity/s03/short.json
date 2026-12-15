@@ -1,0 +1,3986 @@
+[
+  {
+    "accepted": 32,
+    "ack_latency": [
+      42,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "standard",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 22,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 68,
+    "first24_latency": [
+      2147,
+      3659,
+      3719
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3785
+    },
+    "hops_bytes": 64521203,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 66,
+      "busy_retries": 66,
+      "expired": 1,
+      "idle_ticks": 6982,
+      "late_duplicate": 1,
+      "offers_clock": 2,
+      "offers_order": 29,
+      "offers_publish": 2,
+      "offers_settle": 15
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 186,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      2548,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158852,
+      "block_range": [
+        9794,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 394054416,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2310,
+      4355,
+      4763
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      18,
+      1296,
+      1299
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 4821,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2910,
+      "budget_limited_sent": 2744,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "standard",
+    "completed_per_1000": 2.2199,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 16,
+    "drain_ticks": 2415,
+    "end_tick": 14415,
+    "extra_sends": 50,
+    "first24_latency": [
+      898,
+      1258,
+      1318
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 4,
+    "hops": {
+      "block": 17262,
+      "system": 23490,
+      "user": 3675
+    },
+    "hops_bytes": 35103075,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 48,
+      "busy_retries": 48,
+      "expired": 1,
+      "idle_ticks": 9442,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 6,
+      "offers_settle": 12
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 193,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.3299,
+    "posting_latency": [
+      1005,
+      2415,
+      2415
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158850,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 236878416,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      918,
+      2172,
+      2363
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      42,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "standard",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 22,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 68,
+    "first24_latency": [
+      2147,
+      3659,
+      3719
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3785
+    },
+    "hops_bytes": 64429727,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 66,
+      "busy_retries": 66,
+      "expired": 1,
+      "idle_ticks": 6982,
+      "late_duplicate": 1,
+      "offers_clock": 2,
+      "offers_order": 29,
+      "offers_publish": 2,
+      "offers_settle": 15
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 186,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      2548,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 157766,
+      "block_range": [
+        9780,
+        10847
+      ],
+      "block_store": 14942208,
+      "cpu": 394051856,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621287
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2310,
+      4355,
+      4763
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      43,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "standard",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 74,
+    "first24_latency": [
+      2438,
+      4049,
+      4109
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 4071
+    },
+    "hops_bytes": 58781020,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 6580,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 1,
+      "offers_settle": 17,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 183,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      2548,
+      4999,
+      4999
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158854,
+      "block_range": [
+        9794,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 359246414,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2364,
+      4532,
+      4940
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      36,
+      1296,
+      1299
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 5172,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2647,
+      "budget_limited_sent": 2490,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "standard",
+    "completed_per_1000": 2.1993,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 20,
+    "drain_ticks": 2550,
+    "end_tick": 14550,
+    "extra_sends": 62,
+    "first24_latency": [
+      1136,
+      1566,
+      1626
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 3,
+    "hops": {
+      "block": 17262,
+      "system": 20628,
+      "user": 3987
+    },
+    "hops_bytes": 33099633,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 221
+    },
+    "limit": 12,
+    "max_edge_wait": 34,
+    "mode": "outage",
+    "offers": {
+      "busy": 60,
+      "busy_retries": 60,
+      "expired": 1,
+      "idle_ticks": 9122,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 28,
+      "offers_publish": 4,
+      "offers_settle": 15,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 188,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.299,
+    "posting_latency": [
+      1290,
+      2550,
+      2550
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158853,
+      "block_range": [
+        9793,
+        10859
+      ],
+      "block_store": 14942208,
+      "cpu": 221514414,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 72,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1060,
+      2308,
+      2498
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      43,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "standard",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 74,
+    "first24_latency": [
+      2438,
+      4049,
+      4109
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 4071
+    },
+    "hops_bytes": 58689796,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 6580,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 1,
+      "offers_settle": 17,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 183,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      2548,
+      4999,
+      4999
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 157768,
+      "block_range": [
+        9781,
+        10847
+      ],
+      "block_store": 14942208,
+      "cpu": 359243854,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269031
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2364,
+      4532,
+      4940
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      24,
+      2170,
+      2172
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+      "budget_slots": 1072,
+      "diameter": 4,
+      "directed_edges": 536,
+      "graph": "free",
+      "graph_seed": 403,
+      "swaps": 5774
+    },
+    "case": "alternate",
+    "completed_per_1000": 1.9878,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 21,
+    "drain_ticks": 4098,
+    "end_tick": 16098,
+    "extra_sends": 65,
+    "first24_latency": [
+      1729,
+      2887,
+      2947
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 58725,
+      "user": 3103
+    },
+    "hops_bytes": 61093652,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 63,
+      "busy_retries": 63,
+      "expired": 1,
+      "idle_ticks": 7771,
+      "late_duplicate": 1,
+      "offers_clock": 2,
+      "offers_order": 28,
+      "offers_publish": 2,
+      "offers_settle": 16
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 381,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.9817,
+    "posting_latency": [
+      2056,
+      4098,
+      4098
+    ],
+    "profile_latency": [
+      9,
+      44,
+      45
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158852,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 375634416,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1823,
+      3713,
+      4051
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      15,
+      1309,
+      1311
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+      "budget_calls": 4811,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2807,
+      "budget_limited_sent": 2598,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 4,
+      "directed_edges": 556,
+      "graph": "free",
+      "graph_seed": 403,
+      "swaps": 5774
+    },
+    "case": "alternate",
+    "completed_per_1000": 2.2161,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 16,
+    "drain_ticks": 2440,
+    "end_tick": 14440,
+    "extra_sends": 50,
+    "first24_latency": [
+      880,
+      1231,
+      1291
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 23490,
+      "user": 3033
+    },
+    "hops_bytes": 34624013,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 48,
+      "busy_retries": 48,
+      "expired": 1,
+      "idle_ticks": 9472,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 28,
+      "offers_publish": 4,
+      "offers_settle": 15
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 374,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.3241,
+    "posting_latency": [
+      1004,
+      2440,
+      2440
+    ],
+    "profile_latency": [
+      12,
+      44,
+      45
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158852,
+      "block_range": [
+        9792,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 234294416,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      913,
+      2212,
+      2396
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      24,
+      2170,
+      2172
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+      "budget_slots": 1072,
+      "diameter": 4,
+      "directed_edges": 536,
+      "graph": "free",
+      "graph_seed": 403,
+      "swaps": 5774
+    },
+    "case": "alternate",
+    "completed_per_1000": 1.9878,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 21,
+    "drain_ticks": 4098,
+    "end_tick": 16098,
+    "extra_sends": 65,
+    "first24_latency": [
+      1729,
+      2887,
+      2947
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 58725,
+      "user": 3103
+    },
+    "hops_bytes": 61002428,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 63,
+      "busy_retries": 63,
+      "expired": 1,
+      "idle_ticks": 7771,
+      "late_duplicate": 1,
+      "offers_clock": 2,
+      "offers_order": 28,
+      "offers_publish": 2,
+      "offers_settle": 16
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 381,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.9817,
+    "posting_latency": [
+      2056,
+      4098,
+      4098
+    ],
+    "profile_latency": [
+      9,
+      44,
+      45
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 157766,
+      "block_range": [
+        9780,
+        10847
+      ],
+      "block_store": 14942208,
+      "cpu": 375631856,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621287
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1823,
+      3713,
+      4051
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      37,
+      2170,
+      2172
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+      "budget_slots": 1072,
+      "diameter": 4,
+      "directed_edges": 536,
+      "graph": "free",
+      "graph_seed": 403,
+      "swaps": 5774
+    },
+    "case": "alternate",
+    "completed_per_1000": 1.9652,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 23,
+    "drain_ticks": 4283,
+    "end_tick": 16283,
+    "extra_sends": 71,
+    "first24_latency": [
+      2173,
+      3487,
+      3547
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 51567,
+      "user": 3357
+    },
+    "hops_bytes": 55737832,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 439
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 69,
+      "busy_retries": 69,
+      "expired": 1,
+      "idle_ticks": 7159,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 1,
+      "offers_settle": 17,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 381,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.9479,
+    "posting_latency": [
+      2173,
+      4283,
+      4283
+    ],
+    "profile_latency": [
+      20,
+      44,
+      45
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158851,
+      "block_range": [
+        9793,
+        10859
+      ],
+      "block_store": 14942208,
+      "cpu": 342810414,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 126,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2044,
+      3898,
+      4236
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      23,
+      1309,
+      1311
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+      "budget_calls": 5123,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2601,
+      "budget_limited_sent": 2388,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 4,
+      "directed_edges": 556,
+      "graph": "free",
+      "graph_seed": 403,
+      "swaps": 5774
+    },
+    "case": "alternate",
+    "completed_per_1000": 2.2022,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 20,
+    "drain_ticks": 2531,
+    "end_tick": 14531,
+    "extra_sends": 62,
+    "first24_latency": [
+      1124,
+      1548,
+      1608
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 20631,
+      "user": 3315
+    },
+    "hops_bytes": 32603174,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 216
+    },
+    "limit": 12,
+    "max_edge_wait": 34,
+    "mode": "outage",
+    "offers": {
+      "busy": 60,
+      "busy_retries": 60,
+      "expired": 1,
+      "idle_ticks": 9143,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 28,
+      "offers_publish": 3,
+      "offers_settle": 16,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 374,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.3033,
+    "posting_latency": [
+      1303,
+      2531,
+      2531
+    ],
+    "profile_latency": [
+      20,
+      44,
+      45
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158851,
+      "block_range": [
+        9792,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 218826414,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 71,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1045,
+      2303,
+      2488
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      37,
+      2170,
+      2172
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "8d7598a3535be00aebafed05505c960309f69b3ee599d022543afb44bbf66a88",
+      "budget_slots": 1072,
+      "diameter": 4,
+      "directed_edges": 536,
+      "graph": "free",
+      "graph_seed": 403,
+      "swaps": 5774
+    },
+    "case": "alternate",
+    "completed_per_1000": 1.9652,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 23,
+    "drain_ticks": 4283,
+    "end_tick": 16283,
+    "extra_sends": 71,
+    "first24_latency": [
+      2173,
+      3487,
+      3547
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 51567,
+      "user": 3357
+    },
+    "hops_bytes": 55647112,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 439
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 69,
+      "busy_retries": 69,
+      "expired": 1,
+      "idle_ticks": 7159,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 1,
+      "offers_settle": 17,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 381,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.9479,
+    "posting_latency": [
+      2173,
+      4283,
+      4283
+    ],
+    "profile_latency": [
+      20,
+      44,
+      45
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 157764,
+      "block_range": [
+        9780,
+        10847
+      ],
+      "block_store": 14942208,
+      "cpu": 342807854,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 126,
+      "total_store": 24269031
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2044,
+      3898,
+      4236
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      13,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "0260bbf191a1beadd9378b3e8cee1250084aaa90183e45e7d07bc9b949586550",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "light",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 7,
+    "contests": 8,
+    "delayed_requests": 12,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 38,
+    "first24_latency": [
+      889,
+      1160,
+      1160
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3607
+    },
+    "hops_bytes": 64479829,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 36,
+      "busy_retries": 36,
+      "expired": 1,
+      "idle_ticks": 6693,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 33,
+      "offers_settle": 14
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      1153,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158855,
+      "block_range": [
+        9794,
+        10862
+      ],
+      "block_store": 14942208,
+      "cpu": 393102417,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      888,
+      4355,
+      4763
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 7
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      11,
+      1296,
+      1299
+    ],
+    "active_span": 12000,
+    "arrival_hash": "0260bbf191a1beadd9378b3e8cee1250084aaa90183e45e7d07bc9b949586550",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 5104,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2875,
+      "budget_limited_sent": 2702,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "light",
+    "completed_per_1000": 2.2199,
+    "concurrent_admissions": 7,
+    "contests": 8,
+    "delayed_requests": 12,
+    "drain_ticks": 2415,
+    "end_tick": 14415,
+    "extra_sends": 38,
+    "first24_latency": [
+      592,
+      864,
+      865
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 2,
+    "hops": {
+      "block": 17262,
+      "system": 23490,
+      "user": 3607
+    },
+    "hops_bytes": 35087683,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 34,
+    "mode": "overlap",
+    "offers": {
+      "busy": 36,
+      "busy_retries": 36,
+      "expired": 1,
+      "idle_ticks": 9108,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 40,
+      "offers_settle": 7
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 188,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.3299,
+    "posting_latency": [
+      847,
+      2415,
+      2415
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158856,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 236510424,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      675,
+      2172,
+      2363
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 7
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      13,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "0260bbf191a1beadd9378b3e8cee1250084aaa90183e45e7d07bc9b949586550",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "light",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 7,
+    "contests": 8,
+    "delayed_requests": 12,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 38,
+    "first24_latency": [
+      889,
+      1160,
+      1160
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3607
+    },
+    "hops_bytes": 64388605,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 36,
+      "busy_retries": 36,
+      "expired": 1,
+      "idle_ticks": 6693,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 33,
+      "offers_settle": 14
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      1153,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 157768,
+      "block_range": [
+        9780,
+        10850
+      ],
+      "block_store": 14942208,
+      "cpu": 393099857,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621287
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      888,
+      4355,
+      4763
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 7
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      13,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "0260bbf191a1beadd9378b3e8cee1250084aaa90183e45e7d07bc9b949586550",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "light",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 5,
+    "contests": 8,
+    "delayed_requests": 12,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 38,
+    "first24_latency": [
+      899,
+      1271,
+      1279
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 3851
+    },
+    "hops_bytes": 58730568,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 36,
+      "busy_retries": 36,
+      "expired": 1,
+      "idle_ticks": 6271,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 33,
+      "offers_settle": 14,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      1217,
+      4999,
+      4999
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158858,
+      "block_range": [
+        9794,
+        10862
+      ],
+      "block_store": 14942208,
+      "cpu": 358078415,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      887,
+      4532,
+      4940
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 5
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      11,
+      1296,
+      1299
+    ],
+    "active_span": 12000,
+    "arrival_hash": "0260bbf191a1beadd9378b3e8cee1250084aaa90183e45e7d07bc9b949586550",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 5440,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2688,
+      "budget_limited_sent": 2515,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "light",
+    "completed_per_1000": 2.1993,
+    "concurrent_admissions": 5,
+    "contests": 8,
+    "delayed_requests": 12,
+    "drain_ticks": 2550,
+    "end_tick": 14550,
+    "extra_sends": 38,
+    "first24_latency": [
+      604,
+      938,
+      944
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 1,
+    "hops": {
+      "block": 17262,
+      "system": 20628,
+      "user": 3851
+    },
+    "hops_bytes": 33067949,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 221
+    },
+    "limit": 12,
+    "max_edge_wait": 33,
+    "mode": "outage",
+    "offers": {
+      "busy": 36,
+      "busy_retries": 36,
+      "expired": 1,
+      "idle_ticks": 8804,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 40,
+      "offers_settle": 7,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 188,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.299,
+    "posting_latency": [
+      852,
+      2550,
+      2550
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158854,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 220778422,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 72,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      675,
+      2308,
+      2498
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 5
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      13,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "0260bbf191a1beadd9378b3e8cee1250084aaa90183e45e7d07bc9b949586550",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "light",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 5,
+    "contests": 8,
+    "delayed_requests": 12,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 38,
+    "first24_latency": [
+      899,
+      1271,
+      1279
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 3851
+    },
+    "hops_bytes": 58639344,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 36,
+      "busy_retries": 36,
+      "expired": 1,
+      "idle_ticks": 6271,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 33,
+      "offers_settle": 14,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      1217,
+      4999,
+      4999
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 157772,
+      "block_range": [
+        9781,
+        10851
+      ],
+      "block_store": 14942208,
+      "cpu": 358075855,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269031
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      887,
+      4532,
+      4940
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 5
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      756,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "b0b14080a42ac567a3180d4c3de1792de2d50f2aaf6194fe2426f38af22e5d98",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "burst",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 14,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 74,
+    "first24_latency": [
+      2570,
+      4810,
+      4814
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3827
+    },
+    "hops_bytes": 64530785,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 7008,
+      "late_duplicate": 1,
+      "offers_clock": 24,
+      "offers_order": 24
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      2570,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158851,
+      "block_range": [
+        9794,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 394214415,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2437,
+      4560,
+      4763
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 14
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      395,
+      1296,
+      1299
+    ],
+    "active_span": 12000,
+    "arrival_hash": "b0b14080a42ac567a3180d4c3de1792de2d50f2aaf6194fe2426f38af22e5d98",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 4808,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2861,
+      "budget_limited_sent": 2691,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "burst",
+    "completed_per_1000": 2.2199,
+    "concurrent_admissions": 14,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 2415,
+    "end_tick": 14415,
+    "extra_sends": 74,
+    "first24_latency": [
+      1304,
+      2386,
+      2390
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 5,
+    "hops": {
+      "block": 17262,
+      "system": 23490,
+      "user": 3827
+    },
+    "hops_bytes": 35138135,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 34,
+    "mode": "overlap",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 9484,
+      "late_duplicate": 1,
+      "offers_clock": 24,
+      "offers_order": 24
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 188,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.3299,
+    "posting_latency": [
+      1304,
+      2415,
+      2415
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158848,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 237614415,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1229,
+      2268,
+      2363
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 14
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      756,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "b0b14080a42ac567a3180d4c3de1792de2d50f2aaf6194fe2426f38af22e5d98",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "burst",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 14,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 74,
+    "first24_latency": [
+      2570,
+      4810,
+      4814
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3827
+    },
+    "hops_bytes": 64439057,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 7008,
+      "late_duplicate": 1,
+      "offers_clock": 24,
+      "offers_order": 24
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      2570,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 157765,
+      "block_range": [
+        9780,
+        10847
+      ],
+      "block_store": 14942208,
+      "cpu": 394211855,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621287
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2437,
+      4560,
+      4763
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 14
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      756,
+      2808,
+      2813
+    ],
+    "active_span": 12000,
+    "arrival_hash": "b0b14080a42ac567a3180d4c3de1792de2d50f2aaf6194fe2426f38af22e5d98",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "burst",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 12,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 74,
+    "first24_latency": [
+      2855,
+      5203,
+      5207
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 4071
+    },
+    "hops_bytes": 58781524,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 6615,
+      "late_duplicate": 1,
+      "offers_clock": 24,
+      "offers_order": 24,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      2855,
+      5199,
+      5207
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158855,
+      "block_range": [
+        9794,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 359190413,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2721,
+      4927,
+      5137
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 12
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      401,
+      1471,
+      1476
+    ],
+    "active_span": 12000,
+    "arrival_hash": "b0b14080a42ac567a3180d4c3de1792de2d50f2aaf6194fe2426f38af22e5d98",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 5125,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2663,
+      "budget_limited_sent": 2494,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "burst",
+    "completed_per_1000": 2.1993,
+    "concurrent_admissions": 12,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 2550,
+    "end_tick": 14550,
+    "extra_sends": 74,
+    "first24_latency": [
+      1518,
+      2673,
+      2677
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 4,
+    "hops": {
+      "block": 17262,
+      "system": 20628,
+      "user": 4071
+    },
+    "hops_bytes": 33118905,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 221
+    },
+    "limit": 12,
+    "max_edge_wait": 34,
+    "mode": "outage",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 9197,
+      "late_duplicate": 1,
+      "offers_clock": 24,
+      "offers_order": 24,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 188,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.299,
+    "posting_latency": [
+      1518,
+      2669,
+      2677
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158852,
+      "block_range": [
+        9793,
+        10859
+      ],
+      "block_store": 14942208,
+      "cpu": 221882413,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 72,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1413,
+      2498,
+      2614
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 12
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      756,
+      2808,
+      2813
+    ],
+    "active_span": 12000,
+    "arrival_hash": "b0b14080a42ac567a3180d4c3de1792de2d50f2aaf6194fe2426f38af22e5d98",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "burst",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 12,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 74,
+    "first24_latency": [
+      2855,
+      5203,
+      5207
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 4071
+    },
+    "hops_bytes": 58689796,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 6615,
+      "late_duplicate": 1,
+      "offers_clock": 24,
+      "offers_order": 24,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 191,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      2855,
+      5199,
+      5207
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 157769,
+      "block_range": [
+        9781,
+        10847
+      ],
+      "block_store": 14942208,
+      "cpu": 359187853,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269031
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2721,
+      4927,
+      5137
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 12
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      42,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355591677,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "opening",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 22,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 68,
+    "first24_latency": [
+      2147,
+      3659,
+      3719
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3785
+    },
+    "hops_bytes": 64521203,
+    "input": "74eb0d3c8fe88622adabe0b45d10ecc670aed62acab759ea0649817b76f4e801",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 66,
+      "busy_retries": 66,
+      "expired": 1,
+      "idle_ticks": 6982,
+      "late_duplicate": 1,
+      "offers_clock": 2,
+      "offers_order": 29,
+      "offers_publish": 2,
+      "offers_settle": 15
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 186,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      2548,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158854,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 394054416,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "bd11a64fd4175341097663c2c15ee3ac1fcc220c5eec427a12e9b17644be9b5e",
+    "side_receipts": 6,
+    "state": "76c62032ca84ebecaddeedc677e29ab3dcf49f6b215c5f4fbe50d38f1d230e2a",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2310,
+      4355,
+      4763
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      18,
+      1296,
+      1299
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355591677,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 4821,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2910,
+      "budget_limited_sent": 2744,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "opening",
+    "completed_per_1000": 2.2199,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 16,
+    "drain_ticks": 2415,
+    "end_tick": 14415,
+    "extra_sends": 50,
+    "first24_latency": [
+      898,
+      1258,
+      1318
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 4,
+    "hops": {
+      "block": 17262,
+      "system": 23490,
+      "user": 3675
+    },
+    "hops_bytes": 35102571,
+    "input": "74eb0d3c8fe88622adabe0b45d10ecc670aed62acab759ea0649817b76f4e801",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 48,
+      "busy_retries": 48,
+      "expired": 1,
+      "idle_ticks": 9442,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 6,
+      "offers_settle": 12
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 193,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.3299,
+    "posting_latency": [
+      1005,
+      2415,
+      2415
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158848,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 236878416,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "bd11a64fd4175341097663c2c15ee3ac1fcc220c5eec427a12e9b17644be9b5e",
+    "side_receipts": 6,
+    "state": "76c62032ca84ebecaddeedc677e29ab3dcf49f6b215c5f4fbe50d38f1d230e2a",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      918,
+      2172,
+      2363
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      42,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355591677,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "opening",
+    "completed_per_1000": 1.9023,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 22,
+    "drain_ticks": 4822,
+    "end_tick": 16822,
+    "extra_sends": 68,
+    "first24_latency": [
+      2147,
+      3659,
+      3719
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 62640,
+      "user": 3785
+    },
+    "hops_bytes": 64430231,
+    "input": "74eb0d3c8fe88622adabe0b45d10ecc670aed62acab759ea0649817b76f4e801",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 66,
+      "busy_retries": 66,
+      "expired": 1,
+      "idle_ticks": 6982,
+      "late_duplicate": 1,
+      "offers_clock": 2,
+      "offers_order": 29,
+      "offers_publish": 2,
+      "offers_settle": 15
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 186,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8534,
+    "posting_latency": [
+      2548,
+      4822,
+      4822
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 157768,
+      "block_range": [
+        9781,
+        10847
+      ],
+      "block_store": 14942208,
+      "cpu": 394051856,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621287
+    },
+    "results": "bd11a64fd4175341097663c2c15ee3ac1fcc220c5eec427a12e9b17644be9b5e",
+    "side_receipts": 6,
+    "state": "76c62032ca84ebecaddeedc677e29ab3dcf49f6b215c5f4fbe50d38f1d230e2a",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2310,
+      4355,
+      4763
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      43,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355591677,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "opening",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 74,
+    "first24_latency": [
+      2438,
+      4049,
+      4109
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 4071
+    },
+    "hops_bytes": 58781272,
+    "input": "74eb0d3c8fe88622adabe0b45d10ecc670aed62acab759ea0649817b76f4e801",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 6580,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 1,
+      "offers_settle": 17,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 183,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      2548,
+      4999,
+      4999
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158854,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 359246414,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269032
+    },
+    "results": "bd11a64fd4175341097663c2c15ee3ac1fcc220c5eec427a12e9b17644be9b5e",
+    "side_receipts": 6,
+    "state": "76c62032ca84ebecaddeedc677e29ab3dcf49f6b215c5f4fbe50d38f1d230e2a",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2364,
+      4532,
+      4940
+    ],
+    "variant": "r2_v1",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      36,
+      1296,
+      1299
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355591677,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 5172,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2647,
+      "budget_limited_sent": 2490,
+      "budget_phase": 0,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "opening",
+    "completed_per_1000": 2.1993,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 20,
+    "drain_ticks": 2550,
+    "end_tick": 14550,
+    "extra_sends": 62,
+    "first24_latency": [
+      1136,
+      1566,
+      1626
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 3,
+    "hops": {
+      "block": 17262,
+      "system": 20628,
+      "user": 3987
+    },
+    "hops_bytes": 33099381,
+    "input": "74eb0d3c8fe88622adabe0b45d10ecc670aed62acab759ea0649817b76f4e801",
+    "isolation_ticks": {
+      "15": 221
+    },
+    "limit": 12,
+    "max_edge_wait": 34,
+    "mode": "outage",
+    "offers": {
+      "busy": 60,
+      "busy_retries": 60,
+      "expired": 1,
+      "idle_ticks": 9122,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 28,
+      "offers_publish": 4,
+      "offers_settle": 15,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 188,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.299,
+    "posting_latency": [
+      1290,
+      2550,
+      2550
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158851,
+      "block_range": [
+        9793,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 221514414,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 72,
+      "total_store": 24269032
+    },
+    "results": "bd11a64fd4175341097663c2c15ee3ac1fcc220c5eec427a12e9b17644be9b5e",
+    "side_receipts": 6,
+    "state": "76c62032ca84ebecaddeedc677e29ab3dcf49f6b215c5f4fbe50d38f1d230e2a",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1060,
+      2308,
+      2498
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      43,
+      2554,
+      2557
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355591677,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 536,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "opening",
+    "completed_per_1000": 1.8825,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 24,
+    "drain_ticks": 4999,
+    "end_tick": 16999,
+    "extra_sends": 74,
+    "first24_latency": [
+      2438,
+      4049,
+      4109
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 0,
+    "hops": {
+      "block": 17262,
+      "system": 54953,
+      "user": 4071
+    },
+    "hops_bytes": 58690048,
+    "input": "74eb0d3c8fe88622adabe0b45d10ecc670aed62acab759ea0649817b76f4e801",
+    "isolation_ticks": {
+      "15": 438
+    },
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "outage",
+    "offers": {
+      "busy": 72,
+      "busy_retries": 72,
+      "expired": 1,
+      "idle_ticks": 6580,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 29,
+      "offers_publish": 1,
+      "offers_settle": 17,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 183,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 2.8237,
+    "posting_latency": [
+      2548,
+      4999,
+      4999
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 157767,
+      "block_range": [
+        9781,
+        10846
+      ],
+      "block_store": 14942208,
+      "cpu": 359243854,
+      "cpu_peak": 8000,
+      "journal_store": 860391,
+      "missing_parent_checks": 16,
+      "p9_checks": 0,
+      "parents": {
+        "2": 16
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 154,
+      "total_store": 24269031
+    },
+    "results": "bd11a64fd4175341097663c2c15ee3ac1fcc220c5eec427a12e9b17644be9b5e",
+    "side_receipts": 6,
+    "state": "76c62032ca84ebecaddeedc677e29ab3dcf49f6b215c5f4fbe50d38f1d230e2a",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      2364,
+      4532,
+      4940
+    ],
+    "variant": "dag2",
+    "vote_scheduled_during_publish": 11
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      18,
+      1297,
+      1300
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 4811,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2894,
+      "budget_limited_sent": 2732,
+      "budget_phase": 139,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "rotation",
+    "completed_per_1000": 2.2207,
+    "concurrent_admissions": 13,
+    "contests": 8,
+    "delayed_requests": 16,
+    "drain_ticks": 2410,
+    "end_tick": 14410,
+    "extra_sends": 50,
+    "first24_latency": [
+      896,
+      1257,
+      1317
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 4,
+    "hops": {
+      "block": 17262,
+      "system": 23490,
+      "user": 3675
+    },
+    "hops_bytes": 35102823,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {},
+    "limit": 12,
+    "max_edge_wait": 35,
+    "mode": "overlap",
+    "offers": {
+      "busy": 48,
+      "busy_retries": 48,
+      "expired": 1,
+      "idle_ticks": 9443,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 28,
+      "offers_publish": 6,
+      "offers_settle": 13
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 185,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.331,
+    "posting_latency": [
+      1003,
+      2410,
+      2410
+    ],
+    "profile_latency": [
+      4,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 0,
+    "repeated": 0,
+    "resources": {
+      "block_bytes": 158846,
+      "block_range": [
+        9794,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 236870416,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8818688,
+      "repair_ticks": 0,
+      "total_store": 24621288
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      919,
+      2167,
+      2357
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 13
+  },
+  {
+    "accepted": 32,
+    "ack_latency": [
+      36,
+      1297,
+      1300
+    ],
+    "active_span": 12000,
+    "arrival_hash": "caf87505802d698fca52dbf955bcfe6be06b0bffd3712a206d6d74c9d4e9e1cd",
+    "balances": [
+      30408225023,
+      25355578533,
+      25355579332,
+      100000,
+      80000
+    ],
+    "budget": {
+      "base_digest": "42a164598221b471cb0418e500595da165c20e5750d98cf448fccab4a82fabac",
+      "budget_calls": 5179,
+      "budget_fault_slots": 0,
+      "budget_limited_active": 2743,
+      "budget_limited_sent": 2572,
+      "budget_phase": 139,
+      "budget_slots": 1072,
+      "diameter": 5,
+      "directed_edges": 556,
+      "graph": "fcc",
+      "graph_seed": 402,
+      "swaps": 0
+    },
+    "case": "rotation",
+    "completed_per_1000": 2.1987,
+    "concurrent_admissions": 11,
+    "contests": 8,
+    "delayed_requests": 20,
+    "drain_ticks": 2554,
+    "end_tick": 14554,
+    "extra_sends": 62,
+    "first24_latency": [
+      1135,
+      1566,
+      1626
+    ],
+    "first24_posted_by_gap": 24,
+    "first_certificate_during_publish": 3,
+    "hops": {
+      "block": 17262,
+      "system": 20628,
+      "user": 3987
+    },
+    "hops_bytes": 33100137,
+    "input": "38402943c5d11759a4b6aa9aab5c9c5251d4afaf548c52c33f583508d2030a97",
+    "isolation_ticks": {
+      "15": 221
+    },
+    "limit": 12,
+    "max_edge_wait": 34,
+    "mode": "outage",
+    "offers": {
+      "busy": 60,
+      "busy_retries": 60,
+      "expired": 1,
+      "idle_ticks": 9119,
+      "late_duplicate": 1,
+      "offers_clock": 1,
+      "offers_order": 28,
+      "offers_publish": 4,
+      "offers_settle": 15,
+      "retried_copies": 0
+    },
+    "order": "0bfa0499545b3759bfaca131419bb81136190d9fa19dfcc41bb7dd6b459371a9",
+    "peak_edge": 2,
+    "peak_frames": 188,
+    "peak_port": 4,
+    "peak_spool_copies": 72,
+    "peak_unposted": 24,
+    "posted_by_last_offer": 24,
+    "posted_per_1000": 3.2981,
+    "posting_latency": [
+      1291,
+      2554,
+      2554
+    ],
+    "profile_latency": [
+      15,
+      35,
+      36
+    ],
+    "profile_queries": 48,
+    "receiver_peaks": [
+      12,
+      12,
+      12
+    ],
+    "rejected": 16,
+    "repaired": 7,
+    "repeated": 7,
+    "resources": {
+      "block_bytes": 158855,
+      "block_range": [
+        9794,
+        10858
+      ],
+      "block_store": 14942208,
+      "cpu": 221506414,
+      "cpu_peak": 8000,
+      "journal_store": 860392,
+      "missing_parent_checks": 16,
+      "p9_checks": 16,
+      "parents": {
+        "2": 3,
+        "3": 13
+      },
+      "payment_store": 8466432,
+      "repair_ticks": 71,
+      "total_store": 24269032
+    },
+    "results": "a71898cde53da51a1af1ae0c7fc4c738a6682160c9575c54631e7608b760fe05",
+    "side_receipts": 6,
+    "state": "f4d1b676d63d0bd12446e38719c306d265c4182126b81f70b14f335e5ef22b7c",
+    "stored_notices": 32,
+    "terminal_ids": "58eef94ffbea1d4cfc040256a5284c3e6caa54b0aa800608736084d902638c19",
+    "terminal_latency": [
+      1059,
+      2311,
+      2503
+    ],
+    "variant": "r2_v2",
+    "vote_scheduled_during_publish": 11
+  }
+]
