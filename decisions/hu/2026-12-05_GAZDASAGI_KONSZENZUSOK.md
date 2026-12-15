@@ -4,7 +4,7 @@
 
 [8 tizedesjegy](#ucsn-8) · [180 milliárdos DAG-referencia](#dag-reference) · [Jutalék, aktivitási kibocsátás és szezonhatár](#m06-m08-20261215)
 
-[Díjválasztás](#m01-fee) · [Referenciaforgalom](#m02-reference) · [Időarányos kizárás](#m03-exclusion) · [Létfenntartási index](#m04-index) · [Egyenlegtől független jogosultság](#m05-eligibility) · [Felezés és aktivitási szorzó](#m07-m08) · [Fenntarthatósági vizsgálat](#m10-coverage)
+[Díjválasztás](#m01-fee) · [Referenciaforgalom](#m02-reference) · [Időarányos kizárás](#m03-exclusion) · [Létfenntartási index](#m04-index) · [Egyenlegtől független jogosultság](#m05-eligibility) · [Felezés és aktivitási szorzó](#m07-m08) · [Fenntarthatósági vizsgálat](#m10-coverage) · [Teszthálózati költségmérés](#m10-testnet-miner-cost)
 
 <a id="ucsn-8"></a>
 
@@ -29,7 +29,7 @@ A DAG-referencia 18 000 000 000 000 000 000 atom. Az elszámoláshoz pontos egé
 
 **A prototípus pontossági próbája.** A 180 milliárdos modellben 70/30-as felosztás, 1 260 000 000 blokkos ciklus és a nulladik blokktól induló jutalom mellett a normál kibocsátás összege pontosan 126 milliárd UCSN. A 34. ciklusban a maradvány szétosztása miatt a blokkonkénti átlag 1 atomról 11-re emelkedik. A próba a készletkorlátot igazolja. A végig csökkenő jutalom külön megoldást igényel. Utalásonként lefelé kerekítve 0,50%-nál 200, 0,25%-nál 400 elküldött atomra jut először egy egész atom jutalék. Ennél kisebb összegek is átutalhatók.
 
-[Számítás](../../simulations/computational/daily_simulator/economy.py) · [Tesztek](../../simulations/computational/system_lab/test_precision.py)
+[Számítás](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/simulations/computational/daily_simulator/economy.py) · [Tesztek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/simulations/computational/system_lab/test_precision.py)
 
 <a id="m06-m08-20261215"></a>
 
@@ -51,6 +51,18 @@ A projektgazda pontosítása felülírja az M06, M08, M09 és G11/G12 korábbi, 
 **M09.** A bányászszezon akkor ér véget, amikor a normál és az aktivitási keret is nulla. A függő kifizetés már kibocsátott összeg. A blokktermelés folytatódik.
 
 **A prototípus számítási választásai.** A beszedéskori állapot rögzíti a jutalék rendeltetését. Az utolsó készletet felszabadító blokk tranzakciói még a szezonhoz tartoznak. Egy vegyes 30 napos időszakban csak az ezt követően beszedett összegből jár 33% a bányászoknak. A prototípus a normál keret kifutása után is eltolja a sikertelen aktivitási lépcsőt, így nem használ fel feltétel nélkül egy további lépcsőt. Nulla bázis után csak pozitív összeg aktivál. A bányászati hányadot egész alapegységre lefelé kerekítjük. A felhasználói rész maradéka elkülönítve megmarad.
+
+<a id="m10-testnet-miner-cost"></a>
+
+## 2026-12-15 – M10/G12: teszthálózati adatcsomag- és tranzakcióköltség, feltételes fenntartási díj (ACCEPTED research task)
+
+Projektgazdai követelmény: a teszthálózaton meg kell mérni a tranzakció/adatcsomag feldolgozásának és továbbításának tényleges hálózati költségét. Ha a két kibocsátási keret kifutása után az M06 szerint bányászokhoz kerülő 33%-os jutalékhányad nem fedezi a szükséges bányászati/hálózatfenntartási költséget, a hiányt fedező többlet üzemeltetési díjat kell vizsgálni a közösségi jutalékon felül. A többlet díj teljes egészében a bányászati fenntartást illeti, nem kerül a 33/67 arányú közösségi jutalék újabb felosztásába. Ha a fedezet elegendő, ebből az okból nincs szükség külön díjra. A 67%-os közösségi hányad nem csökken. A szezon alatti 0/100 M06 arány és az M08 kibocsátási arány változatlan; a szezon alatti és esetleges jutalom nélküli résidőszakok fenntarthatóságát a többi közvetlen bányászati bevétellel együtt külön kell értékelni.
+
+**Mérési előírás:** rögzítendő a szerializált tranzakció mérete (bájt), a tényleges hálózati forgalom (terjesztés, üzenet, ismétlések és helyreállítás), az ellenőrzés/állapotfrissítés CPU-, memória-, lemez- és energiaigénye, a blokktermelés alapjárati költsége (üres hálózat/blokk), a többlet tranzakciónkénti költség, az átviteli kapacitás, késés és a fenntartó csomópontok hardveres és hálózati működési költsége. Külön mérendők a normál, összetettebb és eltérő méretű tranzakciók, valamint az esetleges tárcaprofil-, szavazási és fizetésikérelem-üzenetek terhelése, ha megvalósulnak. Mérés üresjáratban és több terhelési szinten, ismétlésekkel, azonos hálózati kapacitás mellett; a fizetős és díjmentes protokollműveletek elkülönítve. A fizikai költségből pénzbeli, majd külön UCSN-árfolyamforgatókönyvekkel UCSN-ben kifejezett költség adható; a tesztérme nominális értéke nem piaci ár.
+
+**Szemléltető fedezeti modell (PROPOSED):** azonos elszámolási időszakban C a szükséges fenntartási költség, R a ténylegesen rendelkezésre álló közvetlen bányászati bevétel (szezon után az M06 szerint a felszabadult 33%-os jutalékrész, a megfelelő elszámolási késleltetéssel), mindkettő azonos pénzegységben. A fedezethiány H=max(0,C−R). A szükséges összes kiegészítő díj kiinduló becslése H, az egyes tranzakciók közötti felosztás (adatméret, tényleges erőforrásigény, terhelés), minimum/maximum, időablak, kerekítés, ösztönző- és biztonsági tartalék, nulla tranzakciós forgalom kezelése, valamint ellenőrizhető díjparaméterek nyitottak. Ez nem igazolt költség, nem automatikusan érvényesített protokollszabály. Az M01 felhasználói összterhelésben a véglegesen elfogadott esetleges külön U üzemeltetési díjat a közösségi jutaléktól elkülönítve kell feltüntetni.
+
+Mérés még nem történt; a fizikai teszthálózati teszt és a gazdasági kiértékelés későbbi feladat. A 33/67 felosztás változatlan; nincs új elfogadott díjalgoritmus, nincs integráció.
 
 ## Korábbi bejegyzések
 

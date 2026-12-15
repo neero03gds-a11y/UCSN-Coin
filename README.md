@@ -1,5 +1,7 @@
 # UCSN-Coin
 
+[Coin ↔ Wallet · Magyar](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [English](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [UCSN-Wallet](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Nyitott kérdések](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md)
+
 **`prototype` · R2-P9 v1 · R2-P9 v2 · DAG-2**
 
 [Tíz sprint](docs/prototype/SPRINTS.md) · [Nyitott kérdések](docs/prototype/QUESTIONS.md) · [Azonos összkapacitás / Equal capacity](experiments/equal_capacity/README.md) · [Ten sprints](docs/prototype/SPRINTS.en.md) · [Open questions](docs/prototype/QUESTIONS.en.md)

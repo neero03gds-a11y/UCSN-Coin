@@ -1,8 +1,10 @@
 # UCSN-Coin · Open questions and verification tasks
 
+**Wallet update · 15 December 2026.** [W ↔ S ↔ Q](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [W03.7](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w03-7) · [W04.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-3) · [W04.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-4) · [W08.2](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w08-2) · [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost)
+
 15 December 2026 · [Magyar](QUESTIONS.md) · [Sprint plan](SPRINTS.en.md) · [Sources](SOURCES.md) · [Decision map](../en/09_CURRENT_SOURCES.md)
 
-The 60 items identified so far include **34 decisions (D)** and **26 measurements or implementation checks (M)**. Decisions require a proposal and evidence. Developers close M items with tests. Q01–Q56 belong to the ten sprints. Q57–Q60 cover pre-launch evaluation. Keep IDs stable. On closure append date, decision or result, link and separate implementation status. Assign new items new IDs.
+The 72 items identified so far include **39 decisions (D)** and **33 measurements or implementation checks (M)**. Decisions require a proposal and evidence. Developers close M items with tests. Q01–Q56 and Q61–Q72 belong to the ten sprints. Q57–Q60 cover pre-launch evaluation. Keep IDs stable. On closure append date, decision or result, link and separate implementation status. Assign new items new IDs.
 
 ## Current baseline
 
@@ -31,6 +33,8 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q03"></a>Q03 | M | Which timeout, retry count and message lifetime work? Compare 6, 16 and adaptive ticks, the 44-tick second wait and offline recipients. |
 | <a id="q04"></a>Q04 | M | Which gateway and route survive a shared link, node or region failure? Measure route discovery, validation and maintenance. |
 | <a id="q05"></a>Q05 | M | Who detects and requests missing evidence? Specify durable IDs, ACK, time data, retention and deduplication at the recipient and any relays. Measure competing repairs. |
+| <a id="q61"></a>Q61 | D | W04.2–3. Define identifiers, addressing, versions, signers, evidence and disclosable fields for requests, acceptance, rejection, holds, receipts, repair and profile replies. |
+| <a id="q64"></a>Q64 | D | W04.2. Define expiry, cancellation and ordering of competing acceptance and withdrawal. How do both approvals bind the same amount and terms with at most one payment? |
 
 ## [S02 · Continuous concurrent processing](SPRINTS.en.md#s02)
 
@@ -41,6 +45,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q08"></a>Q08 | M | How should competing reservations, overlapping transfers, late decisions and stale work resolve through final posting? Identify one valid outcome. |
 | <a id="q09"></a>Q09 | M | How does a replacement coordinator take over and the former one return? Test election and client, active and standby replica queues together. |
 | <a id="q10"></a>Q10 | M | What happens after interrupted writes, lost journals, partitions, reordering, duplicates and restart? Define safe pause and resume conditions. |
+| <a id="q62"></a>Q62 | M | How do concurrent requests, profile reads and votes affect payments? Measure offline catch-up, repeats, reordering and payment progress under overload. |
 
 ## [S03 · Equal resource comparison](SPRINTS.en.md#s03)
 
@@ -50,6 +55,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q12"></a>Q12 | M | Which sizes, traffic patterns, durations, seeds and repetitions are representative? Measure saturation, steady throughput, queue growth and tail latency. |
 | <a id="q13"></a>Q13 | M | What block size, parent candidate set, route count and redundancy level work? Check P9 rank equivalence and missing-parent recovery. |
 | <a id="q14"></a>Q14 | D | Which performance, cost and reliability criteria select the default? Record weights and disqualifiers before selection and revisit in S09. |
+| <a id="q63"></a>Q63 | M | What does each message type add under equal capacity? Separate serialized size, hop bytes, retries, recovery, latency and CPU per payment and per operation. |
 
 ## [S04 · Mining and block eligibility](SPRINTS.en.md#s04)
 
@@ -70,7 +76,9 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q22"></a>Q22 | D | What roles, membership rules and thresholds apply? Which open-network trust model replaces the lab assumption of two agreeing replicas out of three? |
 | <a id="q23"></a>Q23 | M | How should discovery, reconnect, message authentication, versioning, clock sync and bootstrap work? Define endpoints and interfaces. |
 | <a id="q24"></a>Q24 | M | What history must be retained for verified recovery? Test journals, snapshots, pruning, partial sync, storage migration and corruption. |
-| <a id="q25"></a>Q25 | D | Which CLI, wallet API, SDK, events, data and errors are required? Distinguish available, reserved, pending and credited funds consistently. |
+| <a id="q25"></a>Q25 | D | Which API/SDK version, commands, events, proofs and errors should all three variants expose? Separate available, held, pending, credited, earned and paid amounts. When does a network quote expire? |
+| <a id="q65"></a>Q65 | M | W08.2. Can a pinned Cake Wallet release use the common API? Check licensing, dependencies, key format, addresses, signed sends, status and custom code. Measure fallback candidates where necessary. |
+| <a id="q66"></a>Q66 | D | W03.1–8. What binds an address to a profile revision? Separate local, queryable and consensus data. How are outdated facts invalidated independently of trust votes? |
 
 ## [S06 · Private physical testnet](SPRINTS.en.md#s06)
 
@@ -87,6 +95,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q29"></a>Q29 | M | What is idle and loaded power by role? Which machine and CPU/GPU settings sustain the most accepted work per Wh under thermal limits? |
 | <a id="q30"></a>Q30 | M | How much disk I/O, storage growth, RAM and billable traffic are required per node? Keep network-wide hop bytes separate. |
 | <a id="q31"></a>Q31 | D | Which energy, data, storage and equipment assumptions apply? Allocate shared costs and uncertainty per transfer, block and period. |
+| <a id="q67"></a>Q67 | M | M10/G12. Relative to empty blocks, what do an extra packet and a complete operation cost? Vary load and size, separating charged and free operations, message types, retries and recovery without counting shared costs twice. |
 
 ## [S08 · M01–M10 and economic sustainability](SPRINTS.en.md#s08)
 
@@ -99,13 +108,15 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q36"></a>Q36 | D | M08–M09. Resolve zero baselines, repeated misses after normal exhaustion and final-stage accounting. The lab requires a positive value after zero and continues deferral. |
 | <a id="q37"></a>Q37 | D | M06/M09. For a mixed cycle, confirm collection-time classification and inclusion of the last issuing block in the season. Define deterministic rounding and carry. |
 | <a id="q38"></a>Q38 | D | M01/M10. Retain the 0.50% and 0.25% baseline or adopt a measured variable rate? Define sub-atom levies, voluntary increases and overflow handling. |
-| <a id="q39"></a>Q39 | D | M01/M10. What inputs, limits, update interval and split determine the separate operating fee U? Compare the U = 0 fixture with load and maintenance based pricing. |
+| <a id="q39"></a>Q39 | D | M10/G12, W04.4. Measurement and separate display are agreed. After both reserves end, any U studied to fill the measured gap goes entirely to mining operations, preserving 67%. Choose window, formula, bounds, updates, rounding and zero-volume treatment. Keep the short lab U = 0 control. |
 | <a id="q40"></a>Q40 | D | M02. Classify post-season miner levies, mixed receipts and boundary days. The treatment of ordinary mining and operating income is already settled. |
 | <a id="q41"></a>Q41 | M | M03/M05. Define clock precision and ties. Which owner actions reactivate eligibility? Check day 30 and cumulative fractional exclusions. |
 | <a id="q42"></a>Q42 | D | M04. What if filtering leaves no values or no initial reference exists? How should the participant count be proved and published while preserving private data? |
 | <a id="q43"></a>Q43 | M | M06/G09. Which method scales? Compare staggered payouts, direct per-block credit and cumulative deferred settlement for time-weighted fairness, cost and delay. |
 | <a id="q44"></a>Q44 | D | M06. Define partial payments, backlog, order, newcomers, fixed wallet lists, missed blocks and deadlines. The payout deadline is separate from the accepted 30-day collection and release periods. |
-| <a id="q45"></a>Q45 | M | M10 and SIM-013. At which volume are measured costs covered in and after the season? Calibrate wallet populations, prices, costs and historical and synthetic paths. Two P01 seeds did not establish convergence. |
+| <a id="q45"></a>Q45 | M | M10/G12, SIM-013. When do available revenues cover costs during the season, reward gaps and afterwards? Count the delayed 33% only on release. Calibrate wallet population, exchange rates, costs, historical and synthetic paths. Two P01 seeds did not establish convergence. |
+| <a id="q68"></a>Q68 | D | ECO-R004. Should the network support a shared levy? Define gross or net basis, ratio, rate, residual atom, payer of any U and M02–M05 effects for both parties. |
+| <a id="q69"></a>Q69 | M | ECO-R004. In an experiment, do both parties and the entire levy settle exactly once with both approvals? Test missing approval, expiry, insufficient funds, interruption and replay for partial postings. Preserve M01 controls. |
 
 ## [S09 · Simplification and optimization](SPRINTS.en.md#s09)
 
@@ -119,14 +130,17 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 
 | ID | Type | Open item |
 |---|---|---|
-| <a id="q49"></a>Q49 | D | Which platforms, installation and upgrade methods, minimum specs and diagnostics are supported? What does an external tester receive? |
+| <a id="q49"></a>Q49 | D | W08.2. Which of the five targets will be supported and in what order after testing? Define host requirements, installers, upgrades, diagnostics and tester package. The owner can handle Apple releases. Builds still need verification. |
 | <a id="q50"></a>Q50 | D | Define testnet address space, valueless supply, genesis, bootstrap peers, reset and retention policy. |
 | <a id="q51"></a>Q51 | D | Which public statuses can coexist in the unified wallet? Specify storage, revision and withdrawal of links, company data, attachments and the separate verification badge. |
-| <a id="q52"></a>Q52 | D | Who handles voluntary community verification and what evidence counts? Define consent, challenge, revocation, rotation and privacy, especially for aid recipients. |
-| <a id="q53"></a>Q53 | D | Which wallet functions ship first? Scope transfers, QR, fee preview, eligibility, distributions, backup, owner automation and offline behaviour. |
+| <a id="q52"></a>Q52 | D | W03.3, W03.5–8. Independent percentage tallies and majority-based verification are agreed. Define voter eligibility, validity, revision, quorum, ties, consent, dispute, revocation, rotation and privacy. |
+| <a id="q53"></a>Q53 | D | W04.3. Normal incoming transfers are automatic. Receive is reserved for shared-levy requests. What appears while ECO-R004 is inactive? Scope sending, QR, levy, fee preview, eligibility, redistribution, backup, automation and offline operation for the first test build. |
 | <a id="q54"></a>Q54 | M | How can testers verify provenance, installer integrity, migration and rollback? Can an external machine reproduce the full workflow? |
 | <a id="q55"></a>Q55 | D | Which public metrics, issue process, data boundaries and stop conditions govern the trial? Who reviews reports? |
 | <a id="q56"></a>Q56 | D | Which acceptance criteria permit public testing? Which defects block it? Opening the network requires a separate decision. |
+| <a id="q70"></a>Q70 | M | W08.2. On which targets have build, install, backup, recovery, addressing, payment and upgrade passed? Count new and changed files, custom code, dependencies and platform differences. |
+| <a id="q71"></a>Q71 | D | W06. What consent permits publishing, searching and withdrawing an aid profile, donation history or optional report? Which belong in the first test release? |
+| <a id="q72"></a>Q72 | M | W04/W07. When can an offline or background wallet receive notices or require resync? Test stale quotes, repeated notices and missing receipts. Test scheduled transfers only in a separately authorized trial. |
 
 ## Before mainnet
 

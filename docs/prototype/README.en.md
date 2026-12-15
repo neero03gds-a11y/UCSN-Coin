@@ -1,5 +1,7 @@
 # UCSN-Coin · How the three prototypes work
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [Wallet register](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md) · [Sprints](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.en.md) · [Open items](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.en.md)
+
 [Ten sprints to testnet preparation](SPRINTS.en.md) · [Decision and verification register](QUESTIONS.en.md) · [New equal capacity comparison](../../experiments/equal_capacity/README.md)
 
 [Magyar](README.md) · [Source branches and change tracking](SOURCES.md) · [Run guide](../../simulations/computational/system_lab/README.en.md) · [Decision map](../en/09_CURRENT_SOURCES.md)

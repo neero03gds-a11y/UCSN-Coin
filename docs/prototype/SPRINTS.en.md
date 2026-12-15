@@ -1,5 +1,7 @@
 # UCSN-Coin · Development plan through public testnet preparation
 
+**Wallet update · 15 December 2026.** [W ↔ S ↔ Q](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [W03.7](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w03-7) · [W04.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-3) · [W04.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-4) · [W08.2](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w08-2) · [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost)
+
 15 December 2026 · [Magyar](SPRINTS.md) · [Open questions](QUESTIONS.en.md) · [System guide](README.en.md) · [Source branches](SOURCES.md)
 
 **The project owner approved the sequence of ten steps below.** The split into sprints, completion criteria and measurement procedures are a working plan. Duration depends on evidence and results. The intended outcome of S10 is an installable test release for external participants and a documented launch rehearsal. Mainnet requires a separate decision.
@@ -18,7 +20,9 @@ Test every new capability on R2-P9 v1, R2-P9 v2 and DAG-2 with the same inputs. 
 <a id="s01"></a>
 ### S01 · Integrated payment notices
 
-**Status** – separate experiments verified, integration open. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01)
+**Status** – separate experiments verified, integration open. I3–I5. [Q01–Q05](QUESTIONS.en.md#q01) · [Q61](QUESTIONS.en.md#q61) · [Q64](QUESTIONS.en.md#q64)
+
+W04.2–3. Evaluate the fast channel for authenticated requests, acceptance, rejection and profile lookup. A storage receipt cannot authorize payment. **Additional test.** Requests, rejection, expiry and profile lookup move no funds. Correlate each event and prevent replay from starting another payment. Keep ECO-R004 experimental.
 
 Add switches to the common runner for direct notice after verified reservation, durable acknowledgement, edge-disjoint fallback and proof readback from the receiver. Show held, pending and spendable balances separately.
 
@@ -27,7 +31,9 @@ Add switches to the common runner for direct notice after verified reservation, 
 <a id="s02"></a>
 ### S02 · Continuous concurrent processing
 
-**Status** – planned. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06)
+**Status** – planned. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.en.md#q06) · [Q62](QUESTIONS.en.md#q62)
+
+**Additional test.** Mix payments, payment requests, profile queries, votes and receipts. Label simulated messages for unavailable features. Trace every operation after offline catch-up and congestion. Payments remain independent of votes.
 
 Run ordering, holds, settlement, proof handling and block propagation together while requests keep arriving. Retain staged C6 as the control. Include persistent queues, retries, catch-up after partition and conflicting requests.
 
@@ -36,7 +42,9 @@ Run ordering, holds, settlement, proof handling and block propagation together w
 <a id="s03"></a>
 ### S03 · Equal resource comparison
 
-**Status** – preliminary simulation, sustained comparison pending. Preparation for I4 and I6. [Q11–Q14](QUESTIONS.en.md#q11)
+**Status** – preliminary simulation, sustained comparison pending. Preparation for I4 and I6. [Q11–Q14](QUESTIONS.en.md#q11) · [Q63](QUESTIONS.en.md#q63)
+
+**Additional test.** Keep base traffic fixed and switch wallet messages off, on separately and on together. Report incremental costs by type for each architecture. Retain the 56 short runs and C6 as controls. Mixed traffic still needs testing.
 
 Match requests, arrival times, economic profile, CPU, port and aggregate link budgets. Publish network geometry and differences in faults separately. Repeat after S02 with multiple topologies, growing load, matched failures and varied initial states.
 
@@ -54,7 +62,9 @@ Specify work, proof, target, difficulty adjustment, independent work ranges, blo
 <a id="s05"></a>
 ### S05 · Standalone node
 
-**Status** – planned. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20)
+**Status** – planned. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20) · [Q65](QUESTIONS.en.md#q65) · [Q66](QUESTIONS.en.md#q66)
+
+**Common Wallet Core and API.** Use the same test client to request addresses, balances, eligibility, payout state, proofs and quotes from all variants. Send a signed test payment and verify final state after reconnecting. The network supplies authoritative amount, levy, any U and total debit. W08.2 compatibility and final wallet selection remain separate.
 
 Provide a data directory, network ID, initial state, networking, peer discovery, keys, CLI, wallet interface, status and full resync. Start each architecture under its own test configuration. Prevent accidental cross-protocol traffic.
 
@@ -72,7 +82,9 @@ Use Windows, Lubuntu and MacBook with separate processes, keys and valueless tes
 <a id="s07"></a>
 ### S07 · Hardware and operating cost
 
-**Status** – requires physical measurements. [Q29–Q31](QUESTIONS.en.md#q29)
+**Status** – requires physical measurements. [Q29–Q31](QUESTIONS.en.md#q29) · [Q67](QUESTIONS.en.md#q67)
+
+**M10/G12 measurement.** Compare an additional packet and operation against empty blocks. Separate payload, propagation, retries, repair, verification and state writes. Vary load for available transfers, requests, profiles, votes and community credits. Identify free operations and mark unavailable features unmeasured.
 
 Separate idle, node-only, mining and combined consumption. Record instruments, temperature, CPU/GPU time, memory, storage growth, traffic by direction, useful work, rejections and failures.
 
@@ -81,7 +93,9 @@ Separate idle, node-only, mining and combined consumption. Record instruments, t
 <a id="s08"></a>
 ### S08 · M01–M10 and economic sustainability
 
-**Status** – engine partly operational, final review after S07. I5–I6, SIM-013. [Q32–Q45](QUESTIONS.en.md#q32)
+**Status** – engine partly operational, final review after S07. I5–I6, SIM-013. [Q32–Q45](QUESTIONS.en.md#q32) · [Q68](QUESTIONS.en.md#q68) · [Q69](QUESTIONS.en.md#q69)
+
+**Additional test.** Compare measured cost and available revenue in matching periods and units. Separate season and reward gaps. After both reserves end, sufficient coverage implies zero supplementary U for this purpose. Any supplement studied for a shortfall goes entirely to mining operations. Preserve the community 67% and M08 split. Test two-party atomic settlement in an isolated ECO-R004 experiment alongside M01.
 
 Reconcile the decision log, code and outcomes item by item. Test low and high volume, extended inactivity, the 10% boundary, postponement, separate and joint exhaustion of both reserves and subsequent operation.
 
@@ -99,7 +113,9 @@ Identify costly or overlapping mechanisms. Disable each separately, then test co
 <a id="s10"></a>
 ### S10 · Public testnet preparation
 
-**Status** – planned. [Q49–Q56](QUESTIONS.en.md#q49)
+**Status** – planned. [Q49–Q56](QUESTIONS.en.md#q49) · [Q70](QUESTIONS.en.md#q70) · [Q71](QUESTIONS.en.md#q71) · [Q72](QUESTIONS.en.md#q72)
+
+**Wallet acceptance test.** W08.2 selects Cake Wallet as the primary candidate. Record iOS, Android, macOS, Windows and Linux separately. Check the W03 card, two independent tallies and unrated state. M01 requires no recipient action. Receive is reserved for supported shared requests. Display levy, any U, total debit and net credit before approval. Identify unavailable features.
 
 Prepare release candidates for node, miner and unified test wallet. Include isolated test coins, installers, bootstrap peers, versioning, logs, recovery guide, issue reporting and an upgrade drill. The [wallet repository](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main) tracks its own development.
 

@@ -1,8 +1,10 @@
 # UCSN-Coin · Nyitott kérdések és mérési feladatok
 
+**Tárcafrissítés · 2026. december 15.** [W ↔ S ↔ Q](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [W03.7](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w03-7) · [W04.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-3) · [W04.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-4) · [W08.2](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w08-2) · [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-testnet-miner-cost)
+
 2026. december 15. · [English](QUESTIONS.en.md) · [Sprintterv](SPRINTS.md) · [Források](SOURCES.md) · [Döntéstérkép](../hu/09_AKTUALIS_FORRASOK.md)
 
-A jelenleg azonosított 60 tételből **34 döntés (D)**, **26 mérés vagy megvalósítási ellenőrzés (M)**. A D jelű kérdésekhez javaslat és bizonyíték kell. Az M jelű feladatot a fejlesztő teszttel zárja le. Q01–Q56 a tíz sprinthez, Q57–Q60 az éles indulás előtt elvégzendő értékeléshez tartozik. A sorszám állandó. Lezáráskor kerüljön a sorba dátum, döntés vagy mért eredmény, hivatkozás és külön a megvalósítás állapota. Új tétel új számot kap.
+A jelenleg azonosított 72 tételből **39 döntés (D)**, **33 mérés vagy megvalósítási ellenőrzés (M)**. A D jelű kérdésekhez javaslat és bizonyíték kell. Az M jelű feladatot a fejlesztő teszttel zárja le. Q01–Q56 és Q61–Q72 a tíz sprinthez, Q57–Q60 az éles indulás előtt elvégzendő értékeléshez tartozik. A sorszám állandó. Lezáráskor kerüljön a sorba dátum, döntés vagy mért eredmény, hivatkozás és külön a megvalósítás állapota. Új tétel új számot kap.
 
 ## Mihez tartjuk magunkat?
 
@@ -31,6 +33,8 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q03"></a>Q03 | M | Mekkora nyugtahatár, újrapróbálkozási szám és üzenetélettartam megfelelő? Hasonlítsuk össze a 6, 16 és adaptív időrést, a második 44 időréses határt és az offline esetet. |
 | <a id="q04"></a>Q04 | M | Milyen útvonal és átjáró marad elérhető közös él, csomópont vagy régió kiesésekor? Mennyibe kerül a tartalékút keresése, igazolása és fenntartása? |
 | <a id="q05"></a>Q05 | M | Ki észleli és kéri a hiányzó bizonyítékot? Milyen tartós azonosító, nyugta, időadat, megőrzési idő és ismétlésvédelem kell a fogadónál és az esetleges köztes tárolóknál? Mérjük a versengő javításokat. |
+| <a id="q61"></a>Q61 | D | W04.2–3. Milyen azonosító, címzés, verzió, aláíró és bizonyíték tartozzon a kérelemhez, elfogadáshoz, elutasításhoz, foglaláshoz, nyugtához, helyreállításhoz és profilválaszhoz? Mely adatokat szabad továbbítani? |
+| <a id="q64"></a>Q64 | D | W04.2. Mikor jár le vagy vonható vissza a címzett kérelem? Mi dönt párhuzamos elfogadás és visszavonás esetén? Hogyan kötjük a két fél jóváhagyását ugyanahhoz az összeghez és feltételhez, legfeljebb egy teljesítéssel? |
 
 ## [S02 · Folyamatos, párhuzamos feldolgozás](SPRINTS.md#s02)
 
@@ -41,6 +45,7 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q08"></a>Q08 | M | Mi történik versengő foglalással, részben átfedő tranzakcióval, késői döntéssel és elavult munkával a teljes könyvelésig? Azonosítsuk a döntési pontot és az egyetlen érvényes végállapotot. |
 | <a id="q09"></a>Q09 | M | Ki veszi át a kiesett koordinátor feladatát, és hogyan tér vissza az előző? Az automatikus választást és a kliens, az aktív és a várakozó replikák üzenetsorait együtt kell próbálni. |
 | <a id="q10"></a>Q10 | M | Mi történik megszakított naplóírás, elveszett helyi napló, hálózati szakadás, sorrendcsere, duplikáció és újraindítás esetén? Határozzuk meg a biztonságos leállás és újraindulás feltételeit. |
+| <a id="q62"></a>Q62 | M | Mit okoz a kérelmek, profilolvasás és szavazatok egyidejű terhelése a fizetések sorában? Vizsgáljuk az offline visszatérést, ismétlést, hibás sorrendet és a fizetés előrehaladását túlterheléskor is. |
 
 ## [S03 · Összevetés azonos erőforrásokkal](SPRINTS.md#s03)
 
@@ -50,6 +55,7 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q12"></a>Q12 | M | Milyen csomópontszám, forgalomminta, időtartam, véletlenmag és ismétlésszám reprezentatív? Rögzítsük a telítést, a stabil áteresztést, a sorok növekedését, a mediánt és a szélső késést. |
 | <a id="q13"></a>Q13 | M | Mekkora legyen a blokk mérete, a szülőjelöltek köre, az útvonalak és tartalékok száma? Vizsgáljuk a P9 rangsorazonosságát és a szülőhiány kezelését is. |
 | <a id="q14"></a>Q14 | D | Milyen teljesítmény-, költség- és megbízhatósági feltétel alapján választunk alapértelmezett architektúrát? Az összevetés előtt rögzítsük a súlyokat és a kizáró okokat, az S09-ben ellenőrizzük újra. |
+| <a id="q63"></a>Q63 | M | Mekkora az egyes üzenettípusok többlete azonos összkeret mellett? Mérjük külön a szerializált méretet, ugrásonkénti forgalmat, ismétlést, helyreállítást, késést és CPU-t, fizetésenként és műveletenként is. |
 
 ## [S04 · Bányászat és blokkjogosultság](SPRINTS.md#s04)
 
@@ -70,7 +76,9 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q22"></a>Q22 | D | Milyen csomóponti szerepek, tagsági szabályok és döntési küszöbök szükségesek? A három tesztreplika közül kettő egyetértésének feltételeit milyen nyílt hálózati bizalmi modell váltja fel? |
 | <a id="q23"></a>Q23 | M | Hogyan működjön a társak felderítése, újracsatlakozás, üzenethitelesítés, verzióegyeztetés, időszinkron és teljes visszatöltés? Mely hálózati végpontok és interfészek szükségesek? |
 | <a id="q24"></a>Q24 | M | Mennyi előzményt őrizzünk meg, mi törölhető biztonságosan és mi kell a hiteles visszaállításhoz? Vizsgáljuk a naplózást, pillanatképeket, részleges szinkront, adatbázisváltást és sérülést. |
-| <a id="q25"></a>Q25 | D | Milyen parancssori és tárca-API, SDK, eseményértesítés, adat- és hibakód szükséges? Az elérhető, foglalt, várt és jóváírt tételeket következetesen kell megkülönböztetni. |
+| <a id="q25"></a>Q25 | D | Mely API- és SDK-verzió, parancs, esemény, bizonyíték és hibakód szükséges a három rendszer közös tárcakapcsolatához? Legyen külön az elérhető, foglalt, függő, jóváírt, megszerzett és kifizetett összeg. Mitől válik érvénytelenné egy hálózati díjelőnézet? |
+| <a id="q65"></a>Q65 | M | W08.2. Összeilleszthető-e a közös tárca-API a Cake Wallet rögzített verziójával? Vizsgáljuk a licencet, függőségeket, kulcsformátumot, címzést, aláírt küldést, állapotlekérést és a szükséges saját kódot. Eltérésnél mérjük a tartalékjelölteket is. |
+| <a id="q66"></a>Q66 | D | W03.1–8. Milyen bizonyíték köt címet a profil verziójához? Mely adatok maradnak helyben, melyek kérhetők le, melyek kerülnek konszenzusba? Hogyan érvénytelenítünk elavult adatot a bizalmi szavazatoktól elkülönítve? |
 
 ## [S06 · Zárt fizikai teszthálózat](SPRINTS.md#s06)
 
@@ -87,6 +95,7 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q29"></a>Q29 | M | Mekkora az üresjárati és terhelt energiaigény szerepenként? Melyik gép és CPU/GPU-beállítás adja a legjobb elfogadott munka/Wh értéket tartósan, hőkorlátozás mellett is? |
 | <a id="q30"></a>Q30 | M | Mennyi a tényleges lemezírás, tárhely-növekedés, memóriaigény és fizetett hálózati forgalom csomópontonként? A teljes hálózat ugrásonkénti bájtjait külön mérjük. |
 | <a id="q31"></a>Q31 | D | Mely áram-, adat-, tárolási és eszközköltség-feltételezésekkel számoljunk? Hogyan számoljuk el a közös erőforrást és a bizonytalanságot tranzakciónként, blokkonként és időszakonként? |
+| <a id="q67"></a>Q67 | M | M10/G12. Mennyibe kerül az üres blokkhoz képest egy további adatcsomag és egy teljes művelet? Több terhelésen, eltérő méretnél mérjük a fizetős és díjmentes műveleteket, üzenettípusokat, ismétlést és helyreállítást. Kerüljük a közös költségek kétszeri beszámítását. |
 
 ## [S08 · M01–M10 és gazdasági önfenntartás](SPRINTS.md#s08)
 
@@ -99,13 +108,15 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 | <a id="q36"></a>Q36 | D | M08–M09. Véglegesítendő a nulla összehasonlítási alap, a tartós sikertelenség a normál készlet kifutása után és az utolsó lépcső elszámolása. A labor pozitív értéket vár nulla után és továbbra is eltol. |
 | <a id="q37"></a>Q37 | D | M06/M09. A szezonhatárt átlépő ciklusban végleges-e a beszedéskori megosztás és az utolsó kibocsátó blokk szezonon belüli kezelése? Mi a determinisztikus kerekítés és a maradék sorsa? |
 | <a id="q38"></a>Q38 | D | M01/M10. Maradjon-e hosszú távon a 0,50% és 0,25% vagy legyen mért feltételhez kötött kulcs? Hogyan kezeljük az atom alatti jutalékot, az önkéntes többletet és a számítási túlcsordulást? |
-| <a id="q39"></a>Q39 | D | M01/M10. Mi a külön U üzemeltetési díj képlete, bemenete, korlátja, frissítési üteme és felosztása? A labor U = 0 modelljét vessük össze a terheléshez és fenntartáshoz kötött modellel. |
+| <a id="q39"></a>Q39 | D | M10/G12, W04.4. A mérést és a külön kijelzést elfogadtuk. A két készlet kifutása után csak a mért hiányra vizsgált U teljes egészében a bányászati fenntartásé, a 67% érintetlen. Milyen időablak, képlet, határok, frissítés és kerekítés szükséges? Mi történik nulla forgalomnál? Kontroll a rövid labor U = 0 modellje. |
 | <a id="q40"></a>Q40 | D | M02. Hogyan számít az újrabányászott jutalék bányászati része, a vegyes bevétel és a referenciaablak határnapja? A rendes bányászati és fenntartási jövedelem besorolása már eldőlt. |
 | <a id="q41"></a>Q41 | M | M03/M05. Mi a determinisztikus időfelbontás és az azonos időpontú események sorrendje? Mely tulajdonosi műveletek indítják újra az aktivitást? Ellenőrizzük a 30. napot, a tört idejű és összeadódó kizárásokat. |
 | <a id="q42"></a>Q42 | D | M04. Mi történik, ha a szűrés után nem marad érték, illetve ha még nincs referencia? Hogyan bizonyítható és tehető közzé az adatközlők száma a privát adatok megőrzésével? |
 | <a id="q43"></a>Q43 | M | M06/G09. Melyik megoldás skálázható? Vessük össze az eltolt kifizetést, a közvetlen blokkonkénti jóváírást és a kumulatív mutatóval összevont elszámolást. Mérjük az időarányosságot, költséget és késést. |
 | <a id="q44"></a>Q44 | D | M06. Hogyan kezeljük a részfizetést, hátralékot, sorrendet, új jogosultakat, lezárt tárcalistát, kimaradt blokkokat és a kiosztási kör határidejét? A 30 napos gyűjtés és felszabadítás már rögzített, a teljesítési ablak külön kérdés. |
-| <a id="q45"></a>Q45 | M | M10 és SIM-013. Mekkora forgalom mellett fedezhetők a mért költségek a szezon alatt és után? Hogyan kalibráljuk a tárcapopulációt, ár- és költségfeltevéseket, történeti és szintetikus pályákat? A P01 két magja nem igazolt konvergenciát. |
+| <a id="q45"></a>Q45 | M | M10/G12, SIM-013. Mikor fedezik a ténylegesen hozzáférhető bevételek a mért költséget a szezonban, jutalomszünetben és utána? A késleltetett 33%-ot csak felszabaduláskor vegyük figyelembe. Milyen tárcapopulációval, árfolyammal, költségekkel, történeti és szintetikus pályákkal mérjünk? A P01 két magja nem igazolt konvergenciát. |
+| <a id="q68"></a>Q68 | D | ECO-R004. Elfogadható-e a megosztott jutalék hálózati szabálya? Mi a bruttó vagy nettó alap, az arány, a kulcs, a maradék atom és az esetleges U viselője? Hogyan érinti mindkét fél M02–M05 állapotát? |
+| <a id="q69"></a>Q69 | M | ECO-R004. Kísérleti módban két jóváhagyással pontosan egyszer könyvelhető-e mindkét fél és a teljes jutalék? Hiányzó jóváhagyás, lejárat, elégtelen fedezet, hiba vagy ismétlés után se maradjon részleges könyvelés. Az M01 kontroll maradjon azonos. |
 
 ## [S09 · Egyszerűsítés és optimalizálás](SPRINTS.md#s09)
 
@@ -119,14 +130,17 @@ Az alábbiak a [döntésjegyzék](https://github.com/neero03gds-a11y/UCSN-Coin/b
 
 | ID | Típus | Nyitott tétel |
 |---|---|---|
-| <a id="q49"></a>Q49 | D | Mi a támogatott platformlista, telepítési és frissítési mód, minimális gépigény és használható diagnosztikai felület? Milyen csomagot kap a külső tesztelő? |
+| <a id="q49"></a>Q49 | D | W08.2. Az öt célplatform közül melyiket és milyen sorrendben támogatjuk a mérések után? Mi a minimum gépigény, telepítési és frissítési út, diagnosztika és tesztcsomag? Az Apple-kiadásra van projektgazdai lehetőség, a build még igazolandó. |
 | <a id="q50"></a>Q50 | D | Hogyan különül el a teszthálózat címtartománya, érték nélküli érmekészlete, kezdőállapota, induló társlistája, újraindítása és adatmegőrzése? |
 | <a id="q51"></a>Q51 | D | Mely publikus státuszok választhatók az egységes tárcában? Lehet-e több státusz? Hogyan tárolhatók, módosíthatók és vonhatók vissza a hivatkozások, cégadatok, csatolmányok és a külön hitelesítési jelzés? |
-| <a id="q52"></a>Q52 | D | Ki és milyen igazolással kezeli az önkéntes közösségi hitelesítést? Mi a hozzájárulás, vitatás, visszavonás, rotáció és adatvédelem folyamata, különösen a segélykérőknél? |
-| <a id="q53"></a>Q53 | D | Mely tárcafunkciók szükségesek az első tesztkiadásban? A küldés, fogadás, QR, díjelőnézet, jutalék, jogosultság, visszaosztás, mentés, automatizálás és offline működés közül mi legyen elérhető? |
+| <a id="q52"></a>Q52 | D | W03.3, W03.5–8. A két külön százalékos szavazás és a hitelesítés többségi elve elfogadott. Ki szavazhat, mikor érvényes vagy módosítható a szavazat, kell-e minimum részvétel, mi történik döntetlennél? Hogyan működik a hozzájárulás, vitatás, visszavonás, rotáció és adatvédelem? |
+| <a id="q53"></a>Q53 | D | W04.3. Normál beérkezés automatikus. A Fogadás menü csak megosztott jutalékú kérelmet indíthat. Mi látszik, amíg az ECO-R004 nem aktív? A küldés, QR, jutalék, díjelőnézet, jogosultság, visszaosztás, mentés, automatizálás és offline működés mely részei legyenek az első tesztkiadásban? |
 | <a id="q54"></a>Q54 | M | Hogyan bizonyítjuk a kiadás eredetét, a telepítő ellenőrizhetőségét, az adatmigrációt és a hibás frissítés visszaállítását? Külső gépen is ismételhető-e a teljes próba? |
 | <a id="q55"></a>Q55 | D | Milyen nyilvános mérőszámok, hibajelentési folyamat, adatkezelési határok és leállítási feltételek tartoznak a próbaüzemhez? Ki fogadja és értékeli a visszajelzést? |
 | <a id="q56"></a>Q56 | D | Mely konkrét elfogadási feltételek teljesülésekor nyitható meg a teszthálózat? Milyen hibák zárják ki a nyitást? A közzététel külön döntés. |
+| <a id="q70"></a>Q70 | M | W08.2. Melyik célplatformon igazolt a fordítás, telepítés, mentés, visszaállítás, címkezelés, fizetés és frissítés? Mérjük az új és módosított fájlokat, saját kódot, függőségeket és a platformonkénti eltérést. |
+| <a id="q71"></a>Q71 | D | W06. Milyen hozzájárulás alapján tehető közzé, kereshetővé vagy visszavonhatóvá egy segélykérő profilja, támogatási előzménye és önkéntes beszámolója? Mi tartozzon az első tesztkiadásba? |
+| <a id="q72"></a>Q72 | M | W04/W07. Offline vagy háttérben lévő tárcán mikor érkezik értesítés, mikor kell újraszinkronizálni? Ellenőrizzük a régi díjelőnézet, az ismételt jelzés és az elmaradt nyugta kezelését. Időzített küldést csak külön engedélyezett próbában vizsgáljunk. |
 
 ## Éles indulás előtt
 

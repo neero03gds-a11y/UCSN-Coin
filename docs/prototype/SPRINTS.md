@@ -1,5 +1,7 @@
 # UCSN-Coin · Fejlesztési terv a nyilvános teszthálózatig
 
+**Tárcafrissítés · 2026. december 15.** [W ↔ S ↔ Q](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [W03.7](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w03-7) · [W04.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-3) · [W04.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-4) · [W08.2](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w08-2) · [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-testnet-miner-cost)
+
 2026. december 15. · [English](SPRINTS.en.md) · [Nyitott kérdések](QUESTIONS.md) · [Rendszerleírás](README.md) · [Forráságak](SOURCES.md)
 
 **A projektgazda az alábbi tíz lépés sorrendjét fogadta el.** A sprintenkénti felosztás, a lezárási feltételek és a mérési eljárások munkatervként szolgálnak. Az egyes sprintek időtartama a mérés és az eredmény függvénye. Az S10 végén egy külső résztvevő számára telepíthető tesztverziót és dokumentált indítási próbát várunk. Az éles hálózat indításáról külön döntés szükséges.
@@ -18,7 +20,9 @@ A mindenkori új képességet R2-P9 v1, R2-P9 v2 és DAG-2 rendszeren ugyanazokk
 <a id="s01"></a>
 ### S01 · Közös prototípus és fizetési értesítés
 
-**Állapot** – külön kísérletek igazolva, közös integráció nyitott. I3–I5. [Q01–Q05](QUESTIONS.md#q01)
+**Állapot** – külön kísérletek igazolva, közös integráció nyitott. I3–I5. [Q01–Q05](QUESTIONS.md#q01) · [Q61](QUESTIONS.md#q61) · [Q64](QUESTIONS.md#q64)
+
+W04.2–3. Vizsgáljuk a gyors csatornán a hitelesített kérelmet, elfogadást, elutasítást és profilkérést is. A tárolási nyugta nem fizetési jóváhagyás. **Kiegészítő próba.** A kérelem, az elutasítás, a lejárat és a profilolvasás nem okozhat pénzmozgást. Minden esemény azonosítható, az ismétlés nem indít új fizetést. Az ECO-R004 külön kísérlet marad.
 
 A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követő közvetlen értesítést, a tartós nyugtát, a kapcsolataiban elkülönülő tartalékutat és a fogadótól visszaolvasható bizonyítékot. A tárca külön mutassa a foglalt, függő és elkölthető összegeket.
 
@@ -27,7 +31,9 @@ A közös futtatóban lehessen ki- és bekapcsolni az igazolt foglalást követ�
 <a id="s02"></a>
 ### S02 · Folyamatos, párhuzamos feldolgozás
 
-**Állapot** – tervezett. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06)
+**Állapot** – tervezett. I3–I5, H3–H5. [Q06–Q10](QUESTIONS.md#q06) · [Q62](QUESTIONS.md#q62)
+
+**Kiegészítő próba.** Keverjük a fizetéseket a kérelmekkel, névjegylekérésekkel, szavazatokkal és nyugtákkal. A még hiányzó funkciók terhelését jelölt tesztüzenetekkel modellezzük. Offline visszatérés és torlódás után minden művelet sorsa követhető. A véleményezés nem feltétele a fizetésnek.
 
 Közben érkező új kérelmek mellett működjön együtt a sorrendképzés, foglalás, elszámolás, igazolás és blokkterjesztés. A korábbi szakaszos C6 maradjon kontroll. Legyen tartós sor, újrakérés, hálózati szakadás utáni felzárkózás és összeütköző kérelmek végigvezetése.
 
@@ -36,7 +42,9 @@ Közben érkező új kérelmek mellett működjön együtt a sorrendképzés, fo
 <a id="s03"></a>
 ### S03 · Összevetés azonos erőforrásokkal
 
-**Állapot** – előrehozott szimuláció, a tartós párhuzamos összevetés nyitott. I4 és I6 előkészítése. [Q11–Q14](QUESTIONS.md#q11)
+**Állapot** – előrehozott szimuláció, a tartós párhuzamos összevetés nyitott. I4 és I6 előkészítése. [Q11–Q14](QUESTIONS.md#q11) · [Q63](QUESTIONS.md#q63)
+
+**Kiegészítő próba.** Azonos alapforgalom mellett mérjünk kikapcsolt, egyenként engedélyezett és együttes tárcaüzenetekkel. Mindhárom architektúrához közöljük a többletköltséget típusonként. A korábbi 56 futás és a C6 az eredeti kontroll, a vegyes terhelés még mérendő.
 
 Azonos kérelmek, időzítés, gazdasági profil, CPU-, port- és összesített hálózati keret. A hálózati geometriát és az eltérő hibákat külön közöljük. Az S02 után több topológiával, növekvő terheléssel, azonos kiesésekkel és eltérő induló állapotokkal is ismételjük meg.
 
@@ -54,7 +62,9 @@ Rögzítsük a munkafeladatot, bizonyítékot, célértéket, nehézségállít�
 <a id="s05"></a>
 ### S05 · Önállóan indítható node
 
-**Állapot** – tervezett. T06–T09. [Q20–Q25](QUESTIONS.md#q20)
+**Állapot** – tervezett. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
+
+**Közös Wallet Core és API.** Azonos tesztkliens kérjen címet, egyenleget, jogosultságot, kifizetési állapotot, igazolást és hálózati díjelőnézetet mindhárom rendszertől. Küldjön aláírt próbautalást és ellenőrizze a végállapotot újracsatlakozáskor. A hálózat az összeg, a jutalék, az esetleges U és a teljes terhelés hiteles forrása. A W08.2 kompatibilitási próba és a végleges tárcaválasztás külön feladat.
 
 Legyen saját adatkönyvtár, hálózatazonosító, induló állapot, valódi hálózati kapcsolat, társak keresése, kulcskezelés, parancssori felület, tárcakapcsolat, állapotlekérdezés és teljes újraszinkronizálás. A három architektúra külön tesztkonfigurációban indítható. A protokollváltozatok véletlen keveredését ki kell zárni.
 
@@ -72,7 +82,9 @@ Windows, Lubuntu és MacBook külön folyamatokkal, önálló kulcsokkal, érté
 <a id="s07"></a>
 ### S07 · Valós hardver- és üzemeltetési költség
 
-**Állapot** – fizikai mérés szükséges. [Q29–Q31](QUESTIONS.md#q29)
+**Állapot** – fizikai mérés szükséges. [Q29–Q31](QUESTIONS.md#q29) · [Q67](QUESTIONS.md#q67)
+
+**M10/G12 mérés.** Üres blokkhoz mérjük egy további csomag és egy művelet költségét. Külön sor szükséges a méret, terjesztés, újraküldés, helyreállítás, ellenőrzés és állapotírás adatairól. Az elérhető normál utalás, kérelem, profil, szavazat és közösségi jóváírás vizsgálandó több terhelésen, külön a díjmentes műveletekkel. A hiányzó funkciót jelöljük mérés nélkül.
 
 Külön mérjük az üresjáratot, a node működését, a bányászatot és ezek együttes fogyasztását. Rögzítsük a mérőeszközt, hőmérsékletet, CPU/GPU-időt, memóriát, háttértár-növekedést, hálózati irányokat, hasznos munkát, elutasításokat és kieséseket.
 
@@ -81,7 +93,9 @@ Külön mérjük az üresjáratot, a node működését, a bányászatot és eze
 <a id="s08"></a>
 ### S08 · M01–M10 és gazdasági önfenntartás
 
-**Állapot** – a motor részben működik, véglegesítés az S07 után. I5–I6, SIM-013. [Q32–Q45](QUESTIONS.md#q32)
+**Állapot** – a motor részben működik, véglegesítés az S07 után. I5–I6, SIM-013. [Q32–Q45](QUESTIONS.md#q32) · [Q68](QUESTIONS.md#q68) · [Q69](QUESTIONS.md#q69)
+
+**Kiegészítő próba.** Azonos egységben és időszakban hasonlítsuk össze a mért költséget és az elérhető bevételt. A szezon és a jutalomszünet külön sor. Mindkét keret kifutása után elegendő fedezetnél az erre szolgáló U nulla. Hiány esetén a vizsgált pótdíj teljesen a bányászati fenntartásé. A közösségi 67% és az M08 arány érintetlen. Külön, kapcsolható ECO-R004 próbán vizsgáljuk a kétoldalú, oszthatatlan elszámolást az M01 kontroll mellett.
 
 A döntésjegyzéket, a tényleges kódot és a gazdasági eredményeket tételesen egyeztetjük. Vizsgáljuk az alacsony és nagy forgalmat, a hosszabb szünetet, a 10%-os határt, az eltolódást, a két készlet önálló és együttes kifutását, valamint az azt követő időszakot.
 
@@ -99,7 +113,9 @@ Azonosítjuk a költséges vagy egymást átfedő elemeket. Először egyenként
 <a id="s10"></a>
 ### S10 · Nyilvános teszthálózat előkészítése
 
-**Állapot** – tervezett. [Q49–Q56](QUESTIONS.md#q49)
+**Állapot** – tervezett. [Q49–Q56](QUESTIONS.md#q49) · [Q70](QUESTIONS.md#q70) · [Q71](QUESTIONS.md#q71) · [Q72](QUESTIONS.md#q72)
+
+**Tárcaátvételi próba.** A W08.2 alapján a Cake Wallet az elsődleges jelölt. iOS, Android, macOS, Windows és Linux külön eredménysort kap. Ellenőrizzük a W03 névjegyet, a két független értékelést és a szavazat nélküli állapotot. Az M01 utalás fogadói művelet nélkül működjön. A Fogadás menü csak támogatott megosztott kérelemhez használható. Jóváhagyás előtt látható legyen a külön jutalék, az esetleges U, a teljes terhelés és a nettó jóváírás. A felület jelezze az elérhetetlen funkciókat.
 
 Kiadásjelölt node, bányász és egységes teszttárca, elkülönített tesztérmék, telepítők, induló kapcsolatok, verziókezelés, naplózás, helyreállítási útmutató, hibajelentés és frissítési próba. A [tárca külön fejlesztési tárolója](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/main) a kapcsolódó feladatokat saját ütemezéssel viszi tovább.
 

@@ -1,5 +1,7 @@
 # UCSN-Coin · A három prototípus működése
 
+[Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [Tárcadöntések](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md) · [Sprintek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/SPRINTS.md) · [Nyitott tételek](https://github.com/neero03gds-a11y/UCSN-Coin/blob/prototype/docs/prototype/QUESTIONS.md)
+
 [Tíz sprint a teszthálózatig](SPRINTS.md) · [Döntési és mérési feladatok](QUESTIONS.md) · [Új összevetés azonos összkapacitással](../../experiments/equal_capacity/README.md)
 
 [English](README.en.md) · [Forráságak és változáskövetés](SOURCES.md) · [Futtatási útmutató](../../simulations/computational/system_lab/README.md) · [Döntéstérkép](../hu/09_AKTUALIS_FORRASOK.md)

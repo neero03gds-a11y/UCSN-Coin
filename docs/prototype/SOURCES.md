@@ -8,7 +8,7 @@ The first column follows each branch. The second pins the baseline used by the c
 
 | Élő ág / Live branch | Alap / Baseline | Szerep / Purpose |
 |---|---|---|
-| [main](https://github.com/neero03gds-a11y/UCSN-Coin/tree/main) | [2aa7818e](https://github.com/neero03gds-a11y/UCSN-Coin/tree/2aa7818e4b805bcde523235fba59c41424ff4c2e) | Elfogadott elvek és aktuális döntések / Accepted rules and decisions |
+| [main](https://github.com/neero03gds-a11y/UCSN-Coin/tree/main) | [6a225461](https://github.com/neero03gds-a11y/UCSN-Coin/tree/6a2254613a2390502d3eab646c486fedcf74b5d9) | Elfogadott elvek és aktuális döntések / Accepted rules and decisions |
 | [research/t05-integrated-scheduling](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/t05-integrated-scheduling) | [549ea843](https://github.com/neero03gds-a11y/UCSN-Coin/tree/549ea8431b0d9026f9d0ff62cff482d083e3c8b7) | Integráció és hálózati mérések / Integration and network experiments |
 | [sim-013/daily-simulator-v0](https://github.com/neero03gds-a11y/UCSN-Coin/tree/sim-013/daily-simulator-v0) | [32f7fb8f](https://github.com/neero03gds-a11y/UCSN-Coin/tree/32f7fb8f210ff706e622390860e6e5b651e2e299) | A napi modell eredete / Daily model methodology |
 | [research/ucsn-system-lab](https://github.com/neero03gds-a11y/UCSN-Coin/tree/research/ucsn-system-lab) | [6d8decba](https://github.com/neero03gds-a11y/UCSN-Coin/tree/6d8decba541307b9a78e9daaa7940d3a073dbbe9) | Az integrált labor előzménye / Earlier integrated lab |
@@ -69,6 +69,13 @@ R2-P9 v2  …
 DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
+
+### 2026-12-15 · Tárca és hálózat / Wallet and network
+
+- [Coin ↔ Wallet](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [English](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [W03–W08](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md) · [Forrás / Source](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/56844402887a867220435c0a08fa62beb09ea394).
+- S01–S03, S05, S07–S08, S10 és Q25, Q39, Q45, Q49, Q52–Q53 pontosítva. Új tételek Q61–Q72. M10/G12 mérési feltétel átvéve. A díjképlet és az ECO-R004 nyitott. / Updated the listed sprints and questions, added Q61–Q72 and aligned M10/G12 measurement scope. Fee formula and ECO-R004 remain open.
+- A két main ágon külön [Coin](https://github.com/neero03gds-a11y/UCSN-Coin/actions/workflows/ucsn-peer-docs.yml) és [Wallet](https://github.com/neero03gds-a11y/UCSN-Wallet/actions/workflows/ucsn-peer-docs.yml) ellenőrzés figyeli a másik tárolót. A négy helyi forráság követése megmarad. / Cross-repository checks on both default branches complement the four local source checks.
+- Tervezés, új hálózati futás nélkül. A három változat kontrollja változatlan. / Planning only. Three controls unchanged, no new network run.
 
 ### 2026-12-15 · C6 azonos kerettel / C6 with matched capacity
 
