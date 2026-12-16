@@ -19,7 +19,19 @@ A teszt feladatazonosító, nonce és bányász szerint összeveti az összes ta
 
 **[Q19-döntés](../../docs/prototype/QUESTIONS.md#q19) · 2026-12-16.** A v2 az elfogadott blokk jutalmát egyszer írja jóvá a termelő címére. A pool maga választja meg, hogyan osztja fel ezt a jutalmat a bányászai között. Egy poolon belül azonos elszámolási feltételek mellett egyenlő igazolt munkáért egyenlő díjazás jár. A táblázatban szereplő 6 és 5 bejegyzés a részteljesítmények darabszáma. A célváltás miatt a munkamennyiség összevetéséhez minden bejegyzésnél a kiadáskor érvényes részteljesítmény-célértéket kell figyelembe venni.
 
-**Javasolt következő próba.** Két bányász kapcsolódjon a poolhoz a munkafeladatok lekérésére és az igazolt részteljesítmények beadására. Az egyik beadás visszaigazolása vesszen el célváltás előtt. Újracsatlakozáskor mindkét fél ugyanazt a nyugtát és az eredeti célérték szerint elszámolt munkát lássa. Eltérő nehézségű feladatoknál is ellenőrizzük az egyenértékű hozzájárulásokat.
+<a id="nyugta"></a>
+### Elveszett nyugta és újracsatlakozás célváltás után
+
+Két bányász helyi TCP-kapcsolaton kérte le a v2 munkafeladatát, és ezen adta be a találatait. A pool előbb SQLite-tranzakcióban rögzítette a találatot. A próba eltette az elkészült válasz bájtjait összehasonlításhoz, majd a nyugta elküldése előtt lezárta a kapcsolatot. A bányász üres választ kapott. A Q17 célváltása és az új feladat kiadása után a bányász új kapcsolaton kétszer beadta az eredeti feladatazonosítót és nonce-ot.
+
+Mind a nyolc futásban mindkét ismétlés bájtra az eredeti nyugtát adta vissza. A nyugta tartalmazza a bányászt, a feladatot, a nonce-ot, a feladat eredeti blokk- és részmunka-célértékét, az elszámolt munkát és azt, hogy a pool ezt a bizonyítékot választotta-e a blokkhoz. Az ismétlések után az eredeti feladat bejegyzéseinek száma és munkasúlya változatlan volt. Mindkét bányász szerepelt az elveszett nyugta címzettjeként. Külön próbáltuk a rendes részteljesítmény és a blokkhoz kiválasztott találat nyugtáját. Mind a négy esetet folyamatos poolfolyamattal és újraindított TCP-kiszolgálóval is lefuttattuk. A párosított futások utolsó v2-lezárása egyezett.
+
+| Eredeti részmunka-célérték | Különálló találatok | Egy találat súlya | Összes igazolt munka |
+|---|---:|---:|---:|
+| 2²⁴⁷ − 1 | 1 | 512 | 512 |
+| 2²⁴⁸ − 1 | 2 | 256 | 512 |
+
+A munkaegység a küszöb eléréséhez várható hash-próbálkozások számát fejezi ki. Egy `S` célértékű részteljesítmény súlya pontosan `2^256 / (S + 1)`, mivel a küszöbbel egyenlő hash is érvényes. A pool ezt törtként összegzi a kiadáskor rögzített célértékből. A két kerek súlyt a próbához választottuk. Külön teszt ellenőrzi a korábbi adatszerkezetből visszaolvasott találat nem egész súlyát is. Az UCSN-ben fizetendő összeget továbbra is az adott pool szabálya határozza meg.
 
 ## English
 
@@ -29,10 +41,15 @@ The uninterrupted control and a fresh process started after the second block rec
 
 **[Q19 decision](../../docs/prototype/QUESTIONS.en.md#q19) · 2026-12-16.** Each pool chooses how to distribute its block rewards. Equal amounts of verified work within a pool earn equal pay under the same settlement terms. The six and five receipts in this trial are counts. To compare contributions across the retarget, weight each receipt using the share target at issuance.
 
-**Proposed next trial.** Connect two miners to the pool to request jobs and submit shares. Drop an acknowledgement before a retarget, then reconnect and retry. Both sides should see the same receipt and work credited at its original share target. Check equivalent contributions across different share difficulties.
+<a id="receipt"></a>
+### Lost acknowledgement and reconnect after a retarget
 
-[Pool](q19_pool.py) · [V2 trial](q19_trial.py) · [Receipt, reward and restart checks](test_q19_pool.py)
+Two miners fetched v2 jobs and submitted nonces over local TCP. After committing the share, the listener captured the original response bytes and closed the connection before sending them. The miner received EOF. After the Q17 target changed and a new assignment was issued, the miner reconnected and retried the old job and nonce twice. Both replies matched the original bytes in all eight runs. Both miners took turns losing either an ordinary or a winning receipt, with the listener kept running or restarted in a fresh process. Paired runs restored the same final v2 checkpoint.
+
+Each receipt carries the original job, worker, nonce, block and share targets, selected-proof flag and exact work weight. A receipt at share target `S` represents `2^256 / (S + 1)` expected hashes. The ledger sums these weights as exact fractions. One original receipt at target 2^247 − 1 and two distinct receipts at target 2^248 − 1 each totalled 512 work units. Retrying preserved both the row counts and the original weights. A separate test checks a non-integral weight on a pre-existing share. Worker payouts remain pool-defined.
+
+[Pool](q19_pool.py) · [V2 trial](q19_trial.py) · [Reward and restart checks](test_q19_pool.py) · [TCP receipt and weight checks](test_q19_link.py)
 
 ```sh
-python -B -m unittest discover -s experiments/mining -p test_q19_pool.py -v
+python -B -m unittest discover -s experiments/mining -p 'test_q19*.py' -v
 ```

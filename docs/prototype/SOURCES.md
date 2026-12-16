@@ -72,7 +72,7 @@ Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 
 ### 2026-12-16 · S04 · Q19 · Kétbányászos poolpróba / Two-miner pool trial
 
-[Mérési leírás / Results](../../experiments/mining/Q19_POOL.md) · [Megismételhető próbák / Reproducible checks](../../experiments/mining/test_q19_pool.py).
+[Mérési leírás / Results](../../experiments/mining/Q19_POOL.md) · [Megismételhető próbák / Reproducible checks](../../experiments/mining/test_q19_pool.py) · [Elveszett nyugta, eredeti nehézség és munkasúly / Lost receipt and original work weight](../../experiments/mining/Q19_POOL.md#nyugta) · [TCP tests](../../experiments/mining/test_q19_link.py).
 
 ### 2026-12-16 · S04 · Q17 · V2 célérték és helyreállítás / V2 target and recovery
 
