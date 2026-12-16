@@ -1,0 +1,222 @@
+{
+  "distinct_payments_distinct_k": [
+    {
+      "order": "AB",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "A": "accepted",
+        "B": "accepted"
+      },
+      "stored": [
+        "A",
+        "B"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ]
+    },
+    {
+      "order": "BA",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "B": "accepted",
+        "A": "accepted"
+      },
+      "stored": [
+        "A",
+        "B"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ]
+    }
+  ],
+  "same_payment_two_producers": [
+    {
+      "order": "AB",
+      "standalone": {
+        "A": true,
+        "B": false
+      },
+      "status": {
+        "A": "accepted",
+        "B": false
+      },
+      "stored": [
+        "A"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "order": "BA",
+      "standalone": {
+        "A": true,
+        "B": false
+      },
+      "status": {
+        "B": false,
+        "A": "accepted"
+      },
+      "stored": [
+        "A"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ]
+      ]
+    }
+  ],
+  "same_payment_assigned_to_b": [
+    {
+      "order": "AB",
+      "standalone": {
+        "A": false,
+        "B": true
+      },
+      "status": {
+        "A": false,
+        "B": "accepted"
+      },
+      "stored": [
+        "B"
+      ],
+      "recorded": [
+        [
+          1,
+          81
+        ]
+      ]
+    },
+    {
+      "order": "BA",
+      "standalone": {
+        "A": false,
+        "B": true
+      },
+      "status": {
+        "B": "accepted",
+        "A": false
+      },
+      "stored": [
+        "B"
+      ],
+      "recorded": [
+        [
+          1,
+          81
+        ]
+      ]
+    }
+  ],
+  "distinct_payments_same_k": [
+    {
+      "order": "AB",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "A": "accepted",
+        "B": false
+      },
+      "stored": [
+        "A"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "order": "BA",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "B": "accepted",
+        "A": false
+      },
+      "stored": [
+        "B"
+      ],
+      "recorded": [
+        [
+          1,
+          80
+        ]
+      ]
+    }
+  ],
+  "same_payment_same_producer_distinct_k": [
+    {
+      "order": "AB",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "A": "accepted",
+        "B": false
+      },
+      "stored": [
+        "A"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ]
+      ]
+    },
+    {
+      "order": "BA",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "B": "accepted",
+        "A": false
+      },
+      "stored": [
+        "B"
+      ],
+      "recorded": [
+        [
+          0,
+          81
+        ]
+      ]
+    }
+  ]
+}
