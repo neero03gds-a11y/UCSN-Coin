@@ -1,0 +1,1566 @@
+{
+  "summary": {
+    "ordered": {
+      "normal": {
+        "mean": 223.583,
+        "median": 221.0,
+        "p95": 258,
+        "maximum": 269
+      },
+      "surge": {
+        "mean": 677.875,
+        "median": 681.0,
+        "p95": 995,
+        "maximum": 1150
+      },
+      "delta": {
+        "mean": 454.292,
+        "median": 446.5,
+        "p95": 783,
+        "maximum": 929
+      },
+      "slower_pairs": 24
+    },
+    "first_hold": {
+      "normal": {
+        "mean": 245.833,
+        "median": 243.0,
+        "p95": 280,
+        "maximum": 291
+      },
+      "surge": {
+        "mean": 700.75,
+        "median": 704.5,
+        "p95": 1017,
+        "maximum": 1172
+      },
+      "delta": {
+        "mean": 454.917,
+        "median": 447.0,
+        "p95": 783,
+        "maximum": 929
+      },
+      "slower_pairs": 24
+    },
+    "first_debit": {
+      "normal": {
+        "mean": 284.458,
+        "median": 273.0,
+        "p95": 337,
+        "maximum": 362
+      },
+      "surge": {
+        "mean": 785.625,
+        "median": 774.5,
+        "p95": 1048,
+        "maximum": 1202
+      },
+      "delta": {
+        "mean": 501.167,
+        "median": 468.5,
+        "p95": 783,
+        "maximum": 929
+      },
+      "slower_pairs": 24
+    },
+    "first_credit": {
+      "normal": {
+        "mean": 316.042,
+        "median": 305.0,
+        "p95": 367,
+        "maximum": 392
+      },
+      "surge": {
+        "mean": 847.458,
+        "median": 927.0,
+        "p95": 1078,
+        "maximum": 1232
+      },
+      "delta": {
+        "mean": 531.417,
+        "median": 605.5,
+        "p95": 783,
+        "maximum": 929
+      },
+      "slower_pairs": 24
+    },
+    "last_credit": {
+      "normal": {
+        "mean": 317.042,
+        "median": 306.0,
+        "p95": 368,
+        "maximum": 393
+      },
+      "surge": {
+        "mean": 850.5,
+        "median": 928.0,
+        "p95": 1079,
+        "maximum": 1233
+      },
+      "delta": {
+        "mean": 533.458,
+        "median": 605.5,
+        "p95": 783,
+        "maximum": 929
+      },
+      "slower_pairs": 24
+    },
+    "verified": {
+      "normal": {
+        "mean": 318.042,
+        "median": 307.0,
+        "p95": 369,
+        "maximum": 394
+      },
+      "surge": {
+        "mean": 884.583,
+        "median": 961.5,
+        "p95": 1080,
+        "maximum": 1234
+      },
+      "delta": {
+        "mean": 566.542,
+        "median": 652.5,
+        "p95": 783,
+        "maximum": 929
+      },
+      "slower_pairs": 24
+    },
+    "after_first": {
+      "normal": {
+        "mean": 2,
+        "median": 2.0,
+        "p95": 2,
+        "maximum": 2
+      },
+      "surge": {
+        "mean": 37.125,
+        "median": 2.0,
+        "p95": 166,
+        "maximum": 315
+      },
+      "delta": {
+        "mean": 35.125,
+        "median": 0.0,
+        "p95": 164,
+        "maximum": 313
+      },
+      "slower_pairs": 10
+    },
+    "after_last": {
+      "normal": {
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1,
+        "maximum": 1
+      },
+      "surge": {
+        "mean": 34.083,
+        "median": 1.0,
+        "p95": 149,
+        "maximum": 299
+      },
+      "delta": {
+        "mean": 33.083,
+        "median": 0.0,
+        "p95": 148,
+        "maximum": 298
+      },
+      "slower_pairs": 10
+    }
+  },
+  "runs": [
+    {
+      "seed": 402,
+      "path": 0,
+      "normal": {
+        "ordered": 225,
+        "first_hold": 247,
+        "first_debit": 277,
+        "first_credit": 307,
+        "last_credit": 308,
+        "verified": 309,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 247,
+            "2": 247,
+            "1": 248
+          },
+          "debit": {
+            "0": 277,
+            "2": 277,
+            "1": 278
+          },
+          "credit": {
+            "0": 307,
+            "2": 307,
+            "1": 308
+          }
+        }
+      },
+      "surge": {
+        "ordered": 796,
+        "first_hold": 818,
+        "first_debit": 848,
+        "first_credit": 883,
+        "last_credit": 885,
+        "verified": 1028,
+        "after_first": 145,
+        "after_last": 143,
+        "by_replica": {
+          "hold": {
+            "0": 818,
+            "2": 818,
+            "1": 819
+          },
+          "debit": {
+            "0": 848,
+            "2": 848,
+            "1": 849
+          },
+          "credit": {
+            "2": 883,
+            "0": 885,
+            "1": 885
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "path": 1,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 270,
+        "first_credit": 311,
+        "last_credit": 312,
+        "verified": 313,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "2": 270,
+            "0": 271,
+            "1": 271
+          },
+          "credit": {
+            "0": 311,
+            "2": 311,
+            "1": 312
+          }
+        }
+      },
+      "surge": {
+        "ordered": 435,
+        "first_hold": 457,
+        "first_debit": 929,
+        "first_credit": 966,
+        "last_credit": 973,
+        "verified": 1020,
+        "after_first": 54,
+        "after_last": 47,
+        "by_replica": {
+          "hold": {
+            "0": 457,
+            "2": 457,
+            "1": 459
+          },
+          "debit": {
+            "0": 929,
+            "2": 929,
+            "1": 930
+          },
+          "credit": {
+            "2": 966,
+            "0": 967,
+            "1": 973
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "path": 2,
+      "normal": {
+        "ordered": 221,
+        "first_hold": 243,
+        "first_debit": 273,
+        "first_credit": 303,
+        "last_credit": 304,
+        "verified": 305,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 243,
+            "2": 243,
+            "1": 244
+          },
+          "debit": {
+            "0": 273,
+            "2": 273,
+            "1": 274
+          },
+          "credit": {
+            "0": 303,
+            "2": 303,
+            "1": 304
+          }
+        }
+      },
+      "surge": {
+        "ordered": 421,
+        "first_hold": 443,
+        "first_debit": 473,
+        "first_credit": 506,
+        "last_credit": 522,
+        "verified": 821,
+        "after_first": 315,
+        "after_last": 299,
+        "by_replica": {
+          "hold": {
+            "0": 443,
+            "2": 443,
+            "1": 444
+          },
+          "debit": {
+            "0": 473,
+            "2": 473,
+            "1": 474
+          },
+          "credit": {
+            "2": 506,
+            "0": 510,
+            "1": 522
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "path": 3,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 264,
+        "first_credit": 294,
+        "last_credit": 295,
+        "verified": 296,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "2": 234,
+            "0": 234,
+            "1": 235
+          },
+          "debit": {
+            "0": 264,
+            "2": 264,
+            "1": 265
+          },
+          "credit": {
+            "0": 294,
+            "2": 294,
+            "1": 295
+          }
+        }
+      },
+      "surge": {
+        "ordered": 321,
+        "first_hold": 345,
+        "first_debit": 608,
+        "first_credit": 638,
+        "last_credit": 639,
+        "verified": 640,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "2": 345,
+            "0": 347,
+            "1": 357
+          },
+          "debit": {
+            "0": 608,
+            "2": 608,
+            "1": 609
+          },
+          "credit": {
+            "0": 638,
+            "2": 638,
+            "1": 639
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "path": 4,
+      "normal": {
+        "ordered": 226,
+        "first_hold": 248,
+        "first_debit": 278,
+        "first_credit": 308,
+        "last_credit": 309,
+        "verified": 310,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 248,
+            "2": 248,
+            "1": 249
+          },
+          "debit": {
+            "0": 278,
+            "2": 278,
+            "1": 279
+          },
+          "credit": {
+            "0": 308,
+            "2": 308,
+            "1": 309
+          }
+        }
+      },
+      "surge": {
+        "ordered": 889,
+        "first_hold": 911,
+        "first_debit": 1030,
+        "first_credit": 1066,
+        "last_credit": 1067,
+        "verified": 1079,
+        "after_first": 13,
+        "after_last": 12,
+        "by_replica": {
+          "hold": {
+            "0": 911,
+            "2": 911,
+            "1": 912
+          },
+          "debit": {
+            "0": 1030,
+            "2": 1030,
+            "1": 1031
+          },
+          "credit": {
+            "2": 1066,
+            "0": 1067,
+            "1": 1067
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "path": 5,
+      "normal": {
+        "ordered": 221,
+        "first_hold": 243,
+        "first_debit": 273,
+        "first_credit": 303,
+        "last_credit": 304,
+        "verified": 305,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 243,
+            "2": 243,
+            "1": 244
+          },
+          "debit": {
+            "0": 273,
+            "2": 273,
+            "1": 274
+          },
+          "credit": {
+            "0": 303,
+            "2": 303,
+            "1": 304
+          }
+        }
+      },
+      "surge": {
+        "ordered": 985,
+        "first_hold": 1007,
+        "first_debit": 1037,
+        "first_credit": 1067,
+        "last_credit": 1068,
+        "verified": 1069,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 1007,
+            "2": 1007,
+            "1": 1008
+          },
+          "debit": {
+            "0": 1037,
+            "2": 1037,
+            "1": 1038
+          },
+          "credit": {
+            "0": 1067,
+            "2": 1067,
+            "1": 1068
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "path": 6,
+      "normal": {
+        "ordered": 221,
+        "first_hold": 243,
+        "first_debit": 314,
+        "first_credit": 344,
+        "last_credit": 345,
+        "verified": 346,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 243,
+            "2": 243,
+            "1": 246
+          },
+          "debit": {
+            "0": 314,
+            "2": 314,
+            "1": 315
+          },
+          "credit": {
+            "0": 344,
+            "2": 344,
+            "1": 345
+          }
+        }
+      },
+      "surge": {
+        "ordered": 424,
+        "first_hold": 446,
+        "first_debit": 482,
+        "first_credit": 531,
+        "last_credit": 532,
+        "verified": 533,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 446,
+            "2": 446,
+            "1": 447
+          },
+          "debit": {
+            "0": 482,
+            "2": 482,
+            "1": 483
+          },
+          "credit": {
+            "2": 531,
+            "0": 531,
+            "1": 532
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "path": 7,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 362,
+        "first_credit": 392,
+        "last_credit": 393,
+        "verified": 394,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "0": 362,
+            "2": 362,
+            "1": 363
+          },
+          "credit": {
+            "0": 392,
+            "2": 392,
+            "1": 393
+          }
+        }
+      },
+      "surge": {
+        "ordered": 720,
+        "first_hold": 742,
+        "first_debit": 772,
+        "first_credit": 802,
+        "last_credit": 803,
+        "verified": 804,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 742,
+            "2": 742,
+            "1": 743
+          },
+          "debit": {
+            "0": 772,
+            "2": 772,
+            "1": 773
+          },
+          "credit": {
+            "0": 802,
+            "2": 802,
+            "1": 803
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 0,
+      "normal": {
+        "ordered": 221,
+        "first_hold": 249,
+        "first_debit": 337,
+        "first_credit": 367,
+        "last_credit": 368,
+        "verified": 369,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "2": 249,
+            "0": 250,
+            "1": 251
+          },
+          "debit": {
+            "0": 337,
+            "2": 337,
+            "1": 338
+          },
+          "credit": {
+            "0": 367,
+            "2": 367,
+            "1": 368
+          }
+        }
+      },
+      "surge": {
+        "ordered": 975,
+        "first_hold": 1004,
+        "first_debit": 1048,
+        "first_credit": 1078,
+        "last_credit": 1079,
+        "verified": 1080,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "2": 1004,
+            "1": 1005,
+            "0": 1006
+          },
+          "debit": {
+            "0": 1048,
+            "2": 1048,
+            "1": 1049
+          },
+          "credit": {
+            "0": 1078,
+            "2": 1078,
+            "1": 1079
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 1,
+      "normal": {
+        "ordered": 269,
+        "first_hold": 291,
+        "first_debit": 321,
+        "first_credit": 351,
+        "last_credit": 352,
+        "verified": 353,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 291,
+            "2": 291,
+            "1": 292
+          },
+          "debit": {
+            "0": 321,
+            "2": 321,
+            "1": 322
+          },
+          "credit": {
+            "0": 351,
+            "2": 351,
+            "1": 352
+          }
+        }
+      },
+      "surge": {
+        "ordered": 661,
+        "first_hold": 686,
+        "first_debit": 984,
+        "first_credit": 1039,
+        "last_credit": 1040,
+        "verified": 1041,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "2": 686,
+            "0": 690,
+            "1": 699
+          },
+          "debit": {
+            "0": 984,
+            "2": 984,
+            "1": 988
+          },
+          "credit": {
+            "0": 1039,
+            "2": 1039,
+            "1": 1040
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 2,
+      "normal": {
+        "ordered": 221,
+        "first_hold": 243,
+        "first_debit": 273,
+        "first_credit": 303,
+        "last_credit": 304,
+        "verified": 305,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 243,
+            "2": 243,
+            "1": 244
+          },
+          "debit": {
+            "0": 273,
+            "2": 273,
+            "1": 274
+          },
+          "credit": {
+            "0": 303,
+            "2": 303,
+            "1": 304
+          }
+        }
+      },
+      "surge": {
+        "ordered": 901,
+        "first_hold": 923,
+        "first_debit": 953,
+        "first_credit": 983,
+        "last_credit": 986,
+        "verified": 1026,
+        "after_first": 43,
+        "after_last": 40,
+        "by_replica": {
+          "hold": {
+            "0": 923,
+            "2": 923,
+            "1": 924
+          },
+          "debit": {
+            "0": 953,
+            "2": 953,
+            "1": 954
+          },
+          "credit": {
+            "2": 983,
+            "0": 984,
+            "1": 986
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 3,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 268,
+        "first_credit": 325,
+        "last_credit": 326,
+        "verified": 327,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "2": 268,
+            "0": 270,
+            "1": 274
+          },
+          "credit": {
+            "0": 325,
+            "2": 325,
+            "1": 326
+          }
+        }
+      },
+      "surge": {
+        "ordered": 645,
+        "first_hold": 668,
+        "first_debit": 738,
+        "first_credit": 789,
+        "last_credit": 790,
+        "verified": 791,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 668,
+            "2": 668,
+            "1": 672
+          },
+          "debit": {
+            "2": 738,
+            "0": 740,
+            "1": 740
+          },
+          "credit": {
+            "0": 789,
+            "2": 789,
+            "1": 790
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 4,
+      "normal": {
+        "ordered": 221,
+        "first_hold": 243,
+        "first_debit": 273,
+        "first_credit": 303,
+        "last_credit": 304,
+        "verified": 305,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 243,
+            "2": 243,
+            "1": 244
+          },
+          "debit": {
+            "0": 273,
+            "2": 273,
+            "1": 274
+          },
+          "credit": {
+            "0": 303,
+            "2": 303,
+            "1": 304
+          }
+        }
+      },
+      "surge": {
+        "ordered": 1150,
+        "first_hold": 1172,
+        "first_debit": 1202,
+        "first_credit": 1232,
+        "last_credit": 1233,
+        "verified": 1234,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 1172,
+            "2": 1172,
+            "1": 1173
+          },
+          "debit": {
+            "0": 1202,
+            "2": 1202,
+            "1": 1203
+          },
+          "credit": {
+            "0": 1232,
+            "2": 1232,
+            "1": 1233
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 5,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 264,
+        "first_credit": 294,
+        "last_credit": 295,
+        "verified": 296,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "0": 264,
+            "2": 264,
+            "1": 265
+          },
+          "credit": {
+            "0": 294,
+            "2": 294,
+            "1": 295
+          }
+        }
+      },
+      "surge": {
+        "ordered": 322,
+        "first_hold": 347,
+        "first_debit": 405,
+        "first_credit": 476,
+        "last_credit": 493,
+        "verified": 642,
+        "after_first": 166,
+        "after_last": 149,
+        "by_replica": {
+          "hold": {
+            "2": 347,
+            "0": 348,
+            "1": 352
+          },
+          "debit": {
+            "2": 405,
+            "0": 407,
+            "1": 410
+          },
+          "credit": {
+            "2": 476,
+            "0": 478,
+            "1": 493
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 6,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 264,
+        "first_credit": 294,
+        "last_credit": 295,
+        "verified": 296,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "0": 264,
+            "2": 264,
+            "1": 265
+          },
+          "credit": {
+            "2": 294,
+            "0": 294,
+            "1": 295
+          }
+        }
+      },
+      "surge": {
+        "ordered": 640,
+        "first_hold": 663,
+        "first_debit": 727,
+        "first_credit": 757,
+        "last_credit": 758,
+        "verified": 759,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "2": 663,
+            "0": 664,
+            "1": 668
+          },
+          "debit": {
+            "0": 727,
+            "2": 727,
+            "1": 728
+          },
+          "credit": {
+            "0": 757,
+            "2": 757,
+            "1": 758
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "path": 7,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 264,
+        "first_credit": 294,
+        "last_credit": 295,
+        "verified": 296,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "0": 264,
+            "2": 264,
+            "1": 265
+          },
+          "credit": {
+            "0": 294,
+            "2": 294,
+            "1": 295
+          }
+        }
+      },
+      "surge": {
+        "ordered": 995,
+        "first_hold": 1017,
+        "first_debit": 1047,
+        "first_credit": 1077,
+        "last_credit": 1078,
+        "verified": 1079,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 1017,
+            "2": 1017,
+            "1": 1018
+          },
+          "debit": {
+            "0": 1047,
+            "2": 1047,
+            "1": 1048
+          },
+          "credit": {
+            "0": 1077,
+            "2": 1077,
+            "1": 1078
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 0,
+      "normal": {
+        "ordered": 258,
+        "first_hold": 280,
+        "first_debit": 310,
+        "first_credit": 340,
+        "last_credit": 341,
+        "verified": 342,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 280,
+            "2": 280,
+            "1": 281
+          },
+          "debit": {
+            "0": 310,
+            "2": 310,
+            "1": 311
+          },
+          "credit": {
+            "0": 340,
+            "2": 340,
+            "1": 341
+          }
+        }
+      },
+      "surge": {
+        "ordered": 722,
+        "first_hold": 744,
+        "first_debit": 777,
+        "first_credit": 1036,
+        "last_credit": 1037,
+        "verified": 1038,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 744,
+            "2": 744,
+            "1": 745
+          },
+          "debit": {
+            "2": 777,
+            "0": 778,
+            "1": 782
+          },
+          "credit": {
+            "0": 1036,
+            "2": 1036,
+            "1": 1037
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 1,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 264,
+        "first_credit": 294,
+        "last_credit": 295,
+        "verified": 296,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "2": 234,
+            "0": 234,
+            "1": 235
+          },
+          "debit": {
+            "0": 264,
+            "2": 264,
+            "1": 265
+          },
+          "credit": {
+            "0": 294,
+            "2": 294,
+            "1": 295
+          }
+        }
+      },
+      "surge": {
+        "ordered": 832,
+        "first_hold": 858,
+        "first_debit": 915,
+        "first_credit": 947,
+        "last_credit": 952,
+        "verified": 983,
+        "after_first": 36,
+        "after_last": 31,
+        "by_replica": {
+          "hold": {
+            "2": 858,
+            "0": 860,
+            "1": 864
+          },
+          "debit": {
+            "0": 915,
+            "2": 915,
+            "1": 916
+          },
+          "credit": {
+            "2": 947,
+            "0": 949,
+            "1": 952
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 2,
+      "normal": {
+        "ordered": 242,
+        "first_hold": 264,
+        "first_debit": 294,
+        "first_credit": 324,
+        "last_credit": 325,
+        "verified": 326,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 264,
+            "2": 264,
+            "1": 265
+          },
+          "debit": {
+            "0": 294,
+            "2": 294,
+            "1": 295
+          },
+          "credit": {
+            "0": 324,
+            "2": 324,
+            "1": 325
+          }
+        }
+      },
+      "surge": {
+        "ordered": 515,
+        "first_hold": 537,
+        "first_debit": 574,
+        "first_credit": 653,
+        "last_credit": 656,
+        "verified": 696,
+        "after_first": 43,
+        "after_last": 40,
+        "by_replica": {
+          "hold": {
+            "0": 537,
+            "2": 537,
+            "1": 538
+          },
+          "debit": {
+            "2": 574,
+            "0": 575,
+            "1": 581
+          },
+          "credit": {
+            "2": 653,
+            "0": 654,
+            "1": 656
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 3,
+      "normal": {
+        "ordered": 238,
+        "first_hold": 260,
+        "first_debit": 290,
+        "first_credit": 320,
+        "last_credit": 321,
+        "verified": 322,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 260,
+            "2": 260,
+            "1": 261
+          },
+          "debit": {
+            "0": 290,
+            "2": 290,
+            "1": 291
+          },
+          "credit": {
+            "0": 320,
+            "2": 320,
+            "1": 321
+          }
+        }
+      },
+      "surge": {
+        "ordered": 515,
+        "first_hold": 537,
+        "first_debit": 693,
+        "first_credit": 938,
+        "last_credit": 939,
+        "verified": 940,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 537,
+            "2": 537,
+            "1": 538
+          },
+          "debit": {
+            "2": 693,
+            "0": 694,
+            "1": 697
+          },
+          "credit": {
+            "0": 938,
+            "2": 938,
+            "1": 939
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 4,
+      "normal": {
+        "ordered": 241,
+        "first_hold": 263,
+        "first_debit": 293,
+        "first_credit": 323,
+        "last_credit": 324,
+        "verified": 325,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 263,
+            "2": 263,
+            "1": 264
+          },
+          "debit": {
+            "0": 293,
+            "2": 293,
+            "1": 294
+          },
+          "credit": {
+            "0": 323,
+            "2": 323,
+            "1": 324
+          }
+        }
+      },
+      "surge": {
+        "ordered": 701,
+        "first_hold": 723,
+        "first_debit": 753,
+        "first_credit": 916,
+        "last_credit": 917,
+        "verified": 918,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 723,
+            "2": 723,
+            "1": 724
+          },
+          "debit": {
+            "0": 753,
+            "2": 753,
+            "1": 755
+          },
+          "credit": {
+            "0": 916,
+            "2": 916,
+            "1": 917
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 5,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 264,
+        "first_credit": 294,
+        "last_credit": 295,
+        "verified": 296,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "2": 264,
+            "0": 264,
+            "1": 265
+          },
+          "credit": {
+            "0": 294,
+            "2": 294,
+            "1": 295
+          }
+        }
+      },
+      "surge": {
+        "ordered": 980,
+        "first_hold": 1002,
+        "first_debit": 1032,
+        "first_credit": 1062,
+        "last_credit": 1063,
+        "verified": 1064,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 1002,
+            "2": 1002,
+            "1": 1003
+          },
+          "debit": {
+            "0": 1032,
+            "2": 1032,
+            "1": 1033
+          },
+          "credit": {
+            "0": 1062,
+            "2": 1062,
+            "1": 1063
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 6,
+      "normal": {
+        "ordered": 212,
+        "first_hold": 234,
+        "first_debit": 264,
+        "first_credit": 294,
+        "last_credit": 295,
+        "verified": 296,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 234,
+            "2": 234,
+            "1": 235
+          },
+          "debit": {
+            "0": 264,
+            "2": 264,
+            "1": 265
+          },
+          "credit": {
+            "2": 294,
+            "0": 294,
+            "1": 295
+          }
+        }
+      },
+      "surge": {
+        "ordered": 294,
+        "first_hold": 316,
+        "first_debit": 346,
+        "first_credit": 379,
+        "last_credit": 383,
+        "verified": 413,
+        "after_first": 34,
+        "after_last": 30,
+        "by_replica": {
+          "hold": {
+            "0": 316,
+            "2": 316,
+            "1": 317
+          },
+          "debit": {
+            "2": 346,
+            "0": 346,
+            "1": 347
+          },
+          "credit": {
+            "2": 379,
+            "0": 381,
+            "1": 383
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "path": 7,
+      "normal": {
+        "ordered": 221,
+        "first_hold": 243,
+        "first_debit": 273,
+        "first_credit": 303,
+        "last_credit": 304,
+        "verified": 305,
+        "after_first": 2,
+        "after_last": 1,
+        "by_replica": {
+          "hold": {
+            "0": 243,
+            "2": 243,
+            "1": 244
+          },
+          "debit": {
+            "0": 273,
+            "2": 273,
+            "1": 274
+          },
+          "credit": {
+            "0": 303,
+            "2": 303,
+            "1": 304
+          }
+        }
+      },
+      "surge": {
+        "ordered": 430,
+        "first_hold": 452,
+        "first_debit": 482,
+        "first_credit": 518,
+        "last_credit": 519,
+        "verified": 532,
+        "after_first": 14,
+        "after_last": 13,
+        "by_replica": {
+          "hold": {
+            "0": 452,
+            "2": 452,
+            "1": 453
+          },
+          "debit": {
+            "0": 482,
+            "2": 482,
+            "1": 483
+          },
+          "credit": {
+            "0": 518,
+            "2": 518,
+            "1": 519
+          }
+        }
+      }
+    }
+  ]
+}

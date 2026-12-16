@@ -23,6 +23,25 @@ A páronkénti többletidő mediánja 652,5, 95. percentilise 783, maximuma 929 
 - Páronként azonos a 48 időrésnyi bemelegítés és a rövid fizetési háttérterhelés. A bemelegítésben csak fizetési forgalom van. Az indítás utáni 120. időrés végéig a bemelegítéssel együtt 85 aláírt utalásbeadás és 296 háttér-L2-üzenet keletkezik. A blokkok terjesztését a teljes 8 T-s megfigyelési ablakban követjük. Egy poolhoz egy ellenőrzés indul a külön v2 rendszerútvonalon. A kölcsönözhető Q17 CPU-keret 6,25%.
 - Az indításkor egy további, 100 000 atomos fizetés teljes foglalási, terhelési és jóváírási folyamatát futtatjuk. A végpont a három replika egyező könyvelésének, a végső egyenlegeknek és a jóváírási bizonyítéknak az ellenőrzése. A labor hálózati sorainak kiürülését a protokoll több szakaszhatáron megvárja. A késéshez ez a várakozás is hozzájárulhat. Az eredményből önmagában nem következik ugyanekkora késés az első címzettoldali értesítésre vagy éles hálózaton.
 
+<a id="fogado"></a>
+
+## Mikor könyvelt a fogadó?
+
+Ugyanezen a 24 futáspáron az 566,54 időrésnyi átlagos többletből 531,42 időrés (93,8%) már az első fogadóoldali jóváírásig jelentkezett. Az első jóváírástól a végső ellenőrzésig átlagosan további 35,13 időréssel nőtt a várakozás. Mind a 24 párban később könyvelt az első fogadóoldali replika. Az alábbi értékek az utalás indításától számított időrések átlagai.
+
+| Esemény | Normál | Visszatérés | Párosított többlet |
+|---|---:|---:|---:|
+| A tranzakciós sorrend egyeztetési szakaszának vége | 223,58 | 677,88 | +454,29 |
+| Első tartós foglalás a küldőnél | 245,83 | 700,75 | +454,92 |
+| Első tartós terhelés a küldőnél | 284,46 | 785,63 | +501,17 |
+| Első tartós jóváírás a fogadónál | 316,04 | 847,46 | +531,42 |
+| Mindhárom replikán megvan a jóváírás | 317,04 | 850,50 | +533,46 |
+| Végső ellenőrzés kész | 318,04 | 884,58 | +566,54 |
+
+A mérőprogram a sikeres SQLite-mentés után rögzítette a szimulációs időt, a jóváírásnál visszaolvasta a fogadó egyenlegét, és ellenőrizte az adott tranzakcióhoz tartozó igazolást. Az első jóváírás a fogadó tárca három másolata közül a legkorábbi. A konkrét replika kiválasztása esetén a három párosított átlagos többlet 531,42 és 533,46 időrés közé esett. A tárcaalkalmazás értesítésének kézbesítése külön mérendő. A sorrend egyeztetésének ideje tartalmazza a labor szakaszhatárain a sorok kiürítését is. A mérés ebből a két költségből csak az együttes időt adja meg.
+
+Mind a 48 visszajátszás egyezett az archivált blokkmenetrenddel, multicast-időkkel, Q17-válaszidővel, Q17-státusszal és végső könyvelési idővel. [Mérőprogram](q17_receiver_credit.py) · [Minden replika időbélyege és az összesítés](q17_receiver_credit.json)
+
 ## English
 
 In 24 matched v2 lab pairs, certified settlement of the payment started at the return of mining capacity took 884.58 slots on average versus 318.04 with uninterrupted mining. Every pair was slower, with a mean additional 566.54 slots (paired p95 783, maximum 929). All 48 payments settled. A single Q17 response met the 120-slot deadline in every run with the shared 6.25% CPU reservation. P95 completion of a 64-node block multicast rose from 96 to 518 slots.
@@ -34,3 +53,9 @@ Run from the repository root with the v2 lab dependencies and NumPy installed.
 ```bash
 python experiments/mining/q17_return_payments.py
 ```
+
+### Receiver credit timestamps
+
+Across all 24 matched pairs, the first durable destination credit was delayed by 531.42 slots on average (316.04 to 847.46). That accounts for 93.8% of the mean end-to-end delay increase. The mean interval from first credit to final verification rose from 2.00 to 37.13 slots, a further 35.13 slots. All three replicas had persisted the credit by 317.04 and 850.50 slots on average. The ordering stage, including its queue-drain barriers, already accounted for 454.29 slots of additional elapsed time. All 48 replays matched the archived network and settlement measurements. The receiver timestamp records the persisted balance and certified credit on a destination replica. App notification delivery is outside this lab.
+
+Reproduce with `python experiments/mining/q17_receiver_credit.py`. [Runner](q17_receiver_credit.py) · [Per-replica observations and summaries](q17_receiver_credit.json)
