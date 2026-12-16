@@ -1,6 +1,6 @@
 # Q15 · BTC-AuxPoW, KAWPOW és RandomX egy hálózaton
 
-2026-12-16 · [English](#english) · [Meglévő kontroll](DUAL.md) · [Q15](../../docs/prototype/QUESTIONS.md#q15)
+2026-12-16 · [English](#english) · [Meglévő kontroll](DUAL.md) · [Q15](../../docs/prototype/QUESTIONS.md#q15) · [Aktivitási ablakok összehasonlítása / Activity-window comparison](Q15_WINDOWS.md)
 
 Az algoritmusonkénti nehézségállítás a vizsgált környezetben megőrizte a kiválasztott hosszú távú blokkarányokat. Az egyenlő harmadok és az aktivitást figyelő 64 blokkos ablak kísérleti értékek. A próba nem választ éles algoritmust, jutalékszabályt vagy egyesített bányászati partnert.
 

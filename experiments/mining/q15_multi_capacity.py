@@ -13,7 +13,7 @@ SCALE = 1 << 20  # ticks per target interval T; every threshold is in units of T
 NAMES = ("aux", "gpu", "cpu")
 
 
-def run(seed, mode, aux_weight, gpu_fraction, pool_rate):
+def phase_traces(seed, mode, aux_weight, phases, window=64, phase_blocks=PHASE_BLOCKS, observed_lane=None):
     rng = np.random.default_rng(seed)
     separate = mode in ("separate", "recent64")
     weights = np.array([aux_weight, (1 - aux_weight) / 2, (1 - aux_weight) / 2])
@@ -26,12 +26,12 @@ def run(seed, mode, aux_weight, gpu_fraction, pool_rate):
     ids = np.arange(PATHS)
     last_height = np.full((PATHS, 3), -1000)
     height = 0
-    rows = []
-    for phase, extra in (("before", 0), ("online", pool_rate), ("after", 0)):
-        raw = np.array([extra, gpu_fraction, 1 - gpu_fraction])
+    for phase, capacities in phases:
+        raw = np.asarray(capacities)
         gaps = []
         winners = []
-        for _ in range(PHASE_BLOCKS):
+        inactive_trace = []
+        for _ in range(phase_blocks):
             # Q17-style quantization, 8 expected intervals half-life and gap cap.
             # Only a block on a lane can update its target. No external pool signal.
             multipliers = np.exp2(np.clip(np.floor(error * 32) / 256, -240, 12))
@@ -49,7 +49,9 @@ def run(seed, mode, aux_weight, gpu_fraction, pool_rate):
             if mode == "recent64":
                 # Only pre-block history determines the denominator. A dormant
                 # lane can always submit; there is no turn-taking or pool signal.
-                active = height - last_height <= 64
+                active = height - last_height <= window
+                if observed_lane is not None:
+                    inactive_trace.append(~active[:, observed_lane])
                 active_weight = (active * weights).sum(axis=1)
                 effective_weight = effective_weight / np.where(active_weight > 0, active_weight, 1)
             credit = np.minimum((now[known] - previous[known]) * effective_weight[known], 8)
@@ -59,9 +61,17 @@ def run(seed, mode, aux_weight, gpu_fraction, pool_rate):
             height += 1
             gaps.append(gap)
             winners.append(winner)
+        yield phase, np.array(gaps), np.array(winners), np.array(inactive_trace)
+
+
+def run(seed, mode, aux_weight, gpu_fraction, pool_rate):
+    phases = [(phase, [extra, gpu_fraction, 1 - gpu_fraction])
+              for phase, extra in (("before", 0), ("online", pool_rate), ("after", 0))]
+    rows = []
+    for phase, gaps, winners, _ in phase_traces(seed, mode, aux_weight, phases):
         for label, selection in (("first", slice(0, 1)), ("first8", slice(0, 8)),
                                  ("settled", slice(-256, None))):
-            rows.append((phase, label, np.array(gaps)[selection], np.array(winners)[selection]))
+            rows.append((phase, label, gaps[selection], winners[selection]))
     return rows
 
 
