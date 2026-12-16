@@ -33,6 +33,20 @@ Mind a nyolc futásban mindkét ismétlés bájtra az eredeti nyugtát adta viss
 
 A munkaegység a küszöb eléréséhez várható hash-próbálkozások számát fejezi ki. Egy `S` célértékű részteljesítmény súlya pontosan `2^256 / (S + 1)`, mivel a küszöbbel egyenlő hash is érvényes. A pool ezt törtként összegzi a kiadáskor rögzített célértékből. A két kerek súlyt a próbához választottuk. Külön teszt ellenőrzi a korábbi adatszerkezetből visszaolvasott találat nem egész súlyát is. Az UCSN-ben fizetendő összeget továbbra is az adott pool szabálya határozza meg.
 
+<a id="kliens"></a>
+### Két külön bányászkliens, az első leáll a nyugta előtt
+
+A [referencia-bányászkliens](q19_client.py) önálló Python-folyamat. TCP-n kér munkát, a saját nonce-tartományában keres, és minden beadandó találatot a saját SQLite-fájljába ír, mielőtt elküldené. Induláskor ebből a fájlból automatikusan újraküldi a függő beadásokat. Az eredeti feladathoz, nonce-hoz, bányászhoz és munkasúlyhoz illő nyugtát eltárolja, és ezzel ugyanabban a tranzakcióban lezárja a beadást.
+
+A [folyamatmegszakítási próba](test_q19_client.py) két klienspéldányt és külön poolkiszolgálót indít helyi TCP-n. Az első kliens találatát a pool már könyvelte, amikor a válasz küldését megállítottuk. Ellenőriztük, hogy a kliens lemezén a találat még függőben van, majd kézi mentés nélkül leállítottuk a folyamatot. A második kliens ugyanazzal a folyamatazonosítóval a kiesés alatt is dolgozott. Még az első újraindítása előtt a következő Q17-célértékkel kiadott feladatra is beadott egy blokkértékű megoldást.
+
+| Az első kliens függő találata | Induláskori pótlás | Nyugta és elszámolás a megszakítás nélküli kontrollhoz képest |
+|---|---:|---|
+| Közönséges részteljesítmény | 1 | Azonos |
+| Blokkot igazoló találat | 1 | Azonos |
+
+Az új folyamat csak a bányász azonosítóját, a saját adatfájljának helyét és a pool elérhetőségét kapta meg. A pótlás után a fájljában bájtra az eredeti nyugta szerepelt. A pool bejegyzései és az eredeti nehézséggel elszámolt munkasúlyok változatlanok maradtak. A második pótlás már nulla függő beadást talált. Mindkét futáspárban pontosan egyezett az öt részteljesítmény (kettő az első, három a második bányásztól), a kiválasztott bizonyítékok, mindkét kliens nyugtái, valamint a három replika és a naplókból újraépített csomópont három lezárása és egyenlegei. Egy külön próba ellenőrizte a küldést közvetlenül megelőző tartós mentést és azt is, hogy hibás munkasúlyú nyugta után a beadás függőben marad.
+
 ## English
 
 The pool assigned the even and odd nonce lanes of each direct SHA-256d job to two miners. It verified each nonce on the original v2 header using the block target and a pool share target of 16 times the block target, capped at the 256-bit maximum. SQLite stores immutable job thresholds, one receipt per job and nonce, and at most one selected block proof per job. Selecting the proof and crediting the share are atomic. Retrying delivery reads back the same proof.
@@ -47,6 +61,18 @@ The uninterrupted control and a fresh process started after the second block rec
 Two miners fetched v2 jobs and submitted nonces over local TCP. After committing the share, the listener captured the original response bytes and closed the connection before sending them. The miner received EOF. After the Q17 target changed and a new assignment was issued, the miner reconnected and retried the old job and nonce twice. Both replies matched the original bytes in all eight runs. Both miners took turns losing either an ordinary or a winning receipt, with the listener kept running or restarted in a fresh process. Paired runs restored the same final v2 checkpoint.
 
 Each receipt carries the original job, worker, nonce, block and share targets, selected-proof flag and exact work weight. A receipt at share target `S` represents `2^256 / (S + 1)` expected hashes. The ledger sums these weights as exact fractions. One original receipt at target 2^247 − 1 and two distinct receipts at target 2^248 − 1 each totalled 512 work units. Retrying preserved both the row counts and the original weights. A separate test checks a non-integral weight on a pre-existing share. Worker payouts remain pool-defined.
+
+<a id="clients"></a>
+### Mining clients with durable pending submissions
+
+Two separate [reference miner processes](q19_client.py) use local TCP and individual SQLite files. Each persists a find before submission and saves its matching receipt atomically with completion. Startup retries pending work from disk before mining. In two paired trials the first process was killed after the pool committed its ordinary share or its block solution, while the original receipt was withheld. The second process kept mining and submitted a solution to a new Q17 job before the first restarted. The new process received only the endpoint, worker number and state path. It replayed one submission, stored the original receipt byte for byte and subsequently found nothing pending. All five shares, both clients' receipts, exact per-worker weights, selected proofs and all three ledger checkpoints and balances matched the uninterrupted controls, including on the rebuilt node. A separate check verifies persistence before transmission and refusal to complete pending work on an incorrect receipt. [Process and replay checks](test_q19_client.py).
+
+Each client accepts the commands `share` (find one share), `block` (search for a block solution) and `retry` on standard input. For example, with a running Q19 lab listener and its assigned port:
+
+```sh
+python experiments/mining/q19_client.py --miner 0 --state miner0.db --port PORT
+python experiments/mining/q19_client.py --miner 1 --state miner1.db --port PORT
+```
 
 [Pool](q19_pool.py) · [V2 trial](q19_trial.py) · [Reward and restart checks](test_q19_pool.py) · [TCP receipt and weight checks](test_q19_link.py)
 
