@@ -115,7 +115,7 @@ The optional active48 producer publishes all three jobs for one signed candidate
 <a id="regtest"></a>
 ## Q19 és Bitcoin Core regtest
 
-A v2 producer és a Q19 listener ugyanazt a pool-adatbázist használja. Az `UCSN_Q15_REGTEST_DIR` mindkét folyamatban a helyi Bitcoin Core regtest adatkönyvtárára mutat. A producer az üres mempoolhoz kapott `getblocktemplate` válaszból rögzíti a szülő előző blokkját, magasságát, verzióját, idejét, bits mezőjét és célértékét. A munkafeladat része az UCSN-elkötelezést tartalmazó coinbase. Ugyanannak a feladatnak az újrakiadása a lemezen tárolt sablont adja vissza. A három küszöböt az eredeti feladat szerint ellenőrizzük. A regtest-ág részmunkaküszöbe legalább a BTC-célérték, így a Bitcoin-blokknak megfelelő találat az UCSN nehezebb időszakában is beadható.
+A v2 producer és a Q19 listener ugyanazt a pool-adatbázist használja. Az `UCSN_Q15_REGTEST_DIR` mindkét folyamatban a helyi Bitcoin Core regtest adatkönyvtárára mutat. A pool a BTC-feladat kérésekor az üres mempoolhoz kapott `getblocktemplate` válaszból rögzíti a szülő előző blokkját, magasságát, verzióját, idejét, bits mezőjét és célértékét. A munkafeladat része az UCSN-elkötelezést tartalmazó coinbase. A régi találat újrabeadásakor az eredetileg kiadott feladat lemezen tárolt sablonja az irányadó. A három küszöböt az eredeti feladat szerint ellenőrizzük. A regtest-ág részmunkaküszöbe legalább a BTC-célérték, így a Bitcoin-blokknak megfelelő találat az UCSN nehezebb időszakában is beadható.
 
 **Bitcoin Core 28.1, kontroll és megszakított futás.** A v2 mindkét futásban ugyanazt a tíz előzetes blokkot dolgozta fel. A kilenc nehézségállítás után az UCSN-cél `eac0c6e7dd24392ed02d75b3706e54fac4faace043b7f91c17d8d1e8ca31871f` lett. A Bitcoin Core regtest a saját `207fffff` bits értékét használta. Ez szigorúbb volt az UCSN-célnál, így a három eset valódi hash-ekkel külön vizsgálható.
 
@@ -136,3 +136,29 @@ python -B -m unittest discover -s experiments/mining -p test_q19_regtest.py -v
 ```
 
 **English.** The Q19 pool uses a pinned Bitcoin Core regtest template and independently checks the share, child and parent targets. The share-only, child-only and dual hits yielded respectively 0, 1 and 1 new UCSN subsidies and 0, 0 and 1 Bitcoin blocks. The pool was killed after the dual proof and the complete parent were durably committed, before either chain received them. A second stop after Core accepted the parent exercised duplicate delivery. The uninterrupted control, all three voters and a two-journal rebuild matched, including exactly one 50 UCSN subsidy for the dual hit. [Process and replay test](test_q19_regtest.py)
+
+<a id="core-outage"></a>
+## Folyamatos UCSN-bányászat a Bitcoin Core kiesése alatt
+
+Regtest módban a v2 producer az aláírt jelöltből azonnal kiadja a KAWPOW- és a RandomX-feladatot. A BTC-ág bemenetét ugyanebben a tranzakcióban tárolja. Bitcoin-sablont csak BTC-feladat kérésekor kérünk. Ha a Core elérhetetlen, a BTC-kliens vár és újrapróbálkozik. Sikeres RPC után a pool még egyszer ellenőrzi, hogy ugyanaz-e az UCSN blokkjelölt. A korábban kiadott feladatok és nyugták a saját eredeti sablonjukkal ellenőrizhetők. A régi SQLite-séma frissítését már elszámolt találattal is teszteltük.
+
+**Valós folyamatleállítás, Bitcoin Core 28.1.** A három bányászkliens, a pool és a v2 futtató külön folyamatban működött. Kilenc előkészítő UCSN-blokk után a BTC-kliens kettős találatot adott be. A következő jelölthöz még élő Core mellett kértünk BTC-sablont, majd a regtestláncot egy külön blokkal előreléptettük. A Core-t leállítottuk, megvártuk a folyamat kilépését, és RPC-vel is ellenőriztük a kiesést. Az ekkor már korábbi szülőre mutató feladat helyett a BTC-kliens várakozó választ kapott.
+
+| Szakasz | UCSN-lezárás | Nyertes ág | Alapjutalom |
+|---|---:|---|---:|
+| A Core leállítása előtt | 10 | BTC-AuxPoW | 50 UCSN |
+| A Core leállítva | 11 | KAWPOW | 50 UCSN |
+| A Core leállítva | 12 | RandomX | 50 UCSN |
+| A Core visszaindítása után | 13 | BTC-AuxPoW | 50 UCSN |
+
+A 11. és 12. lezárást még a Core visszaindítása előtt kiolvastuk a naplóból. A regtest ugyanabból az adatkönyvtárból, ugyanazon a porton indult újra. A már várakozó BTC-kliens új feladata a 2. magasságú `71a61ae689735decdd633fef7b05cbf869e8db9b7952ec8fd9072cfdf55b7612` szülőre mutatott. A Bitcoin Core a 3. magasságon a `4ef48d9bda41130816adcccd8c885411c4ce2628322c750ffab0d4f259e45c8e` blokkot fogadta el. A pool és az UCSN-node végig ugyanaz a folyamat maradt. A KAWPOW-munkát a natív CPU-referencia, a RandomX-munkát a light mód számította.
+
+A kiesés előtti nyertes találatot a Core leállása alatt és a visszatérése után is újraküldtük. Mindkétszer az eredeti nyugta érkezett vissza, egy munkajóváírással az adott találathoz. A négy mért blokk összesen 200 UCSN alapjutalmat eredményezett. A három replika és a két naplóból külön felépített csomópont minden naplósora, így a blokkonkénti célérték, jutalom és a záróegyenleg is egyezett. A 13. lezárás azonosítója `479f9e43243b9cdffd76eac2ddd347841d4d362a342c89286b09369ae98117a3`.
+
+**English.** While Bitcoin Core was stopped, a live KAWPOW reference client and a RandomX client each produced an accepted UCSN block. The waiting BTC client resumed against the updated regtest tip without restarting the pool or the UCSN node. Retrying the pre-outage winning proof during and after the outage returned the original receipt without additional credit. Three voters and an independent two-journal rebuild agreed on targets, subsidies and balances.
+
+With the native Q15 libraries and Core executables configured, run from the repository root:
+
+```sh
+python -B -m unittest discover -s experiments/mining -p test_q19_core_outage.py -v
+```

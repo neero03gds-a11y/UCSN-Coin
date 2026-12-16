@@ -57,7 +57,7 @@ def stop_node(node):
 
 def await_jobs(pool, n, node):
     deadline = time.monotonic() + 180
-    while pool.db.execute("SELECT count(*) FROM lane_jobs").fetchone()[0] != 3*n:
+    while pool.db.execute("SELECT count(*) FROM lane_jobs WHERE mode='kawpow'").fetchone()[0] != n:
         if node.poll() is not None or time.monotonic() >= deadline:
             raise RuntimeError(f"node exited or failed to publish template {n}: {node.poll()}")
         time.sleep(.025)

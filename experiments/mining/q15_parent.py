@@ -27,7 +27,7 @@ def height_prefix(height):
 
 def rpc(directory, *args):
     cmd = [os.environ.get("BITCOIN_CLI", "bitcoin-cli"), "-regtest", f"-datadir={directory}", *args]
-    return subprocess.check_output(cmd, text=True, timeout=15).strip()
+    return subprocess.check_output(cmd, text=True, timeout=15, stderr=subprocess.PIPE).strip()
 
 
 def template_terms(directory):

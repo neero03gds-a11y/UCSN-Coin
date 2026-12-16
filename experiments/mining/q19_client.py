@@ -5,6 +5,7 @@ import json
 import socket
 import sqlite3
 import sys
+import time
 
 from q19_pool import multi, receipt
 from work import sha256d
@@ -72,7 +73,11 @@ class Miner:
     def mine(self, *, block_only=False, partial_only=False, mode="direct"):
         self.retry_pending()
         fields = {} if mode == "direct" else dict(mode=mode)
-        assignment = json.loads(request(self.address, "job", self.miner, **fields))
+        while True:
+            assignment = json.loads(request(self.address, "job", self.miner, **fields))
+            if mode != "aux" or assignment != {"status": "unavailable", "mode": "aux"}:
+                break
+            time.sleep(.5)
         job, header, block, share = (bytes.fromhex(assignment[k]) for k in
                                      ("job", "header", "block_target", "share_target"))
         terms = assignment.get("terms")

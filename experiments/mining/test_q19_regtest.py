@@ -169,7 +169,10 @@ class RegtestPool(unittest.TestCase):
                 self.assertEqual(voters(), before)
                 # Allow delivery, then lose the process before recording Core's success.
                 rx, _, stop = listener(stack, path, "submitted")
-                self.assertEqual(event(rx), "submitted")
+                # Startup and the delivery worker progress independently.
+                messages = [event(rx), event(rx)]
+                self.assertIn("submitted", messages)
+                self.assertTrue(any(isinstance(m, tuple) and m[0] == "127.0.0.1" for m in messages))
                 stop()
                 self.assertEqual(rpc(core, "getbestblockhash"), parent_hash)
                 self.assertEqual(parents(), [(parent_hash, raw, "pending")])
@@ -187,7 +190,11 @@ class RegtestPool(unittest.TestCase):
             self.assertEqual(rpc(core, "getblockcount"), "1")
             self.assertEqual(rpc(core, "getblockhash", "1"), parent_hash)
             self.assertEqual(rpc(core, "getblock", parent_hash, "0"), raw.hex())
-            self.assertEqual(parents(), [(parent_hash, raw, "accepted")])
+            deadline = time.monotonic() + 10
+            while parents() != [(parent_hash, raw, "accepted")]:
+                if time.monotonic() > deadline:
+                    self.fail("parent delivery was not recorded")
+                time.sleep(.025)
             self.assertEqual(pool.db.execute("SELECT count(*),sum(winner) FROM shares").fetchone(), (3,2))
             logs = voters()
             self.assertEqual(logs, [logs[0]]*3)
@@ -239,7 +246,11 @@ class RegtestPool(unittest.TestCase):
             self.assertEqual(pool.db.execute("SELECT count(*),sum(winner) FROM shares").fetchone(), (1,0))
             with patch.object(multi.bitcoin, "template_terms", side_effect=AssertionError("refetched issued job")):
                 self.assertEqual(pool.issue_candidate(rules, candidate), template)
-            self.assertEqual(pool.assignment(0, "aux"), assignment)
+            fresh = pool.assignment(0, "aux")
+            self.assertEqual(fresh["terms"]["bitcoin"]["previousblockhash"], digest.hex())
+            self.assertNotEqual(fresh["job"], assignment["job"])
+            self.assertEqual(pool.submit_receipt(bytes.fromhex(assignment["job"]), 0, int(ack["nonce"],16), proof),
+                             ("duplicate", multi.canonical(ack)))
             self.assertEqual(proof["parent_height"], 1)
 
     def test_control_and_crash(self):

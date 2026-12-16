@@ -34,11 +34,13 @@ def workload():
 
 @contextmanager
 def regtest(directory):
-    directory.mkdir()
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
-    (directory / "bitcoin.conf").write_text(f"[regtest]\nrpcport={port}\n")
+    directory.mkdir(exist_ok=True)
+    config = directory / "bitcoin.conf"
+    if not config.exists():
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        config.write_text(f"[regtest]\nrpcport={port}\n")
     daemon = os.environ.get("BITCOIND", "bitcoind")
     node = subprocess.Popen([daemon, "-regtest", f"-datadir={directory}", "-server", "-listen=0",
                              "-connect=0", "-dnsseed=0", "-discover=0", "-mocktime=1750000000",
@@ -46,7 +48,7 @@ def regtest(directory):
     try:
         rpc(directory, "-rpcwait", "-rpcwaittimeout=10", "getblockcount")
         with patch.dict(os.environ, UCSN_Q15_REGTEST_DIR=str(directory)):
-            yield
+            yield node
     finally:
         if node.poll() is None:
             node.terminate()

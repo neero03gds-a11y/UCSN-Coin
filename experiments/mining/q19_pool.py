@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import os
 import sqlite3
+import subprocess
 
 if __package__:
     from . import q19_multi as multi
@@ -32,10 +33,17 @@ def receipt(key, miner, raw_nonce, block_limit, share_limit, winner, mode=None):
     return json.dumps(fields, sort_keys=True, separators=(",", ":")).encode("ascii")
 
 
+class BitcoinUnavailable(Exception):
+    """No current Bitcoin template could be issued. Other lanes remain usable."""
+
+
 class Pool:
-    def __init__(self, path):
+    def __init__(self, path, *, initialize=True):
         self.db = sqlite3.connect(path)
         self.db.execute("PRAGMA foreign_keys=ON")
+        if not initialize:
+            return
+        self._upgrade_lane_jobs()
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS jobs(
                 id BLOB PRIMARY KEY, header BLOB NOT NULL, target BLOB NOT NULL, share_target BLOB NOT NULL);
@@ -45,7 +53,10 @@ class Pool:
             CREATE UNIQUE INDEX IF NOT EXISTS first_block ON shares(job) WHERE winner=1;
             CREATE TABLE IF NOT EXISTS lane_jobs(
                 job BLOB PRIMARY KEY REFERENCES jobs(id), template BLOB NOT NULL,
-                mode TEXT NOT NULL, terms BLOB NOT NULL, UNIQUE(template,mode));
+                mode TEXT NOT NULL, terms BLOB NOT NULL);
+            CREATE INDEX IF NOT EXISTS candidate_lanes ON lane_jobs(template,mode);
+            CREATE TABLE IF NOT EXISTS bitcoin_candidates(
+                template BLOB PRIMARY KEY, header BLOB NOT NULL, terms BLOB NOT NULL);
             CREATE INDEX IF NOT EXISTS lane_latest ON lane_jobs(mode);
             CREATE TABLE IF NOT EXISTS selected_blocks(
                 template BLOB PRIMARY KEY, job BLOB UNIQUE NOT NULL REFERENCES lane_jobs(job), proof BLOB NOT NULL);
@@ -55,6 +66,29 @@ class Pool:
                 hash TEXT PRIMARY KEY, block BLOB NOT NULL, status TEXT NOT NULL DEFAULT 'pending');
             CREATE INDEX IF NOT EXISTS bitcoin_pending ON bitcoin_blocks(status);
         """)
+
+    def _upgrade_lane_jobs(self):
+        # The old UNIQUE(template,mode) allowed only one Bitcoin parent per
+        # UCSN candidate. Preserve issued keys, row order and referencing tables.
+        def old_schema():
+            return any(row[3] == "u" for row in self.db.execute("PRAGMA index_list(lane_jobs)"))
+        if not old_schema():
+            return
+        self.db.execute("PRAGMA foreign_keys=OFF")
+        try:
+            with self.db:
+                self.db.execute("BEGIN IMMEDIATE")
+                if old_schema():
+                    self.db.execute("""CREATE TABLE lane_jobs_new(
+                        job BLOB PRIMARY KEY REFERENCES jobs(id), template BLOB NOT NULL,
+                        mode TEXT NOT NULL, terms BLOB NOT NULL)""")
+                    self.db.execute("INSERT INTO lane_jobs_new SELECT * FROM lane_jobs ORDER BY rowid")
+                    self.db.execute("DROP TABLE lane_jobs")
+                    self.db.execute("ALTER TABLE lane_jobs_new RENAME TO lane_jobs")
+                    if self.db.execute("PRAGMA foreign_key_check").fetchone():
+                        raise ValueError("invalid Q19 lane job references")
+        finally:
+            self.db.execute("PRAGMA foreign_keys=ON")
 
     def close(self):
         self.db.close()
@@ -78,15 +112,14 @@ class Pool:
         return key
 
     def issue_candidate(self, rules, candidate):
-        """One transaction publishes all three jobs for this signed candidate and anchor."""
+        """Publish local work and persist all inputs needed to issue BTC work later."""
         template = sha256(rules.encode([rules.network.hex(), rules.tip, candidate])).digest()
-        # A retry must reuse the originally advertised Bitcoin work even if Core
-        # is offline or has advanced to another tip.
+        # Reopening the child candidate never needs Bitcoin Core. A new BTC
+        # assignment fetches its own parent; old submissions retain theirs.
         exists = "SELECT 1 FROM lane_jobs WHERE template=?"
         if self.db.execute(exists, (template,)).fetchone():
             return template
         directory = os.environ.get("UCSN_Q15_REGTEST_DIR")
-        parent = multi.bitcoin.template_terms(directory) if directory else None
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             if self.db.execute(exists, (template,)).fetchone():
@@ -94,16 +127,58 @@ class Pool:
             for mode in multi.MODES:
                 job = rules.job(candidate, rules.tip, mode, rules.state.lanes[mode].target)
                 terms = dict(mode=mode, height=candidate["k"], network=rules.network.hex())
-                limit = None
-                if mode == "aux" and parent:
-                    terms["bitcoin"] = parent
-                    # Every Bitcoin solution also qualifies as a pool share,
-                    # including when Bitcoin happens to have the easier target.
-                    limit = max(share_target(job.target), int(parent["target"], 16))
-                key = self._issue(job, limit, terms)
-                self.db.execute("INSERT INTO lane_jobs VALUES(?,?,?,?) ON CONFLICT(job) DO NOTHING",
-                                (key, template, mode, multi.canonical(terms)))
+                if mode == "aux" and directory:
+                    self.db.execute("INSERT INTO bitcoin_candidates VALUES(?,?,?)",
+                                    (template, job.header(), multi.canonical(terms)))
+                else:
+                    self._issue_lane(template, job, terms)
         return template
+
+    def _issue_lane(self, template, job, terms):
+        parent = terms.get("bitcoin")
+        limit = max(share_target(job.target), int(parent["target"], 16)) if parent else None
+        key = self._issue(job, limit, terms)
+        self.db.execute("INSERT INTO lane_jobs VALUES(?,?,?,?) ON CONFLICT(job) DO NOTHING",
+                        (key, template, terms["mode"], multi.canonical(terms)))
+        return key
+
+    def _current_candidate(self):
+        # Every candidate has exactly one KAWPOW job, including pre-upgrade data.
+        return self.db.execute("SELECT template FROM lane_jobs WHERE mode='kawpow' ORDER BY rowid DESC LIMIT 1").fetchone()
+
+    def _aux_job(self):
+        current = self._current_candidate()
+        if current is None:
+            raise BitcoinUnavailable()
+        base = self.db.execute("SELECT header,terms FROM bitcoin_candidates WHERE template=?", current).fetchone()
+        if base is None:
+            # Previously issued regtest jobs carry the immutable inputs in their terms.
+            prior = self.db.execute("""SELECT job,header,terms FROM lane_jobs JOIN jobs ON id=job
+                                    WHERE template=? AND mode='aux' ORDER BY lane_jobs.rowid DESC LIMIT 1""", current).fetchone()
+            if prior is None:
+                raise BitcoinUnavailable()
+            terms = json.loads(prior[2])
+            if "bitcoin" not in terms:
+                return prior[0]
+            del terms["bitcoin"]
+            header = prior[1]
+        else:
+            header, raw = base
+            terms = json.loads(raw)
+        directory = os.environ.get("UCSN_Q15_REGTEST_DIR")
+        if not directory:
+            raise BitcoinUnavailable()
+        try:
+            terms["bitcoin"] = multi.bitcoin.template_terms(directory)
+        except (OSError, subprocess.SubprocessError, ValueError) as error:
+            raise BitcoinUnavailable() from error
+        # Core can be slow. Only publish if this is still the current child, and
+        # retain every previously issued job for delayed shares and receipts.
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if self._current_candidate() != current:
+                raise BitcoinUnavailable()
+            return self._issue_lane(current[0], multi.unpack(header), terms)
 
     def assignment(self, miner, mode):
         if type(miner) is not int or not 0 <= miner < multi.STRIDE:
@@ -113,6 +188,10 @@ class Pool:
                 raise ValueError("invalid direct worker")
             row = self.db.execute("""SELECT id,header,target,share_target,NULL FROM jobs
                 WHERE NOT EXISTS (SELECT 1 FROM lane_jobs WHERE job=id) ORDER BY rowid DESC LIMIT 1""").fetchone()
+        elif mode == "aux":
+            key = self._aux_job()
+            row = self.db.execute("""SELECT id,header,target,share_target,terms FROM lane_jobs
+                                     JOIN jobs ON id=job WHERE id=?""", (key,)).fetchone()
         elif mode in multi.MODES:
             row = self.db.execute("""SELECT id,header,target,share_target,terms FROM lane_jobs
                 JOIN jobs ON id=job WHERE mode=? ORDER BY lane_jobs.rowid DESC LIMIT 1""", (mode,)).fetchone()
@@ -185,15 +264,16 @@ class Pool:
             self.db.execute("INSERT INTO shares VALUES(?,?,?,?)", (key, raw, miner, winner))
         return ("block" if winner else "share"), receipt(key, miner, raw, block_limit, share_limit, winner, mode)
 
-    def forward_pending(self, directory):
-        """Publish durable winners and deliver saved parents without holding a DB lock during RPC."""
+    def publish_pending(self):
         if self.db.execute("SELECT 1 FROM pending_publication LIMIT 1").fetchone():
             with self.db:
                 self.db.execute("DELETE FROM pending_publication")
-        if not directory:
-            return
-        rows = self.db.execute("SELECT hash,block FROM bitcoin_blocks WHERE status='pending' ORDER BY rowid")
-        for parent_hash, raw in rows.fetchall():
+
+    def pending_parents(self):
+        return self.db.execute("SELECT hash,block FROM bitcoin_blocks WHERE status='pending' ORDER BY rowid").fetchall()
+
+    def deliver_parents(self, directory, rows):
+        for parent_hash, raw in rows:
             result = multi.bitcoin.rpc(directory, "submitblock", raw.hex())
             if result in ("", "duplicate"):
                 # Also covers a process exit after Core accepted the block but
