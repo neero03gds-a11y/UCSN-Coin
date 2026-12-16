@@ -154,7 +154,8 @@ def lock_voters(directory):
 
 
 class Journal:
-    def __init__(self, path):
+    def __init__(self, path, *, verify_quorum=quorum):
+        self.verify_quorum = verify_quorum
         self.db = sqlite3.connect(path)
         self.db.execute("PRAGMA synchronous=FULL")
         self.db.executescript("""
@@ -210,7 +211,7 @@ class Journal:
         body = record["body"]
         h = body["height"]
         root = digest(body)
-        quorum(root, record["votes"])
+        self.verify_quorum(root, record["votes"])
         require(body["result"]["state"] == digest(snapshot), "unbound snapshot")
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
@@ -250,7 +251,7 @@ class CheckpointReplay:
         self.legacy_anchor = digest([DOMAIN, variant, original or scenario])
         self.engine = opening(scenario, variant=variant)
         self.prev, self.order_root = anchor(scenario, variant), batch.GENESIS
-        self.runtime = i1.Runtime(len(scenario["opening"]), len(scenario["blocks"]))
+        self.runtime = i1.Runtime(len(scenario["opening"]), max(1, len(scenario["blocks"])))
         self.finalized = Finalized()
         manifest = identity(scenario, variant)
         mode = "dag2" if variant == "dag2" else "r2"
@@ -268,8 +269,12 @@ class CheckpointReplay:
             self.prev = prev
         require(self.prev == prev, "wrong checkpoint predecessor")
 
-    def derive(self, h, payload, siblings, cert, rejected):
-        block = self.scenario["blocks"][h-1]
+    def derive(self, h, payload, siblings, cert, rejected, *, block=None):
+        if block is None:
+            block = self.scenario["blocks"][h-1]
+        else:
+            # Streaming nodes learn the next input only after receiving its envelope.
+            self.runtime.epochs = h
         e, verifier = self.engine, self.runtime
         body = dict(height=h, prev=self.prev, input=block, payload=payload, batch=cert, rejected=rejected)
         if "system_messages" in block:

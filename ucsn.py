@@ -13,10 +13,14 @@ def main():
     if not __debug__:
         raise RuntimeError("Upstream checks require normal Python mode.")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["resume", "run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu", "q17_pools", "q17_payment"])
+    cli.add_argument("action", choices=["node", "resume", "run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu", "q17_pools", "q17_payment"])
     cli.add_argument("options", nargs=argparse.REMAINDER)
     args = cli.parse_args()
-    if args.action == "test":
+    if args.action == "node":
+        sys.path.insert(0, str(LAB))
+        from v2_node import main as node_main
+        node_main(args.options)
+    elif args.action == "test":
         if args.options:
             cli.error("test takes no arguments")
         for path in (TECH, TECH.parent / "T05_1_atomic_settlement", ROOT / "daily_simulator", LAB,

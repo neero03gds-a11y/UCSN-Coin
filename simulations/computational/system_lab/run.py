@@ -269,6 +269,22 @@ def run_all(scenario, root, faults, notice_state=None):
     compare(summaries)
 
 
+def export_checkpoints(directory, destination):
+    """Export the producer's finalized envelopes for delivery to standalone nodes."""
+    destination.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as stack:
+        journal = Journal(directory / "replica0.db")
+        stack.callback(journal.close)
+        for height, root, raw in journal.records():
+            record = decode(raw)
+            require(digest(record["body"]) == root, "bad export root")
+            path = destination / f"{height}.json"
+            if path.exists():
+                require(path.read_bytes() == raw, "export directory contains another history")
+            else:
+                atomic_json(path, record)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O. Upstream code requires assertions.")
@@ -280,7 +296,10 @@ def main():
     p.add_argument("--v2", action="store_true", help="run a single R2-P9 v2 ledger")
     p.add_argument("--clean", action="store_true", help="omit fault injections")
     p.add_argument("--notice-state", type=Path, help="enable S01 notices; retain signed order and wallet state here; repeating the command creates a fresh audit")
+    p.add_argument("--export-checkpoints", type=Path, help="export finalized v2 envelopes as numbered JSON files")
     a = p.parse_args()
+    if a.export_checkpoints and not a.v2:
+        p.error("--export-checkpoints requires --v2")
     if a.notice_state is None and a.out.is_dir():
         # Both the individual variant directory and the comparison runner's
         # original output root are valid startup paths.
@@ -291,11 +310,17 @@ def main():
             if requested is not None and len(stores) > 1:
                 stores = [p for p in stores if p.parent.name == str(requested["policy"]["miner_percent"])]
             require(len(stores) == 1, "select a specific v2 run directory")
-            print(json.dumps(execute(requested, "r2_v2", stores[0], not a.clean)))
+            result = execute(requested, "r2_v2", stores[0], not a.clean)
+            if a.export_checkpoints:
+                export_checkpoints(stores[0], a.export_checkpoints)
+            print(json.dumps(result))
             return
     scenario = dag_reference() if a.dag8 else json.loads((a.scenario or HERE / "scenario.json").read_text(encoding="utf-8"))
     if a.v2:
-        print(json.dumps(execute(scenario, "r2_v2", a.out, not a.clean, notice_state=a.notice_state)))
+        result = execute(scenario, "r2_v2", a.out, not a.clean, notice_state=a.notice_state)
+        if a.export_checkpoints:
+            export_checkpoints(a.out, a.export_checkpoints)
+        print(json.dumps(result))
         return
     split = scenario["policy"]["miner_percent"]
     output = a.out

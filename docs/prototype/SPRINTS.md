@@ -7,7 +7,7 @@
 **A projektgazda az alábbi tíz lépés sorrendjét fogadta el.** A sprintenkénti felosztás, a lezárási feltételek és a mérési eljárások munkatervként szolgálnak. Az egyes sprintek időtartama a mérés és az eredmény függvénye. Az S10 végén egy külső résztvevő számára telepíthető tesztverziót és dokumentált indítási próbát várunk. Az éles hálózat indításáról külön döntés szükséges.
 
 <a id="sprint-status"></a>
-## Hol tartunk? · 2026. december 16.
+## Hol tartunk? · 2026. december 17.
 
 **Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) alapján az R2-P9 v2 az elsődleges fejlesztési jelölt. A végleges választás az S07 hardvermérései után következik. Az [S04, bányászat és blokkjogosultság](#s04) folyamatban van. A [Q15](QUESTIONS.md#q15) közös próbája elkészült. A [Q17](QUESTIONS.md#q17) laborpróbái már a hirtelen kapacitásváltozásra és a teljes bányászleállásra is kiterjednek. Az éles paraméterek nyitottak.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
@@ -20,6 +20,7 @@
 | S04 · Q18 | A [v2 díjkönyvelése](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees) az azonos lezárás, határidő, ismételt beadás és hideg újraindítás próbáin is átment. |
 | S01 · Közös futtató | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
 | S01 · Elfogadva és tesztelve | A visszatérő címzett a végleges jóváírást kapja. A korábbi foglalási értesítés újraküldése nyugta nélkül is lezárul. A bizonyíték megőrzése külön kérdés. |
+| S05 · v2 | A [külön kulcsú v2 csomópont](S05_NODE.md) TCP-n üres könyvtárból felzárkózott, majd megszakítás után egyező blokkot és egyenlegeket adott. |
 | W03.12 · S05 | A [genezis-rendszercím](GENESIS_SYSTEM_ADDRESS.md) működik mindhárom prototípuson. 15 vegyes terhelésű konfigurációt megmértünk (Q62). [18 további futásban](READ_REPLICA_CATCHUP.md) megmértük az olvasó felzárkózását a fizetéssel egyidejű névjegylekérések alatt. |
 | [S02 · Laboreredmény](BOUNDED.md) | Replikánként 12 várakozó hellyel mind a hat futásban azonosítónként egyezett az eredmény a kontrollal. Futásonként 480 jóváírás és 240 foglalás előtti elutasítás történt. A sorok kiürültek. |
 | [S03 · Azonos erőforrások](../../experiments/equal_capacity/S03.md) | Hat tartós futás, 32 érzékenységi próba, 66 üzenetköltség-mérés és hat telítési konfiguráció. Mindegyik hosszú futásban ugyanaz a 480 fizetés teljesült, és ugyanaz a 240 kérelem kapott elutasítást. Mindhárom prototípus megmaradt. |
@@ -155,7 +156,7 @@ Két külön, érvényes és elfogadott blokk azonos koordinátán is külön-k�
 
 [A közös futtatóban igazolt részfeladat: genezisazonosítás, csatlakozás, aláírt közzététel, blokkellenőrzés és helyreállítás.](GENESIS_SYSTEM_ADDRESS.md)
 
-**Állapot** – tervezett. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
+**Állapot** – folyamatban. A [külön kulcsú v2 csomópont](S05_NODE.md) TCP-n üres könyvtárból felzárkózott, majd megszakítás után egyező blokkot és egyenlegeket adott. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
 
 **[Cake Wallet alapváltozat · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin).** A tárca fejlesztése párhuzamosan indulhat, egyértelműen jelölt helyi tesztadatokkal. Az aláírás maradjon a készüléken, a Coin elérését közös modul kezelje. Az első közös próbához egyeztetett tesztcímek és aláírási példák ([Q21](QUESTIONS.md#q21)), valamint verziózott felület ([Q25](QUESTIONS.md#q25)) kell a hálózat azonosításához, az egyenleg, az előzmények és a díjak lekéréséhez, az aláírt utalás beküldéséhez és az állapot újracsatlakozás utáni egyeztetéséhez. A [Coin belső A → B próbája](../../simulations/computational/system_lab/test_wallet_baseline.py) összehasonlítási alapot ad az egyenlegekhez és az igazolt jóváíráshoz. A labor maga ír alá. A külső beküldés és a közös Cake-próba még hátravan. A sprint sorrendje változatlan.
 
