@@ -123,7 +123,7 @@ class EconomyState:
 
     def apply_step(self, block, outcomes, published, *, producers=None):
         """One certified epoch may finish without a graph block."""
-        require(published == (any(outcomes.values()) or "system_messages" in block),
+        require(published == (any(outcomes.values()) or "system_messages" in block or bool(producers)),
                 "publication disagrees with certified outcomes")
         if published:
             return self.apply(block, list(outcomes), outcomes, producers=producers)

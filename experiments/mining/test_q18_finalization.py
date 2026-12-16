@@ -13,6 +13,12 @@ from ucsn_units import ATOMS
 
 
 class FinalizedSiblings(unittest.TestCase):
+    def test_late_rewards_and_split_vote(self):
+        from q18_late_blocks import trial
+        for early, fresh in ((0, True), (32, True), (0, False)):
+            with self.subTest(early=early, fresh_payment=fresh):
+                trial(early, 2, fresh_payment=fresh)
+
     def test_three_arrival_orders(self):
         scenario = decode((LAB / "scenario.json").read_bytes())
         scenario["blocks"] = scenario["blocks"][:1]

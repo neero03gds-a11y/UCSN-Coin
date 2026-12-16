@@ -12,7 +12,8 @@ from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest
 from system_address import identity, join, SystemState, block_messages, work_profile
 from system_index import SystemIndex
-from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers, checkpoint_blocks
+from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers, checkpoint_blocks, Finalized
+from checkpoint_lists import common_lists
 
 
 def execute(scenario, variant, directory, faults=True, *, notice_state=None, partitions=None, notice_factory=None):
@@ -58,6 +59,7 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
         system_states = [SystemState(replica.system_address, protocol.runtime.owners)
                          for replica in protocol.replicas.values()]
         voters = [protocol.blocks.peers[i] for i in old.MEMBERS]
+        finalized = [Finalized() for _ in voters]
         cursors = [peer.db.execute("SELECT max(rowid) FROM blocks").fetchone()[0] for peer in voters]
         for h, block in enumerate(scenario["blocks"], 1):
             system_roots = None
@@ -78,20 +80,24 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
             if profile:
                 protocol.blocks.work_mode = block["work_mode"]
             payload = protocol.publish(block["miner"], outcomes) if publish else None
+            lists = [[] for _ in voters]
+            if variant == "r2_v2":
+                primary = payload["h"] if publish else None
+                for i, peer in enumerate(voters):
+                    for rowid, k, block_hash in peer.db.execute(
+                            "SELECT rowid,k,h FROM blocks WHERE rowid>? ORDER BY rowid", (cursors[i],)):
+                        if block_hash != primary and block_hash not in finalized[i].hashes:
+                            lists[i].append((k, block_hash))
+                        cursors[i] = rowid
+                    lists[i].sort()
+                lists = common_lists(protocol.mesh, voters, lists, [prev, h, primary])
             votes = []
             for i, e in enumerate(engines):
-                # Read only bytes accepted by this replica's block validator.
                 peer = voters[i]
                 local = decode(peer.raw(payload["k"], payload["h"])) if publish else None
-                siblings = []
-                if variant == "r2_v2":
-                    for rowid, block_hash, raw in peer.db.execute(
-                            "SELECT rowid,h,body FROM blocks WHERE rowid>? ORDER BY rowid", (cursors[i],)):
-                        if local is None or block_hash != local["h"]:
-                            siblings.append(decode(raw))
-                        cursors[i] = rowid
-                    siblings.sort(key=lambda member: member["h"])
-                group = checkpoint_blocks(local, siblings, variant, block["miner"])
+                siblings = [decode(peer.raw(k, block_hash)) for k, block_hash in lists[i]]
+                siblings.sort(key=lambda member: member["h"])
+                group = checkpoint_blocks(local, siblings, variant, block["miner"], finalized[i])
                 verified, accounts = validate_transfers(protocol.runtime, e.balances(), requests[i],
                     decode(certs[i]["value"]), local, plain(rejected))
                 require(verified == outcomes and accounts == states, "local proof disagreement")
@@ -117,8 +123,9 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
                     require(before == (db.records(), db.balances()), "rollback failed")
                 else:
                     raise AssertionError("fault did not fire")
-            for e, journal in zip(engines, journals):
+            for e, journal, history in zip(engines, journals, finalized, strict=True):
                 prev = journal.commit(record, e.snapshot())
+                history.record(body)
                 require(journal.balances() == e.balances(), "postings")
             if notice_state is not None:
                 protocol.remember_final_credit(record)

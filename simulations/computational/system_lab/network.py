@@ -363,7 +363,7 @@ class Protocol:
     def audit(self):
         ledger = self.blocks
         ledger.audit_durable(self.success)
-        require(ledger.block_messages == self.mesh.stats["block_hops"] ==
+        require(ledger.block_messages == self.mesh.stats["block_hops"] - self.mesh.stats["checkpoint_fetch_hops"] ==
                 ledger.block_fragments * (len(ledger.peers) - 1), "multicast audit")
         require(ledger.exact_audits == (len(ledger.payloads) if ledger.mode == "r2" else 0),
                 "P9 differential")

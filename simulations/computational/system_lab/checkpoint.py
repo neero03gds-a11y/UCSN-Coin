@@ -82,28 +82,47 @@ def validate_transfers(runtime, balances, requests, bodies, payload, rejected):
     return results, states
 
 
-def checkpoint_blocks(payload, siblings, variant, miner):
-    """Reward each authenticated hash once, in the same order at every replica."""
+def payment_refs(block):
+    if block is None:
+        return {}
+    return {j: (request_ref(p["request"]["request"]), decision_ref(p["credit"]))
+            for j, p in zip(block["tx"], block["proofs"], strict=True)}
+
+
+class Finalized:
+    """Projection of verified, committed journal records; rebuilt during recovery."""
+    def __init__(self):
+        self.hashes = set()
+        self.payments = {}
+
+    def record(self, body):
+        payload = body["payload"]
+        self.payments.update(payment_refs(payload))
+        if payload is not None:
+            self.hashes.add(payload["h"])
+        self.hashes.update(b["h"] for b in body.get("siblings", []))
+
+
+def checkpoint_blocks(payload, siblings, variant, miner, finalized):
+    """Check all reward identities against this replica's committed prefix."""
     require(isinstance(siblings, list), "invalid sibling list")
-    if payload is None:
-        require(not siblings, "siblings without publication")
-        return []
-    require(payload["root"] == miner, "wrong publication producer")
+    members = list(siblings)
+    if payload is not None:
+        require(payload["root"] == miner, "wrong publication producer")
+        members.append(payload)
+    hashes = [b["h"] for b in members]
+    require(len(hashes) == len(set(hashes)) and finalized.hashes.isdisjoint(hashes),
+            "repeated block reward")
     if siblings:
-        require(variant == "r2_v2", "unexpected sibling blocks")
-        hashes = [b["h"] for b in siblings]
-        require(hashes == sorted(set(hashes)) and payload["h"] not in hashes,
-                "duplicate or unordered sibling hashes")
-        # The primary publication covers the successful requests of the certified
-        # batch. Siblings may repeat any subset, with the same certified content.
-        refs = {j: (request_ref(p["request"]["request"]), decision_ref(p["credit"]))
-                for j, p in zip(payload["tx"], payload["proofs"], strict=True)}
-        for b in siblings:
-            require("system" not in b, "unexpected sibling system transition")
-            for j, proof in zip(b["tx"], b["proofs"], strict=True):
-                require(refs.get(j) == (request_ref(proof["request"]["request"]),
-                                        decision_ref(proof["credit"])), "sibling outside certified batch")
-    return sorted([payload, *siblings], key=lambda b: (b["k"], b["h"]))
+        require(variant == "r2_v2" and siblings == sorted(siblings, key=lambda b: b["h"]),
+                "unexpected or unordered siblings")
+        current = payment_refs(payload)
+        for block in siblings:
+            require("system" not in block, "unexpected sibling system transition")
+            for tx, refs in payment_refs(block).items():
+                require(current.get(tx, finalized.payments.get(tx)) == refs,
+                        "sibling payment is not certified in the current or committed batch")
+    return sorted(members, key=lambda b: (b["k"], b["h"]))
 
 
 def read_balances(db):
@@ -164,6 +183,7 @@ def recover(journals, scenario, variant, dest):
     require(variant in VARIANTS and not dest.exists(), "recovery target must be new")
     dest.mkdir()
     mode = "dag2" if variant == "dag2" else "r2"
+    finalized = Finalized()
     engine = opening(scenario)
     prev, order_root = anchor(scenario, variant), batch.GENESIS
     verify = i1.Runtime(len(scenario["opening"]), len(scenario["blocks"]))
@@ -208,7 +228,7 @@ def recover(journals, scenario, variant, dest):
                     "invalid order certificate")
             order_root = batch.batch_root(order_root, h, cert["value"], verify)
             payload = body["payload"]
-            group = checkpoint_blocks(payload, body.get("siblings", []), variant, block["miner"])
+            group = checkpoint_blocks(payload, body.get("siblings", []), variant, block["miner"], finalized)
             for member in group:
                 require(peer.accept(encode(member)) == "accepted",
                         "invalid serialized block")
@@ -222,6 +242,7 @@ def recover(journals, scenario, variant, dest):
             require(all(states[k]["balance"] == b + body["result"]["net"].get(str(k), 0)
                         for k, b in enumerate(start)), "recovered net mismatch")
             prev = target.commit(record, engine.snapshot())
+            finalized.record(body)
         require(target.balances() == engine.balances(), "recovery net mismatch")
         if system_seen:
             (dest / "system_state.json").write_bytes(encode(dict(address=system_state.address,
