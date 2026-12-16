@@ -1,0 +1,956 @@
+{
+  "seeds": [
+    402,
+    403,
+    404,
+    405
+  ],
+  "paths_per_seed": 192,
+  "blocks_per_phase": 512,
+  "manual_control_exact": true,
+  "cases": {
+    "control_aux0.333_gpu0.6_pool9": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "direct": 768
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.0058,
+        "mean_se_T": 0.010471,
+        "p95_T": 2.99213,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "direct": 6144
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.00045,
+        "mean_se_T": 0.00053,
+        "p95_T": 3.064,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "direct": 196608
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.103,
+        "mean_se_T": 0.003957,
+        "p95_T": 0.3208,
+        "home_pct": 12.37,
+        "home_se_pp": 1.188804,
+        "wins": {
+          "aux": 673,
+          "direct": 95
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.13498,
+        "mean_se_T": 0.001951,
+        "p95_T": 0.42398,
+        "home_pct": 10.303,
+        "home_se_pp": 0.387222,
+        "wins": {
+          "aux": 5511,
+          "direct": 633
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.0023,
+        "mean_se_T": 0.000517,
+        "p95_T": 3.07601,
+        "home_pct": 10.042,
+        "home_se_pp": 0.066365,
+        "wins": {
+          "aux": 176864,
+          "direct": 19744
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 10.04952,
+        "mean_se_T": 0.399063,
+        "p95_T": 32.37012,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "direct": 768
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 4.64206,
+        "mean_se_T": 0.059443,
+        "p95_T": 15.94414,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "direct": 6144
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.00195,
+        "mean_se_T": 0.000515,
+        "p95_T": 3.06545,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "direct": 196608
+        }
+      }
+    },
+    "shared_aux0.333_gpu0.6_pool9": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 463,
+          "cpu": 305
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.0058,
+        "mean_se_T": 0.010471,
+        "p95_T": 2.99213,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3693,
+          "cpu": 2451
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.00045,
+        "mean_se_T": 0.00053,
+        "p95_T": 3.064,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 118023,
+          "cpu": 78585
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.103,
+        "mean_se_T": 0.003957,
+        "p95_T": 0.3208,
+        "home_pct": 12.37,
+        "home_se_pp": 1.188804,
+        "wins": {
+          "aux": 673,
+          "gpu": 61,
+          "cpu": 34
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.13498,
+        "mean_se_T": 0.001951,
+        "p95_T": 0.42398,
+        "home_pct": 10.303,
+        "home_se_pp": 0.387222,
+        "wins": {
+          "aux": 5511,
+          "gpu": 366,
+          "cpu": 267
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.0023,
+        "mean_se_T": 0.000517,
+        "p95_T": 3.07601,
+        "home_pct": 10.042,
+        "home_se_pp": 0.066365,
+        "wins": {
+          "aux": 176864,
+          "gpu": 11872,
+          "cpu": 7872
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 10.04952,
+        "mean_se_T": 0.399063,
+        "p95_T": 32.37012,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 460,
+          "cpu": 308
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 4.64206,
+        "mean_se_T": 0.059443,
+        "p95_T": 15.94414,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3705,
+          "cpu": 2439
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.00195,
+        "mean_se_T": 0.000515,
+        "p95_T": 3.06545,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 118349,
+          "cpu": 78259
+        }
+      }
+    },
+    "separate_aux0.333_gpu0.6_pool9": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 463,
+          "cpu": 305
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.04746,
+        "mean_se_T": 0.012625,
+        "p95_T": 3.08887,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3655,
+          "cpu": 2489
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.5003,
+        "mean_se_T": 0.001127,
+        "p95_T": 4.55651,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98332,
+          "cpu": 98276
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.10414,
+        "mean_se_T": 0.003782,
+        "p95_T": 0.3035,
+        "home_pct": 8.594,
+        "home_se_pp": 1.012003,
+        "wins": {
+          "aux": 702,
+          "gpu": 38,
+          "cpu": 28
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.12643,
+        "mean_se_T": 0.001637,
+        "p95_T": 0.38749,
+        "home_pct": 8.691,
+        "home_se_pp": 0.35335,
+        "wins": {
+          "aux": 5610,
+          "gpu": 257,
+          "cpu": 277
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.00316,
+        "mean_se_T": 0.000885,
+        "p95_T": 3.01771,
+        "home_pct": 66.675,
+        "home_se_pp": 0.04024,
+        "wins": {
+          "aux": 65520,
+          "gpu": 65524,
+          "cpu": 65564
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 1.50983,
+        "mean_se_T": 0.05802,
+        "p95_T": 4.70182,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 385,
+          "cpu": 383
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 1.50423,
+        "mean_se_T": 0.018984,
+        "p95_T": 4.64991,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3070,
+          "cpu": 3074
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.50398,
+        "mean_se_T": 0.001123,
+        "p95_T": 4.54718,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98413,
+          "cpu": 98195
+        }
+      }
+    },
+    "separate_aux0.200_gpu0.6_pool9": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 463,
+          "cpu": 305
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.03829,
+        "mean_se_T": 0.012412,
+        "p95_T": 3.06718,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3665,
+          "cpu": 2479
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.25019,
+        "mean_se_T": 0.000939,
+        "p95_T": 3.797,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98352,
+          "cpu": 98256
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.10271,
+        "mean_se_T": 0.003732,
+        "p95_T": 0.29936,
+        "home_pct": 10.156,
+        "home_se_pp": 1.090719,
+        "wins": {
+          "aux": 690,
+          "gpu": 39,
+          "cpu": 39
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.12429,
+        "mean_se_T": 0.001619,
+        "p95_T": 0.38214,
+        "home_pct": 10.173,
+        "home_se_pp": 0.375079,
+        "wins": {
+          "aux": 5519,
+          "gpu": 292,
+          "cpu": 333
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.00252,
+        "mean_se_T": 0.000875,
+        "p95_T": 3.02188,
+        "home_pct": 79.973,
+        "home_se_pp": 0.041483,
+        "wins": {
+          "aux": 39375,
+          "gpu": 78594,
+          "cpu": 78639
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 1.26017,
+        "mean_se_T": 0.049266,
+        "p95_T": 3.93916,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 387,
+          "cpu": 381
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 1.25807,
+        "mean_se_T": 0.016007,
+        "p95_T": 3.88981,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3073,
+          "cpu": 3071
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.25325,
+        "mean_se_T": 0.000936,
+        "p95_T": 3.79081,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98412,
+          "cpu": 98196
+        }
+      }
+    },
+    "separate_aux0.333_gpu0.9_pool9": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 694,
+          "cpu": 74
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.11917,
+        "mean_se_T": 0.013303,
+        "p95_T": 3.30083,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 5486,
+          "cpu": 658
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.5001,
+        "mean_se_T": 0.001124,
+        "p95_T": 4.5534,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98333,
+          "cpu": 98275
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.10414,
+        "mean_se_T": 0.003783,
+        "p95_T": 0.30351,
+        "home_pct": 8.594,
+        "home_se_pp": 1.012003,
+        "wins": {
+          "aux": 702,
+          "gpu": 37,
+          "cpu": 29
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.12644,
+        "mean_se_T": 0.001637,
+        "p95_T": 0.3879,
+        "home_pct": 8.691,
+        "home_se_pp": 0.35335,
+        "wins": {
+          "aux": 5610,
+          "gpu": 261,
+          "cpu": 273
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.00322,
+        "mean_se_T": 0.000885,
+        "p95_T": 3.01924,
+        "home_pct": 66.671,
+        "home_se_pp": 0.040055,
+        "wins": {
+          "aux": 65527,
+          "gpu": 65523,
+          "cpu": 65558
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 1.51211,
+        "mean_se_T": 0.058048,
+        "p95_T": 4.74984,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 385,
+          "cpu": 383
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 1.50671,
+        "mean_se_T": 0.019056,
+        "p95_T": 4.68303,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3085,
+          "cpu": 3059
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.50399,
+        "mean_se_T": 0.001116,
+        "p95_T": 4.55102,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98385,
+          "cpu": 98223
+        }
+      }
+    },
+    "separate_aux0.333_gpu0.6_pool3": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 463,
+          "cpu": 305
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.04746,
+        "mean_se_T": 0.012625,
+        "p95_T": 3.08887,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3655,
+          "cpu": 2489
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.5003,
+        "mean_se_T": 0.001127,
+        "p95_T": 4.55651,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98332,
+          "cpu": 98276
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.27442,
+        "mean_se_T": 0.009992,
+        "p95_T": 0.80444,
+        "home_pct": 19.141,
+        "home_se_pp": 1.420514,
+        "wins": {
+          "aux": 621,
+          "gpu": 59,
+          "cpu": 88
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.31275,
+        "mean_se_T": 0.004005,
+        "p95_T": 0.95212,
+        "home_pct": 20.443,
+        "home_se_pp": 0.489119,
+        "wins": {
+          "aux": 4888,
+          "gpu": 611,
+          "cpu": 645
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.00323,
+        "mean_se_T": 0.000885,
+        "p95_T": 3.01926,
+        "home_pct": 66.676,
+        "home_se_pp": 0.040018,
+        "wins": {
+          "aux": 65518,
+          "gpu": 65526,
+          "cpu": 65564
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 1.5094,
+        "mean_se_T": 0.057914,
+        "p95_T": 4.75662,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 386,
+          "cpu": 382
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 1.50494,
+        "mean_se_T": 0.019046,
+        "p95_T": 4.66738,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3075,
+          "cpu": 3069
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.50406,
+        "mean_se_T": 0.001121,
+        "p95_T": 4.55031,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98401,
+          "cpu": 98207
+        }
+      }
+    },
+    "separate_aux0.333_gpu0.6_pool27": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 463,
+          "cpu": 305
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.04746,
+        "mean_se_T": 0.012625,
+        "p95_T": 3.08887,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3655,
+          "cpu": 2489
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.5003,
+        "mean_se_T": 0.001127,
+        "p95_T": 4.55651,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98332,
+          "cpu": 98276
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.0364,
+        "mean_se_T": 0.001321,
+        "p95_T": 0.10616,
+        "home_pct": 2.474,
+        "home_se_pp": 0.560866,
+        "wins": {
+          "aux": 749,
+          "gpu": 10,
+          "cpu": 9
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.04564,
+        "mean_se_T": 0.000592,
+        "p95_T": 0.14026,
+        "home_pct": 3.125,
+        "home_se_pp": 0.213597,
+        "wins": {
+          "aux": 5952,
+          "gpu": 93,
+          "cpu": 99
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.00321,
+        "mean_se_T": 0.000884,
+        "p95_T": 3.01829,
+        "home_pct": 66.678,
+        "home_se_pp": 0.040302,
+        "wins": {
+          "aux": 65513,
+          "gpu": 65488,
+          "cpu": 65607
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 1.50887,
+        "mean_se_T": 0.057949,
+        "p95_T": 4.75747,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 389,
+          "cpu": 379
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 1.50539,
+        "mean_se_T": 0.019044,
+        "p95_T": 4.65833,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3086,
+          "cpu": 3058
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.50391,
+        "mean_se_T": 0.001119,
+        "p95_T": 4.54843,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98413,
+          "cpu": 98195
+        }
+      }
+    },
+    "recent64_aux0.333_gpu0.6_pool9": {
+      "before_first": {
+        "sample": 768,
+        "mean_T": 0.97508,
+        "mean_se_T": 0.034418,
+        "p95_T": 2.81633,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 463,
+          "cpu": 305
+        }
+      },
+      "before_first8": {
+        "sample": 6144,
+        "mean_T": 1.01014,
+        "mean_se_T": 0.011755,
+        "p95_T": 3.01354,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3684,
+          "cpu": 2460
+        }
+      },
+      "before_settled": {
+        "sample": 196608,
+        "mean_T": 1.00016,
+        "mean_se_T": 0.000752,
+        "p95_T": 3.03611,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98362,
+          "cpu": 98246
+        }
+      },
+      "online_first": {
+        "sample": 768,
+        "mean_T": 0.10065,
+        "mean_se_T": 0.003658,
+        "p95_T": 0.29359,
+        "home_pct": 12.63,
+        "home_se_pp": 1.199467,
+        "wins": {
+          "aux": 671,
+          "gpu": 52,
+          "cpu": 45
+        }
+      },
+      "online_first8": {
+        "sample": 6144,
+        "mean_T": 0.12035,
+        "mean_se_T": 0.00156,
+        "p95_T": 0.36852,
+        "home_pct": 11.963,
+        "home_se_pp": 0.394117,
+        "wins": {
+          "aux": 5409,
+          "gpu": 332,
+          "cpu": 403
+        }
+      },
+      "online_settled": {
+        "sample": 196608,
+        "mean_T": 1.00319,
+        "mean_se_T": 0.000881,
+        "p95_T": 3.01997,
+        "home_pct": 66.677,
+        "home_se_pp": 0.04024,
+        "wins": {
+          "aux": 65515,
+          "gpu": 65527,
+          "cpu": 65566
+        }
+      },
+      "after_first": {
+        "sample": 768,
+        "mean_T": 1.50825,
+        "mean_se_T": 0.057772,
+        "p95_T": 4.77854,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 388,
+          "cpu": 380
+        }
+      },
+      "after_first8": {
+        "sample": 6144,
+        "mean_T": 1.50468,
+        "mean_se_T": 0.019022,
+        "p95_T": 4.68842,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 3081,
+          "cpu": 3063
+        }
+      },
+      "after_settled": {
+        "sample": 196608,
+        "mean_T": 1.00261,
+        "mean_se_T": 0.000746,
+        "p95_T": 3.03187,
+        "home_pct": 100.0,
+        "home_se_pp": 0.0,
+        "wins": {
+          "aux": 0,
+          "gpu": 98393,
+          "cpu": 98215
+        }
+      }
+    }
+  }
+}

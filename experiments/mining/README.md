@@ -4,6 +4,8 @@
 
 **[Elfogadott és elvégzett közös próba](DUAL.md).** Az önálló és az egyesített munkát 24 futásban ellenőriztük blokkmentés előtt és helyreállításkor. A Bitcoin-formátumú szülőadatokat helyben állítottuk elő. A korábbi mérés alább kontrollként marad meg.
 
+[Három bányászati mód és a BTC-pool belépésének, kiesésének próbája](Q15_MULTI.md) · [Three-mode proof and pool-capacity trial](Q15_MULTI.md#english)
+
 <a id="rangsor"></a>
 ## Q15 · Bányászati lehetőségek sorrendje
 

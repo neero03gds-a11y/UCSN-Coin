@@ -1,0 +1,89 @@
+{
+  "upstream_vectors": 2,
+  "positive_proofs": 9,
+  "wrong_job_rejections": 9,
+  "modified_proof_rejections": 9,
+  "rounds": [
+    {
+      "height": 1,
+      "selected": "aux",
+      "tip": "0de58d6ba185e994527d02f94d0f68f429b5e668fc3237917c50a8cf4b33f572",
+      "proofs": {
+        "aux": {
+          "kind": "aux",
+          "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfe19cda937159800993fdf8db2dc4f5e0d39690331b4fef93cf804e89bd687ece80e14e68ffff001d00000000",
+          "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d80a79555c68eb99b3ee8f3d4d41f25c138a3f1af66e53c074a68b68cf8d1906d0200000007000000ffffffff010000000000000000016a00000000",
+          "chain": [
+            "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+          ],
+          "branch": [
+            "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+          ]
+        },
+        "kawpow": {
+          "nonce": 4,
+          "mix": "1813c135f38d0aa37e3f4ac21fcca5770bee74e431cea554c90fb86e758ec2ba",
+          "digest": "1d6ec77b0f7267ce266ee2ef45bbd727ed82bc5ecef384a85d53b96c20df7c47"
+        },
+        "randomx": {
+          "nonce": 1,
+          "digest": "1062ebba2979fb48a94fc7e670234bd3a9b5ecc623eeceec4a33818dbe639af5"
+        }
+      }
+    },
+    {
+      "height": 2,
+      "selected": "kawpow",
+      "tip": "2c39223b66884e2aca6dd49823cbec0b753953e3fffb23b92ef8b2ea20cec2d0",
+      "proofs": {
+        "aux": {
+          "kind": "aux",
+          "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfbfde419fa57315711da3c056d71f419a697b475c6ba835ada8c6795940a76a9a80e14e68ffff001d01000000",
+          "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6db79432a6199171f54768da585c7a38340e24b54d093abefc7dfe2845fc87b7e40200000007000000ffffffff010000000000000000016a00000000",
+          "chain": [
+            "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+          ],
+          "branch": [
+            "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+          ]
+        },
+        "kawpow": {
+          "nonce": 0,
+          "mix": "f29cbf2d9071df2b44c303c7b9019a778031a07a6b2bbf7599a2dd5d6bd423c0",
+          "digest": "3acba2ac22d893634a7ec778e2f3681f468cf73df7ae142bbdc2dc3631a76ff5"
+        },
+        "randomx": {
+          "nonce": 1,
+          "digest": "4d4f1192724669e9e7025ab6086fdb5ba202f0a53642f1e8172d4db8efdded05"
+        }
+      }
+    },
+    {
+      "height": 3,
+      "selected": "randomx",
+      "tip": "571ebdd3f0a5df6c7d943605e82c7a26ddaf63b4933ec5a8a4463a809352bee6",
+      "proofs": {
+        "aux": {
+          "kind": "aux",
+          "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf1f92d53010500262057f0b8ab35544e80098791578ab631783e5949d2667dd5a80e14e68ffff001d01000000",
+          "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d4ea77844f025d2d179e14aaa3fc61483954c4528ec4b17ee72fcbaf32346bd760200000007000000ffffffff010000000000000000016a00000000",
+          "chain": [
+            "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+          ],
+          "branch": [
+            "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+          ]
+        },
+        "kawpow": {
+          "nonce": 1,
+          "mix": "a0859db3459151c2a662488a78eecf3ed88230efd529f2b49d0a41e3b916283b",
+          "digest": "0a189813dc85c9ce112041717555f4e7eb9ef109c1e448361c7529585a622654"
+        },
+        "randomx": {
+          "nonce": 4,
+          "digest": "1c86f277860b5ca1b5e72331b27a14ea3ffd084da85de6dfb3272f785f0c8b3e"
+        }
+      }
+    }
+  ]
+}
