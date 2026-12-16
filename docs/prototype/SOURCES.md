@@ -312,3 +312,5 @@ The goal at this revision was to preserve financial outcomes across routing and 
 [Fogadói értesítés / Recipient hold notice](../../experiments/mining/Q17_HOLD_DELIVERY.md) · [Paired timings](../../experiments/mining/q17_hold_delivery.json).
 
 [V2 fizetési várakozás és útválasztás / Payment barriers and fourth route](../../experiments/mining/Q17_PAYMENT_ROUTE.md) · [Paired timings](../../experiments/mining/q17_payment_route.json).
+
+[Q17 teljes leállás / Full mining pause](../../experiments/mining/Q17_RESTART.md) · [Results and controls](../../experiments/mining/q17_restart.json).
