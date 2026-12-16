@@ -143,6 +143,8 @@ Rögzítsük a munkafeladatot, bizonyítékot, célértéket, nehézségállít�
 
 **Lezárás.** Ugyanazt a bizonyítékot minden node egyformán ellenőrzi. Az érvénytelen, lejárt vagy ismételt munka kezelése determinisztikus. Versengő blokkok mellett a jogosító blokkszám, kibocsátás, maradvány és a kifizetések összege ellenőrizhető. A hardver kiválasztása az S07 eredményeitől is függ.
 
+Két külön, érvényes és elfogadott blokk azonos koordinátán is külön-külön jogosult az ütemezett blokkjutalomra. A közös tranzakció és díja egyszer könyvelhető. A [Q18 könyvelési próba](../../experiments/mining/q18_shared_coordinate.py) hat beérkezési sorrendben, második munkabizonyítékkal és ismételt beadással is ezt adta. Az elfogadott blokkpár a próba bemenete; a DAG véglegesítése és a díj termelők közötti felosztása külön kérdés.
+
 <a id="s05"></a>
 ### S05 · Önállóan indítható node
 

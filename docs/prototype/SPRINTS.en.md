@@ -143,6 +143,8 @@ Specify work, proof, target, difficulty adjustment, independent work ranges, blo
 
 **Completion.** All nodes verify the same proof identically. Handling invalid, late and repeated work is deterministic. Verify eligible block count, issuance, remainders and total payouts under competing blocks. Hardware selection also depends on S07.
 
+Two distinct valid accepted blocks at one coordinate each earn their scheduled block subsidy. A shared transaction and its fee are booked once. The [Q18 accounting fixture](../../experiments/mining/q18_shared_coordinate.py) reproduced this in six arrival orders including alternate and duplicate work. It assumes the accepted pair; DAG finalization and fee allocation between producers are outside the trial.
+
 <a id="s05"></a>
 ### S05 · Standalone node
 
