@@ -25,7 +25,7 @@ def settle(block, start, pools, manifest):
     return latency
 
 
-def settle_on_feed(mesh, feed, start, manifest):
+def settle_on_feed(mesh, feed, start, manifest, *, payment_pending=None):
     mesh.t = start - WARM
     while mesh.t < start:
         feed.step()
@@ -34,7 +34,11 @@ def settle_on_feed(mesh, feed, start, manifest):
     def loaded_drain(*, until=None):
         if until is not None:
             return native_drain(until=until)
-        while mesh.cpu.pending() or any(mesh.queues.values()):
+        def pending():
+            return mesh.cpu.pending() or any(mesh.queues.values())
+
+        wait_for = payment_pending if payment_pending is not None else pending
+        while wait_for():
             feed.step()
 
     with tempfile.TemporaryDirectory() as work, ExitStack() as stack:

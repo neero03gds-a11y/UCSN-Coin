@@ -51,7 +51,7 @@ class Mesh:
                     edge in self.extra), "unregistered edge")
             self.queues[edge].append((kind, path, raw, deliver))
 
-    def message(self, kind, s, d, body, deliver):
+    def message_path(self, kind, s, d, body):
         if s == d:
             path = [s]
         elif kind == SYSTEM:
@@ -61,6 +61,10 @@ class Mesh:
                 v for a, b in zip(legs, legs[1:]) for v in nx.shortest_path(self.base, a, b)[1:]]
         else:
             path = nx.shortest_path(self.base, s, d)
+        return path
+
+    def message(self, kind, s, d, body, deliver):
+        path = self.message_path(kind, s, d, body)
         pieces = fragment(body)
         received = []
 
