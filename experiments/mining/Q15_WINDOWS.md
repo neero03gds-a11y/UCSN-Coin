@@ -54,3 +54,34 @@ cmp q15_windows_holdout.csv /tmp/ucsn-q15-windows-holdout.csv
 ## English
 
 Thirteen trailing-block windows, seven capacity scenarios and two independent sets of 768 paths were simulated. The 40-block window was the fastest common qualifying candidate for a 9× pool. At 27×, 48 was the shortest tested window keeping the early false-inactive share below the illustrative 5% threshold on both seed sets. It confirmed recovery after pool exit within 96 blocks in the primary cases, versus up to 120 for the 64-block window. Equal per-algorithm block shares are a policy choice. They preserve participation of different algorithms but do not imply equal energy returns or independent ownership. A simultaneous hundredfold collapse in a local lane's capacity still left roughly one in ten paths without a win for that lane throughout the 512-block online phase. No production parameter or hardware performance was established.
+
+<a id="v2"></a>
+## A 48 blokkos szabály a v2-ben
+
+A `q15-active48-v2-lab-v1` v2-profilban minden ág külön célértéket kap. A blokkot az eredeti feladat célértékével ellenőrizzük. A véglegesítéskor csak a nyertes ág célértéke változik. A számításhoz a megelőző 48 véglegesített bányászott blokkban képviselt különböző ágak számát használjuk. Az üres lezárás nem lépteti az ablakot. Az egy lezárásba kerülő bányászott blokkok a hitelesített sorrendben számítanak. A 48 blokkon át kimaradó ág az utolsó saját célértékével térhet vissza.
+
+A laborban a célzott hálózati blokköz T = 1 s. A kezdő célérték mindhárom ágon 2²⁴⁸ − 1. Az ág első találata rögzíti a kezdőidőt. Minden későbbi találatnál a saját előző találat óta eltelt mediánidőt elosztjuk az aktív ágak számával. Az így kapott időből legfeljebb 8T-t veszünk figyelembe, majd levonunk 1T-t. Az ág az időeltéréseket hatod-ezredmásodpercekben összegzi. A szorzó a Q17 szabályát követi, 8T felezési idővel és 1/256 oktávra lefelé kerekített kitevővel. A blokkellenőrzés és a napló újraszámolása egész számokkal történik. A mérésben a következő találat valószínűsége mindig a ténylegesen kiszámolt új célértéktől függ.
+
+**Poolbelépés és -kiesés.** Esetenként 768 független pálya, pályánként háromszor 512 blokk. A változatlan helyi kapacitás megoszlása az alapesetben GPU 60%, CPU 40%. A BTC-pool működés közben a két helyi ág együttes induló effektív kapacitásának kilencszeresét adja hozzá. A kontrollban ugyanazokat a véletlen számokat és egy közös célértéket használtunk. A százalékok az adott szakasz bányászott blokkjainak megoszlását mutatják. [Futtató](q15_active48_capacity.py) · [Blokkszámok és átlagok](q15_active48_capacity.json)
+
+| Szakasz | Átlagos blokköz (T) | BTC-AuxPoW | GPU / KAWPOW | CPU / RandomX |
+|---|---:|---:|---:|---:|
+| Belépés előtt, utolsó 256 blokk | 1,000 | 0% | 50,03% | 49,97% |
+| Belépés után, első 8 | 0,120 | 88,04% | 5,40% | 6,56% |
+| Pool működik, utolsó 256 | 1,003 | 33,32% | 33,33% | 33,35% |
+| Kiesés után, első 8 | 1,505 | 0% | 50,13% | 49,87% |
+| Kiesés után, utolsó 256 | 1,003 | 0% | 50,05% | 49,95% |
+
+A blokkidő visszaállását belépés után a 120., kiesés után a 96. blokknál erősítette meg a három egymást követő nyolcblokkos csoport ±10%-os feltétele (75,0 és 126,8 T eltelt idő). A közös célértékű kontrollnál ez 72 és 48 blokk volt, de az első BTC nélküli blokkra átlagosan 10,05 T-t kellett várni. Az ágankénti szabállyal ugyanez 1,51 T. A kontrollban a pool működése alatt a záró megoszlás BTC 89,96%, GPU 6,04%, CPU 4,00%.
+
+Az 1%-os helyi induló kapacitású CPU-ág a pool működése alatt az utolsó 256 blokk 33,02%-át, kiesése után 49,96%-át adta. Az 1%-os GPU-ág tükörpróbájában 33,23% és 50,05% adódott. A gyenge ág felzárkózása időbe telt. A pool belépése előtti 512 blokk utolsó felében az 1%-os CPU 39,43%-nál, az 1%-os GPU 39,44%-nál járt. Ezek feltételezett effektív találati rátákkal mért algoritmusonkénti blokkarányok. A részt vevő háztartások számát, energiaigényét és bevételét a modellből nem lehet meghatározni.
+
+A folyamatos és az újraindított v2-próba ugyanazt az 55 bányászott blokkot és egy üres lezárást dolgozza fel. A próba minden blokknál ellenőrzi a három replika és a két naplóból felépített csomópont egyezését, az ágak célértékeit és a blokkonként egyszer járó 50 UCSN alapjutalmat. Mindhárom ágon külön ellenőrzi a változás után talált bizonyítékot a korábbi kezdő célértékkel is. A rögzített sorrendben 49 BTC-, 3 KAWPOW- és 3 RandomX-blokk összesen 2750 UCSN alapjutalmat eredményezett. Az 56. lezárás azonosítója `2c8914662382006f456af2fec1eed4ef733bf494e2651aae7f39093cc98cfb54`.
+
+A Bitcoin Core regtest négy egymást követő BTC-szülőblokkot fogadott el három különböző UCSN-célérték mellett. A három replika naplója és egyenlege egyezett. A Bitcoin Core leállítása után a helyreállított csomópont a beágyazott bizonyítékokból ugyanezt az eredményt számolta ki.
+
+**Reprodukció.** A repó gyökeréből a `python -B -m experiments.mining.q15_active48_capacity` parancs a fenti mérések JSON-adatait állítja elő. A v2-próbához a [natív ellenőrzőkönyvtárak](Q15_MULTI.md) szükségesek. Az `experiments/mining` mappából a `python -B -m unittest -v test_q15_active48` futtatja a határeseteket, a folyamatos bányászatot, a visszatérés előtti folyamat-újraindítást és a két naplóból végzett független helyreállítást. [V2-szabály](q15_active48.py) · [Integrációs próba](test_q15_active48.py)
+
+### English · v2
+
+The opt-in v2 profile binds three independent targets and a trailing 48-mined-block activity window into genesis. Empty checkpoints do not advance it. The next valid block on a returning lane uses its original target. The test compares continuous execution against a cold restart and a fresh two-journal rebuild, checking every target against an independent decimal oracle. The paired capacity experiment uses the same integer transition as the node. With a 9× BTC pool, the first eight blocks averaged 0.120 T on entry and 1.505 T on exit. Settled online block shares were BTC 33.32%, GPU 33.33%, CPU 33.35%. After exit GPU and CPU reached 50.05% and 49.95%. Block time satisfied the three-bin recovery condition at 120 and 96 blocks respectively. This experiment models effective capacity; it does not measure mining devices.

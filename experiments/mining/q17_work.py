@@ -22,13 +22,19 @@ PARAMETERS = dict(interval_ms=INTERVAL_MS, half_life_ms=HALF_LIFE_MS, gap_cap_ms
 def target_at(error_ms):
     """Floor the exponent to 1/256 octave, then floor the scaled target exactly."""
     exponent = error_ms * EXPONENT_STEPS // HALF_LIFE_MS
-    if exponent <= -TARGET.bit_length() * EXPONENT_STEPS:
+    return scaled_target(TARGET, exponent)
+
+
+@lru_cache(maxsize=4096)
+def scaled_target(base, exponent):
+    """Integer floor of base * 2**(exponent/256), clamped to a valid work target."""
+    if exponent <= -base.bit_length() * EXPONENT_STEPS:
         return 1
-    if exponent >= (257 - TARGET.bit_length()) * EXPONENT_STEPS:
+    if exponent >= (257 - base.bit_length()) * EXPONENT_STEPS:
         return MAX_TARGET
-    # (TARGET * 2**(exponent/256))**256 is an integer or a dyadic fraction.
+    # (base * 2**(exponent/256))**256 is an integer or a dyadic fraction.
     # Dropping its fractional part cannot change the floor of its 256th root.
-    power = TARGET ** EXPONENT_STEPS
+    power = base ** EXPONENT_STEPS
     power = power << exponent if exponent >= 0 else power >> -exponent
     for _ in range(8):
         power = isqrt(power)

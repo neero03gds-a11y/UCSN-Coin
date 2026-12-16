@@ -83,10 +83,10 @@ def calculate(lib, mode, task, height, nonce):
     return dict(nonce=nonce, digest=digest.hex())
 
 
-def mine(lib, mode, task, height):
+def mine(lib, mode, task, height, attempts=256):
     if mode == "aux":
         return solve(task, "aux")
-    for nonce in range(256):
+    for nonce in range(attempts):
         proof = calculate(lib, mode, task, height, nonce)
         if int(proof["digest"], 16) <= task.target:
             return proof

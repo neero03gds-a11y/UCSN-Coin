@@ -24,6 +24,10 @@ def work_profile(scenario, variant=None):
         sys.path.insert(0, root)
     from experiments.mining import auxpow, q17_work
     from experiments.mining import q15_v2_work
+    from experiments.mining import q15_active48
+    if scenario["work_profile"] == q15_active48.PROFILE:
+        require(variant == "r2_v2" and __debug__, "48-block multi-work requires the v2 lab")
+        return q15_active48
     if scenario["work_profile"] == q15_v2_work.PROFILE:
         require(variant == "r2_v2" and __debug__, "Q15 multi requires the v2 lab")
         return q15_v2_work

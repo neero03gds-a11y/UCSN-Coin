@@ -50,7 +50,10 @@ class Rules:
         return Job(self.network, sha256(self.encode(candidate)).digest(), TARGET)
 
     def seal(self, candidate, mode):
-        job = self.job(candidate)
+        proof = self.make_proof(candidate, mode, self.job(candidate))
+        return self.encode(dict(candidate, work=dict(mode=mode, proof=proof)))
+
+    def make_proof(self, candidate, mode, job, attempts=256):
         if mode == "aux":
             directory = os.environ.get("UCSN_Q15_REGTEST_DIR")
             if directory:
@@ -62,16 +65,18 @@ class Rules:
             else:
                 proof = auxpow.solve(job, mode)
         elif mode in ("kawpow", "randomx"):
-            proof = native_call(self.network, native.mine, mode, job, candidate["k"])
+            proof = native_call(self.network, native.mine, mode, job, candidate["k"], attempts)
         else:
             raise ValueError("unsupported Q15 mode")
-        return self.encode(dict(candidate, work=dict(mode=mode, proof=proof)))
+        return proof
 
     def check(self, candidate, work):
         if type(work) is not dict or set(work) != {"mode", "proof"} or type(work["proof"]) is not dict:
             return False
         mode, proof = work["mode"], work["proof"]
-        job = self.job(candidate)
+        return self.verify_proof(candidate, mode, proof, self.job(candidate))
+
+    def verify_proof(self, candidate, mode, proof, job):
         if mode == "aux":
             if proof.get("kind") != "aux":
                 return False

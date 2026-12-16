@@ -332,3 +332,5 @@ The goal at this revision was to preserve financial outcomes across routing and 
 [V2 fizetési várakozás és útválasztás / Payment barriers and fourth route](../../experiments/mining/Q17_PAYMENT_ROUTE.md) · [Paired timings](../../experiments/mining/q17_payment_route.json).
 
 [Q17 teljes leállás / Full mining pause](../../experiments/mining/Q17_RESTART.md) · [Results and controls](../../experiments/mining/q17_restart.json).
+
+[Q15/Q17 v2 · 48 bányászott blokkos aktivitási ablak / 48-block activity window](../../experiments/mining/Q15_WINDOWS.md#v2) · [Paired capacity measurements](../../experiments/mining/q15_active48_capacity.json).

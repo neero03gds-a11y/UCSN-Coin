@@ -1,0 +1,411 @@
+{
+  "window": 48,
+  "seeds": [
+    402,
+    403,
+    404,
+    405
+  ],
+  "paths_per_seed": 192,
+  "blocks_per_phase": 512,
+  "interval_ms": 1000,
+  "capacities_gpu_cpu_pool": {
+    "baseline": [
+      0.6,
+      0.4,
+      9
+    ],
+    "weak_cpu": [
+      0.99,
+      0.01,
+      9
+    ],
+    "weak_gpu": [
+      0.01,
+      0.99,
+      9
+    ]
+  },
+  "cases": {
+    "baseline": {
+      "before": {
+        "recovery_blocks": 24,
+        "recovery_T": 24.447,
+        "first": {
+          "mean_T": 0.97508,
+          "blocks": 768,
+          "wins": {
+            "aux": 0,
+            "kawpow": 463,
+            "randomx": 305
+          }
+        },
+        "first8": {
+          "mean_T": 1.01014,
+          "blocks": 6144,
+          "wins": {
+            "aux": 0,
+            "kawpow": 3684,
+            "randomx": 2460
+          }
+        },
+        "settled": {
+          "mean_T": 1.00016,
+          "blocks": 196608,
+          "wins": {
+            "aux": 0,
+            "kawpow": 98362,
+            "randomx": 98246
+          }
+        }
+      },
+      "online": {
+        "recovery_blocks": 120,
+        "recovery_T": 75.007,
+        "first": {
+          "mean_T": 0.10065,
+          "blocks": 768,
+          "wins": {
+            "aux": 671,
+            "kawpow": 52,
+            "randomx": 45
+          }
+        },
+        "first8": {
+          "mean_T": 0.12035,
+          "blocks": 6144,
+          "wins": {
+            "aux": 5409,
+            "kawpow": 332,
+            "randomx": 403
+          }
+        },
+        "settled": {
+          "mean_T": 1.00319,
+          "blocks": 196608,
+          "wins": {
+            "aux": 65516,
+            "kawpow": 65528,
+            "randomx": 65564
+          }
+        }
+      },
+      "after": {
+        "recovery_blocks": 96,
+        "recovery_T": 126.801,
+        "first": {
+          "mean_T": 1.50812,
+          "blocks": 768,
+          "wins": {
+            "aux": 0,
+            "kawpow": 388,
+            "randomx": 380
+          }
+        },
+        "first8": {
+          "mean_T": 1.5047,
+          "blocks": 6144,
+          "wins": {
+            "aux": 0,
+            "kawpow": 3080,
+            "randomx": 3064
+          }
+        },
+        "settled": {
+          "mean_T": 1.00262,
+          "blocks": 196608,
+          "wins": {
+            "aux": 0,
+            "kawpow": 98403,
+            "randomx": 98205
+          }
+        }
+      }
+    },
+    "weak_cpu": {
+      "before": {
+        "recovery_blocks": 24,
+        "recovery_T": 24.813,
+        "first": {
+          "mean_T": 0.97508,
+          "blocks": 768,
+          "wins": {
+            "aux": 0,
+            "kawpow": 758,
+            "randomx": 10
+          }
+        },
+        "first8": {
+          "mean_T": 1.00749,
+          "blocks": 6144,
+          "wins": {
+            "aux": 0,
+            "kawpow": 6086,
+            "randomx": 58
+          }
+        },
+        "settled": {
+          "mean_T": 1.08878,
+          "blocks": 196608,
+          "wins": {
+            "aux": 0,
+            "kawpow": 119079,
+            "randomx": 77529
+          }
+        }
+      },
+      "online": {
+        "recovery_blocks": 112,
+        "recovery_T": 68.523,
+        "first": {
+          "mean_T": 0.10083,
+          "blocks": 768,
+          "wins": {
+            "aux": 672,
+            "kawpow": 53,
+            "randomx": 43
+          }
+        },
+        "first8": {
+          "mean_T": 0.12066,
+          "blocks": 6144,
+          "wins": {
+            "aux": 5415,
+            "kawpow": 362,
+            "randomx": 367
+          }
+        },
+        "settled": {
+          "mean_T": 1.00551,
+          "blocks": 196608,
+          "wins": {
+            "aux": 65826,
+            "kawpow": 65861,
+            "randomx": 64921
+          }
+        }
+      },
+      "after": {
+        "recovery_blocks": 96,
+        "recovery_T": 126.875,
+        "first": {
+          "mean_T": 1.5131,
+          "blocks": 768,
+          "wins": {
+            "aux": 0,
+            "kawpow": 386,
+            "randomx": 382
+          }
+        },
+        "first8": {
+          "mean_T": 1.50756,
+          "blocks": 6144,
+          "wins": {
+            "aux": 0,
+            "kawpow": 3087,
+            "randomx": 3057
+          }
+        },
+        "settled": {
+          "mean_T": 1.00266,
+          "blocks": 196608,
+          "wins": {
+            "aux": 0,
+            "kawpow": 98381,
+            "randomx": 98227
+          }
+        }
+      }
+    },
+    "weak_gpu": {
+      "before": {
+        "recovery_blocks": 24,
+        "recovery_T": 24.777,
+        "first": {
+          "mean_T": 0.97508,
+          "blocks": 768,
+          "wins": {
+            "aux": 0,
+            "kawpow": 7,
+            "randomx": 761
+          }
+        },
+        "first8": {
+          "mean_T": 1.00712,
+          "blocks": 6144,
+          "wins": {
+            "aux": 0,
+            "kawpow": 53,
+            "randomx": 6091
+          }
+        },
+        "settled": {
+          "mean_T": 1.09547,
+          "blocks": 196608,
+          "wins": {
+            "aux": 0,
+            "kawpow": 77549,
+            "randomx": 119059
+          }
+        }
+      },
+      "online": {
+        "recovery_blocks": 112,
+        "recovery_T": 68.499,
+        "first": {
+          "mean_T": 0.10088,
+          "blocks": 768,
+          "wins": {
+            "aux": 674,
+            "kawpow": 46,
+            "randomx": 48
+          }
+        },
+        "first8": {
+          "mean_T": 0.12078,
+          "blocks": 6144,
+          "wins": {
+            "aux": 5424,
+            "kawpow": 302,
+            "randomx": 418
+          }
+        },
+        "settled": {
+          "mean_T": 1.00403,
+          "blocks": 196608,
+          "wins": {
+            "aux": 65610,
+            "kawpow": 65339,
+            "randomx": 65659
+          }
+        }
+      },
+      "after": {
+        "recovery_blocks": 96,
+        "recovery_T": 126.809,
+        "first": {
+          "mean_T": 1.50969,
+          "blocks": 768,
+          "wins": {
+            "aux": 0,
+            "kawpow": 387,
+            "randomx": 381
+          }
+        },
+        "first8": {
+          "mean_T": 1.50534,
+          "blocks": 6144,
+          "wins": {
+            "aux": 0,
+            "kawpow": 3071,
+            "randomx": 3073
+          }
+        },
+        "settled": {
+          "mean_T": 1.00267,
+          "blocks": 196608,
+          "wins": {
+            "aux": 0,
+            "kawpow": 98402,
+            "randomx": 98206
+          }
+        }
+      }
+    }
+  },
+  "shared_baseline": {
+    "before": {
+      "recovery_blocks": 24,
+      "recovery_T": 24.178,
+      "first": {
+        "mean_T": 0.97508,
+        "blocks": 768,
+        "wins": {
+          "aux": 0,
+          "kawpow": 463,
+          "randomx": 305
+        }
+      },
+      "first8": {
+        "mean_T": 1.0058,
+        "blocks": 6144,
+        "wins": {
+          "aux": 0,
+          "kawpow": 3693,
+          "randomx": 2451
+        }
+      },
+      "settled": {
+        "mean_T": 1.00045,
+        "blocks": 196608,
+        "wins": {
+          "aux": 0,
+          "kawpow": 118023,
+          "randomx": 78585
+        }
+      }
+    },
+    "online": {
+      "recovery_blocks": 72,
+      "recovery_T": 45.577,
+      "first": {
+        "mean_T": 0.103,
+        "blocks": 768,
+        "wins": {
+          "aux": 673,
+          "kawpow": 61,
+          "randomx": 34
+        }
+      },
+      "first8": {
+        "mean_T": 0.13498,
+        "blocks": 6144,
+        "wins": {
+          "aux": 5511,
+          "kawpow": 366,
+          "randomx": 267
+        }
+      },
+      "settled": {
+        "mean_T": 1.0023,
+        "blocks": 196608,
+        "wins": {
+          "aux": 176864,
+          "kawpow": 11872,
+          "randomx": 7872
+        }
+      }
+    },
+    "after": {
+      "recovery_blocks": 48,
+      "recovery_T": 84.668,
+      "first": {
+        "mean_T": 10.04952,
+        "blocks": 768,
+        "wins": {
+          "aux": 0,
+          "kawpow": 460,
+          "randomx": 308
+        }
+      },
+      "first8": {
+        "mean_T": 4.64203,
+        "blocks": 6144,
+        "wins": {
+          "aux": 0,
+          "kawpow": 3705,
+          "randomx": 2439
+        }
+      },
+      "settled": {
+        "mean_T": 1.00195,
+        "blocks": 196608,
+        "wins": {
+          "aux": 0,
+          "kawpow": 118349,
+          "randomx": 78259
+        }
+      }
+    }
+  }
+}
