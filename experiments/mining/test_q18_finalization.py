@@ -13,6 +13,10 @@ from ucsn_units import ATOMS
 
 
 class FinalizedSiblings(unittest.TestCase):
+    def test_payment_after_cold_start(self):
+        from q18_next_payment import main
+        self.assertTrue(main())
+
     def test_cold_start(self):
         from q18_cold_start import trial
         with TemporaryDirectory() as work:

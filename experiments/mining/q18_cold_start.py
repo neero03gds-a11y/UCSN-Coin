@@ -82,12 +82,13 @@ def journal_state(path):
         return j.records(), j.balances(), j.pending()
 
 
-def restart(channel, folder):
+def restart(channel, folder, catch_up_only):
     # This interpreter receives only a directory; no live objects or votes.
     out = folder / "run"
     before = [journal_state(out / f"replica{i}.db") for i in range(3)]
     cli = Path(__file__).resolve().parents[2] / "ucsn.py"
-    result = json.loads(subprocess.check_output([sys.executable, "-B", cli, "run", "--out", out]))
+    command = ["resume", out] if catch_up_only else ["run", "--out", out]
+    result = json.loads(subprocess.check_output([sys.executable, "-B", cli, *command]))
     states = [journal_state(out / f"replica{i}.db") for i in range(3)]
     assert states[0] == states[1] == states[2]
     assert all(state[2] is None for state in states)
@@ -182,7 +183,7 @@ def trial(cut, folder, *, next_block=None):
         assert state[1] == expected
         return state
     parent, child = SPAWN.Pipe()
-    fresh = SPAWN.Process(target=restart, args=(child, folder))
+    fresh = SPAWN.Process(target=restart, args=(child, folder, next_block is not None))
     fresh.start()
     child.close()
     try:

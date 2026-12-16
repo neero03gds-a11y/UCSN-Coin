@@ -54,9 +54,14 @@ A meglévő futási könyvtár a szokásos `python ucsn.py run --out <könyvtár
 
 A hibamentes kétszakaszos futásban Kriszti ugyanannak a címzettnek küldött 10, majd 1 UCSN-t (azonosítók: 0 és 3). A három tárolt napló, a tárcák egyenlege, az egyszeri 0,05 és 0,005 UCSN díj, valamint a három különböző blokk egyenként 50 UCSN normál jutalma egyezett az elvárással.
 
-Mindkét leállítási ponton külön folyamat állt le. A sikeres felzárkózás után a futtató a meglévő könyvtárhoz adta be az új fizetést tartalmazó bemenetet. Az indító a mentett munkaterheléstől való eltérés miatt elutasította. További kontrollként azonos, előre megadott kétlépéses bemenettel is elvégeztük a próbát: az első naplóbejegyzés ekkor bájtra egyezett a hibamentes referencia első bejegyzésével. Az újraindítás a meglévő lezárást ellenőrizte, a következő lépést nem futtatta. Mindkét esetben a három napló egymással egyezett, egyetlen lezárással. A második fizetés, díja és blokkjutalma hiányzott.
+A korábbi indító az első lezárás ellenőrzése után kilépett. A javított v2 futtató a három ellenőrzött napló végéről folytatja a munkát. A következő köteget a hitelesített sorrendhez fűzi, és az ellenőrzött blokkokból állítja vissza a szülőválasztást. Az új futások első naplóbejegyzése a genezishez kötődik, így később új fizetés adható be a lezárt előzmény átírása nélkül.
 
-A parancssori próba az összes vizsgált eset után 1-es kóddal tér vissza, ha bármelyik teljes napló vagy egyenleg eltér a hibamentes futástól. [Felzárkózás utáni fizetés próbája](q18_next_payment.py)
+| A leállítás helye | Az új 1 UCSN-es fizetés beadása | Eredmény |
+|---|---|---|
+| A harmadik szavazat előtt | Felzárkózás után, illetve előre megadott második szakaszban | Mindhárom teljes napló bájtra egyezett a hibamentes futással |
+| A második társ lezárása után | Felzárkózás után, illetve előre megadott második szakaszban | Mindhárom teljes napló bájtra egyezett a hibamentes futással |
+
+Mind a négy változatban a két díj összege 0,055 UCSN volt. Kriszti 20 UCSN induló egyenlegéből 8,945 UCSN maradt. Anna két külön blokkért, Béla egyért kapott blokkonként 50 UCSN normál jutalmat. Egy további indítás mindegyik változatban változatlanul hagyta a naplókat és az egyenlegeket. A régebbi futásokból hiányzó szimulációs időrés pontos értéke utólag nem rekonstruálható. Az új futások a szavazásnál ezt is mentik. [Felzárkózás utáni fizetés próbája](q18_next_payment.py)
 
 ## English
 
@@ -70,8 +75,11 @@ The reconnect trial drops a voter's traffic during either the initial inventory 
 
 Cold startup now revalidates and adopts a checkpoint from two independent matching peer journals, or resumes the saved vote and verifies the financial transition before committing. Both OS-process cuts produce the same journal as the uninterrupted reference. Running startup a second time verifies the committed prefix without posting again.
 
+With the next payment, both process cuts reproduced all three uninterrupted journals byte for byte, whether the 1 UCSN request was submitted after recovery or planned in advance. IDs 0 and 3 settled once each with fees of 0.05 and 0.005 UCSN. The sender retained 8.945 UCSN. Anna received two normal block subsidies and Béla one, each 50 UCSN for a distinct block. Launching the completed run again left every entry and balance unchanged. New v2 runs also save the simulation scheduler at the vote boundary for repeatable block timing.
+
 ```sh
 python experiments/mining/q18_cold_start.py
+python experiments/mining/q18_next_payment.py
 python experiments/mining/q18_voter_reconnect.py
 python experiments/mining/q18_peer_order.py
 python -m unittest discover -s experiments/mining -p test_q18_peers.py

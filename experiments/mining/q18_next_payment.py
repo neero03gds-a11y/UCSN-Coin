@@ -61,7 +61,8 @@ def inspect_run(folder):
             assert [j for j, in db.execute("SELECT j FROM first_payment ORDER BY j")] == ids
             assert all(db.execute("SELECT count(*) FROM blocks WHERE h=?", (h,)).fetchone() == (1,)
                        for h in seen_hashes)
-    return states, dict(height=len(log), ids=ids, fees_atoms=charged, distinct_rewarded_blocks=len(seen_hashes))
+    return states, dict(height=len(log), ids=ids, fees_atoms=charged, distinct_rewarded_blocks=len(seen_hashes),
+                        payer_balance_atoms=actual[2], checkpoint=log[-1][1])
 
 
 def main():
@@ -73,7 +74,6 @@ def main():
         reference, result = inspect_run(normal / "run")
         assert result["height"] == 2
         print(json.dumps(dict(case="uninterrupted", **result)))
-        passed = True
         for cut in ("before_vote", "after_quorum"):
             for planned in (False, True):
                 folder = root / f"{cut}-{planned}"
@@ -81,8 +81,7 @@ def main():
                 out = folder / "run"
                 initial, _ = inspect_run(out)
                 assert len(initial[0][0]) == 1
-                if planned:
-                    assert initial[0][0] == reference[0][0][:1]
+                assert initial[0][0] == reference[0][0][:1]
                 # Submit only after the healthy restart and the idempotence check.
                 data = fixture.decode((out / "startup.json").read_bytes())
                 data["blocks"] = [data["blocks"][0], next_payment()]
@@ -90,18 +89,19 @@ def main():
                 request.write_bytes(fixture.encode(data))
                 proc = subprocess.run([sys.executable, "-B", cli, "run", "--out", out,
                                        "--scenario", request], capture_output=True, text=True, timeout=90)
-                if proc.returncode:
-                    if "startup workload mismatch" not in proc.stderr:
-                        raise RuntimeError(proc.stderr[-2000:])
-                    actions = ["startup workload mismatch"]
-                else:
-                    actions = json.loads(proc.stdout)["actions"]
+                assert proc.returncode == 0, proc.stderr
+                actions = json.loads(proc.stdout)["actions"]
+                assert actions == ["verified", "appended"]
                 final, result = inspect_run(out)
                 assert final[0][0][:1] == initial[0][0]
-                passed &= final == reference
+                assert final == reference
+                # A further ordinary launch must not add another payment, fee or subsidy.
+                repeated = json.loads(subprocess.check_output([sys.executable, "-B", cli, "run", "--out", out]))
+                assert repeated["actions"] == ["verified", "verified"]
+                assert inspect_run(out)[0] == reference
                 print(json.dumps(dict(case=cut, predeclared=planned, actions=actions,
                                       matches_reference=final == reference, **result)))
-        return passed
+        return True
 
 
 if __name__ == "__main__":

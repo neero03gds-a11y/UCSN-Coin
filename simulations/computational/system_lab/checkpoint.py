@@ -41,6 +41,8 @@ def opening(scenario, *, indexed=False):
 
 
 def anchor(scenario, variant):
+    if variant == "r2_v2":
+        return digest([DOMAIN, variant, identity(scenario, variant)["genesis"]])
     return digest([DOMAIN, variant, scenario])
 
 
@@ -236,8 +238,9 @@ class Journal:
 
 class CheckpointReplay:
     """Derive the checkpoint body from signed inputs and a verified local prefix."""
-    def __init__(self, scenario, variant, path, stack):
+    def __init__(self, scenario, variant, path, stack, *, original=None):
         self.scenario, self.variant = scenario, variant
+        self.legacy_anchor = digest([DOMAIN, variant, original or scenario])
         self.engine = opening(scenario)
         self.prev, self.order_root = anchor(scenario, variant), batch.GENESIS
         self.runtime = i1.Runtime(len(scenario["opening"]), len(scenario["blocks"]))
@@ -252,6 +255,11 @@ class CheckpointReplay:
             self.peer.work_rules = profile.Rules(manifest, encode)
         self.system = SystemState(manifest["system_address"], self.runtime.owners)
         SystemIndex(self.peer, self.system.address, self.runtime.owners)
+
+    def check_parent(self, h, prev):
+        if h == 1 and self.variant == "r2_v2" and prev == self.legacy_anchor:
+            self.prev = prev
+        require(self.prev == prev, "wrong checkpoint predecessor")
 
     def derive(self, h, payload, siblings, cert, rejected):
         block = self.scenario["blocks"][h-1]
@@ -291,6 +299,7 @@ class CheckpointReplay:
         record = decode(raw)
         body = record["body"]
         require(height == h and digest(body) == root, "checkpoint chain")
+        self.check_parent(h, body["prev"])
         quorum(root, record["votes"])
         require(body == self.derive(h, body["payload"], body.get("siblings", []),
                                     body["batch"], body["rejected"]), "replay mismatch")
@@ -298,14 +307,14 @@ class CheckpointReplay:
         return record
 
 
-def recover(journals, scenario, variant, dest):
+def recover(journals, scenario, variant, dest, *, original=None):
     """Rebuild a new ledger from two matching independent logs. Never overwrite sources."""
     require(len(journals) in (2, 3) and len({id(j) for j in journals}) == len(journals), "independent logs required")
     require(variant in VARIANTS and not dest.exists(), "recovery target must be new")
     dest.mkdir()
     with ExitStack() as stack:
         stack.enter_context(payment_network(identity(scenario, variant)))
-        replay = CheckpointReplay(scenario, variant, dest / "blocks.db", stack)
+        replay = CheckpointReplay(scenario, variant, dest / "blocks.db", stack, original=original)
         target = Journal(dest / "recovered.db")
         stack.callback(target.close)
         system_seen = False

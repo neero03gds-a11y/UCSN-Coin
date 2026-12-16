@@ -14,9 +14,22 @@ from system_address import identity, join, SystemState, block_messages, work_pro
 from system_index import SystemIndex
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers, checkpoint_blocks, Finalized, lock_voters
 from checkpoint_lists import common_lists
+from continuation import atomic_json, workload, save_clock, restore_producer
 
 
 def execute(scenario, variant, directory, faults=True, *, notice_state=None, partitions=None, notice_factory=None):
+    restarting = variant == "r2_v2" and directory.is_dir()
+    if not restarting:
+        directory.mkdir()
+    with ExitStack() as stack:
+        if variant == "r2_v2":
+            stack.enter_context(lock_voters(directory))
+            if restarting:
+                scenario = workload(directory, scenario)
+        return run_locked(scenario, variant, directory, faults, notice_state, partitions, notice_factory, restarting)
+
+
+def run_locked(scenario, variant, directory, faults, notice_state, partitions, notice_factory, restarting):
     require(bool(scenario["blocks"]), "empty script")
     require(notice_factory is None or notice_state is not None, "custom notice driver needs durable state")
     require(not partitions or (notice_state is not None and
@@ -26,19 +39,22 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
     for block in scenario["blocks"]:
         require(block.get("work_mode") in ("direct", "aux") if profile else "work_mode" not in block,
                 "work mode and network profile disagree")
-    if variant == "r2_v2" and directory.is_dir():
-        from resume import catch_up
-        return catch_up(directory, scenario)
-    directory.mkdir()
-    if variant == "r2_v2":
-        (directory / "startup.json").write_bytes(encode(scenario))
+    if not restarting and variant == "r2_v2":
+        atomic_json(directory / "startup.json", scenario)
         (directory / "voters").mkdir()
     engines = [opening(scenario, indexed=True) for _ in old.MEMBERS]
     prev = anchor(scenario, variant)
     results = []
     with tempfile.TemporaryDirectory() as work, ExitStack() as stack:
-        if variant == "r2_v2":
-            stack.enter_context(lock_voters(directory))
+        start = 0
+        if restarting:
+            from resume import verify_tip
+            saved = workload(directory)
+            startup, replays = verify_tip(directory, saved, stack)
+            start, prev = startup["heights"], startup["checkpoint"]
+            if start == len(scenario["blocks"]):
+                return startup
+            engines = [r.engine for r in replays]
         manifest = identity(scenario, variant)
         stack.enter_context(payment_network(manifest))
         journals = [Journal(directory / f"replica{i}.db") for i in old.MEMBERS]
@@ -64,14 +80,23 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
             if profile:
                 peer.work_rules = profile.Rules(manifest, encode)
             SystemIndex(peer, peer.system_address, protocol.runtime.owners)
-        (directory / "network.json").write_bytes(encode(manifest))
+        if not restarting:
+            atomic_json(directory / "network.json", manifest)
         address = manifest["system_address"]
         system_states = [SystemState(replica.system_address, protocol.runtime.owners)
                          for replica in protocol.replicas.values()]
         voters = [protocol.blocks.peers[i] for i in old.MEMBERS]
         finalized = [Finalized() for _ in voters]
-        cursors = [peer.db.execute("SELECT max(rowid) FROM blocks").fetchone()[0] for peer in voters]
-        for h, block in enumerate(scenario["blocks"], 1):
+        if restarting:
+            bodies = [decode(raw)["body"] for _, _, raw in journals[0].records()]
+            restore_producer(protocol, replays[0], bodies, directory)
+            faults = protocol.mesh.fault
+            system_states = [r.system for r in replays]
+            finalized = [r.finalized for r in replays]
+            results = [body["result"] for body in bodies]
+        cursors = [0 if restarting else peer.db.execute("SELECT max(rowid) FROM blocks").fetchone()[0]
+                   for peer in voters]
+        for h, block in enumerate(scenario["blocks"][start:], start + 1):
             system_roots = None
             protocol.blocks.system_payload = None
             if "system_messages" in block:
@@ -96,12 +121,21 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
                 for i, peer in enumerate(voters):
                     for rowid, k, block_hash in peer.db.execute(
                             "SELECT rowid,k,h FROM blocks WHERE rowid>? ORDER BY rowid", (cursors[i],)):
-                        if block_hash != primary and block_hash not in finalized[i].hashes:
+                        if k >= peer.initial and block_hash != primary and block_hash not in finalized[i].hashes:
                             lists[i].append((k, block_hash))
                         cursors[i] = rowid
                     lists[i].sort()
-                lists = common_lists(protocol.mesh, voters, lists, [prev, h, primary], journals, digest(certs[0]),
-                                     dict(batch=certs[0], rejected=plain(rejected)))
+                if restarting and h > len(saved["blocks"]):
+                    # Only persist a newly submitted epoch once its normal input checks have passed.
+                    atomic_json(directory / "workload.json", {**scenario, "blocks": scenario["blocks"][:h]})
+                context = [prev, h, primary]
+                def persist_clock(phase):
+                    save_clock(directory, context, protocol.mesh, phase)
+                persist_clock("start")
+                lists = common_lists(protocol.mesh, voters, lists, context, journals, digest(certs[0]),
+                                     dict(batch=certs[0], rejected=plain(rejected)),
+                                     before_revote=lambda: persist_clock("revote"))
+                persist_clock("done")
             votes = []
             for i, e in enumerate(engines):
                 peer = voters[i]
@@ -151,9 +185,16 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
         finally:
             j.close()
     require(logs[0] == logs[1] == logs[2], "durable journal divergence")
-    restored = recover(logs[:2] if faults else logs, scenario, variant, directory / "rebuild")
+    with tempfile.TemporaryDirectory() as work:
+        dest = Path(work) / "rebuild" if restarting else directory / "rebuild"
+        original = decode((directory / "startup.json").read_bytes()) if restarting else None
+        restored = recover(logs[:2] if faults else logs, scenario, variant, dest, original=original)
     require(restored["checkpoint"] == prev and restored["state"] == results[-1]["state"]
             and restored["order"] == metrics["order_root"], "recovered state mismatch")
+    if restarting:
+        return dict(startup, heights=restored["heights"], checkpoint=restored["checkpoint"],
+                    actions=startup["actions"] + ["appended"] * (restored["heights"] - start),
+                    balances=engines[0].balances())
     return dict(variant=variant, metrics=metrics, replay=restored, results=results,
                 balances=engines[0].balances(), supply_cap=engines[0].cfg.total_atoms,
                 faults=faults, scenario_hash=digest(scenario))
@@ -229,12 +270,11 @@ def main():
         stores = ([a.out] if (a.out / "startup.json").is_file() else
                   [p.parent for p in a.out.glob("[0-9]*/r2_v2/startup.json")])
         if stores:
-            from resume import catch_up
             requested = dag_reference() if a.dag8 else (json.loads(a.scenario.read_text()) if a.scenario else None)
             if requested is not None and len(stores) > 1:
                 stores = [p for p in stores if p.parent.name == str(requested["policy"]["miner_percent"])]
             require(len(stores) == 1, "select a specific v2 run directory")
-            print(json.dumps(catch_up(stores[0], requested)))
+            print(json.dumps(execute(requested, "r2_v2", stores[0], not a.clean)))
             return
     scenario = dag_reference() if a.dag8 else json.loads((a.scenario or HERE / "scenario.json").read_text(encoding="utf-8"))
     split = scenario["policy"]["miner_percent"]
