@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-16 · S04 · Q19 · Kétbányászos poolpróba / Two-miner pool trial
+
+[Mérési leírás / Results](../../experiments/mining/Q19_POOL.md) · [Megismételhető próbák / Reproducible checks](../../experiments/mining/test_q19_pool.py).
+
 ### 2026-12-16 · S04 · Q17 · V2 célérték és helyreállítás / V2 target and recovery
 
 [Magyar mérési leírás](../../experiments/mining/Q17_RESTART.md#v2) · [English results](../../experiments/mining/Q17_RESTART.md#v2-en) · [Per-block comparison and process restarts](../../experiments/mining/test_q17_retarget.py).

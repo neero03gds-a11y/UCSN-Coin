@@ -13,6 +13,7 @@
 
 | Sprint | Current position |
 |---|---|
+| S04 · Q19 | In the [two-miner v2 trial](../../experiments/mining/Q19_POOL.md#english) the workers earned 6 and 5 distinct share receipts, and the node recorded 3 base subsidies. Duplicate submissions, late work across retargeting and process restart passed. Worker payout policy remains open. |
 | S04 · Q17 | The [Q17 v2 retarget](../../experiments/mining/Q17_RESTART.md#v2-en) produced identical per-block targets on three replicas and a rebuilt node during continuous mining and across restarts at the end of 64T and 256T pauses. |
 | S04 · Q18 | [v2 fee postings](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees-en) passed same-checkpoint, deadline, duplicate and cold-restart trials. |
 | S01 · Shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |

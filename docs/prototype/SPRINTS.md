@@ -13,6 +13,7 @@
 
 | Sprint | Jelenlegi állás |
 |---|---|
+| S04 · Q19 | A [kétbányászos v2-próbában](../../experiments/mining/Q19_POOL.md) a pool 6 és 5 külön részteljesítményt, a hálózat 3 alap-blokkjutalmat könyvelt. Az ismételt beadás, a célváltás és az újraindítás ellenőrzése elkészült. A poolon belüli pénzbeli felosztás nyitott. |
 | S04 · Q17 | A [Q17 v2 nehézségállítása](../../experiments/mining/Q17_RESTART.md#v2) blokkonként egyező célértéket adott a három replikán és a helyreállított csomóponton folyamatos bányászat, valamint 64T és 256T szünet utáni újraindítás mellett. |
 | S04 · Q18 | A [v2 díjkönyvelése](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees) az azonos lezárás, határidő, ismételt beadás és hideg újraindítás próbáin is átment. |
 | S01 · Közös futtató | Az R2-P9 v1, az R2-P9 v2 és a DAG-2 mind a 33 célzott próbában a saját kontrolljával egyező pénzügyi eredményt adott. Mind a 15 folyamatmegszakítás után ugyanaz a fizetés folytatódott ép tartós adatokból. [Próbák és hatókör](../../experiments/hold_notice/INTEGRATED.md) |
