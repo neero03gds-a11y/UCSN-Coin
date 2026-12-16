@@ -54,8 +54,8 @@ class Worker:
         self.proc.stdin.write(name.encode() + b"\n")
         self.proc.stdin.flush()
 
-    def reply(self):
-        line = self.output.get(timeout=10)
+    def reply(self, timeout=10):
+        line = self.output.get(timeout=timeout)
         if line is None:
             raise RuntimeError(f"miner exited ({self.proc.poll()})")
         return line

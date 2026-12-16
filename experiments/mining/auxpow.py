@@ -38,11 +38,16 @@ def coinbase(job, chain, nonce, prefix=PREFIX):
     return prefix + MAGIC + digest[::-1] + pack("<II", 1 << len(chain), nonce) + SUFFIX
 
 
-def mine_parent(job, chain, branch, nonce=0):
-    """Build only a local parent template, with the coinbase in position zero."""
+def parent_template(job, chain, branch, nonce=0):
+    """Build a local parent header prefix with the coinbase in position zero."""
     tx = coinbase(job, chain, nonce)
     prefix = (pack("<I", 0x20000000) + sha256d(b"S04 synthetic predecessor") +
               root(sha256d(tx), branch, 0) + pack("<II", 1750000000, 0x1d00ffff))
+    return tx, prefix
+
+
+def mine_parent(job, chain, branch, nonce=0):
+    tx, prefix = parent_template(job, chain, branch, nonce)
     for n in range(STOP):
         header = prefix + pack("<I", n)
         if int.from_bytes(sha256d(header), "little") <= job.target:

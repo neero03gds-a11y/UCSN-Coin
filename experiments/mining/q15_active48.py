@@ -1,5 +1,8 @@
 """Per-algorithm integer targets using the previous 48 finalized mining blocks."""
+from contextlib import closing
 from hashlib import sha256
+import os
+import time
 from typing import NamedTuple
 
 from . import q15_v2_work as multi
@@ -64,6 +67,20 @@ class Rules(multi.Rules):
         return Job(context, sha256(self.encode(candidate)).digest(), target)
 
     def seal(self, candidate, mode):
+        pool_path = os.environ.get("UCSN_Q19_POOL_DB")
+        if pool_path:
+            from .q19_pool import Pool
+            with closing(Pool(pool_path)) as pool:
+                template = pool.issue_candidate(self, candidate)
+                while True:
+                    selected = pool.selected(template)
+                    if selected is not None:
+                        winner_mode, proof = selected
+                        work = dict(anchor=self.tip, mode=winner_mode, proof=proof)
+                        if not self.check(candidate, work):
+                            raise ValueError("invalid pool block")
+                        return self.encode(dict(candidate, work=work))
+                    time.sleep(.05)
         job = self.job(candidate, self.tip, mode, self.state.lanes[mode].target)
         proof = self.make_proof(candidate, mode, job, attempts=1 << 18)
         return self.encode(dict(candidate, work=dict(anchor=self.tip, mode=mode, proof=proof)))

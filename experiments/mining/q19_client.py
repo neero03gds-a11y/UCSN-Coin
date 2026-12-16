@@ -1,18 +1,17 @@
-"""Standalone two-lane Q19 lab miner. Commands on stdin: share, block, retry."""
+"""Q19 lab miner with persistent finds and optional active48 algorithm selection."""
 import argparse
 from contextlib import closing
-from hashlib import sha256
 import json
 import socket
 import sqlite3
 import sys
 
-from q19_pool import receipt
+from q19_pool import multi, receipt
 from work import sha256d
 
 
 def request(address, op, miner, **fields):
-    with socket.create_connection(address, timeout=10) as conn, conn.makefile("rb") as stream:
+    with socket.create_connection(address, timeout=120) as conn, conn.makefile("rb") as stream:
         conn.sendall(json.dumps(dict(op=op, miner=miner, **fields)).encode() + b"\n")
         reply = stream.readline(4096)
     if not reply.endswith(b"\n"):
@@ -31,6 +30,8 @@ class Miner:
                 CREATE TABLE IF NOT EXISTS finds(job BLOB NOT NULL, nonce BLOB NOT NULL,
                     block_target BLOB NOT NULL, share_target BLOB NOT NULL, block_valid INTEGER NOT NULL,
                     ack BLOB, PRIMARY KEY(job,nonce));
+                CREATE TABLE IF NOT EXISTS find_proofs(job BLOB NOT NULL, nonce BLOB NOT NULL,
+                    mode TEXT NOT NULL, proof BLOB NOT NULL, PRIMARY KEY(job,nonce));
             """)
             with self.db:
                 self.db.execute("INSERT OR IGNORE INTO owner VALUES(1,?)", (miner,))
@@ -44,10 +45,15 @@ class Miner:
         self.db.close()
 
     def deliver(self, job, nonce, block, share, block_valid):
-        raw = request(self.address, "submit", self.miner, job=job.hex(), nonce=int.from_bytes(nonce, "big"))
+        saved = self.db.execute("SELECT mode,proof FROM find_proofs WHERE job=? AND nonce=?", (job, nonce)).fetchone()
+        mode = saved[0] if saved else None
+        fields = dict(job=job.hex(), nonce=int.from_bytes(nonce, "big"))
+        if saved:
+            fields["proof"] = json.loads(saved[1])
+        raw = request(self.address, "submit", self.miner, **fields)
         winner = json.loads(raw).get("winner")
         if (type(winner) is not bool or (winner and not block_valid)
-                or raw != receipt(job, self.miner, nonce, block, share, winner)):
+                or raw != receipt(job, self.miner, nonce, block, share, winner, mode)):
             raise ValueError("receipt does not match pending work")
         with self.db:
             self.db.execute("UPDATE finds SET ack=? WHERE job=? AND nonce=? AND ack IS NULL", (raw, job, nonce))
@@ -63,24 +69,36 @@ class Miner:
             self.deliver(*row)
         return len(pending)
 
-    def mine(self, *, block_only=False):
+    def mine(self, *, block_only=False, partial_only=False, mode="direct"):
         self.retry_pending()
-        assignment = json.loads(request(self.address, "job", self.miner))
+        fields = {} if mode == "direct" else dict(mode=mode)
+        assignment = json.loads(request(self.address, "job", self.miner, **fields))
         job, header, block, share = (bytes.fromhex(assignment[k]) for k in
                                      ("job", "header", "block_target", "share_target"))
-        if (sha256(header).digest() != job or len(block) != 32 or len(share) != 32
+        terms = assignment.get("terms")
+        stride = 2 if mode == "direct" else multi.STRIDE
+        if ((mode == "direct" and terms is not None)
+                or (mode != "direct" and (not isinstance(terms, dict) or terms.get("mode") != mode))
+                or multi.key_for(header, terms) != job or len(block) != 32 or len(share) != 32
                 or header[-32:] != block or not bytes(32) < block <= share
-                or (assignment["lane"], assignment["stride"]) != (self.miner, 2)):
+                or (assignment["lane"], assignment["stride"]) != (self.miner, stride)):
             raise ValueError("invalid Q19 work assignment")
+        if partial_only and block == share:
+            raise ValueError("this assignment has no share-only range")
         last, = self.db.execute("SELECT MAX(nonce) FROM finds WHERE job=?", (job,)).fetchone()
-        start = self.miner if last is None else int.from_bytes(last, "big") + 2
-        for n in range(start, 1 << 20, 2):
+        start = self.miner if last is None else int.from_bytes(last, "big") + stride
+        for n in range(start, 1 << 20, stride):
             nonce = n.to_bytes(8, "big")
-            digest = sha256d(header + nonce)
-            if digest <= (block if block_only else share):
+            if terms is None:
+                proof, digest = None, sha256d(header + nonce)
+            else:
+                proof, digest = multi.calculate(header, terms, n)
+            if digest <= (block if block_only else share) and not (partial_only and digest <= block):
                 row = (job, nonce, block, share, digest <= block)
                 with self.db:
                     self.db.execute("INSERT INTO finds VALUES(?,?,?,?,?,NULL)", row)
+                    if proof is not None:
+                        self.db.execute("INSERT INTO find_proofs VALUES(?,?,?,?)", (job, nonce, mode, multi.canonical(proof)))
                 return self.deliver(*row)
         raise ValueError("lab search range exhausted")
 
@@ -88,20 +106,24 @@ class Miner:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", required=True, help="SQLite file for this miner and pool")
-    parser.add_argument("--miner", required=True, type=int, choices=(0, 1))
+    parser.add_argument("--miner", required=True, type=int, choices=range(multi.STRIDE))
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", required=True, type=int)
     args = parser.parse_args()
     with closing(Miner(args.state, args.miner, (args.host, args.port))) as miner:
         print(json.dumps({"replayed": miner.retry_pending()}), flush=True)
         for line in sys.stdin:
-            command = line.strip()
-            if command == "retry":
+            parts = line.split()
+            if parts == ["retry"]:
                 print(json.dumps({"replayed": miner.retry_pending()}), flush=True)
-            elif command in ("share", "block"):
-                print(miner.mine(block_only=command == "block").decode("ascii"), flush=True)
-            else:
-                raise ValueError("expected share, block or retry")
+                continue
+            if len(parts) not in (1, 2) or parts[0] not in ("share", "partial", "block"):
+                raise ValueError("expected share, partial, block or retry")
+            mode = parts[1] if len(parts) == 2 else "direct"
+            if mode not in ("direct", *multi.MODES):
+                raise ValueError("unknown mining mode")
+            raw = miner.mine(block_only=parts[0] == "block", partial_only=parts[0] == "partial", mode=mode)
+            print(raw.decode("ascii"), flush=True)
 
 
 if __name__ == "__main__":

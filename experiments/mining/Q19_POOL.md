@@ -79,3 +79,35 @@ python experiments/mining/q19_client.py --miner 1 --state miner1.db --port PORT
 ```sh
 python -B -m unittest discover -s experiments/mining -p 'test_q19*.py' -v
 ```
+
+<a id="active48"></a>
+## Háromágú v2-pool és elveszett nyugta
+
+A `q15-active48-v2-lab-v1` profilhoz a Q19 pool egyetlen tranzakcióban ad ki BTC-AuxPoW, KAWPOW és RandomX feladatot ugyanahhoz az aláírt blokkjelölthöz. Minden feladathoz tartósan rögzíti az algoritmust, a blokk célértékét, a részmunka küszöbét és az ellenőrzéshez szükséges bemenetet. A kliens az eredeti blokkfeladaton keres megoldást. A könnyebb részmunkaküszöb csak az elkészült hash értékelését változtatja meg. A pool a beadott bizonyítékot önállóan újraszámolja.
+
+Egy blokkjelölthöz az első teljes, ellenőrzött bizonyítékot menti és továbbítja a v2-nek. A másik ágon később megtalált teljes megoldás is egy igazolt munkabeadás. Azonos munka újraküldésekor a rendszer az eredeti nyugtát adja vissza. A Q19 áganként tartja nyilván az igazolt munkát. Egy ágon belül azonos részmunkaküszöb azonos munkajóváírást ad bármelyik bányásznak. Az ágak közötti átváltást és a kifizetési szabályokat a pool választja meg.
+
+**Páros próba.** A v2 node és a pool TCP-kiszolgálója külön folyamatban fut. A két helyi kliens saját lemezes naplót használ. Egy harmadik, BTC-AuxPoW-t végző kliens a harmadik blokk idejére csatlakozik, beadja a szülőbizonyítékot, majd kilép. A helyi kliensek a belépés előtt, alatt és a kiesés után is dolgoznak. A BTC-ág helyi szintetikus szülőblokkot épít, a KAWPOW a CPU-referenciaimplementációt, a RandomX a natív light módot használja. A próba rögzített találati sorrenddel vizsgálja a könyvelést. A 9× BTC-kapacitás blokkidőre és részesedésre gyakorolt hatását a [48 blokkos mérés](Q15_WINDOWS.md#v2) tartalmazza.
+
+A hibás kézbesítésű futásban a pool már elmentette a CPU-kliens RandomX-részteljesítményét, amikor a kliens a válasz előtt leáll. A másik folyamat KAWPOW-részmunkát és a célváltáshoz szükséges következő RandomX-blokkot is beadja. Az új CPU-folyamat a saját adatbázisából olvassa ki a régi feladatazonosítót, nonce-ot és teljes bizonyítékot. A régi és az új célérték eltér, a nyugta és a jóváírt munka byte-ra egyezik az eredetivel. A próba összeveti a két futás minden nyugtáját, kiválasztott bizonyítékát, v2-naplósorát és záróegyenlegét, továbbá mindhárom replikát és a helyreállított node-ot.
+
+| Ág | Elfogadott egyedi beadás, a blokkértékűeket is beleértve | Kiválasztott v2-blokk | Alapjutalom |
+|---|---:|---:|---:|
+| RandomX | 8 | 3 | 150 UCSN |
+| KAWPOW | 5 | 1 | 50 UCSN |
+| BTC-AuxPoW | 3 | 1 | 50 UCSN |
+| Összesen | 16 | 5 | 250 UCSN |
+
+A kontroll ötödik lezárása `01b9d122f17ec7f214b83e182d39acd8771baad137c8c690b240237075396b76`. A záró RandomX-blokkhoz később egy teljes AuxPoW-bizonyíték is beérkezett. Ennek munkajóváírása szerepel a BTC-ág három beadásában, a blokk alapjutalma egyszer járt. Mindhárom algoritmusnál külön próba ellenőrizte a küszöb fölötti hash és a módosított bizonyíték elutasítását.
+
+**Futtatás.** A [natív könyvtárak összeállítása](Q15_MULTI.md) és az `UCSN_Q15_NATIVE` beállítása után a repó gyökeréből:
+
+```sh
+python -B -m unittest discover -s experiments/mining -p test_q19_multi.py -v
+```
+
+A kézi futtatásnál a v2 producer `UCSN_Q19_POOL_DB` környezeti változója és a `q19_link.py --db` kapcsoló ugyanarra az SQLite-fájlra mutat. A listener az indításkor kiírja a helyi TCP-portot. A kliens az előző példák szerinti paramétereket kapja. Az aktív48 profilban a 0, 1 és 2 azonosító külön nonce-tartományt jár be. A `share randomx`, `block kawpow` és `block aux` parancs az adott algoritmus legutóbbi feladatát kéri le. A `retry` újraküldi a függő tételeket. A régebbi, közvetlen SHA-256d profil továbbra is olvassa a meglévő adatbázisokat és az első verziójú nyugtákat.
+
+### English · active48 pool
+
+The optional active48 producer publishes all three jobs for one signed candidate, each with its own immutable block and share targets. Native RandomX light and the KAWPOW CPU reference verify the algorithm-specific work. The BTC worker builds a synthetic Bitcoin parent and its coinbase commitment against the assigned child job. The pool persists the first full proof across lanes, credits each distinct submission once and returns the original receipt on retry. Credit is tracked per algorithm. Each pool chooses its payout policy. The paired process test compares the control with a miner killed after share commit and before acknowledgement, then restarted from disk after a real RandomX target change. The BTC worker joins and leaves on a fixed schedule. [Pool and client test](test_q19_multi.py) · [48-block capacity experiment](Q15_WINDOWS.md#v2)
