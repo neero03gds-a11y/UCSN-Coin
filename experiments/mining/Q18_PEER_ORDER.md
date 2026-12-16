@@ -1,23 +1,28 @@
-# Q18 · Két blokk azonos koordinátán / Same-coordinate peer acceptance
+# Q18 · Két blokk egy koordinátán
 
-2026-12-16 · [Mérőprogram](q18_peer_order.py) · [Két független fogadó eredményei](q18_peer_order.json) · [Könyvelési szabály](q18_shared_coordinate.py)
+A v2 fogadó a blokkot a saját hashével tárolja. Ha Anna és Béla külön érvényes blokkja ugyanazon a koordinátán ugyanazt az igazolt utalást tartalmazza, mindkét blokk megmarad. A fogadó az utalást a tranzakcióazonosító alapján keresi vissza, és összeveti a hitelesített kérés és a jóváírás hivatkozását is. A második példány így nem hoz létre új pénzügyi bejegyzést. A blokkban lévő további, önálló utalások feldolgozása folytatódik.
 
-A két helyi R2-P9 v2 fogadó azonos bootstrapból indul, önálló SQLite-adatbázissal, génézishez kötött munkabizonyíték-ellenőrzéssel és rendszerindexszel. Az egyik A,B, a másik B,A sorrendben kapja ugyanazokat a szerializált blokkokat a LocalBlocks.accept belépési ponton. Mindkét előd már rendelkezésre áll. A közös koordináta minden sorban azonos, a blokkhashek különböznek. A blokkcsomagokat laborban építettük valós laborbeli, aláírt fizetési bizonyítékokkal, majd újra kiszámítottuk a hash-t, az előállítói aláírást és a PoW-ot. Az A közvetlen, a B szimulált AuxPoW-bizonyítékot használ. Mindkét munkabizonyíték minden esetben átment a külön munkaellenőrzésen.
+| Beérkezési sorrend | Tárolt blokkok | Az utalás első helyi előfordulása | Rögzített utalások |
+|---|---|---|---:|
+| Anna, Béla | Anna és Béla | Anna blokkja | 1 |
+| Béla, Anna | Anna és Béla | Béla blokkja | 1 |
 
-| Bemenet | A,B után tárolva | B,A után tárolva |
-|---|---|---|
-| Külön előállító, külön utalás, külön tárolási sorszám | A és B | A és B |
-| Ugyanaz a fizetés, laborbeli előállítója A | A | A |
-| Ugyanaz a fizetés, laborbeli előállítója B | B | B |
-| Külön fizetés, de azonos tárolási sorszám | A | B |
-| Egy előállító két külön sorszámú blokkja ugyanazzal a fizetéssel | A | B |
+A próba hét blokkpárt adott be mindkét sorrendben, külön SQLite-adatbázisokra. Az ellenőrzés kiterjedt az azonos sorszámra, eltérő fizetésekre, egy közös és egy új fizetést tartalmazó blokkra, ismételt beadásra és újranyitásra. A 64 szimulált fogadónak közvetlenül beadott blokktöredékek próbájában 32 fogadónál Anna, 32-nél Béla blokkja állt össze előbb. A közös aláírt kérés 10 UCSN összeget és 0,05 UCSN jutalékot tartalmazott. A szülőre váró blokk a megfelelő hashű szülő beérkezésekor vált elfogadhatóvá.
 
-A munkabizonyíték érvényessége önmagában nem elég. Az integrált laborban a tranzakció száma kijelöli az előállítót (`tx % 3`), és az elfogadó ezt a blokk előállítójával egyezteti. A közös fizetés a másik előállító blokkját már az üres fogadói állapotban is érvénytelenné teszi. A legutolsó két sorban mindkét jelölt önmagában átmegy az ellenőrzésen. Ott a meglévő blokk-sorszám, illetve a már rögzített tranzakció kizárja a második blokk mentését. Eltérő érkezési sorrend így eltérő tartós blokkállapotot adott. Minden adatbázist újranyitottunk, és az eltárolt blokkok ismételt beadása megőrizte az állapotot.
+A fogadói próba már teljesült L2-utalás blokkba foglalását vizsgálja. A külön könyvelési próba elfogadott blokkpárra ellenőrzi a két ütemezett blokkjutalmat és az egyszeri fizetést. A helyi beérkezési sorrend nem határozza meg a díj hálózati elosztását. A DAG véglegesítése külön vizsgálat.
 
-A próba a helyi blokkelfogadást vizsgálja, előre összeállított csomagokkal. Nem futtat DAG-véglegesítést, jutalomosztást vagy hálózati felzárkózást. A két külön érvényes blokk jutalmazására elfogadott elv változatlan. Az integrációs kérdés a blokkok azonosítása és az utalás egyszeri elszámolásának elválasztása a blokk befogadásától.
+[Próbakód](q18_peer_order.py) · [Mind a 14 eredmény](q18_peer_order.json) · [Fogadói és adatbázis-migrációs tesztek](test_q18_peers.py) · [Könyvelési próba](q18_shared_coordinate.py) · [Módosítás előtti eredmények](https://github.com/neero03gds-a11y/UCSN-Coin/blob/f03b594050f62849b1df4edf84d5b5b894fa99dd/experiments/mining/Q18_PEER_ORDER.md)
 
 ## English
 
-Two independent R2-P9 v2 local stores received the same pair in opposite orders. Both retained both blocks when transaction IDs and storage indices differed. With a shared payment, both retained only its assigned producer's block. With a storage index collision, or with the same producer repeating a payment in a different block, each store retained its first arrival. All results survived reopen. These are local acceptance outcomes, not finalized economic balances.
+The v2 receiver keeps each distinct, valid block by hash. Each receiver records the first valid inclusion of a transaction ID and verifies the certified request and credit references on later inclusions. Identical payments in sibling blocks have one inclusion record while both blocks survive.
 
-Run with the prototype dependencies: `python experiments/mining/q18_peer_order.py`.
+Seven block pairs were replayed in both arrival orders on independent stores. Cases cover the same numeric slot, separate payments, mixed shared and fresh payments, duplicate delivery, and restart. In the 64-receiver frame-injection test, half received Anna’s complete block first and half received Béla’s. Both blocks contain the same certified 10 UCSN request and its 0.05 UCSN commission. A child waiting on a specific sibling is released only when that parent hash arrives. The tests also exercise migration from the earlier one-block-per-index store.
+
+Receiver tests cover local inclusion of a previously settled L2 payment. The separate accounting fixture checks both scheduled subsidies for an accepted pair. End-to-end DAG finalization and fee allocation between producers are outside these tests.
+
+```sh
+python experiments/mining/q18_peer_order.py
+python -m unittest discover -s experiments/mining -p test_q18_peers.py
+python experiments/mining/q18_shared_coordinate.py
+```

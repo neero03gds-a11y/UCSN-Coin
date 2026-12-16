@@ -53,7 +53,7 @@ class SystemIndex:
             return False
         if k > self.tip + 1:
             # Financial-only blocks may arrive out of order. Never skip a gap.
-            count, = self.peer.db.execute("SELECT count(*) FROM blocks WHERE k>? AND k<?",
+            count, = self.peer.db.execute("SELECT count(DISTINCT k) FROM blocks WHERE k>? AND k<?",
                                           (self.tip, k)).fetchone()
             if count != k - self.tip - 1:
                 return None

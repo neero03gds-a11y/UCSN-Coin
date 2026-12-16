@@ -57,29 +57,49 @@ class ParentView(dict):
     def __len__(self):return self.k
 
 class LocalBlocks:
-    def __init__(self,path,mode,seed,genesis,*,runtime=None):
+    def __init__(self,path,mode,seed,genesis,*,runtime=None, parallel_blocks=False):
+        self.parallel_blocks=parallel_blocks
         self.runtime=runtime
         self.system_index=None
         self.work_rules=None
         self.path=path;self.mode=mode;self.seed=seed;self.initial=len(genesis)
         self.db=sqlite3.connect(path)
         self.db.execute("PRAGMA synchronous=FULL")
-        self.db.executescript("CREATE TABLE IF NOT EXISTS blocks(k INTEGER PRIMARY KEY,h TEXT UNIQUE,body BLOB NOT NULL); CREATE TABLE IF NOT EXISTS recorded(j INTEGER PRIMARY KEY,k INTEGER NOT NULL);")
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self.db.execute("CREATE TABLE IF NOT EXISTS recorded(j INTEGER PRIMARY KEY,k INTEGER NOT NULL)")
+            columns = self.db.execute("PRAGMA table_info(blocks)").fetchall()
+            legacy = any(col[1] == "k" and col[5] for col in columns)
+            if legacy:
+                self.db.execute("ALTER TABLE blocks RENAME TO old_blocks")
+            self.db.execute("CREATE TABLE IF NOT EXISTS blocks(k INTEGER NOT NULL,h TEXT PRIMARY KEY,body BLOB NOT NULL)")
+            self.db.execute("CREATE TABLE IF NOT EXISTS first_payment(j INTEGER PRIMARY KEY,h TEXT NOT NULL,request TEXT NOT NULL,credit TEXT NOT NULL)")
+            if legacy:
+                self.db.execute("INSERT INTO blocks SELECT k,h,body FROM old_blocks")
+                for k, h, raw in self.db.execute("SELECT k,h,body FROM old_blocks WHERE k>=?", (self.initial,)):
+                    body = decode(raw)
+                    for j, proof in zip(body["tx"], body["proofs"], strict=True):
+                        self.db.execute("INSERT INTO first_payment VALUES(?,?,?,?)",
+                                        (j,h,request_ref(proof["request"]["request"]),decision_ref(proof["credit"])))
+                self.db.execute("DROP TABLE old_blocks")
+            self.db.execute("CREATE INDEX IF NOT EXISTS blocks_at_k ON blocks(k)")
             for b in genesis:
                 raw=encode(as_parent(b))
                 self.db.execute("INSERT OR IGNORE INTO blocks VALUES(?,?,?)",(b.id,b.h.hex(),raw))
                 assert self.raw(b.id)==raw
     def close(self):self.db.close()
-    def raw(self,k):
-        row=self.db.execute("SELECT body FROM blocks WHERE k=?",(k,)).fetchone()
+    def raw(self,k,h=None):
+        if h is None:
+            row=self.db.execute("SELECT body FROM blocks WHERE k=? ORDER BY rowid LIMIT 1",(k,)).fetchone()
+        else:
+            row=self.db.execute("SELECT body FROM blocks WHERE k=? AND h=?",(k,h)).fetchone()
         return row[0] if row is not None else None
-    def parent(self,k):
-        raw=self.raw(k)
+    def parent(self,k,h=None):
+        raw=self.raw(k,h)
         return None if raw is None else parent_block(decode(raw))
     def ids(self):return {k for (k,) in self.db.execute("SELECT k FROM blocks")}
     def snapshot(self):
-        return (self.db.execute("SELECT * FROM blocks ORDER BY k").fetchall(),self.db.execute("SELECT * FROM recorded ORDER BY j").fetchall())
+        return (self.db.execute("SELECT * FROM blocks ORDER BY k,h").fetchall(),self.db.execute("SELECT * FROM recorded ORDER BY j").fetchall())
     def check(self,raw):
         """Return valid body, None for missing parent, False for invalid.
         No producer/global block or wallet state lookup. All evidence is
@@ -102,7 +122,9 @@ class LocalBlocks:
             if len(b["records"])!=len(tx) or len(b["proofs"])!=len(tx):return False
             records=tuple(tuple(r) for r in b["records"])
             for j,r,proof in zip(tx,records,b["proofs"]):
-                if len(r)!=8 or r[6]!=b["root"] or j%len(old.MEMBERS)!=b["root"] or r[0]>b["tick"]:return False
+                if len(r)!=8 or r[0]>b["tick"] or r[6] not in old.MEMBERS:return False
+                if not self.parallel_blocks and (r[6]!=b["root"] or j%len(old.MEMBERS)!=b["root"]):return False
+                if self.parallel_blocks and r[6] not in (b["root"], j%len(old.MEMBERS)):return False
                 if self.runtime is None:
                     # Only the historical standalone fixtures use their own workload.
                     import run_h3_l2_integrated_i1 as historical
@@ -123,7 +145,9 @@ class LocalBlocks:
                 if r[7]!=decision_ref(proof["credit"]):return False
             nonce=block_nonce(self.seed,b["root"],b["tick"],records,tx,b.get("system"))
             if nonce!=b["nonce"]:return False
-            parents={p:self.parent(p) for p in ps}
+            hashes=b["parent_hashes"]
+            if not isinstance(hashes,list) or len(hashes)!=len(ps) or any(type(h) is not str or len(h)!=64 for h in hashes):return False
+            parents={p:self.parent(p,h if self.parallel_blocks else None) for p,h in zip(ps,hashes)}
             if any(v is None for v in parents.values()):return None
             if "system" in b:
                 if not getattr(self,"check_system",None):return False
@@ -142,21 +166,34 @@ class LocalBlocks:
             return b
         except (ValueError,TypeError,KeyError,AttributeError,OverflowError,IndexError):return False
     def accept(self,raw):
-        if self.system_index is not None:
-            try:
-                k=decode(raw)["k"]
-                if type(k) is int and self.initial<=k<=self.system_index.tip:
-                    return "duplicate" if self.raw(k)==raw else False
-            except (ValueError,TypeError,KeyError,AttributeError):
-                return False
-        b=self.check(raw)
-        if b is None or b is False:return b
-        existing=self.raw(b["k"])
-        if existing is not None:return "duplicate" if existing==raw else False
-        if any(self.db.execute("SELECT 1 FROM recorded WHERE j=?",(j,)).fetchone() for j in b["tx"]):return False
+        try:
+            candidate=decode(raw)
+            k,h=candidate["k"],candidate["h"]
+            if type(k) is not int or not self.initial<=k<2**63 or type(h) is not str:return False
+        except (ValueError,TypeError,KeyError):
+            return False
         with self.db:
-            self.db.execute("INSERT INTO blocks VALUES(?,?,?)",(b["k"],b["h"],raw))
-            self.db.executemany("INSERT INTO recorded VALUES(?,?)",[(j,b["k"]) for j in b["tx"]])
+            if not self.db.in_transaction:
+                self.db.execute("BEGIN IMMEDIATE")
+            existing=self.raw(k,h)
+            if existing is not None:
+                return "duplicate" if existing==raw else False
+            if (not self.parallel_blocks and self.raw(k) is not None) or self.db.execute(
+                    "SELECT 1 FROM blocks WHERE h=?", (h,)).fetchone():
+                return False
+            b=self.check(raw)
+            if b is None or b is False:return b
+            fresh=[]
+            for j,proof in zip(b["tx"],b["proofs"],strict=True):
+                refs=(request_ref(proof["request"]["request"]),decision_ref(proof["credit"]))
+                previous=self.db.execute("SELECT request,credit FROM first_payment WHERE j=?", (j,)).fetchone()
+                if previous is None:
+                    fresh.append((j,h,*refs))
+                elif not self.parallel_blocks or previous!=refs:
+                    return False
+            self.db.execute("INSERT INTO blocks VALUES(?,?,?)",(k,h,raw))
+            self.db.executemany("INSERT INTO first_payment VALUES(?,?,?,?)",fresh)
+            self.db.executemany("INSERT INTO recorded VALUES(?,?)",[(item[0],k) for item in fresh])
             if self.system_index is not None and "system" in b:
                 self.system_index.write(b)
         if self.system_index is not None and "system" in b:

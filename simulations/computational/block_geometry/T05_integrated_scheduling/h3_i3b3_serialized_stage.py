@@ -10,11 +10,12 @@ from h3_i3b3_local_blocks import block_nonce,LocalBlocks,as_parent,envelope,fram
 from h3_wallet_replica import encode,decode
 
 class SerializedLedger(CertifiedLedger):
-    def __init__(self,mode,seed,base,records,send,path,proofs,stats):
+    def __init__(self,mode,seed,base,records,send,path,proofs,stats,*,parallel_blocks=False):
         super().__init__(mode,seed,base,records,send)
+        self.parallel_blocks=parallel_blocks
         self.path=path;self.proofs=proofs;self.stats=stats
         self.genesis=tuple(self.blocks)
-        self.peers=[LocalBlocks(path/f"blocks{n}.sqlite",mode,seed,self.genesis) for n in range(N)]
+        self.peers=[LocalBlocks(path/f"blocks{n}.sqlite",mode,seed,self.genesis,parallel_blocks=parallel_blocks) for n in range(N)]
         self.partial=[{} for _ in range(N)]
         self.waiting=[{} for _ in range(N)]
         self.payloads={};self.actual_bytes=0
@@ -28,19 +29,28 @@ class SerializedLedger(CertifiedLedger):
         progress=True
         while progress:
             progress=False
-            for k,raw in sorted(list(self.waiting[n].items())):
+            pending=list(self.waiting[n].items())
+            if not self.parallel_blocks:
+                pending.sort()
+            for key,raw in pending:
                 result=self.peers[n].accept(raw)
                 if result is None:continue
-                assert result=="accepted",(n,k,result)
-                del self.waiting[n][k]
-                self.mark(n,k,t);progress=True
+                assert result in ("accepted","duplicate"),(n,key,result)
+                del self.waiting[n][key]
+                progress=True
+                if result=="duplicate":continue
+                k=key[0]
+                # The selector metrics track locally scheduled blocks by sequence.
+                # External sibling bodies live in the peer store under their hashes.
+                if k<len(self.blocks) and self.blocks[k].h.hex()==decode(raw)["h"] and k not in self.accepted[n]:
+                    self.mark(n,k,t)
                 self.stats["serialized_local_accept"]+=1
     def propose_node(self,n,t):
         q=self.pending[n];assert q or (getattr(self,"system_payload",None) or {}).get("messages")
         # Original selector may inspect only accepted ids. Cross-check
         # each locally available block against the selection representation.
-        assert self.peers[n].ids()==self.accepted[n]
-        assert all(self.peers[n].parent(k)==self.blocks[k] for k in self.accepted[n])
+        assert self.accepted[n]<=self.peers[n].ids()
+        assert all(self.peers[n].parent(k,self.blocks[k].h.hex())==self.blocks[k] for k in self.accepted[n])
         start=time.process_time();chosen=self.select(n,t);self.selection_cpu+=time.process_time()-start
         if chosen is None:return False
         coord,parents,geom,temp=chosen;tx=tuple(q.popleft() for _ in range(min(MAX_TX,len(q))))
@@ -48,7 +58,7 @@ class SerializedLedger(CertifiedLedger):
         system=getattr(self,"system_payload",None)
         nonce=block_nonce(self.seed,n,t,records,tx,system)
         b=make_block(self.blocks,t*TICK_MS/1000,coord,parents,tx,nonce)
-        body=dict(as_parent(b),domain=DOMAIN,mode=self.mode,seed=self.seed,root=n,tick=t,nonce=nonce,geom=list(geom),temp=list(temp),records=records,proofs=[self.proofs[j] for j in tx],parent_hashes=[self.peers[n].parent(p).h.hex() for p in parents])
+        body=dict(as_parent(b),domain=DOMAIN,mode=self.mode,seed=self.seed,root=n,tick=t,nonce=nonce,geom=list(geom),temp=list(temp),records=records,proofs=[self.proofs[j] for j in tx],parent_hashes=[self.blocks[p].h.hex() for p in parents])
         if system is not None:body["system"]=system
         raw=envelope(body)
         peer=self.peers[n]
@@ -87,7 +97,9 @@ class SerializedLedger(CertifiedLedger):
         self.stats["serialized_local_accept"]+=1
         new_mask(self.blocks,self.masks,parents,b.id);self.blocks.append(b)
         self.roots[b.id]=n;self.nonces[b.id]=nonce;self.born[b.id]=t;self.geo[b.id]=geom;self.temp[b.id]=temp
-        for j in tx:assert j not in self.first;self.first[j]=t
+        for j in tx:
+            assert self.parallel_blocks or j not in self.first
+            self.first.setdefault(j,t)
         self.mark(n,b.id,t)
         self.payloads[b.id]=raw
         fs=frames(raw,b.id,n);self.block_fragments+=len(fs)
@@ -98,18 +110,20 @@ class SerializedLedger(CertifiedLedger):
     def receive_bytes(self,n,raw,t):
         x,piece=fragment_fields(raw);k,root,idx,count,sha=(x[a] for a in ("k","root","i","n","sha"))
         assert k>=self.initial
-        parts=self.partial[n].setdefault(k,(root,count,sha,{}))
-        assert parts[:3]==(root,count,sha) and idx not in parts[3]
+        parts=self.partial[n].setdefault((k,sha),(root,count,sha,{}))
+        assert parts[:3]==(root,count,sha)
+        if idx in parts[3]:
+            assert parts[3][idx]==piece
+            return
         parts[3][idx]=piece
         self.stats["serialized_fragment_receive"]+=1
         for child in self.source_trees[root][n]:self.send(n,child,raw)
         if len(parts[3])==count:
-            full=b"".join(parts[3][i] for i in range(count));del self.partial[n][k]
+            full=b"".join(parts[3][i] for i in range(count));del self.partial[n][k,sha]
             assert hashlib.sha256(full).hexdigest()==sha
             body=decode(full)
             assert body["k"]==k and body["root"]==root
-            assert k not in self.waiting[n] and k not in self.accepted[n]
-            self.waiting[n][k]=full
+            self.waiting[n][k,sha]=full
             if not set(body["parents"])<=self.peers[n].ids():
                 self.missing_on_full+=1
             self.drain_local(n,t)
@@ -118,16 +132,20 @@ class SerializedLedger(CertifiedLedger):
     def audit_durable(self,ok):
         assert self.finished()
         expected_ids=set(range(len(self.blocks)))
-        expected_records={j:b.id for b in self.blocks[self.initial:] for j in b.tx}
-        assert set(expected_records)==set(ok)
+        expected_rows=self.peers[0].snapshot()[0]
         for n,peer in enumerate(self.peers):
-            assert peer.ids()==expected_ids
-            assert all(peer.raw(k)==raw for k,raw in self.payloads.items())
+            assert expected_ids<=peer.ids()
+            assert all(peer.raw(k,decode(raw)["h"])==raw for k,raw in self.payloads.items())
             snapshot=peer.snapshot()
-            assert dict(snapshot[1])==expected_records
+            assert snapshot[0]==expected_rows
+            assert set(dict(snapshot[1]))==set(ok)
+            sources=dict(peer.db.execute("SELECT j,h FROM first_payment"))
+            assert sources.keys()==set(ok)
+            for j,k in snapshot[1]:
+                assert j in decode(peer.raw(k,sources[j]))["tx"]
             peer.close()
             self.peers[n]=LocalBlocks(self.path/f"blocks{n}.sqlite",self.mode,self.seed,self.genesis,
-                                      runtime=peer.runtime)
+                                      runtime=peer.runtime,parallel_blocks=self.parallel_blocks)
             self.peers[n].work_rules=peer.work_rules
             if peer.system_index is not None:
                 peer.system_index.reopen(self.peers[n])

@@ -23,7 +23,11 @@
           1,
           81
         ]
-      ]
+      ],
+      "first": {
+        "0": "A",
+        "1": "B"
+      }
     },
     {
       "order": "BA",
@@ -48,7 +52,11 @@
           1,
           81
         ]
-      ]
+      ],
+      "first": {
+        "0": "A",
+        "1": "B"
+      }
     }
   ],
   "same_payment_two_producers": [
@@ -56,75 +64,88 @@
       "order": "AB",
       "standalone": {
         "A": true,
-        "B": false
+        "B": true
       },
       "status": {
         "A": "accepted",
-        "B": false
+        "B": "accepted"
       },
       "stored": [
-        "A"
+        "A",
+        "B"
       ],
       "recorded": [
         [
           0,
           80
         ]
-      ]
+      ],
+      "first": {
+        "0": "A"
+      }
     },
     {
       "order": "BA",
       "standalone": {
         "A": true,
-        "B": false
+        "B": true
       },
       "status": {
-        "B": false,
+        "B": "accepted",
         "A": "accepted"
       },
       "stored": [
-        "A"
+        "A",
+        "B"
       ],
       "recorded": [
         [
           0,
-          80
+          81
         ]
-      ]
+      ],
+      "first": {
+        "0": "B"
+      }
     }
   ],
   "same_payment_assigned_to_b": [
     {
       "order": "AB",
       "standalone": {
-        "A": false,
+        "A": true,
         "B": true
       },
       "status": {
-        "A": false,
+        "A": "accepted",
         "B": "accepted"
       },
       "stored": [
+        "A",
         "B"
       ],
       "recorded": [
         [
           1,
-          81
+          80
         ]
-      ]
+      ],
+      "first": {
+        "1": "A"
+      }
     },
     {
       "order": "BA",
       "standalone": {
-        "A": false,
+        "A": true,
         "B": true
       },
       "status": {
         "B": "accepted",
-        "A": false
+        "A": "accepted"
       },
       "stored": [
+        "A",
         "B"
       ],
       "recorded": [
@@ -132,7 +153,10 @@
           1,
           81
         ]
-      ]
+      ],
+      "first": {
+        "1": "B"
+      }
     }
   ],
   "distinct_payments_same_k": [
@@ -144,17 +168,26 @@
       },
       "status": {
         "A": "accepted",
-        "B": false
+        "B": "accepted"
       },
       "stored": [
-        "A"
+        "A",
+        "B"
       ],
       "recorded": [
         [
           0,
           80
+        ],
+        [
+          1,
+          80
         ]
-      ]
+      ],
+      "first": {
+        "0": "A",
+        "1": "B"
+      }
     },
     {
       "order": "BA",
@@ -164,17 +197,76 @@
       },
       "status": {
         "B": "accepted",
-        "A": false
+        "A": "accepted"
       },
       "stored": [
+        "A",
         "B"
       ],
       "recorded": [
         [
+          0,
+          80
+        ],
+        [
           1,
           80
         ]
-      ]
+      ],
+      "first": {
+        "0": "A",
+        "1": "B"
+      }
+    }
+  ],
+  "same_payment_same_k": [
+    {
+      "order": "AB",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "A": "accepted",
+        "B": "accepted"
+      },
+      "stored": [
+        "A",
+        "B"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ]
+      ],
+      "first": {
+        "0": "A"
+      }
+    },
+    {
+      "order": "BA",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "B": "accepted",
+        "A": "accepted"
+      },
+      "stored": [
+        "A",
+        "B"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ]
+      ],
+      "first": {
+        "0": "B"
+      }
     }
   ],
   "same_payment_same_producer_distinct_k": [
@@ -186,17 +278,21 @@
       },
       "status": {
         "A": "accepted",
-        "B": false
+        "B": "accepted"
       },
       "stored": [
-        "A"
+        "A",
+        "B"
       ],
       "recorded": [
         [
           0,
           80
         ]
-      ]
+      ],
+      "first": {
+        "0": "A"
+      }
     },
     {
       "order": "BA",
@@ -206,9 +302,10 @@
       },
       "status": {
         "B": "accepted",
-        "A": false
+        "A": "accepted"
       },
       "stored": [
+        "A",
         "B"
       ],
       "recorded": [
@@ -216,7 +313,70 @@
           0,
           81
         ]
-      ]
+      ],
+      "first": {
+        "0": "B"
+      }
+    }
+  ],
+  "shared_and_new_payment": [
+    {
+      "order": "AB",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "A": "accepted",
+        "B": "accepted"
+      },
+      "stored": [
+        "A",
+        "B"
+      ],
+      "recorded": [
+        [
+          0,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "first": {
+        "0": "A",
+        "1": "B"
+      }
+    },
+    {
+      "order": "BA",
+      "standalone": {
+        "A": true,
+        "B": true
+      },
+      "status": {
+        "B": "accepted",
+        "A": "accepted"
+      },
+      "stored": [
+        "A",
+        "B"
+      ],
+      "recorded": [
+        [
+          0,
+          81
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "first": {
+        "0": "B",
+        "1": "B"
+      }
     }
   ]
 }

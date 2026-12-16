@@ -46,7 +46,7 @@ def candidate(anchor, source, miner, index, tick, rules, genesis, mode):
 
 def replay(path, packets, order, genesis, seed, runtime, manifest, rules):
     def peer():
-        local = LocalBlocks(path, "r2", seed, genesis, runtime=runtime)
+        local = LocalBlocks(path, "r2", seed, genesis, runtime=runtime, parallel_blocks=True)
         local.work_rules = rules
         SystemIndex(local, manifest["system_address"], runtime.owners)
         return local
@@ -56,11 +56,18 @@ def replay(path, packets, order, genesis, seed, runtime, manifest, rules):
         saved = local.snapshot()
     with closing(peer()) as reopened:
         require(reopened.snapshot() == saved, "state changed after reopen")
-        stored = [name for name, raw in packets.items() if reopened.raw(decode(raw)["k"]) == raw]
+        stored = [name for name, raw in packets.items() if reopened.raw(decode(raw)["k"],decode(raw)["h"]) == raw]
         for name in stored:
             require(reopened.accept(packets[name]) == "duplicate", "durable replay mismatch")
         require(reopened.snapshot() == saved, "duplicate changed state")
-    return dict(order=order, standalone=standalone, status=status, stored=stored, recorded=saved[1])
+        by_hash={decode(raw)["h"]: name for name,raw in packets.items()}
+        first={j:by_hash[h] for j,h in reopened.db.execute("SELECT j,h FROM first_payment")}
+        expected={}
+        for name in order:
+            for j in decode(packets[name])["tx"]:
+                expected.setdefault(j,name)
+        require(first==expected and len(saved[1])==len(expected), "payment was lost, reassigned or repeated")
+    return dict(order=order, standalone=standalone, status=status, stored=stored, recorded=saved[1], first=first)
 
 
 def main():
@@ -81,16 +88,19 @@ def main():
         shared = candidate(a,a,1,k+1,tick,rules,genesis,"aux")
         shared_b = candidate(a,b,0,k,tick,rules,genesis,"direct")
         cases = {
-            "distinct_payments_distinct_k": (first, second, [["A","B"],["A","B"]]),
-            "same_payment_two_producers": (first, shared, [["A"],["A"]]),
-            "same_payment_assigned_to_b": (shared_b, second, [["B"], ["B"]]),
-            "distinct_payments_same_k": (first, candidate(a,b,1,k,tick,rules,genesis,"aux"), [["A"],["B"]]),
+            "distinct_payments_distinct_k": (first, second),
+            "same_payment_two_producers": (first, shared),
+            "same_payment_assigned_to_b": (shared_b, second),
+            "distinct_payments_same_k": (first, candidate(a,b,1,k,tick,rules,genesis,"aux")),
+            "same_payment_same_k": (first, candidate(a,a,1,k,tick,rules,genesis,"aux")),
             "same_payment_same_producer_distinct_k": (
-                first, candidate(a,a,0,k+1,tick+1,rules,genesis,"aux"), [["A"],["B"]])
+                first, candidate(a,a,0,k+1,tick+1,rules,genesis,"aux"))
         }
+        mixed = {field:a[field]+b[field] for field in ("tx","proofs","records")}
+        cases["shared_and_new_payment"] = (first, candidate(a,mixed,1,k+1,tick,rules,genesis,"aux"))
         results = {}
         with payment_network(manifest):
-            for name,(left,right,expected) in cases.items():
+            for name,(left,right) in cases.items():
                 packets = {"A":left, "B":right}
                 require(decode(left)["h"] != decode(right)["h"] and
                         decode(left)["coord"] == decode(right)["coord"], "not distinct siblings")
@@ -100,7 +110,7 @@ def main():
                     require(rules.check(payload, work), "invalid fixture work")
                 rows = [replay(folder/f"{name}-{i}.db", packets, order, genesis, a["seed"], rt, manifest, rules)
                         for i,order in enumerate(("AB","BA"))]
-                require([r["stored"] for r in rows] == expected, "acceptance behavior changed")
+                require([r["stored"] for r in rows] == [["A","B"],["A","B"]], "both blocks must survive")
                 results[name] = rows
     print(json.dumps(results, indent=2))
 

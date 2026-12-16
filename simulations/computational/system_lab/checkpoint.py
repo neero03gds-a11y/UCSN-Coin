@@ -147,7 +147,7 @@ def recover(journals, scenario, variant, dest):
     with ExitStack() as stack:
         stack.enter_context(payment_network(identity(scenario, variant)))
         genesis = initial_blocks("dag2" if mode == "dag2" else "3D")
-        peer = LocalBlocks(dest / "blocks.db", mode, SEED, tuple(genesis), runtime=verify)
+        peer = LocalBlocks(dest / "blocks.db", mode, SEED, tuple(genesis), runtime=verify, parallel_blocks=variant=="r2_v2")
         stack.callback(peer.close)
         profile = work_profile(scenario)
         if profile:

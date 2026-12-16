@@ -136,7 +136,7 @@ class Protocol:
             stack.callback(replica.close)
         mode = "dag2" if variant == "dag2" else "r2"
         self.blocks = SerializedLedger(mode, SEED, self.mesh.base, self.records,
-                                       self.block_send, path, self.proofs, self.mesh.stats)
+                                       self.block_send, path, self.proofs, self.mesh.stats, parallel_blocks=variant=="r2_v2")
         stack.callback(self.blocks.close)
         for peer in self.blocks.peers:
             peer.runtime = self.runtime
