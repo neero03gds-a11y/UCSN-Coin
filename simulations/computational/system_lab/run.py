@@ -12,7 +12,7 @@ from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest
 from system_address import identity, join, SystemState, block_messages, work_profile
 from system_index import SystemIndex
-from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers, checkpoint_blocks, Finalized
+from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers, checkpoint_blocks, Finalized, lock_voters
 from checkpoint_lists import common_lists
 
 
@@ -26,17 +26,27 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
     for block in scenario["blocks"]:
         require(block.get("work_mode") in ("direct", "aux") if profile else "work_mode" not in block,
                 "work mode and network profile disagree")
+    if variant == "r2_v2" and directory.is_dir():
+        from resume import catch_up
+        return catch_up(directory, scenario)
     directory.mkdir()
+    if variant == "r2_v2":
+        (directory / "startup.json").write_bytes(encode(scenario))
+        (directory / "voters").mkdir()
     engines = [opening(scenario, indexed=True) for _ in old.MEMBERS]
     prev = anchor(scenario, variant)
     results = []
     with tempfile.TemporaryDirectory() as work, ExitStack() as stack:
+        if variant == "r2_v2":
+            stack.enter_context(lock_voters(directory))
         manifest = identity(scenario, variant)
         stack.enter_context(payment_network(manifest))
         journals = [Journal(directory / f"replica{i}.db") for i in old.MEMBERS]
         for journal in journals:
             stack.callback(journal.close)
         args = (stack, Path(work), variant, len(scenario["blocks"]), faults, len(scenario["opening"]))
+        if variant == "r2_v2":
+            args += (directory / "voters",)
         if notice_state is None:
             protocol = Protocol(*args)
         else:
@@ -90,7 +100,8 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
                             lists[i].append((k, block_hash))
                         cursors[i] = rowid
                     lists[i].sort()
-                lists = common_lists(protocol.mesh, voters, lists, [prev, h, primary], journals, digest(certs[0]))
+                lists = common_lists(protocol.mesh, voters, lists, [prev, h, primary], journals, digest(certs[0]),
+                                     dict(batch=certs[0], rejected=plain(rejected)))
             votes = []
             for i, e in enumerate(engines):
                 peer = voters[i]
@@ -206,13 +217,26 @@ def main():
         raise RuntimeError("Run without -O. Upstream code requires assertions.")
     p = argparse.ArgumentParser(description=__doc__)
     profile = p.add_mutually_exclusive_group()
-    profile.add_argument("--scenario", type=Path, default=HERE / "scenario.json")
+    profile.add_argument("--scenario", type=Path)
     profile.add_argument("--dag8", action="store_true", help="180 billion UCSN DAG reference, 8 decimals")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--clean", action="store_true", help="omit fault injections")
     p.add_argument("--notice-state", type=Path, help="enable S01 notices; retain signed order and wallet state here; repeating the command creates a fresh audit")
     a = p.parse_args()
-    scenario = dag_reference() if a.dag8 else json.loads(a.scenario.read_text(encoding="utf-8"))
+    if a.notice_state is None and a.out.is_dir():
+        # Both the individual variant directory and the comparison runner's
+        # original output root are valid startup paths.
+        stores = ([a.out] if (a.out / "startup.json").is_file() else
+                  [p.parent for p in a.out.glob("[0-9]*/r2_v2/startup.json")])
+        if stores:
+            from resume import catch_up
+            requested = dag_reference() if a.dag8 else (json.loads(a.scenario.read_text()) if a.scenario else None)
+            if requested is not None and len(stores) > 1:
+                stores = [p for p in stores if p.parent.name == str(requested["policy"]["miner_percent"])]
+            require(len(stores) == 1, "select a specific v2 run directory")
+            print(json.dumps(catch_up(stores[0], requested)))
+            return
+    scenario = dag_reference() if a.dag8 else json.loads((a.scenario or HERE / "scenario.json").read_text(encoding="utf-8"))
     split = scenario["policy"]["miner_percent"]
     output = a.out
     if a.notice_state is not None and output.is_dir():

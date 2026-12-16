@@ -1,7 +1,7 @@
 """Authenticated journal and quorum recovery for isolated, honest crash simulations."""
 import sqlite3
 from collections import Counter
-from contextlib import ExitStack
+from contextlib import ExitStack, closing, contextmanager
 
 from model import EconomyState, clock, require, plain
 from system_address import SystemState, identity, block_messages, work_profile
@@ -137,6 +137,13 @@ def read_balances(db):
     return result
 
 
+@contextmanager
+def lock_voters(directory):
+    with closing(sqlite3.connect(directory / "startup-lock.db")) as db:
+        db.execute("BEGIN IMMEDIATE")
+        yield
+
+
 class Journal:
     def __init__(self, path):
         self.db = sqlite3.connect(path)
@@ -160,7 +167,7 @@ class Journal:
         row = self.db.execute("SELECT body FROM pending_checkpoint WHERE singleton=1").fetchone()
         return decode(row[0]) if row else None
 
-    def prepare_list(self, context, batch_hash, keys):
+    def prepare_list(self, context, batch_hash, keys, evidence=None):
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             checkpoint = self.pending()
@@ -169,6 +176,9 @@ class Journal:
                 prev, height, _ = context
                 require((tip is None and height == 1) or tip == (height-1, prev), "stale pending checkpoint")
                 checkpoint = dict(context=context, batch=batch_hash, initial=keys, agreed=None)
+                if evidence is not None:
+                    require(digest(evidence["batch"]) == batch_hash, "wrong startup batch")
+                    checkpoint["evidence"] = evidence
                 self.db.execute("INSERT INTO pending_checkpoint VALUES(1,?)", (encode(checkpoint),))
             require(checkpoint["context"] == context and checkpoint["batch"] == batch_hash,
                     "another checkpoint is pending")
@@ -187,7 +197,7 @@ class Journal:
             else:
                 require(checkpoint["agreed"] == keys, "changed pending revote")
 
-    def commit(self, record, snapshot, fail=False):
+    def commit(self, record, snapshot, fail=False, *, peer_records=None):
         body = record["body"]
         h = body["height"]
         root = digest(body)
@@ -200,8 +210,12 @@ class Journal:
                 primary = body["payload"]
                 keys = sorted([b["k"], b["h"]] for b in body.get("siblings", []))
                 voted = pending["agreed"] if pending["agreed"] is not None else pending["initial"]
+                # A tentative list may lag the list already finalized by two
+                # independently opened peer journals. Keep the epoch and batch bound.
+                adopted = (peer_records is not None and len(peer_records) == 2
+                           and all(row == (h, root, encode(record)) for row in peer_records))
                 require(pending["context"] == [body["prev"], h, primary["h"] if primary else None]
-                        and pending["batch"] == digest(body["batch"]) and voted == keys,
+                        and pending["batch"] == digest(body["batch"]) and (adopted or voted == keys),
                         "commit disagrees with pending checkpoint")
                 self.db.execute("DELETE FROM pending_checkpoint WHERE singleton=1")
             row = self.db.execute("SELECT height,root FROM commits ORDER BY height DESC LIMIT 1").fetchone()
@@ -220,75 +234,91 @@ class Journal:
         return read_balances(self.db)
 
 
+class CheckpointReplay:
+    """Derive the checkpoint body from signed inputs and a verified local prefix."""
+    def __init__(self, scenario, variant, path, stack):
+        self.scenario, self.variant = scenario, variant
+        self.engine = opening(scenario)
+        self.prev, self.order_root = anchor(scenario, variant), batch.GENESIS
+        self.runtime = i1.Runtime(len(scenario["opening"]), len(scenario["blocks"]))
+        self.finalized = Finalized()
+        manifest = identity(scenario, variant)
+        mode = "dag2" if variant == "dag2" else "r2"
+        genesis = initial_blocks("dag2" if mode == "dag2" else "3D")
+        self.peer = LocalBlocks(path, mode, SEED, tuple(genesis), runtime=self.runtime, parallel_blocks=variant=="r2_v2")
+        stack.callback(self.peer.close)
+        profile = work_profile(scenario)
+        if profile:
+            self.peer.work_rules = profile.Rules(manifest, encode)
+        self.system = SystemState(manifest["system_address"], self.runtime.owners)
+        SystemIndex(self.peer, self.system.address, self.runtime.owners)
+
+    def derive(self, h, payload, siblings, cert, rejected):
+        block = self.scenario["blocks"][h-1]
+        e, verifier = self.engine, self.runtime
+        body = dict(height=h, prev=self.prev, input=block, payload=payload, batch=cert, rejected=rejected)
+        if "system_messages" in block:
+            messages = block_messages(block, self.variant)
+            expected = dict(address=self.system.address, messages=messages, state=self.system.apply(messages))
+            require(isinstance(payload, dict) and payload.get("system") == expected, "unverified system state")
+            body["system_root"] = expected["state"]
+        else:
+            require("system" not in (payload or {}), "unexpected system state")
+        req = e.requests(block, e.seconds(clock(e.last, block["clock"], e.unit)))
+        verifier.requests.update(req)
+        require(batch.verify_cert(cert, old.MEMBERS, old.KEYS, verifier)
+                and cert["prev"] == self.order_root and cert["epoch"] == h
+                and batch.batch_ids(cert["value"], verifier) == sorted(map(request_ref, req.values())),
+                "invalid order certificate")
+        self.order_root = batch.batch_root(self.order_root, h, cert["value"], verifier)
+        group = checkpoint_blocks(payload, siblings, self.variant, block["miner"], self.finalized)
+        for member in group:
+            require(self.peer.accept(encode(member)) == "accepted", "invalid serialized block")
+        start = e.balances()
+        outcomes, states = validate_transfers(verifier, start, req, decode(cert["value"]), payload, rejected)
+        body["transfer_root"] = digest(plain(states))
+        body["result"] = e.apply_step(block, outcomes, bool(group), producers=[(b["h"], b["root"]) for b in group])
+        require(all(states[k]["balance"] == b + body["result"]["net"].get(str(k), 0)
+                    for k, b in enumerate(start)), "recovered net mismatch")
+        if siblings:
+            body["siblings"] = siblings
+        self.finalized.record(body)
+        self.prev = digest(body)
+        return body
+
+    def check_record(self, h, row):
+        height, root, raw = row
+        record = decode(raw)
+        body = record["body"]
+        require(height == h and digest(body) == root, "checkpoint chain")
+        quorum(root, record["votes"])
+        require(body == self.derive(h, body["payload"], body.get("siblings", []),
+                                    body["batch"], body["rejected"]), "replay mismatch")
+        require(self.prev == root and encode(record) == raw, "noncanonical checkpoint")
+        return record
+
+
 def recover(journals, scenario, variant, dest):
     """Rebuild a new ledger from two matching independent logs. Never overwrite sources."""
     require(len(journals) in (2, 3) and len({id(j) for j in journals}) == len(journals), "independent logs required")
     require(variant in VARIANTS and not dest.exists(), "recovery target must be new")
     dest.mkdir()
-    mode = "dag2" if variant == "dag2" else "r2"
-    finalized = Finalized()
-    engine = opening(scenario)
-    prev, order_root = anchor(scenario, variant), batch.GENESIS
-    verify = i1.Runtime(len(scenario["opening"]), len(scenario["blocks"]))
-    requests = verify.requests
     with ExitStack() as stack:
         stack.enter_context(payment_network(identity(scenario, variant)))
-        genesis = initial_blocks("dag2" if mode == "dag2" else "3D")
-        peer = LocalBlocks(dest / "blocks.db", mode, SEED, tuple(genesis), runtime=verify, parallel_blocks=variant=="r2_v2")
-        stack.callback(peer.close)
-        profile = work_profile(scenario)
-        if profile:
-            peer.work_rules = profile.Rules(identity(scenario, variant), encode)
+        replay = CheckpointReplay(scenario, variant, dest / "blocks.db", stack)
         target = Journal(dest / "recovered.db")
         stack.callback(target.close)
-        system_state = SystemState(identity(scenario, variant)["system_address"], verify.owners)
-        SystemIndex(peer, system_state.address, verify.owners)
         system_seen = False
         for h, block in enumerate(scenario["blocks"], 1):
             options = Counter(j[h-1] for j in journals if len(j) >= h)
             require(options and options.most_common(1)[0][1] >= 2, "no matching journal quorum")
-            height, root, raw = options.most_common(1)[0][0]
-            record = decode(raw)
-            body = record["body"]
-            require(height == body["height"] == h and digest(body) == root and
-                    body["prev"] == prev and body["input"] == block, "checkpoint chain")
-            quorum(root, record["votes"])
-            if "system_messages" in block:
-                messages = block_messages(block, variant)
-                expected = dict(address=system_state.address, messages=messages, state=system_state.apply(messages))
-                require(isinstance(body["payload"], dict) and body["payload"].get("system") == expected and expected["state"] == body.get("system_root"),
-                        "unverified system state")
-                system_seen = True
-            else:
-                require("system_root" not in body and "system" not in (body["payload"] or {}), "unexpected system state")
-            now = engine.seconds(clock(engine.last, block["clock"], engine.unit))
-            req = engine.requests(block, now)
-            requests.update(req)
-            cert = body["batch"]
-            require(batch.verify_cert(cert, old.MEMBERS, old.KEYS, verify) and
-                    cert["prev"] == order_root and cert["epoch"] == h and
-                    batch.batch_ids(cert["value"], verify) == sorted(map(request_ref, req.values())),
-                    "invalid order certificate")
-            order_root = batch.batch_root(order_root, h, cert["value"], verify)
-            payload = body["payload"]
-            group = checkpoint_blocks(payload, body.get("siblings", []), variant, block["miner"], finalized)
-            for member in group:
-                require(peer.accept(encode(member)) == "accepted",
-                        "invalid serialized block")
-            start = engine.balances()
-            results, states = validate_transfers(verify, start, req, decode(cert["value"]),
-                                                 payload, body["rejected"])
-            require(digest(plain(states)) == body["transfer_root"], "wallet root mismatch")
-            producers = [(b["h"], b["root"]) for b in group]
-            require(body["result"] == engine.apply_step(block, results, bool(group), producers=producers),
-                    "replay mismatch")
-            require(all(states[k]["balance"] == b + body["result"]["net"].get(str(k), 0)
-                        for k, b in enumerate(start)), "recovered net mismatch")
-            prev = target.commit(record, engine.snapshot())
-            finalized.record(body)
-        require(target.balances() == engine.balances(), "recovery net mismatch")
+            record = replay.check_record(h, options.most_common(1)[0][0])
+            target.commit(record, replay.engine.snapshot())
+            system_seen |= "system_root" in record["body"]
+        require(target.balances() == replay.engine.balances(), "recovery net mismatch")
+        system_state = replay.system
         if system_seen:
             (dest / "system_state.json").write_bytes(encode(dict(address=system_state.address,
                     entries=system_state.entries, publisher_bytes=system_state.publisher_bytes)))
-        return dict(checkpoint=prev, order=order_root, state=digest(engine.snapshot()),
+        return dict(checkpoint=replay.prev, order=replay.order_root, state=digest(replay.engine.snapshot()),
                     heights=len(target.records()))

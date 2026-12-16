@@ -37,6 +37,19 @@ A v2 minden szavazónál tartósan rögzíti a függő lezárás előző naplóg
 
 A 64 csomópontos próbában egy szavazó be- és kimenő listaüzenetei vesztek el. Kiesés közben mindhárom adatbázist független kapcsolaton is megnyitottuk: függő lezárás volt bennük, végleges tétel még nem. A megszakított könyvelés visszagörgetése megőrizte a függő bejegyzést. Az újranyitott három napló és a két naplóból külön újjáépített főkönyv a hibamentes futás naplógyökerét adta. Anna és Béla külön-külön 50 UCSN normál blokkjutalmat kapott. Kriszti 10 UCSN utalásához egy 0,05 UCSN díj tartozott. [Megszakításos próba](q18_voter_reconnect.py)
 
+### Felzárkózás új folyamatból
+
+A v2 a szavazók blokktárait, a lefoglalt lezárás kötegtanúsítványát és az elutasított tranzakciók bizonyítékait is lemezre menti. Új indításkor két egyező társnapló esetén ellenőrzi a naplóláncot és az aláírásokat, majd újraszámolja a tranzakciókat, a jutalmakat és az állapotlenyomatot. A lemaradt példány csak ezután könyvel. Ha még nincs két egyező lezárás, a szavazók a mentett blokklistát és az igazolt köteget használják fel az egyeztetéshez és a véglegesítéshez.
+
+| A szavazófolyamat leállítása | Indítás előtti naplómagasságok | Új folyamat eredménye |
+|---|---|---|
+| A közös lista mentése után, a szavazat elküldése előtt | 0, 0, 0 | Egy újraszavazás, egy végleges lezárás |
+| A két társ könyvelése után, a harmadik könyvelése előtt | 1, 1, 0 | Ellenőrzött átvétel, nulla újraszavazás |
+
+Mindkét esetben ugyanazt a két blokkot és ugyanazokat az egyenlegeket kaptuk vissza, mint a megszakítás nélküli futásban. Anna és Béla egyenként 50 UCSN normál blokkjutalmat kapott. Kriszti 10 UCSN utalásához egyetlen 0,05 UCSN díj tartozott. A második indítás már csak ellenőrizte a lezárt naplót.
+
+A meglévő futási könyvtár a szokásos `python ucsn.py run --out <könyvtár>` paranccsal is megnyitható. A `python ucsn.py resume <v2-könyvtár>` közvetlenül a mentett lezárások felzárkóztatását futtatja. A próba külön operációsrendszer-folyamatot állít le és friss folyamatot indít. A három szavazó hálózata szimulált. [Leállításos próba](q18_cold_start.py)
+
 ## English
 
 The v2 receiver keeps each distinct, valid block by hash. Each receiver records the first valid inclusion of a transaction ID and verifies the certified request and credit references on later inclusions. Identical payments in sibling blocks have one inclusion record while both blocks survive.
@@ -47,7 +60,10 @@ Receiver tests cover local inclusion of a previously settled L2 payment. The sep
 
 The reconnect trial drops a voter's traffic during either the initial inventory exchange or the union revote. Pending lists are durable before transmission. The finalizer retains valid replies and automatically retries an incomplete round. The pending entry is cleared atomically with the financial commit. One and three interrupted exchanges in either phase produced the same recovered checkpoint as the uninterrupted control.
 
+Cold startup now revalidates and adopts a checkpoint from two independent matching peer journals, or resumes the saved vote and verifies the financial transition before committing. Both OS-process cuts produce the same journal as the uninterrupted reference. Running startup a second time verifies the committed prefix without posting again.
+
 ```sh
+python experiments/mining/q18_cold_start.py
 python experiments/mining/q18_voter_reconnect.py
 python experiments/mining/q18_peer_order.py
 python -m unittest discover -s experiments/mining -p test_q18_peers.py

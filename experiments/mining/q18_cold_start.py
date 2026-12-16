@@ -3,22 +3,23 @@
 The other replicas and transport use the ordinary in-process lab. No caller
 resubmits a pre-crash vote, financial snapshot, or commit to the new process.
 """
-from contextlib import closing, nullcontext, ExitStack
+from contextlib import closing
 import json
 import multiprocessing
 import os
 from pathlib import Path
 import sqlite3
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest.mock import patch
 
 import q18_late_blocks as fixture
 import run
 import checkpoint_lists
-from checkpoint import Journal, attest, recover
-from network import Protocol, Mesh, SEED
-from q18_peer_order import initial_blocks, LocalBlocks
+from checkpoint import Journal, attest
+from network import Protocol
+from q18_peer_order import initial_blocks
 from ucsn_units import ATOMS
 
 SPAWN = multiprocessing.get_context("spawn")
@@ -83,60 +84,30 @@ def journal_state(path):
 
 def restart(channel, folder):
     # This interpreter receives only a directory; no live objects or votes.
-    data = json.loads((folder / "input.json").read_text())
     out = folder / "run"
-    try:
-        run.execute(data, "r2_v2", out, faults=False)
-    except FileExistsError as exc:
-        if Path(exc.filename) != out:
-            raise
-        startup = "existing_run_directory"
-    else:
-        startup = "completed"
+    before = [journal_state(out / f"replica{i}.db") for i in range(3)]
+    cli = Path(__file__).resolve().parents[2] / "ucsn.py"
+    result = json.loads(subprocess.check_output([sys.executable, "-B", cli, "run", "--out", out]))
     states = [journal_state(out / f"replica{i}.db") for i in range(3)]
-    logs, balances, pending = states[2]
-    with closing(sqlite3.connect(folder / "work/blocks2.sqlite")) as db:
-        hashes = [h for h, in db.execute("SELECT h FROM blocks WHERE k=?",
-                                         (len(initial_blocks("3D")),))]
+    assert states[0] == states[1] == states[2]
+    assert all(state[2] is None for state in states)
+    record = fixture.decode(states[2][0][0][2])["body"]
+    with closing(sqlite3.connect(out / "voters/blocks2.sqlite")) as db:
+        hashes = sorted(h for h, in db.execute("SELECT h FROM blocks WHERE k=?", (len(initial_blocks("3D")),)))
         inclusions, = db.execute("SELECT count(*) FROM first_payment WHERE j=0").fetchone()
-    if pending:
-        assert set(hashes) == {pending["context"][2], pending["agreed"][0][1]}
-    rows = [len(log) for log, _, _ in states]
-    # Explicit disaster-recovery control, always to a separate, new database.
-    try:
-        recover([states[0][0], states[1][0]], data, "r2_v2", folder / "control-rebuild")
-    except ValueError as exc:
-        if str(exc) != "no matching journal quorum":
-            raise
-        restored = None
-    else:
-        restored = journal_state(folder / "control-rebuild/recovered.db")
-        assert restored == states[0] == states[1]
-        with closing(sqlite3.connect(folder / "control-rebuild/blocks.db")) as db:
-            rebuilt = db.execute("SELECT h FROM blocks WHERE k=?", (len(initial_blocks("3D")),))
-            assert sorted(h for h, in rebuilt) == sorted(hashes)
-            assert db.execute("SELECT count(*) FROM first_payment WHERE j=0").fetchone() == (1,)
-    revoted = False
-    if not any(rows):
-        # Positive control: ask the existing list protocol to resume from disk.
-        # This is an explicit call, made after the automatic-start observation.
-        with ExitStack() as stack:
-            js = [stack.enter_context(closing(Journal(out / f"replica{i}.db"))) for i in range(3)]
-            peers = [stack.enter_context(closing(LocalBlocks(folder / f"work/blocks{i}.sqlite",
-                     "r2", SEED, initial_blocks("3D"), parallel_blocks=True))) for i in range(3)]
-            mesh = Mesh("r2_v2", False)
-            keys = checkpoint_lists.common_lists(mesh, peers, [[], [], []], pending["context"], js, pending["batch"])
-            revoted = mesh.stats["checkpoint_list_revotes"] == 1
-            assert revoted and all(list(map(list, view)) == pending["agreed"] for view in keys)
-    assert journal_state(out / "replica2.db") == states[2]
-    channel.send((os.getpid(), startup, rows, bool(pending), balances, sorted(hashes), inclusions, revoted, restored))
+    assert hashes == sorted([record["payload"]["h"], record["siblings"][0]["h"]])
+    assert result["checkpoint"] == states[2][0][0][1]
+    # A second launch verifies the existing record without voting or paying again.
+    again = json.loads(subprocess.check_output([sys.executable, "-B", cli, "resume", out]))
+    assert again["actions"] == ["verified"] and again["checkpoint"] == result["checkpoint"]
+    assert all(journal_state(out / f"replica{i}.db") == states[i] for i in range(3))
+    channel.send((os.getpid(), result, [len(s[0]) for s in before], hashes, inclusions, states[2]))
     channel.close()
 
 
 def trial(cut, folder):
     folder.mkdir()
-    out, work = folder / "run", folder / "work"
-    work.mkdir()
+    out = folder / "run"
     data = fixture.decode((fixture.LAB / "scenario.json").read_bytes())
     data["blocks"] = data["blocks"][:1]
     data["opening"][2][1] = 20 * ATOMS
@@ -175,9 +146,7 @@ def trial(cut, folder):
             revotes.append(number)
         return signed
 
-    # Preserve the real SQLite block stores across process exit.
-    with patch.object(run, "tempfile", SimpleNamespace(TemporaryDirectory=lambda: nullcontext(work))), \
-            patch.object(run, "Journal", journal), patch.object(Protocol, "publish", publish_pair), \
+    with patch.object(run, "Journal", journal), patch.object(Protocol, "publish", publish_pair), \
             patch.object(checkpoint_lists, "list_vote", list_vote), \
             patch.object(run, "attest", lambda i, root: target.attest(i, root) if i == 2 else attest(i, root)):
         try:
@@ -208,17 +177,17 @@ def trial(cut, folder):
     child.close()
     try:
         assert parent.poll(60), "restart timed out"
-        pid, outcome, heights, pending, balances, stored, count, revoted, restored = parent.recv()
+        pid, outcome, heights, stored, count, restored = parent.recv()
     finally:
         parent.close()
         fresh.join(10)
     assert fresh.exitcode == 0 and pid != target.process.pid
     assert stored == sorted(hashes) and count == 1
     assert heights == ([0, 0, 0] if cut == "before_vote" else [1, 1, 0])
-    assert pending and not balances
+    assert outcome["actions"] == (["revoted"] if cut == "before_vote" else ["adopted"])
+    assert outcome["list_revotes"] == (1 if cut == "before_vote" else 0)
     print(json.dumps(dict(cut=cut, startup=outcome, heights=heights, local_blocks=len(stored),
-                          local_payment_inclusions=count, pending=pending, local_balances=balances,
-                          explicit_saved_list_revote=revoted, separate_quorum_recovery=restored is not None)))
+                          local_payment_inclusions=count, cleared=restored[2] is None)))
     return restored
 
 
@@ -230,4 +199,4 @@ if __name__ == "__main__":
         normal = trial(None, root / "normal")
         before = trial("before_vote", root / "before")
         after = trial("after_quorum", root / "after")
-        assert before is None and after == normal
+        assert before == after == normal

@@ -13,6 +13,15 @@ from ucsn_units import ATOMS
 
 
 class FinalizedSiblings(unittest.TestCase):
+    def test_cold_start(self):
+        from q18_cold_start import trial
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            expected = trial(None, folder / "reference")
+            for cut in ("before_vote", "after_quorum"):
+                with self.subTest(cut=cut):
+                    self.assertEqual(trial(cut, folder / cut), expected)
+
     def test_reconnect_resumes_both_rounds(self):
         from q18_voter_reconnect import trial
         control = trial(0)["recovered_root"]

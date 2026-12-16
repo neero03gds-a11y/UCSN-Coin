@@ -10,12 +10,12 @@ from h3_i3b3_local_blocks import block_nonce,LocalBlocks,as_parent,envelope,fram
 from h3_wallet_replica import encode,decode
 
 class SerializedLedger(CertifiedLedger):
-    def __init__(self,mode,seed,base,records,send,path,proofs,stats,*,parallel_blocks=False):
+    def __init__(self,mode,seed,base,records,send,path,proofs,stats,*,parallel_blocks=False,voter_dir=None):
         super().__init__(mode,seed,base,records,send)
         self.parallel_blocks=parallel_blocks
         self.path=path;self.proofs=proofs;self.stats=stats
         self.genesis=tuple(self.blocks)
-        self.peers=[LocalBlocks(path/f"blocks{n}.sqlite",mode,seed,self.genesis,parallel_blocks=parallel_blocks) for n in range(N)]
+        self.peers=[LocalBlocks((voter_dir if voter_dir and n in old.MEMBERS else path)/f"blocks{n}.sqlite",mode,seed,self.genesis,parallel_blocks=parallel_blocks) for n in range(N)]
         self.partial=[{} for _ in range(N)]
         self.waiting=[{} for _ in range(N)]
         self.payloads={};self.actual_bytes=0
@@ -144,7 +144,7 @@ class SerializedLedger(CertifiedLedger):
             for j,k in snapshot[1]:
                 assert j in decode(peer.raw(k,sources[j]))["tx"]
             peer.close()
-            self.peers[n]=LocalBlocks(self.path/f"blocks{n}.sqlite",self.mode,self.seed,self.genesis,
+            self.peers[n]=LocalBlocks(peer.path,self.mode,self.seed,self.genesis,
                                       runtime=peer.runtime,parallel_blocks=self.parallel_blocks)
             self.peers[n].work_rules=peer.work_rules
             if peer.system_index is not None:

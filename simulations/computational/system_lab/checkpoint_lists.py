@@ -62,8 +62,8 @@ def confirmed_votes(mesh, votes, context, number):
         delay = retry_delay(mesh, delay)
 
 
-def common_lists(mesh, peers, candidates, context, journals, batch_hash):
-    candidates = [journal.prepare_list(context, batch_hash, keys)
+def common_lists(mesh, peers, candidates, context, journals, batch_hash, evidence=None):
+    candidates = [journal.prepare_list(context, batch_hash, keys, evidence)
                   for journal, keys in zip(journals, candidates, strict=True)]
     saved = [journal.pending()["agreed"] for journal in journals]
     if all(keys is not None for keys in saved):

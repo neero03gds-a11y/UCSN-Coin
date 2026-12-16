@@ -13,7 +13,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Upstream checks require normal Python mode.")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu", "q17_pools", "q17_payment"])
+    cli.add_argument("action", choices=["resume", "run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu", "q17_pools", "q17_payment"])
     cli.add_argument("options", nargs=argparse.REMAINDER)
     args = cli.parse_args()
     if args.action == "test":
