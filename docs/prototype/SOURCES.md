@@ -308,3 +308,5 @@ The goal at this revision was to preserve financial outcomes across routing and 
 [64-node v2 / 24 párosított futás](../../experiments/mining/Q17_RETURN_PAYMENTS.md) · [Paired block schedules and settlement times](../../experiments/mining/q17_return_payments.json).
 
 [A fogadóoldali könyvelés ideje / Receiver credit timing](../../experiments/mining/Q17_RETURN_PAYMENTS.md#fogado) · [Per-replica timestamps](../../experiments/mining/q17_receiver_credit.json).
+
+[Fogadói értesítés / Recipient hold notice](../../experiments/mining/Q17_HOLD_DELIVERY.md) · [Paired timings](../../experiments/mining/q17_hold_delivery.json).

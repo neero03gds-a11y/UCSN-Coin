@@ -25,7 +25,7 @@ def lock_run(stack, folder, scenario, variant):
             "notice state belongs to another scenario or variant")
 
 
-def verify_notice(packet, recipient, epoch, parent, root, runtime):
+def verified_hold_request(packet, recipient, epoch, parent, root, runtime):
     """Use only the received witnesses, a trusted preceding order root and lab roster."""
     try:
         order, hold = packet["batch"], packet["hold"]
@@ -43,10 +43,33 @@ def verify_notice(packet, recipient, epoch, parent, root, runtime):
             request = verify(body)
             if (request["destination"] == recipient and command["proof"] == request_ref(request)
                     and verifier.source_match(command, request)):
-                return decision_ref(hold)
+                return request
     except (KeyError, TypeError, ValueError, IndexError, AttributeError):
         pass
     return None
+
+
+def verify_notice(packet, recipient, epoch, parent, root, runtime):
+    if verified_hold_request(packet, recipient, epoch, parent, root, runtime) is not None:
+        return decision_ref(packet["hold"])
+    return None
+
+
+def recipient_payments(receipts, checkpoint_db, recipient, epoch, parent, root, runtime):
+    """Snapshot for a wallet reading a trusted batch; consuming it never mutates balances."""
+    payments = {entry["hold"]: entry for entry in confirmed_credits(checkpoint_db, recipient, root=root)}
+    if receipts is None or receipts.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='receipts'").fetchone() is None:
+        return list(payments.values())
+    for ref, raw in receipts.execute("SELECT hold, packet FROM receipts WHERE root=? ORDER BY rowid", (root,)):
+        if ref in payments:
+            continue
+        packet = decode(raw)
+        request = verified_hold_request(packet, recipient, epoch, parent, root, runtime)
+        if request is not None and decision_ref(packet["hold"]) == ref:
+            payments[ref] = dict(status="guaranteed_pending", tx=request["tx"], amount=request["amount"],
+                                 recipient=recipient, root=root, hold=ref)
+    return list(payments.values())
 
 
 def final_credit(db, root, ref, recipient):
@@ -70,11 +93,15 @@ def final_credit(db, root, ref, recipient):
     raise ValueError("final checkpoint does not contain requested credit")
 
 
-def confirmed_credits(db, recipient):
+def confirmed_credits(db, recipient, *, root=None):
     """Reconnect using only a wallet ID, including when its hold notice never arrived."""
     require(type(recipient) is int and recipient >= 0, "invalid recipient")
-    for root, ref in db.execute("SELECT root,hold FROM final_credits WHERE recipient=? ORDER BY rowid",
-                                (recipient,)):
+    query = "SELECT root,hold FROM final_credits WHERE recipient=?"
+    args = (recipient,)
+    if root is not None:
+        query += " AND root=?"
+        args += (root,)
+    for root, ref in db.execute(query + " ORDER BY rowid", args):
         record = final_credit(db, root, ref, recipient)
         for proof in record["body"]["payload"]["proofs"]:
             if decision_ref(proof["hold"]) == ref:

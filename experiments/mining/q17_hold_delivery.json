@@ -1,0 +1,614 @@
+{
+  "summary": {
+    "normal": {
+      "hold": {
+        "mean": 245.833,
+        "median": 243.0,
+        "p95": 280,
+        "maximum": 291
+      },
+      "notice": {
+        "mean": 251.833,
+        "median": 249.0,
+        "p95": 286,
+        "maximum": 297
+      },
+      "from_hold": {
+        "mean": 6,
+        "median": 6.0,
+        "p95": 6,
+        "maximum": 6
+      },
+      "credit": {
+        "mean": 314.042,
+        "median": 306.0,
+        "p95": 352,
+        "maximum": 365
+      },
+      "lead": {
+        "mean": 62.208,
+        "median": 55.0,
+        "p95": 88,
+        "maximum": 125
+      },
+      "settlement": {
+        "mean": 316.042,
+        "median": 308.0,
+        "p95": 354,
+        "maximum": 367
+      },
+      "notice_before_credit": 24,
+      "q17_on_time": 24
+    },
+    "surge": {
+      "hold": {
+        "mean": 700.75,
+        "median": 704.5,
+        "p95": 1017,
+        "maximum": 1172
+      },
+      "notice": {
+        "mean": 707.042,
+        "median": 711.5,
+        "p95": 1023,
+        "maximum": 1178
+      },
+      "from_hold": {
+        "mean": 6.292,
+        "median": 6.0,
+        "p95": 8,
+        "maximum": 8
+      },
+      "credit": {
+        "mean": 821.542,
+        "median": 843.5,
+        "p95": 1078,
+        "maximum": 1233
+      },
+      "lead": {
+        "mean": 114.5,
+        "median": 62.5,
+        "p95": 299,
+        "maximum": 463
+      },
+      "settlement": {
+        "mean": 858.75,
+        "median": 904.5,
+        "p95": 1083,
+        "maximum": 1235
+      },
+      "notice_before_credit": 24,
+      "q17_on_time": 24
+    }
+  },
+  "runs": [
+    {
+      "seed": 402,
+      "path": 0,
+      "normal": {
+        "notice": 253,
+        "hold": 247,
+        "credit": 308,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 310,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 824,
+        "hold": 818,
+        "credit": 884,
+        "from_hold": 6,
+        "lead": 60,
+        "settlement": 1028,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 402,
+      "path": 1,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 317,
+        "from_hold": 6,
+        "lead": 77,
+        "settlement": 319,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 463,
+        "hold": 457,
+        "credit": 926,
+        "from_hold": 6,
+        "lead": 463,
+        "settlement": 928,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 402,
+      "path": 2,
+      "normal": {
+        "notice": 249,
+        "hold": 243,
+        "credit": 304,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 306,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 449,
+        "hold": 443,
+        "credit": 508,
+        "from_hold": 6,
+        "lead": 59,
+        "settlement": 821,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 402,
+      "path": 3,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 295,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 297,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 352,
+        "hold": 345,
+        "credit": 616,
+        "from_hold": 7,
+        "lead": 264,
+        "settlement": 618,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 402,
+      "path": 4,
+      "normal": {
+        "notice": 254,
+        "hold": 248,
+        "credit": 309,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 311,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 917,
+        "hold": 911,
+        "credit": 1034,
+        "from_hold": 6,
+        "lead": 117,
+        "settlement": 1083,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 402,
+      "path": 5,
+      "normal": {
+        "notice": 249,
+        "hold": 243,
+        "credit": 304,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 306,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 1013,
+        "hold": 1007,
+        "credit": 1068,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 1070,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 402,
+      "path": 6,
+      "normal": {
+        "notice": 249,
+        "hold": 243,
+        "credit": 320,
+        "from_hold": 6,
+        "lead": 71,
+        "settlement": 322,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 452,
+        "hold": 446,
+        "credit": 535,
+        "from_hold": 6,
+        "lead": 83,
+        "settlement": 537,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 402,
+      "path": 7,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 365,
+        "from_hold": 6,
+        "lead": 125,
+        "settlement": 367,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 748,
+        "hold": 742,
+        "credit": 803,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 805,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 0,
+      "normal": {
+        "notice": 255,
+        "hold": 249,
+        "credit": 342,
+        "from_hold": 6,
+        "lead": 87,
+        "settlement": 344,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 1011,
+        "hold": 1004,
+        "credit": 1065,
+        "from_hold": 7,
+        "lead": 54,
+        "settlement": 1067,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 1,
+      "normal": {
+        "notice": 297,
+        "hold": 291,
+        "credit": 352,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 354,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 694,
+        "hold": 686,
+        "credit": 993,
+        "from_hold": 8,
+        "lead": 299,
+        "settlement": 1011,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 2,
+      "normal": {
+        "notice": 249,
+        "hold": 243,
+        "credit": 304,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 306,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 929,
+        "hold": 923,
+        "credit": 984,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 1022,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 3,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 328,
+        "from_hold": 6,
+        "lead": 88,
+        "settlement": 330,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 674,
+        "hold": 668,
+        "credit": 745,
+        "from_hold": 6,
+        "lead": 71,
+        "settlement": 761,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 4,
+      "normal": {
+        "notice": 249,
+        "hold": 243,
+        "credit": 304,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 306,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 1178,
+        "hold": 1172,
+        "credit": 1233,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 1235,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 5,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 295,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 297,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 355,
+        "hold": 347,
+        "credit": 422,
+        "from_hold": 8,
+        "lead": 67,
+        "settlement": 439,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 6,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 295,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 297,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 670,
+        "hold": 663,
+        "credit": 732,
+        "from_hold": 7,
+        "lead": 62,
+        "settlement": 734,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 403,
+      "path": 7,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 295,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 297,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 1023,
+        "hold": 1017,
+        "credit": 1078,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 1080,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 0,
+      "normal": {
+        "notice": 286,
+        "hold": 280,
+        "credit": 341,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 343,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 750,
+        "hold": 744,
+        "credit": 1041,
+        "from_hold": 6,
+        "lead": 291,
+        "settlement": 1043,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 1,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 295,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 297,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 864,
+        "hold": 858,
+        "credit": 927,
+        "from_hold": 6,
+        "lead": 63,
+        "settlement": 929,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 2,
+      "normal": {
+        "notice": 270,
+        "hold": 264,
+        "credit": 325,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 327,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 543,
+        "hold": 537,
+        "credit": 663,
+        "from_hold": 6,
+        "lead": 120,
+        "settlement": 695,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 3,
+      "normal": {
+        "notice": 266,
+        "hold": 260,
+        "credit": 321,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 323,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 543,
+        "hold": 537,
+        "credit": 697,
+        "from_hold": 6,
+        "lead": 154,
+        "settlement": 816,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 4,
+      "normal": {
+        "notice": 269,
+        "hold": 263,
+        "credit": 324,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 326,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 729,
+        "hold": 723,
+        "credit": 799,
+        "from_hold": 6,
+        "lead": 70,
+        "settlement": 881,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 5,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 295,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 297,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 1008,
+        "hold": 1002,
+        "credit": 1063,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 1065,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 6,
+      "normal": {
+        "notice": 240,
+        "hold": 234,
+        "credit": 295,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 297,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 322,
+        "hold": 316,
+        "credit": 381,
+        "from_hold": 6,
+        "lead": 59,
+        "settlement": 409,
+        "q17": "on_time"
+      }
+    },
+    {
+      "seed": 404,
+      "path": 7,
+      "normal": {
+        "notice": 249,
+        "hold": 243,
+        "credit": 304,
+        "from_hold": 6,
+        "lead": 55,
+        "settlement": 306,
+        "q17": "on_time"
+      },
+      "surge": {
+        "notice": 458,
+        "hold": 452,
+        "credit": 520,
+        "from_hold": 6,
+        "lead": 62,
+        "settlement": 533,
+        "q17": "on_time"
+      }
+    }
+  ]
+}
