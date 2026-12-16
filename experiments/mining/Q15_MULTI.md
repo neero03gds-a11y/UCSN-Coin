@@ -29,6 +29,25 @@ T a megcélzott átlagos blokköz. Az időoszlopok átlagok. Az aktív ágakra s
 
 **Érzékenység.** Állandó harmadolással a beállt otthoni arány 3×, 9× és 27× belépő poolnál egyaránt 66,7% körül maradt. A belépés első nyolc blokkjában ugyanez rendre 20,4%, 8,7% és 3,1% volt. A 20% BTC, 40% GPU, 40% CPU célarány külön próbájában a helyiek beállva 80,0%-ot értek el, folyamatos BTC-kiesésnél az átlagos blokköz 1,25 T lett. Azonos harmadok és 90:10 helyi referencia-kapacitás mellett is körülbelül egy-egy harmadot ért el a GPU és a CPU. [Teljes eredmények, szórási hibák és 95. percentilisek](q15_multi_capacity.json)
 
+<a id="v2"></a>
+## R2-P9 v2 blokkfogadás és Bitcoin Core regtest
+
+A választható `q15-multi-v2-lab-v1` profilban az érvényes blokkhoz az aláírt UCSN-jelölt, a genezishez kötött hálózatazonosító és a helyi célérték alapján ellenőrzött bizonyíték kell. A három mód neve `aux`, `kawpow` és `randomx`. Minden fogadó a saját blokktárolójába írás előtt ellenőriz, és az üres adatbázisból induló helyreállítás újra elvégzi ezt az ellenőrzést. A próba az előző háromalgoritmusos labor rögzített, könnyű célértékét használja (2²⁵⁵ − 1). A KAWPOW referencia CPU-n fut a nulladik epochban, az aláírt blokk sorszámával. A RandomX könnyű ellenőrzőmódjának kulcsa a hálózati manifest SHA-256 lenyomata. A hálózati nehézség és az ágarányok külön mérés tárgyai.
+
+Két menetben három egymást követő, különböző termelőhöz tartozó blokk készült. Az egyik menet szintetikus BTC-szülőt használt, a másikban külön bányászfolyamat a Bitcoin Core 28.1 helyi regtest-csomópontjától kapott sablont. A bányász az UCSN-feladatot az első, kizárólag coinbase tranzakciót tartalmazó szülőblokkba kötötte. Ugyanaz a fejléc teljesítette a Bitcoin sablonjának és az UCSN-feladatnak a célértékét. A `submitblock` után az aktív regtest-láncról visszaolvasott teljes blokk bájtra egyezett az UCSN-ben ellenőrzött fejléccel és coinbase-zal. A szülőtranzakció nulla értékű kimenete miatt nem történt BTC-kifizetés.
+
+| Elfogadott UCSN-blokk | Eredeti bizonyíték | Ugyanahhoz a blokkhoz beadott másik érvényes bizonyíték | Alapjutalom |
+|---|---|---|---:|
+| 1. | BTC-AuxPoW | KAWPOW | 50 UCSN |
+| 2. | KAWPOW | RandomX | 50 UCSN |
+| 3. | RandomX | KAWPOW | 50 UCSN |
+
+A három szavazó és a két egyező naplóból felépített negyedik node ugyanazt a három blokkot fogadta el. Az ismételt beadás és az ugyanarra a blokkra adott eltérő érvényes bizonyíték után is egyszer járt alapjutalom: menetenként összesen **150 UCSN**. A naplórekordok és a végső egyenlegek egyeztek. A módosított coinbase-t, KAWPOW mixet és RandomX lenyomatot az ellenőrzők elutasították. Új tesztaláírásokkal ellátott hibás naplónál a helyreállítás az érintett blokk könyvelése előtt leállt. A külön Python-folyamatban újranyitott három replika Bitcoin RPC nélkül is ugyanazt a lezárást igazolta.
+
+A regtest szülőblokkja `56f787d9d85daf6cf6427f8c8580c11c6ce4a841664eae9b0ba1feedd9f9f9c6`, a harmadik v2-lezárás `e1a3fe5f59d0f36455b4a757921dc92303e21faf8082124123eda9ba0cbb6ecf`. A szintetikus kontroll külön naplóláncot és azonos pénzügyi eredményt adott. A Bitcoin-próba friss, elkülönített regtest-adatkönyvtárban fut, külső társak nélkül.
+
+[Blokkellenőrző](q15_v2_work.py) · [Regtest-bányász](q15_parent.py) · [Három mód, nyugtázott Bitcoin-blokk, jutalom és helyreállítás](test_q15_v2.py)
+
 ## Reproduction
 
 Run in this directory using Python 3 and NumPy (tested with NumPy 2.3.5). The native smoke test uses x86-64 Linux, GCC/G++, two pinned source checkouts and no external mining endpoint.
@@ -51,3 +70,20 @@ cmp /tmp/q15-capacity.json q15_multi_capacity.json
 The proof harness concurrently created three proofs for each of three linked local jobs. Nine proofs passed, eighteen negative checks passed, and both upstream vectors matched. KAWPOW used the CPU reference implementation, RandomX used a real CPU in light mode, and Bitcoin parent data were synthetic. No GPU, ASIC, public pool or three-algorithm full node was benchmarked.
 
 With nine times the reference home finding capacity, a shared retarget gave the pool approximately 90% of settled wins in both the dual control and three-mode model. Equal per-algorithm target shares gave local GPU and CPU lanes approximately one third each. Immediately after the pool left, the first interval averaged 1.51 T compared with 10.05 T in the shared control. Fixed weights kept the network at 1.50 T while the pool was absent. Renormalizing weights using the preceding 64 accepted blocks restored 1.00 T after settling. The 64-block window, lane weights and numerical retarget are research parameters. Block shares measure algorithm participation under assumed rates; hardware ownership, profitability, energy use and per-person fairness require separate evidence.
+
+
+<a id="v2-en"></a>
+## R2-P9 v2 block validation and Bitcoin Core regtest
+
+The opt-in `q15-multi-v2-lab-v1` genesis accepts `aux`, `kawpow` and `randomx` on signed v2 candidates. Each verifier recomputes the work against the local manifest and fixed lab target. KAWPOW uses the CPU reference at the signed block index in epoch zero. RandomX uses the light VM with a manifest-derived key. The producer process obtained an empty-mempool template from local Bitcoin Core 28.1, mined a coinbase-only block meeting both targets, submitted it and read the complete accepted block back from the active regtest chain. Node validation and replay only need the enclosed proof. The canonical lab coinbase carries the child commitment and claims no BTC subsidy.
+
+For both synthetic-parent and real-regtest runs, three voters and a node rebuilt from two journals agreed on the three blocks and their final balances. Each distinct block earned one 50 UCSN base subsidy. Resending the same block or another valid proof for it earned zero additional subsidy. Modified proofs were rejected even in re-attested test journals. A cold Python restart verified the same checkpoint without Bitcoin RPC. The table above lists the alternative proof mode used for each duplicate test and the regtest hashes identify the actual run.
+
+Run from the repository root after building the pinned native libraries with the instructions above. Supply Bitcoin Core's two executables to include the regtest run. The test starts and stops its own isolated daemon. Check that the native and Core tests report `ok`.
+
+```sh
+export UCSN_Q15_NATIVE=/tmp/q15-native
+export BITCOIND=/path/to/bitcoind
+export BITCOIN_CLI=/path/to/bitcoin-cli
+python -B -m unittest discover -s experiments/mining -p test_q15_v2.py -v
+```

@@ -33,9 +33,9 @@ def root(leaf, siblings, index):
     return leaf
 
 
-def coinbase(job, chain, nonce):
+def coinbase(job, chain, nonce, prefix=PREFIX):
     digest = root(sha256d(job.header()), chain, slot(nonce, len(chain)))
-    return PREFIX + MAGIC + digest[::-1] + pack("<II", 1 << len(chain), nonce) + SUFFIX
+    return prefix + MAGIC + digest[::-1] + pack("<II", 1 << len(chain), nonce) + SUFFIX
 
 
 def mine_parent(job, chain, branch, nonce=0):
@@ -73,16 +73,24 @@ def valid(job, proof):
     try:
         if proof.get("kind") == "direct":
             return set(proof) == {"kind", "work"} and verify(job, binary(proof["work"], 40)) == "valid"
+        return valid_parent(job, proof)
+    except ValueError:
+        return False
+
+
+def valid_parent(job, proof, prefix=PREFIX):
+    """Check the canonical stripped coinbase for this lab height and both Merkle paths."""
+    try:
         if set(proof) != {"kind", "header", "coinbase", "chain", "branch"} or proof["kind"] != "aux":
             return False
         header = binary(proof["header"], 80)
-        tx = binary(proof["coinbase"], COINBASE_SIZE)
+        tx = binary(proof["coinbase"], len(prefix) + 44 + len(SUFFIX))
         chain = siblings(proof["chain"], 30)
         branch = siblings(proof["branch"], 20)
-        nonce = int.from_bytes(tx[len(PREFIX)+40:len(PREFIX)+44], "little")
-        script = tx[len(PREFIX)-5:-len(SUFFIX)]
+        nonce = int.from_bytes(tx[len(prefix)+40:len(prefix)+44], "little")
+        script = tx[42:-len(SUFFIX)]
         return (int.from_bytes(header[:4], "little") >> 16 != CHAIN
-                and script.count(MAGIC) == 1 and tx == coinbase(job, chain, nonce)
+                and script.count(MAGIC) == 1 and tx == coinbase(job, chain, nonce, prefix)
                 and root(sha256d(tx), branch, 0) == header[36:68]
                 and int.from_bytes(sha256d(header), "little") <= job.target)
     except ValueError:

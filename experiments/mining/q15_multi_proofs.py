@@ -6,9 +6,14 @@ import json
 from pathlib import Path
 import sys
 
-from auxpow import solve, valid
-from work import Job
+if __package__:
+    from .auxpow import solve, valid
+    from .work import Job
+else:
+    from auxpow import solve, valid
+    from work import Job
 
+KAW_EPOCH_LENGTH = 7500
 BUFFER = C.c_void_p
 MODES = ("aux", "kawpow", "randomx")
 TARGET = (1 << 255) - 1
@@ -57,6 +62,8 @@ class Hashes:
         return out.raw
 
     def kawpow(self, height, header, nonce):
+        if type(height) is not int or not 0 <= height < KAW_EPOCH_LENGTH:
+            raise ValueError("KAWPOW reference supports signed block indices in epoch zero")
         mix, out = C.create_string_buffer(32), C.create_string_buffer(32)
         if not self.kaw(height, header, nonce, mix, out):
             raise ValueError("KAWPOW epoch-zero context required")

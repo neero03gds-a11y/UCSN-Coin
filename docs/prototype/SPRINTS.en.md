@@ -13,6 +13,7 @@
 
 | Sprint | Current position |
 |---|---|
+| S04 · Q15 | [Three-proof v2 validation](../../experiments/mining/Q15_MULTI.md#v2-en) produced identical blocks and one base subsidy per block on three replicas and a rebuilt node for BTC-AuxPoW, KAWPOW and RandomX. Bitcoin Core also accepted the parent on regtest. |
 | S04 · Q19 | In the [two-miner v2 trial](../../experiments/mining/Q19_POOL.md#english) the workers earned 6 and 5 distinct share receipts, and the node recorded 3 base subsidies. Duplicate submissions, late work across retargeting and process restart passed. Each pool sets its own payout rules. Within a pool, equal verified work earns equal pay under the same terms. The [receipt trial](../../experiments/mining/Q19_POOL.md#receipt) reproduced the original acknowledgement after retargeting in 8/8 runs. The two miners received 512 work units each for equivalent contributions. In the [independent miner trial](../../experiments/mining/Q19_POOL.md#clients) the second miner kept working while the first was down. Disk replay after retarget matched control receipts and accounting in both cases. |
 | S04 · Q17 | The [Q17 v2 retarget](../../experiments/mining/Q17_RESTART.md#v2-en) produced identical per-block targets on three replicas and a rebuilt node during continuous mining and across restarts at the end of 64T and 256T pauses. |
 | S04 · Q18 | [v2 fee postings](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees-en) passed same-checkpoint, deadline, duplicate and cold-restart trials. |

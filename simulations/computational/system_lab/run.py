@@ -40,8 +40,9 @@ def validate_run(scenario, notice_state, partitions, notice_factory, variant=Non
             all(type(h) is int and 1 <= h <= len(scenario["blocks"]) for h in partitions)),
             "partition trial needs a durable admission run and valid epochs")
     profile = work_profile(scenario, variant)
+    modes = getattr(profile, "MODES", ("direct", "aux"))
     for block in scenario["blocks"]:
-        require(block.get("work_mode") in ("direct", "aux") if profile else "work_mode" not in block,
+        require(block.get("work_mode") in modes if profile else "work_mode" not in block,
                 "work mode and network profile disagree")
     return profile
 

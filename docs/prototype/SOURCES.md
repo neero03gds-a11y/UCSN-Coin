@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-16 · S04 · Q15 · Hárommódú v2 és Bitcoin Core / Three-proof v2 and Bitcoin Core
+
+[Magyar mérési leírás](../../experiments/mining/Q15_MULTI.md#v2) · [English results](../../experiments/mining/Q15_MULTI.md#v2-en) · [Reproducible tests](../../experiments/mining/test_q15_v2.py).
+
 ### 2026-12-16 · S04 · Q19 · Kétbányászos poolpróba / Two-miner pool trial
 
 [Mérési leírás / Results](../../experiments/mining/Q19_POOL.md) · [Megismételhető próbák / Reproducible checks](../../experiments/mining/test_q19_pool.py) · [Elveszett nyugta, eredeti nehézség és munkasúly / Lost receipt and original work weight](../../experiments/mining/Q19_POOL.md#nyugta) · [TCP tests](../../experiments/mining/test_q19_link.py) · [Két külön kliens és lemezes helyreállítás / Independent clients and disk replay](../../experiments/mining/Q19_POOL.md#kliens).

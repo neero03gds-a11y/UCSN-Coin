@@ -23,6 +23,10 @@ def work_profile(scenario, variant=None):
     if root not in sys.path:
         sys.path.insert(0, root)
     from experiments.mining import auxpow, q17_work
+    from experiments.mining import q15_v2_work
+    if scenario["work_profile"] == q15_v2_work.PROFILE:
+        require(variant == "r2_v2" and __debug__, "Q15 multi requires the v2 lab")
+        return q15_v2_work
     if scenario["work_profile"] == q17_work.PROFILE:
         require(variant == "r2_v2" and __debug__, "Q17 requires the v2 lab")
         return q17_work
