@@ -87,19 +87,24 @@ class Miner:
             raise ValueError("this assignment has no share-only range")
         last, = self.db.execute("SELECT MAX(nonce) FROM finds WHERE job=?", (job,)).fetchone()
         start = self.miner if last is None else int.from_bytes(last, "big") + stride
+        bitcoin_target = int(terms["bitcoin"]["target"], 16) if terms and "bitcoin" in terms else None
         for n in range(start, 1 << 20, stride):
             nonce = n.to_bytes(8, "big")
             if terms is None:
                 proof, digest = None, sha256d(header + nonce)
             else:
                 proof, digest = multi.calculate(header, terms, n)
-            if digest <= (block if block_only else share) and not (partial_only and digest <= block):
+            wanted = digest <= (block if block_only else share) and not (partial_only and digest <= block)
+            parent_hit = bitcoin_target is not None and int.from_bytes(digest, "big") <= bitcoin_target
+            if wanted or parent_hit:
                 row = (job, nonce, block, share, digest <= block)
                 with self.db:
                     self.db.execute("INSERT INTO finds VALUES(?,?,?,?,?,NULL)", row)
                     if proof is not None:
                         self.db.execute("INSERT INTO find_proofs VALUES(?,?,?,?)", (job, nonce, mode, multi.canonical(proof)))
-                return self.deliver(*row)
+                ack = self.deliver(*row)
+                if wanted:
+                    return ack
         raise ValueError("lab search range exhausted")
 
 

@@ -111,3 +111,28 @@ A kézi futtatásnál a v2 producer `UCSN_Q19_POOL_DB` környezeti változója �
 ### English · active48 pool
 
 The optional active48 producer publishes all three jobs for one signed candidate, each with its own immutable block and share targets. Native RandomX light and the KAWPOW CPU reference verify the algorithm-specific work. The BTC worker builds a synthetic Bitcoin parent and its coinbase commitment against the assigned child job. The pool persists the first full proof across lanes, credits each distinct submission once and returns the original receipt on retry. Credit is tracked per algorithm. Each pool chooses its payout policy. The paired process test compares the control with a miner killed after share commit and before acknowledgement, then restarted from disk after a real RandomX target change. The BTC worker joins and leaves on a fixed schedule. [Pool and client test](test_q19_multi.py) · [48-block capacity experiment](Q15_WINDOWS.md#v2)
+
+<a id="regtest"></a>
+## Q19 és Bitcoin Core regtest
+
+A v2 producer és a Q19 listener ugyanazt a pool-adatbázist használja. Az `UCSN_Q15_REGTEST_DIR` mindkét folyamatban a helyi Bitcoin Core regtest adatkönyvtárára mutat. A producer az üres mempoolhoz kapott `getblocktemplate` válaszból rögzíti a szülő előző blokkját, magasságát, verzióját, idejét, bits mezőjét és célértékét. A munkafeladat része az UCSN-elkötelezést tartalmazó coinbase. Ugyanannak a feladatnak az újrakiadása a lemezen tárolt sablont adja vissza. A három küszöböt az eredeti feladat szerint ellenőrizzük. A regtest-ág részmunkaküszöbe legalább a BTC-célérték, így a Bitcoin-blokknak megfelelő találat az UCSN nehezebb időszakában is beadható.
+
+**Bitcoin Core 28.1, kontroll és megszakított futás.** A v2 mindkét futásban ugyanazt a tíz előzetes blokkot dolgozta fel. A kilenc nehézségállítás után az UCSN-cél `eac0c6e7dd24392ed02d75b3706e54fac4faace043b7f91c17d8d1e8ca31871f` lett. A Bitcoin Core regtest a saját `207fffff` bits értékét használta. Ez szigorúbb volt az UCSN-célnál, így a három eset valódi hash-ekkel külön vizsgálható.
+
+| Beadás | Egyedi pool-jóváírás | Új UCSN-alapjutalom | Új blokk a regtestláncon |
+|---|---:|---:|---:|
+| Csak a részmunkaküszöböt éri el | 1 | 0 | 0 |
+| Az UCSN-célt is eléri | 1 | 50 UCSN | 0 |
+| Mindkét lánc célját eléri | 1 | 50 UCSN | 1 |
+
+A kettős találat beadásakor a pool egy SQLite-tranzakcióban menti a részmunkát, az UCSN-bizonyítékot, az összeállított teljes BTC-blokkot és a továbbításhoz szükséges állapotot. A hibapróbában közvetlenül ezután leállítottuk a pool folyamatát. A BTC-blokk lemezen várt, a Bitcoin Core még 0 magasságon állt, mindhárom UCSN-replika a 11. lezárásnál maradt. Az újraindított listener kiadta az elmentett UCSN-bizonyítékot és beadta a szülőt a Core-nak. Ezután másodszor is leállítottuk: a Core már elfogadta a blokkot, a pool adatbázisában még függő volt. A következő indítás a már ismert BTC-blokk minden bájtját visszaolvasta és ellenőrizte. Mindkét lánc feldolgozása már a bányász ismételt beadása előtt befejeződött. Az ismételt beadás az eredeti nyugtát adta vissza.
+
+A két futás azonos Bitcoin-blokkot eredményezett az 1. magasságon, azonosítója `2784e240e2063fec2cc6e6f1da653bbac142beaec732c4df6e1ed1e7f74b8232`. Az UCSN 12. lezárásának azonosítója `5d07c1d73fd08a5bbffef20bd552355cca36da50315dc410333d7c7fa43238f0`. A kettős találat a 11. lezáráshoz képest pontosan egy további, 50 UCSN-es alapjutalmat eredményezett. A három replika és a leállított szolgáltatások mellett két naplóból felépített csomópont minden naplósora és záróegyenlege egyezett.
+
+**Futtatás.** A `BITCOIND` és `BITCOIN_CLI` változóban megadható a két Core-program teljes útvonala. A próba saját ideiglenes regtestláncot indít. A repó gyökeréből:
+
+```sh
+python -B -m unittest discover -s experiments/mining -p test_q19_regtest.py -v
+```
+
+**English.** The Q19 pool uses a pinned Bitcoin Core regtest template and independently checks the share, child and parent targets. The share-only, child-only and dual hits yielded respectively 0, 1 and 1 new UCSN subsidies and 0, 0 and 1 Bitcoin blocks. The pool was killed after the dual proof and the complete parent were durably committed, before either chain received them. A second stop after Core accepted the parent exercised duplicate delivery. The uninterrupted control, all three voters and a two-journal rebuild matched, including exactly one 50 UCSN subsidy for the dual hit. [Process and replay test](test_q19_regtest.py)

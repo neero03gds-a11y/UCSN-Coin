@@ -2,6 +2,7 @@
 from fractions import Fraction
 from hashlib import sha256
 import json
+import os
 import sqlite3
 
 if __package__:
@@ -48,6 +49,11 @@ class Pool:
             CREATE INDEX IF NOT EXISTS lane_latest ON lane_jobs(mode);
             CREATE TABLE IF NOT EXISTS selected_blocks(
                 template BLOB PRIMARY KEY, job BLOB UNIQUE NOT NULL REFERENCES lane_jobs(job), proof BLOB NOT NULL);
+            CREATE TABLE IF NOT EXISTS pending_publication(
+                template BLOB PRIMARY KEY REFERENCES selected_blocks(template));
+            CREATE TABLE IF NOT EXISTS bitcoin_blocks(
+                hash TEXT PRIMARY KEY, block BLOB NOT NULL, status TEXT NOT NULL DEFAULT 'pending');
+            CREATE INDEX IF NOT EXISTS bitcoin_pending ON bitcoin_blocks(status);
         """)
 
     def close(self):
@@ -74,11 +80,27 @@ class Pool:
     def issue_candidate(self, rules, candidate):
         """One transaction publishes all three jobs for this signed candidate and anchor."""
         template = sha256(rules.encode([rules.network.hex(), rules.tip, candidate])).digest()
+        # A retry must reuse the originally advertised Bitcoin work even if Core
+        # is offline or has advanced to another tip.
+        exists = "SELECT 1 FROM lane_jobs WHERE template=?"
+        if self.db.execute(exists, (template,)).fetchone():
+            return template
+        directory = os.environ.get("UCSN_Q15_REGTEST_DIR")
+        parent = multi.bitcoin.template_terms(directory) if directory else None
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if self.db.execute(exists, (template,)).fetchone():
+                return template
             for mode in multi.MODES:
                 job = rules.job(candidate, rules.tip, mode, rules.state.lanes[mode].target)
                 terms = dict(mode=mode, height=candidate["k"], network=rules.network.hex())
-                key = self._issue(job, None, terms)
+                limit = None
+                if mode == "aux" and parent:
+                    terms["bitcoin"] = parent
+                    # Every Bitcoin solution also qualifies as a pool share,
+                    # including when Bitcoin happens to have the easier target.
+                    limit = max(share_target(job.target), int(parent["target"], 16))
+                key = self._issue(job, limit, terms)
                 self.db.execute("INSERT INTO lane_jobs VALUES(?,?,?,?) ON CONFLICT(job) DO NOTHING",
                                 (key, template, mode, multi.canonical(terms)))
         return template
@@ -107,7 +129,8 @@ class Pool:
 
     def selected(self, template):
         row = self.db.execute("""SELECT mode,proof FROM selected_blocks JOIN lane_jobs USING(job)
-                                 WHERE selected_blocks.template=?""", (template,)).fetchone()
+                                 WHERE selected_blocks.template=? AND NOT EXISTS
+                                 (SELECT 1 FROM pending_publication p WHERE p.template=selected_blocks.template)""", (template,)).fetchone()
         return (row[0], json.loads(row[1])) if row else None
 
     def submit(self, key, miner, nonce, proof=None):
@@ -145,15 +168,46 @@ class Pool:
             prior = self.db.execute("SELECT winner FROM shares WHERE job=? AND nonce=?", (key, raw)).fetchone()
             if prior is not None:
                 return "duplicate", receipt(key, miner, raw, block_limit, share_limit, prior[0], mode)
+            parent = terms.get("bitcoin") if terms else None
+            if parent and int.from_bytes(digest, "big") <= int(parent["target"], 16):
+                block = bytes.fromhex(proof["header"]) + b"\x01" + bytes.fromhex(proof["coinbase"])
+                self.db.execute("INSERT INTO bitcoin_blocks(hash,block) VALUES(?,?) ON CONFLICT(hash) DO NOTHING",
+                                (digest.hex(), block))
             winner = digest <= block_limit
             if winner and terms:
                 inserted = self.db.execute("""INSERT INTO selected_blocks VALUES(?,?,?)
                                            ON CONFLICT(template) DO NOTHING""", (template, key, multi.canonical(proof)))
                 winner = inserted.rowcount == 1
+                if winner and parent:
+                    self.db.execute("INSERT INTO pending_publication VALUES(?)", (template,))
             elif winner:
                 winner = self.block_proof(key) is None
             self.db.execute("INSERT INTO shares VALUES(?,?,?,?)", (key, raw, miner, winner))
         return ("block" if winner else "share"), receipt(key, miner, raw, block_limit, share_limit, winner, mode)
+
+    def forward_pending(self, directory):
+        """Publish durable winners and deliver saved parents without holding a DB lock during RPC."""
+        if self.db.execute("SELECT 1 FROM pending_publication LIMIT 1").fetchone():
+            with self.db:
+                self.db.execute("DELETE FROM pending_publication")
+        if not directory:
+            return
+        rows = self.db.execute("SELECT hash,block FROM bitcoin_blocks WHERE status='pending' ORDER BY rowid")
+        for parent_hash, raw in rows.fetchall():
+            result = multi.bitcoin.rpc(directory, "submitblock", raw.hex())
+            if result in ("", "duplicate"):
+                # Also covers a process exit after Core accepted the block but
+                # before SQLite recorded delivery. Verify the actual block bytes.
+                if multi.bitcoin.rpc(directory, "getblock", parent_hash, "0") != raw.hex():
+                    raise RuntimeError("Bitcoin Core returned different block bytes")
+                status = "accepted"
+            elif result.startswith("inconclusive") or result == "duplicate-inconclusive":
+                continue
+            else:
+                status = "rejected: " + result
+            with self.db:
+                self.db.execute("UPDATE bitcoin_blocks SET status=? WHERE hash=? AND status='pending'",
+                                (status, parent_hash))
 
     def credited_work(self, miner, mode="direct"):
         counts = self.db.execute("""

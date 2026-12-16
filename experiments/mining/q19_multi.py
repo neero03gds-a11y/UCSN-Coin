@@ -8,7 +8,7 @@ import sys
 # Both the node package and the standalone miner CLI use the same native verifier.
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from experiments.mining import auxpow, q15_multi_proofs as native
+from experiments.mining import auxpow, q15_multi_proofs as native, q15_parent as bitcoin
 from experiments.mining.q15_v2_work import native_call
 from experiments.mining.work import DOMAIN, Job, sha256d
 
@@ -42,10 +42,16 @@ def calculate(header, terms, nonce):
     job = unpack(header)
     mode = terms["mode"]
     if mode == "aux":
-        tx, prefix = parent(job)
+        template = terms.get("bitcoin")
+        if template is None:
+            tx, prefix = parent(job)
+        else:
+            tx, prefix = bitcoin.parent_prefix(template, job)
         raw = prefix + nonce.to_bytes(4, "little")
-        return (dict(kind="aux", header=raw.hex(), coinbase=tx.hex(), branch=[], chain=[]),
-                sha256d(raw)[::-1])
+        proof = dict(kind="aux", header=raw.hex(), coinbase=tx.hex(), branch=[], chain=[])
+        if template is not None:
+            proof["parent_height"] = template["height"]
+        return proof, sha256d(raw)[::-1]
     if mode not in ("kawpow", "randomx"):
         raise ValueError("unknown work mode")
     proof = native_call(bytes.fromhex(terms["network"]), native.calculate,

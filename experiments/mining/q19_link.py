@@ -2,6 +2,10 @@
 import argparse
 from contextlib import closing
 import json
+import logging
+import os
+import subprocess
+import time
 from socketserver import StreamRequestHandler, TCPServer
 
 from q19_pool import Pool, multi
@@ -31,13 +35,27 @@ class PoolLink(StreamRequestHandler):
         self.wfile.write(result + b"\n")
 
 
+class PoolServer(TCPServer):
+    def service_actions(self):
+        if time.monotonic() < self.next_delivery:
+            return
+        try:
+            self.pool.forward_pending(self.directory)
+        except (OSError, subprocess.SubprocessError) as error:
+            logging.warning("Bitcoin regtest delivery deferred: %s", error)
+            self.next_delivery = time.monotonic() + 1
+
+
 def serve(path, ready, before_ack=None, *, port=0):
     """One request per TCP connection. Optional delivery hook runs after durable commit."""
-    with closing(Pool(path)) as pool, TCPServer(("127.0.0.1", port), PoolLink) as server:
+    with closing(Pool(path)) as pool, PoolServer(("127.0.0.1", port), PoolLink) as server:
         server.pool = pool
         server.before_ack = before_ack
+        server.directory = os.environ.get("UCSN_Q15_REGTEST_DIR")
+        server.next_delivery = 0
+        server.service_actions()
         ready(server.server_address)
-        server.serve_forever()
+        server.serve_forever(poll_interval=.1)
 
 
 if __name__ == "__main__":

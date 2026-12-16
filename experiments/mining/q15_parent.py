@@ -30,14 +30,24 @@ def rpc(directory, *args):
     return subprocess.check_output(cmd, text=True, timeout=15).strip()
 
 
-def mine(directory, job):
+def template_terms(directory):
     template = json.loads(rpc(directory, "getblocktemplate", '{"rules":["segwit"]}'))
     if template["transactions"]:
         raise ValueError("the coinbase-only lab requires an empty regtest mempool")
-    height = template["height"]
-    tx = auxpow.coinbase(job, [], 0, height_prefix(height))
+    return {k: template[k] for k in ("height", "version", "previousblockhash", "curtime", "bits", "target")}
+
+
+def parent_prefix(template, job):
+    tx = auxpow.coinbase(job, [], 0, height_prefix(template["height"]))
     prefix = (pack("<I", template["version"]) + bytes.fromhex(template["previousblockhash"])[::-1]
               + sha256d(tx) + pack("<II", template["curtime"], int(template["bits"], 16)))
+    return tx, prefix
+
+
+def mine(directory, job):
+    template = template_terms(directory)
+    height = template["height"]
+    tx, prefix = parent_prefix(template, job)
     target = min(job.target, int(template["target"], 16))
     for nonce in range(auxpow.STOP):
         header = prefix + pack("<I", nonce)
