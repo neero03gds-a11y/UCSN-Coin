@@ -9,7 +9,7 @@ from collections import Counter, defaultdict, deque
 from functools import lru_cache
 from pathlib import Path
 
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.exceptions import InvalidSignature
 
 H3 = Path(__file__).resolve().parents[2] / "simulations/computational/block_geometry/T05_integrated_scheduling"
@@ -39,16 +39,17 @@ def job(epoch, trial_id):
     return Job(MANIFEST, candidate, TARGET)
 
 
-def make_sample(epoch, serial, trial_id):
+def make_sample(epoch, serial, trial_id, *, signing_key=KEY):
     proof = mine_parent(job(epoch, trial_id), [], [], serial)
     body = json.dumps([epoch, proof], sort_keys=True, separators=(",", ":")).encode()
-    return KEY.sign(body) + body
+    return signing_key.sign(body) + body
 
 
 @lru_cache(maxsize=8192)
-def verify_sample(raw, trial_id):
+def verify_sample(raw, trial_id, pool_id=POOL_ID):
     try:
-        PUB.verify(raw[:64], raw[64:])
+        public_key = Ed25519PublicKey.from_public_bytes(pool_id)
+        public_key.verify(raw[:64], raw[64:])
         epoch, proof = json.loads(raw[64:])
         if type(epoch) is int and 0 <= epoch < 2**32 and valid(job(epoch, trial_id), proof):
             return epoch
@@ -57,20 +58,20 @@ def verify_sample(raw, trial_id):
     return -1
 
 
-def check_reply(request, response, local_epoch, trial_id):
+def check_reply(request, response, local_epoch, trial_id, expected_pool=POOL_ID):
     version, pool, request_id, minimum = REQUEST.unpack(request)
-    if version != 1 or pool != POOL_ID or len(response) < REPLY.size:
+    if version != 1 or pool != expected_pool or len(response) < REPLY.size:
         return False
     echoed, size = REPLY.unpack_from(response)
     raw = response[REPLY.size:]
-    return echoed == request_id and size == len(raw) and minimum <= verify_sample(raw, trial_id) <= local_epoch
+    return echoed == request_id and size == len(raw) and minimum <= verify_sample(raw, trial_id, expected_pool) <= local_epoch
 
 
 def wrap(request, raw):
     return REPLY.pack(REQUEST.unpack(request)[2], len(raw)) + raw
 
 
-def trace(seed, trial):
+def trace(seed, trial, *, signing_key=KEY):
     rng = random.Random((seed << 32) + trial)
     phase = rng.randrange(WINDOW)
     shares = defaultdict(list)
@@ -78,7 +79,7 @@ def trace(seed, trial):
     serial = 0
     while when + HOP < END:
         tick = int(when)
-        shares[tick].append((serial, rng.random(), make_sample(tick // 40, serial, (seed << 32) + trial)))
+        shares[tick].append((serial, rng.random(), make_sample(tick // 40, serial, (seed << 32) + trial, signing_key=signing_key)))
         serial += 1
         when += rng.expovariate(36 / T)
     return phase, shares

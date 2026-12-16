@@ -14,10 +14,11 @@ from model import require
 class SystemProbe:
     """One outstanding request. Roles map to the three registered lab endpoints."""
 
-    def __init__(self, mesh, request, epoch_at, trial_id):
+    def __init__(self, mesh, request, epoch_at, trial_id, *, expected_pool=POOL_ID):
         self.mesh = mesh
         version, pool, _, self.minimum = REQUEST.unpack(request)
-        require(version == 1 and pool == POOL_ID and self.minimum > epoch_at(mesh.t),
+        self.expected_pool = expected_pool
+        require(version == 1 and pool == expected_pool and self.minimum > epoch_at(mesh.t),
                 "invalid Q17 request")
         self.request = request
         self.epoch_at = epoch_at
@@ -51,7 +52,7 @@ class SystemProbe:
         if ("pool_request" not in self.events or "share_ready" in self.events or
                 self.mesh.t > self.deadline):
             return
-        if not self.minimum <= verify_sample(sample, self.trial_id) <= self.epoch_at(self.mesh.t):
+        if not self.minimum <= verify_sample(sample, self.trial_id, self.expected_pool) <= self.epoch_at(self.mesh.t):
             return
         self.events["share_ready"] = self.mesh.t
 
@@ -59,7 +60,7 @@ class SystemProbe:
             self.send("observer_reply", self.neighbor, self.observer, response, check)
 
         def check(response):
-            require(check_reply(self.request, response, self.epoch_at(self.mesh.t), self.trial_id),
+            require(check_reply(self.request, response, self.epoch_at(self.mesh.t), self.trial_id, self.expected_pool),
                     "invalid Q17 reply")
             self.verdict = "on_time" if self.mesh.t <= self.deadline else "late"
 

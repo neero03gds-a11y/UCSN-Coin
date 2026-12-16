@@ -294,3 +294,7 @@ The goal at this revision was to preserve financial outcomes across routing and 
 ### 2026-12-16 · Q17 · Csomóponti CPU / Endpoint CPU
 
 [V2 CPU-mérés / V2 CPU trial](../../experiments/mining/Q17_CPU.md) · [Adatok / Results](../../experiments/mining/q17_cpu_trial.json). Kilenc változat, tizenkét párosított bemenet, az eredeti FIFO kontroll egyezésével. Nine policies over twelve matched v2 traces, including per-class delivery and block dissemination delays.
+
+### 2026-12-16 · Q17 · Egyidejű poolgyanú / Concurrent pool checks
+
+[Többpoolos mérés / Multipool trial](../../experiments/mining/Q17_MULTIPOOL.md) · [Q17 és kézbesítések / Q17 and ingress](../../experiments/mining/q17_multipool.json) · [Jóváírási idő / Settlement timing](../../experiments/mining/q17_payment_timing.json). A rögzített 6,25% közös csomóponti keretben 24 párosított bemenetet vizsgáltunk. Each of 24 traces uses one shared 6.25% node allocation across pool identities.

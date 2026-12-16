@@ -6,6 +6,9 @@ from network import EndpointCPU, RECEIVE, SYSTEM, fragment
 from h3_i3a2a_endpoint_cpu import CAP
 from model import require
 
+# Selected v2 policy: one half-slot quantum every eight slots under contention.
+Q17_RESERVATION_PERIOD = 8
+
 
 class JobQueues:
     """Expose one selected head to EndpointCPU. All jobs in this trial cost half a slot."""

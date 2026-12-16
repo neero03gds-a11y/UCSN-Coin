@@ -13,7 +13,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Upstream checks require normal Python mode.")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu"])
+    cli.add_argument("action", choices=["run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu", "q17_pools", "q17_payment"])
     cli.add_argument("options", nargs=argparse.REMAINDER)
     args = cli.parse_args()
     if args.action == "test":
@@ -23,10 +23,11 @@ def main():
                      ROOT.parents[1] / "experiments" / "mining"):
             print("Testing", path.name, flush=True)
             subprocess.run([sys.executable, "-B", "-m", "unittest", "discover"], cwd=path, check=True)
-    elif args.action in ("q17_load", "q17_cpu"):
+    elif args.action.startswith("q17_"):
         if args.options:
             cli.error(f"{args.action} takes no arguments")
-        name = "q17_cpu_trial.py" if args.action == "q17_cpu" else "q17_v2_load.py"
+        name = {"q17_load": "q17_v2_load.py", "q17_cpu": "q17_cpu_trial.py",
+                "q17_pools": "q17_multipool.py", "q17_payment": "q17_payment_timing.py"}[args.action]
         script = ROOT.parents[1] / "experiments" / "mining" / name
         subprocess.run([sys.executable, "-B", str(script)], check=True)
     else:
