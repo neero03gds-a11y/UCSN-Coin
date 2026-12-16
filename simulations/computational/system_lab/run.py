@@ -49,7 +49,7 @@ def run_locked(scenario, variant, directory, faults, notice_state, partitions, n
     if not restarting and variant == "r2_v2":
         atomic_json(directory / "startup.json", scenario)
         (directory / "voters").mkdir()
-    engines = [opening(scenario, indexed=True) for _ in old.MEMBERS]
+    engines = [opening(scenario, indexed=True, variant=variant) for _ in old.MEMBERS]
     prev = anchor(scenario, variant)
     results = []
     with tempfile.TemporaryDirectory() as work, ExitStack() as stack:
@@ -103,6 +103,7 @@ def run_locked(scenario, variant, directory, faults, notice_state, partitions, n
             results = [body["result"] for body in bodies]
         cursors = [0 if restarting else peer.db.execute("SELECT max(rowid) FROM blocks").fetchone()[0]
                    for peer in voters]
+        committed_siblings = []
         for h, block in enumerate(scenario["blocks"][start:], start + 1):
             system_roots = None
             protocol.blocks.system_payload = None
@@ -153,8 +154,7 @@ def run_locked(scenario, variant, directory, faults, notice_state, partitions, n
                 verified, accounts = validate_transfers(protocol.runtime, e.balances(), requests[i],
                     decode(certs[i]["value"]), local, plain(rejected))
                 require(verified == outcomes and accounts == states, "local proof disagreement")
-                result = e.apply_step(block, verified, bool(group),
-                                      producers=[(b["h"], b["root"]) for b in group])
+                result = e.apply_step(block, verified, bool(group), members=group)
                 require(all(accounts[k]["balance"] == b + result["net"].get(str(k), 0)
                             for k, b in enumerate(balances)), "L2 vs net posting")
                 body = dict(height=h, prev=prev, input=block, payload=local, batch=certs[0],
@@ -179,9 +179,12 @@ def run_locked(scenario, variant, directory, faults, notice_state, partitions, n
                 prev = journal.commit(record, e.snapshot())
                 history.record(body)
                 require(journal.balances() == e.balances(), "postings")
+            committed_siblings.extend(siblings)
             if notice_state is not None:
                 protocol.remember_final_credit(record)
             results.append(result)
+        if committed_siblings:
+            protocol.sync_siblings(committed_siblings)
         metrics = protocol.audit()
     logs = []
     for i in old.MEMBERS:
@@ -268,6 +271,7 @@ def main():
     profile.add_argument("--scenario", type=Path)
     profile.add_argument("--dag8", action="store_true", help="180 billion UCSN DAG reference, 8 decimals")
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--v2", action="store_true", help="run a single R2-P9 v2 ledger")
     p.add_argument("--clean", action="store_true", help="omit fault injections")
     p.add_argument("--notice-state", type=Path, help="enable S01 notices; retain signed order and wallet state here; repeating the command creates a fresh audit")
     a = p.parse_args()
@@ -284,6 +288,9 @@ def main():
             print(json.dumps(execute(requested, "r2_v2", stores[0], not a.clean)))
             return
     scenario = dag_reference() if a.dag8 else json.loads((a.scenario or HERE / "scenario.json").read_text(encoding="utf-8"))
+    if a.v2:
+        print(json.dumps(execute(scenario, "r2_v2", a.out, not a.clean, notice_state=a.notice_state)))
+        return
     split = scenario["policy"]["miner_percent"]
     output = a.out
     if a.notice_state is not None and output.is_dir():

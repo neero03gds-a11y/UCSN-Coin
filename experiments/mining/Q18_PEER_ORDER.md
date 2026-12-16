@@ -77,7 +77,22 @@ Mind az öt blokkpárnál a 64–0, 32–32 és 0–64 beérkezési eloszlás ug
 
 A különböző lezárások sorrendjét a napló magassága adja. Azonos lezárásban a [könyvelési sorrendet](../../simulations/computational/system_lab/checkpoint.py) a blokk sorszáma, majd a hashe határozza meg. A 64 fogadó első észleléseiről nincs többségi szavazás. Ha a szavazók halmazai eltérnek, [egyesítik a blokklistákat és újraszavaznak](../../simulations/computational/system_lab/checkpoint_lists.py). A külön késleltetési próbában az első lezáráskor csak 32 fogadónál jelen lévő második blokk így ugyanabba a lezárásba került. Amikor minden fogadóhoz későn érkezett, a második lezárás könyvelte, új utalás nélkül is. A helyreállított naplóban az eredeti utalás egyszer szerepelt.
 
-A [blokk előállítója](../../simulations/computational/block_geometry/T05_integrated_scheduling/h3_i3b3_serialized_stage.py) a javaslat összeállításának szimulációs időrését írja a blokkba a munkabizonyíték előállítása előtt. A blokk `t` mezője ugyanaz az időpont másodpercben. Az [ellenőrző](../../simulations/computational/block_geometry/T05_integrated_scheduling/h3_i3b3_local_blocks.py) vizsgálja a két mező egyezését és az időhöz kötött bizonyítékokat. Sem a bányászat időtartamáról, sem a hálózat első fizikai észleléséről nincs független időigazolás. A 2026-12-16-i Q18 döntés szerint a többletegység a végleges könyvelési sorrendben első blokk előállítóját illeti. A díjrész kifizetésének megvalósítása és ellenőrzése még hátravan. A vizsgálat szimulált v2 hálózaton futott.
+A [blokk előállítója](../../simulations/computational/block_geometry/T05_integrated_scheduling/h3_i3b3_serialized_stage.py) a javaslat összeállításának szimulációs időrését írja a blokkba a munkabizonyíték előállítása előtt. A blokk `t` mezője ugyanaz az időpont másodpercben. Az [ellenőrző](../../simulations/computational/block_geometry/T05_integrated_scheduling/h3_i3b3_local_blocks.py) vizsgálja a két mező egyezését és az időhöz kötött bizonyítékokat. Sem a bányászat időtartamáról, sem a hálózat első fizikai észleléséről nincs független időigazolás. A 2026-12-16-i Q18 döntés szerint a többletegység a végleges könyvelési sorrendben első blokk előállítóját illeti. A kapcsolódó [kifizetési próba](#q18-fees) a tényleges egyenlegeket ellenőrzi. A vizsgálat szimulált v2 hálózaton futott.
+
+<a id="q18-fees"></a>
+### A bányászdíj kifizetése a v2 főkönyvben
+
+2026-12-16. A próbában egy aláírt utalás 1000 legkisebb egységet küldött, 5 egység közösségi jutalékkal (J) és 5 egység üzemeltetési díjjal (U). A küldő terhelése 1010, a fogadó utalási jóváírása 1000. A bányászok közötti felezés alapja az U. A J a közösségi jutalék rendes elszámolásába kerül. Az U a v2 forgatókönyvében a fizetési sor opcionális hatodik egész száma, az ötelemű formában nulla. A labor a megadott díjat használja. Az összeg dinamikus meghatározása külön feladat.
+
+| Az azonos koordinátán ugyanazt az igazolt utalást tartalmazó két blokk | A díjrész egyenlegre könyvelése |
+|---|---|
+| Ugyanabban a végleges lezárásban | Az első 3-at, a második 2-t kap a közös könyvelési sorrend szerint. |
+| Anna az első, Béla a következő lezárásban | Anna az első lezáráskor 3-at kap. A fennmaradó 2 az utaláshoz foglalt összeg, a következő lezárásban Béláé. |
+| A következő lezárás üres, Béla még később érkezik | Anna már az üres lezárásban megkapja a fennmaradó 2-t. Béla később megkapja saját blokkjutalmát. |
+
+A két lezárás között a teszt kilépett és új folyamatot indított a szokásos futtatóval. A késői blokkot egy szavazó többször kapta meg. A blokk bekerült a végleges naplóba, majd a szimulált fogadók a hiányzó példányokat a blokkcsatornán megkapták. Három replika és a két naplóból újraépített főkönyv azonos naplót és egyenlegeket adott. Egy külön próbában a harmadik replika írása megszakadt a második lezáráskor. Újraindítás és ismételt visszaellenőrzés után a teljes állapot bájtra egyezett a megszakítás nélküli kontroll naplójával, az egyenlegek is egyeztek. Az azonos lezárás próbája 1, 4 és 5 egységes díjat mért 64–0, 32–32 és 0–64 beérkezéssel. A fedezetlen díjat tartalmazó utalásból nem keletkezett jóváírás.
+
+[Ismételhető könyvelési próba](test_q18_fees.py) · [Könyvelési kód](../../simulations/computational/system_lab/model.py)
 
 ## English
 
@@ -97,9 +112,19 @@ With the next payment, both process cuts reproduced all three uninterrupted jour
 
 On 2026-12-16 the [v2 ordering probe](q18_order_clock.py) delivered two valid blocks sharing one certified payment, coordinate and index. Across 15 runs, local first inclusions in the databases of 64 receivers split 64–0, 32–32 or 0–64. Within each fixed pair all three arrival patterns produced the same checkpoint hash. All three journals and the rebuilt journal matched byte for byte in every run. Anna proposed at tick 130. At Béla's ticks 129, 130, 131, 132 and 133 the committed reward order put Béla first for these particular hashes. Ranking the committed inputs by proposal tick with the existing order as the tiebreaker would put Béla first at 129 and 130, and Anna first at 131 through 133. The latter ranking was computed for comparison. No fee payout was exercised.
 
-The existing financial order is checkpoint height, then block index and hash within a checkpoint. The 64 receivers do not vote on first arrival. If the three voters see different sets, they reconcile and revote on the union. A separate half-visible sibling case settled both blocks in the first checkpoint. A sibling delivered to all receivers after that checkpoint settled in the second, even without a new payment. Recovery retained one payment. In this lab the signed tick marks proposal assembly before sealing the work, with 10 ms per tick. The seconds field encodes the same instant. Neither field measures mining duration or independently attests global arrival time. The Q18 decision of 2026-12-16 awards the extra unit to the producer of the first block in committed ledger order. Implementing and verifying the payout remains open.
+The existing financial order is checkpoint height, then block index and hash within a checkpoint. The 64 receivers do not vote on first arrival. If the three voters see different sets, they reconcile and revote on the union. A separate half-visible sibling case settled both blocks in the first checkpoint. A sibling delivered to all receivers after that checkpoint settled in the second, even without a new payment. Recovery retained one payment. In this lab the signed tick marks proposal assembly before sealing the work, with 10 ms per tick. The seconds field encodes the same instant. Neither field measures mining duration or independently attests global arrival time. The Q18 decision of 2026-12-16 awards the extra unit to the producer of the first block in committed ledger order. The [fee trial](#q18-fees-en) verifies the resulting balances.
+
+<a id="q18-fees-en"></a>
+### Operating fee postings in the v2 ledger
+
+2026-12-16. A signed 1000-unit transfer with a 5-unit community levy J and a 5-unit operating fee U debited 1010 once and credited 1000 to the recipient. The ledger split U between producers and booked J through the existing levy ledger. U is the optional sixth integer of a v2 scenario payment row and defaults to zero. The test supplies U explicitly. Dynamic fee pricing remains separate.
+
+For a pair in the same checkpoint the postings were 3 and 2, using finalized order. With Anna in the first checkpoint and Béla in the next, Anna received 3 immediately and 2 remained reserved until Béla received it. If the next checkpoint contained no sibling, Anna received the remaining 2 there, even in an empty checkpoint. A sibling accepted later still earned its own subsidy.
+
+The tests restarted through the CLI between checkpoints, resubmitted the sibling before and after commitment, and compared the three journals and actual account balances with a two-journal rebuild. A separate interrupted write at the third replica recovered the same journals and balances as an uninterrupted control, including on a second startup. Same-checkpoint trials covered fees of 1, 4 and 5 at 64–0, 32–32 and 0–64 arrival splits. An unaffordable fee produced no payout. Run a single v2 scenario with `python ucsn.py run --v2 --scenario INPUT.json --out NEW_DIRECTORY`.
 
 ```sh
+python -m unittest discover -s experiments/mining -p test_q18_fees.py -v
 python experiments/mining/q18_order_clock.py
 python experiments/mining/q18_cold_start.py
 python experiments/mining/q18_next_payment.py

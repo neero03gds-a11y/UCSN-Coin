@@ -360,6 +360,22 @@ class Protocol:
                 list(ledger.blocks[k].tx) == [j for j in results if results[j]], "publication")
         return decode(ledger.payloads[k])
 
+    def sync_siblings(self, siblings):
+        """Catch up receivers missing a sibling agreed by the checkpoint voters."""
+        peers = self.blocks.peers
+        before = self.mesh.stats["block_hops"]
+        for block in siblings:
+            k, block_hash = block["k"], block["h"]
+            missing = [n for n, peer in enumerate(peers) if peer.raw(k, block_hash) is None]
+            if not missing:
+                continue
+            for receiver in missing:
+                def accept(body, peer=peers[receiver]):
+                    require(peer.accept(encode(body)) in ("accepted", "duplicate"), "invalid sibling catch-up")
+                self.mesh.message(BLOCK, block["root"], receiver, block, accept)
+            self.mesh.drain()
+        self.mesh.stats["checkpoint_fetch_hops"] += self.mesh.stats["block_hops"] - before
+
     def audit(self):
         ledger = self.blocks
         ledger.audit_durable(self.success)

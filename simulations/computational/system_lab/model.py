@@ -45,9 +45,11 @@ def clock(previous, votes, unit="s"):
 
 
 class EconomyState:
-    def __init__(self, policy, opening, *, unit="s", indexed=False):
+    def __init__(self, policy, opening, *, unit="s", indexed=False, split_operations=False):
         require(unit in ("s", "ms"), "unknown clock unit")
         self.unit = unit
+        self.split_operations = split_operations
+        self.miner_fee_reserves = {}
         self.epoch = 0
         require(set(policy) <= {"normal_percent", "miner_percent", "activity_ratio",
                   "activity_steps", "block_cycle", "total_atoms"}, "unsupported policy")
@@ -84,8 +86,10 @@ class EconomyState:
         return [w.balance for w in self.wallets.values()]
 
     def snapshot(self):
-        timing = dict(time_unit=self.unit, epoch=self.epoch) if self.unit == "ms" else {}
-        return plain(dict(**timing, policy=asdict(self.cfg), book=asdict(self.book), last=self.last,
+        extra = dict(time_unit=self.unit, epoch=self.epoch) if self.unit == "ms" else {}
+        if self.miner_fee_reserves:
+            extra["miner_fee_reserves"] = self.miner_fee_reserves
+        return plain(dict(**extra, policy=asdict(self.cfg), book=asdict(self.book), last=self.last,
                           boundary=self.boundary, index=self.index, reports=self.reports,
                           samples=self.samples, buffer=self.buffer, seen=sorted(self.seen),
                           wallets=[asdict(self.rewards.view(k) if self.rewards else w)
@@ -98,7 +102,8 @@ class EconomyState:
                 "circulation differs from wallet balances")
         claims = sum((self.rewards.view(k) if self.rewards else w).pending
                      for k, w in self.wallets.items())
-        require(b.pending == self.buffer + b.fee_carry + claims
+        reserved = sum(entry["amount"] for entry in self.miner_fee_reserves.values())
+        require(b.pending == self.buffer + b.fee_carry + claims + reserved
                 and self.buffer >= 0, "unbacked distribution")
         return renewable
 
@@ -109,7 +114,10 @@ class EconomyState:
                 "unknown miner")
         require(len(block["payments"]) <= 3, "L2 batch capacity")
         for p in block["payments"]:
-            n, s, d, amount, bps = p
+            require(len(p) == 5 or (self.split_operations and len(p) == 6),
+                    "expected five payment fields or a v2 payment with operations fee")
+            n, s, d, amount, bps = p[:5]
+            ops = p[5] if len(p) == 6 else 0
             require(all(map(uint, p)) and s != d and amount > 0, "invalid payment")
             require(bps == 25 or 50 <= bps <= 10000, "unsupported fee")
             require(all(k in self.wallets and self.wallets[k].created <= now for k in (s, d)),
@@ -118,31 +126,31 @@ class EconomyState:
             # SerializedLedger requires the submitting node to be tx % 3.
             require(miner < 3 and n % 3 == miner, "producer mismatch")
             result[n] = dict(tx=n, source=s, destination=d, amount=amount,
-                             bps=bps, fee=fee(amount, bps), ops=0)
+                             bps=bps, fee=fee(amount, bps), ops=ops)
         return result
 
-    def apply_step(self, block, outcomes, published, *, producers=None):
+    def apply_step(self, block, outcomes, published, *, producers=None, members=()):
         """One certified epoch may finish without a graph block."""
-        require(published == (any(outcomes.values()) or "system_messages" in block or bool(producers)),
+        require(published == (any(outcomes.values()) or "system_messages" in block or bool(members) or bool(producers)),
                 "publication disagrees with certified outcomes")
         if published:
-            return self.apply(block, list(outcomes), outcomes, producers=producers)
+            return self.apply(block, list(outcomes), outcomes, members=members, producers=producers)
         tick = clock(self.last, block["clock"], self.unit)
         now = self.seconds(tick)
         requests = self.requests(block, now)
         require(requests.keys() == outcomes.keys() and all(v is False for v in outcomes.values()),
                 "incomplete rejection set")
-        # Only the clock and consumed IDs advance. Block inputs (including
-        # reports), calendar processing and rewards require a published block.
+        # A final checkpoint can release the prior fee reserve even without a new block.
+        miner_fees = self._pay_operations({}, (), now)
         self.seen.update(requests)
         self.last = tick
         self.epoch += 1
         self.verify()
-        return plain(dict(height=self.book.height, time=tick, published=False,
+        return plain(dict(**miner_fees, height=self.book.height, time=tick, published=False,
                           normal=0, activity=[0, 0], remint=[0, 0], charged=0,
                           net={}, paid={}, state=digest(self.snapshot())))
 
-    def apply(self, block, order, outcomes, *, producers=None):
+    def apply(self, block, order, outcomes, *, producers=None, members=()):
         tick = clock(self.last, block["clock"], self.unit)
         now = self.seconds(tick)
         requests = self.requests(block, now)
@@ -166,13 +174,14 @@ class EconomyState:
         opening = self.balances()
         delta = Counter()
         charged = 0
+        funded_operations = {}
         for n in order:
             r = requests[n]
             s, d, a = r["source"], r["destination"], r["amount"]
             if self.rewards:
                 self.rewards.settle(s)
                 self.rewards.settle(d)
-            event = transfer(self.wallets, s, d, miner, now, a, r["bps"])
+            event = transfer(self.wallets, s, d, None, now, a, r["bps"], r["ops"])
             require(event.fulfilled is outcomes[n] and event.commission == r["fee"],
                     "certified result disagrees with economy")
             if event.fulfilled:
@@ -181,14 +190,22 @@ class EconomyState:
                 delta[s] -= event.debit
                 delta[d] += a
                 charged += event.commission
+                if event.operations:
+                    funded_operations[n] = event.operations
         self.seen.update(order)
+        operations = sum(funded_operations.values())
         require([v + delta[i] for i, v in enumerate(opening)] == self.balances()
-                and sum(delta.values()) == -charged, "netting disagreement")
-        b.circulating -= charged
+                and sum(delta.values()) == -(charged + operations), "netting disagreement")
+        b.circulating -= charged + operations
         b.collect(charged)
+        b.pending += operations
+        miner_fees = self._pay_operations(funded_operations, members, now)
         totals = Counter()
         credited_wallets = set()
         block_rewards = []
+        if members:
+            require(producers is None, "provide committed members or producer identities")
+            producers = [(member["h"], member["root"]) for member in members]
         for block_hash, producer in producers or [(None, miner)]:
             normal, am, ac, rm, rc, eligible, credited = self._reward_block(producer, now)
             totals.update(dict(normal=normal, am=am, ac=ac, rm=rm, rc=rc))
@@ -216,8 +233,9 @@ class EconomyState:
         self.last = tick
         self.epoch += 1
         renewable = self.verify()
-        coverage = maintenance(normal + am + rm, 1, block.get("cost_atoms"))
-        return plain(dict(**({"block_rewards": block_rewards} if len(block_rewards) > 1 else {}),
+        operating_income = sum(p["amount"] for p in miner_fees.get("operations_payouts", []))
+        coverage = maintenance(normal + am + rm + operating_income, 1, block.get("cost_atoms"))
+        return plain(dict(**miner_fees, **({"block_rewards": block_rewards} if len(block_rewards) > 1 else {}),
                           height=b.height, time=tick, closed=closed, charged=charged,
                           net=dict(delta), normal=normal, activity=[am, ac], remint=[rm, rc],
                           eligible=eligible, credited=credited, season_over=b.season_over,
@@ -225,6 +243,43 @@ class EconomyState:
                           paid=paid, index=self.index,
                           coverage=coverage, renewable=renewable, circulating=b.circulating,
                           pending=b.pending, state=digest(self.snapshot())))
+
+    def _pay_operations(self, funded, members, now):
+        """Settle accepted siblings before releasing prior-checkpoint reserves to their first miner."""
+        if not funded and not self.miner_fee_reserves:
+            return {}
+        charged = sum(funded.values())
+        expiring = set(self.miner_fee_reserves)
+        payouts = []
+
+        def credit(tx, block_hash, miner, amount, reason):
+            self.wallets[miner].receive(now, amount, "operations")
+            self.book.pending -= amount
+            self.book.circulating += amount
+            payouts.append(dict(tx=tx, block=block_hash, miner=miner, amount=amount, reason=reason))
+
+        for block in members:
+            for tx in block["tx"]:
+                if tx in funded:
+                    total = funded.pop(tx)
+                    remaining = total // 2
+                    credit(tx, block["h"], block["root"], total - remaining, "first")
+                    if remaining:
+                        self.miner_fee_reserves[tx] = dict(amount=remaining, coord=block["coord"],
+                                                           first_hash=block["h"], miner=block["root"])
+                else:
+                    reserve = self.miner_fee_reserves.get(tx)
+                    if (reserve is not None and block["coord"] == reserve["coord"]
+                            and block["h"] != reserve["first_hash"]):
+                        credit(tx, block["h"], block["root"], reserve["amount"], "sibling")
+                        del self.miner_fee_reserves[tx]
+                        expiring.discard(tx)
+        require(not funded, "funded operations fee without an accepted block")
+        for tx in sorted(expiring):
+            reserve = self.miner_fee_reserves.pop(tx)
+            credit(tx, reserve["first_hash"], reserve["miner"], reserve["amount"], "release")
+        return dict(operations_charged=charged, operations_payouts=payouts,
+                    operations_reserved=sum(entry["amount"] for entry in self.miner_fee_reserves.values()))
 
     def _reward_block(self, miner, now):
         """Advance the existing mining schedule once for this authenticated producer."""

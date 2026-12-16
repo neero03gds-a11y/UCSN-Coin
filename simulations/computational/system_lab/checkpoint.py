@@ -35,9 +35,9 @@ def quorum(value, signatures):
     require(len(members) >= 2, "missing quorum")
 
 
-def opening(scenario, *, indexed=False):
+def opening(scenario, *, indexed=False, variant=None):
     return EconomyState(scenario["policy"], scenario["opening"],
-                        unit=scenario.get("time_unit", "s"), indexed=indexed)
+                        unit=scenario.get("time_unit", "s"), indexed=indexed, split_operations=variant == "r2_v2")
 
 
 def anchor(scenario, variant):
@@ -241,7 +241,7 @@ class CheckpointReplay:
     def __init__(self, scenario, variant, path, stack, *, original=None):
         self.scenario, self.variant = scenario, variant
         self.legacy_anchor = digest([DOMAIN, variant, original or scenario])
-        self.engine = opening(scenario)
+        self.engine = opening(scenario, variant=variant)
         self.prev, self.order_root = anchor(scenario, variant), batch.GENESIS
         self.runtime = i1.Runtime(len(scenario["opening"]), len(scenario["blocks"]))
         self.finalized = Finalized()
@@ -285,7 +285,7 @@ class CheckpointReplay:
         start = e.balances()
         outcomes, states = validate_transfers(verifier, start, req, decode(cert["value"]), payload, rejected)
         body["transfer_root"] = digest(plain(states))
-        body["result"] = e.apply_step(block, outcomes, bool(group), producers=[(b["h"], b["root"]) for b in group])
+        body["result"] = e.apply_step(block, outcomes, bool(group), members=group)
         require(all(states[k]["balance"] == b + body["result"]["net"].get(str(k), 0)
                     for k, b in enumerate(start)), "recovered net mismatch")
         if siblings:

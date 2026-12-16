@@ -12,10 +12,12 @@ from checkpoint import Journal
 from ucsn_units import ATOMS
 
 
-def trial(offset, anna_first):
+def trial(offset, anna_first, *, operations=0):
     scenario = decode((LAB / "scenario.json").read_bytes())
     scenario["blocks"] = scenario["blocks"][:1]
     scenario["blocks"][0].update(payments=[[0, 2, 0, 10 * ATOMS, 50]], miner=0, work_mode="direct")
+    if operations:
+        scenario["blocks"][0]["payments"][0].append(operations)
     scenario["opening"][2][1] = 20 * ATOMS
     scenario["work_profile"] = "s04-dual-v1"
     rules = Rules(identity(scenario, "r2_v2"), encode)
@@ -62,6 +64,23 @@ def trial(offset, anna_first):
         assert [r["hash"] for r in rewards] == [b["h"] for b in sorted(blocks, key=lambda b: (b["k"], b["h"]))]
         assert len(observed) == 64 and Counter(observed.values())[0] == anna_first
         assert body["result"]["charged"] == ATOMS // 20
+        if operations:
+            event = body["result"]
+            half = operations // 2
+            expected = [(rewards[0]["hash"], rewards[0]["miner"], operations - half, "first")]
+            if half:
+                expected.append((rewards[1]["hash"], rewards[1]["miner"], half, "sibling"))
+            assert [(p["block"], p["miner"], p["amount"], p["reason"])
+                    for p in event["operations_payouts"]] == expected
+            assert event["operations_charged"] == operations and event["operations_reserved"] == 0
+            balances = [amount for _, amount in scenario["opening"]]
+            balances[2] -= 10 * ATOMS + ATOMS // 20 + operations
+            balances[0] += 10 * ATOMS
+            for reward in rewards:
+                balances[reward["miner"]] += reward["normal"] + reward["activity"] + reward["remint"]
+            for _, miner, amount, _ in expected:
+                balances[miner] += amount
+            assert result["balances"] == balances
         clock_first = min(blocks, key=lambda b: (b["tick"], b["k"], b["h"]))["root"]
         return dict(offset=offset, local_A=anna_first, local_B=64-anna_first,
                     ticks={b["root"]: b["tick"] for b in blocks},

@@ -90,11 +90,11 @@ class Transfer:
 
 
 def transfer(wallets, sender_id, recipient_id, operator_id, now, amount, bps, operations=0):
-    """Apply one funded transfer. Return the booked commission through the event."""
+    """Charge the complete transfer. With operator_id=None the caller settles operations separately."""
     if amount <= 0 or operations < 0 or sender_id == recipient_id:
         raise ValueError("Invalid transfer")
     sender, recipient = wallets[sender_id], wallets[recipient_id]
-    operator = wallets[operator_id] if operations else None
+    operator = wallets[operator_id] if operations and operator_id is not None else None
     commission = fee(amount, bps)
     debit = amount + commission + operations
     fulfilled = sender.balance >= debit

@@ -70,6 +70,12 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-16 · S04 · Q18 · A bányászdíj kifizetése / Miner fee payout
+
+Az R2-P9 v2 szimulált főkönyve a hitelesített U díj nagyobbik felét az első blokk előállítójának könyveli. A második rész legkésőbb a következő végleges lezárásban elkölthető. A késői blokk, az ismételt beadás, a leállítás utáni folytatás és a félbeszakadt írás próbája kiterjed a replikák egyenlegeire. [Döntés és próbák](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees)
+
+R2-P9 v2 posts a signed operating fee in finalized order. The remaining half is payable by the next final checkpoint. Tests check actual balances after late delivery, duplicate submission, restart and interrupted settlement. [Test evidence and command](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees-en)
+
 ### 2026-12-15 · S04 · Q15, Q17, Q18 · Közös laborpróba / Combined lab trial
 
 [Coin 0ca9ded4](https://github.com/neero03gds-a11y/UCSN-Coin/tree/0ca9ded42b2cba42bc6729dcae9f74591a5ca994) · [Wallet e9e4d480](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/e9e4d4808f69c3d214899572bc61641fc14ca16d) · [Mérés és korlátok / Evidence and limits](../../experiments/mining/DUAL.md) · [Adatok / Data](../../experiments/mining/dual_results.json)
