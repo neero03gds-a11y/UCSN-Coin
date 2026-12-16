@@ -121,12 +121,12 @@ class EconomyState:
                              bps=bps, fee=fee(amount, bps), ops=0)
         return result
 
-    def apply_step(self, block, outcomes, published):
+    def apply_step(self, block, outcomes, published, *, producers=None):
         """One certified epoch may finish without a graph block."""
         require(published == (any(outcomes.values()) or "system_messages" in block),
                 "publication disagrees with certified outcomes")
         if published:
-            return self.apply(block, list(outcomes), outcomes)
+            return self.apply(block, list(outcomes), outcomes, producers=producers)
         tick = clock(self.last, block["clock"], self.unit)
         now = self.seconds(tick)
         requests = self.requests(block, now)
@@ -142,13 +142,13 @@ class EconomyState:
                           normal=0, activity=[0, 0], remint=[0, 0], charged=0,
                           net={}, paid={}, state=digest(self.snapshot())))
 
-    def apply(self, block, order, outcomes):
+    def apply(self, block, order, outcomes, *, producers=None):
         tick = clock(self.last, block["clock"], self.unit)
         now = self.seconds(tick)
         requests = self.requests(block, now)
         require(sorted(order) == sorted(requests) == sorted(outcomes), "incomplete order")
         miner = block["miner"]
-        b, cfg = self.book, self.cfg
+        b = self.book
         closed = []
         while self.boundary <= now:
             closed.append(b.calendar_boundary(self.boundary))
@@ -186,7 +186,49 @@ class EconomyState:
                 and sum(delta.values()) == -charged, "netting disagreement")
         b.circulating -= charged
         b.collect(charged)
-        # Calendar time and logical mining height are independent.
+        totals = Counter()
+        credited_wallets = set()
+        block_rewards = []
+        for block_hash, producer in producers or [(None, miner)]:
+            normal, am, ac, rm, rc, eligible, credited = self._reward_block(producer, now)
+            totals.update(dict(normal=normal, am=am, ac=ac, rm=rm, rc=rc))
+            credited_wallets.update(credited)
+            if block_hash is not None:
+                block_rewards.append(dict(hash=block_hash, miner=producer, normal=normal,
+                                          activity=am, remint=rm))
+        normal, am, ac, rm, rc = (totals[key] for key in ("normal", "am", "ac", "rm", "rc"))
+        credited = sorted(credited_wallets)
+        paid, paid_fees = {}, {}
+        for k, w in self.wallets.items():
+            w.reference.expire(now)
+            due = (w.paid_at if w.paid_at is not None else w.created) + PERIOD
+            if due <= now:
+                if self.rewards:
+                    self.rewards.settle(k)
+                w.paid_at = due + (now - due) // PERIOD * PERIOD
+                if w.pending:
+                    paid[k] = w.pending
+                    paid_fees[k] = w.fee_pending
+                    b.pending -= w.pending
+                    b.circulating += w.pending
+                    w.receive(now, w.pending, "distribution")
+                    w.pending = w.fee_pending = 0
+        self.last = tick
+        self.epoch += 1
+        renewable = self.verify()
+        coverage = maintenance(normal + am + rm, 1, block.get("cost_atoms"))
+        return plain(dict(**({"block_rewards": block_rewards} if len(block_rewards) > 1 else {}),
+                          height=b.height, time=tick, closed=closed, charged=charged,
+                          net=dict(delta), normal=normal, activity=[am, ac], remint=[rm, rc],
+                          eligible=eligible, credited=credited, season_over=b.season_over,
+                          paid_fees=paid_fees, fee_carry=b.fee_carry,
+                          paid=paid, index=self.index,
+                          coverage=coverage, renewable=renewable, circulating=b.circulating,
+                          pending=b.pending, state=digest(self.snapshot())))
+
+    def _reward_block(self, miner, now):
+        """Advance the existing mining schedule once for this authenticated producer."""
+        b, cfg = self.book, self.cfg
         cycle, offset = divmod(b.height, cfg.block_cycle)
         normal = self.engine.normal_reward(cycle, offset, 1)
         am, ac = self.engine.activity_reward(offset, 1)
@@ -207,29 +249,4 @@ class EconomyState:
         b.height += 1
         if b.height % cfg.block_cycle == 0:
             b.block_boundary(self.engine.schedule)
-        paid, paid_fees = {}, {}
-        for k, w in self.wallets.items():
-            w.reference.expire(now)
-            due = (w.paid_at if w.paid_at is not None else w.created) + PERIOD
-            if due <= now:
-                if self.rewards:
-                    self.rewards.settle(k)
-                w.paid_at = due + (now - due) // PERIOD * PERIOD
-                if w.pending:
-                    paid[k] = w.pending
-                    paid_fees[k] = w.fee_pending
-                    b.pending -= w.pending
-                    b.circulating += w.pending
-                    w.receive(now, w.pending, "distribution")
-                    w.pending = w.fee_pending = 0
-        self.last = tick
-        self.epoch += 1
-        renewable = self.verify()
-        coverage = maintenance(normal + am + rm, 1, block.get("cost_atoms"))
-        return plain(dict(height=b.height, time=tick, closed=closed, charged=charged,
-                          net=dict(delta), normal=normal, activity=[am, ac], remint=[rm, rc],
-                          eligible=eligible, credited=credited, season_over=b.season_over,
-                          paid_fees=paid_fees, fee_carry=b.fee_carry,
-                          paid=paid, index=self.index,
-                          coverage=coverage, renewable=renewable, circulating=b.circulating,
-                          pending=b.pending, state=digest(self.snapshot())))
+        return normal, am, ac, rm, rc, eligible, credited

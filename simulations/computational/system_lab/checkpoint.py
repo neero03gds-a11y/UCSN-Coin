@@ -10,7 +10,7 @@ from network import old, i1, batch, SEED, VARIANTS
 from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest, initial_state, transition
 from h3_l2_replica import wire_sign
-from h3_l2_canonical import RefVerifier, request_ref
+from h3_l2_canonical import RefVerifier, request_ref, decision_ref
 from h3_i3b3_local_blocks import ProofObjects, LocalBlocks
 from adaptive_sim import initial_blocks
 
@@ -80,6 +80,30 @@ def validate_transfers(runtime, balances, requests, bodies, payload, rejected):
             len(rejected) == len(results) - len(proofs), "missing or extra result")
     require(not any(s["holds"] for s in states.values()), "unresolved hold")
     return results, states
+
+
+def checkpoint_blocks(payload, siblings, variant, miner):
+    """Reward each authenticated hash once, in the same order at every replica."""
+    require(isinstance(siblings, list), "invalid sibling list")
+    if payload is None:
+        require(not siblings, "siblings without publication")
+        return []
+    require(payload["root"] == miner, "wrong publication producer")
+    if siblings:
+        require(variant == "r2_v2", "unexpected sibling blocks")
+        hashes = [b["h"] for b in siblings]
+        require(hashes == sorted(set(hashes)) and payload["h"] not in hashes,
+                "duplicate or unordered sibling hashes")
+        # The primary publication covers the successful requests of the certified
+        # batch. Siblings may repeat any subset, with the same certified content.
+        refs = {j: (request_ref(p["request"]["request"]), decision_ref(p["credit"]))
+                for j, p in zip(payload["tx"], payload["proofs"], strict=True)}
+        for b in siblings:
+            require("system" not in b, "unexpected sibling system transition")
+            for j, proof in zip(b["tx"], b["proofs"], strict=True):
+                require(refs.get(j) == (request_ref(proof["request"]["request"]),
+                                        decision_ref(proof["credit"])), "sibling outside certified batch")
+    return sorted([payload, *siblings], key=lambda b: (b["k"], b["h"]))
 
 
 def read_balances(db):
@@ -184,14 +208,17 @@ def recover(journals, scenario, variant, dest):
                     "invalid order certificate")
             order_root = batch.batch_root(order_root, h, cert["value"], verify)
             payload = body["payload"]
-            if payload is not None:
-                require(payload["root"] == block["miner"] and peer.accept(encode(payload)) == "accepted",
+            group = checkpoint_blocks(payload, body.get("siblings", []), variant, block["miner"])
+            for member in group:
+                require(peer.accept(encode(member)) == "accepted",
                         "invalid serialized block")
             start = engine.balances()
             results, states = validate_transfers(verify, start, req, decode(cert["value"]),
                                                  payload, body["rejected"])
             require(digest(plain(states)) == body["transfer_root"], "wallet root mismatch")
-            require(body["result"] == engine.apply_step(block, results, payload is not None), "replay mismatch")
+            producers = [(b["h"], b["root"]) for b in group]
+            require(body["result"] == engine.apply_step(block, results, bool(group), producers=producers),
+                    "replay mismatch")
             require(all(states[k]["balance"] == b + body["result"]["net"].get(str(k), 0)
                         for k, b in enumerate(start)), "recovered net mismatch")
             prev = target.commit(record, engine.snapshot())

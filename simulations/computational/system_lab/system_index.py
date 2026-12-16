@@ -35,7 +35,7 @@ class SystemIndex:
                     digest([address, self.state.entries, self.state.publisher_bytes]) == root,
                     "invalid system index")
             if self.tip >= peer.initial:
-                raw = peer.raw(self.tip)
+                raw = peer.raw(self.tip, block_hash)
                 body = decode(raw) if raw else {}
                 require(body.get("h") == block_hash and body.get("system", {}).get("state") == root
                         and body["system"].get("address") == address, "unbound system index")

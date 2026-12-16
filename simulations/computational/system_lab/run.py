@@ -12,7 +12,7 @@ from h3_transfer_proofs import payment_network
 from h3_wallet_replica import encode, decode, digest
 from system_address import identity, join, SystemState, block_messages, work_profile
 from system_index import SystemIndex
-from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers
+from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers, checkpoint_blocks
 
 
 def execute(scenario, variant, directory, faults=True, *, notice_state=None, partitions=None, notice_factory=None):
@@ -57,6 +57,8 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
         address = manifest["system_address"]
         system_states = [SystemState(replica.system_address, protocol.runtime.owners)
                          for replica in protocol.replicas.values()]
+        voters = [protocol.blocks.peers[i] for i in old.MEMBERS]
+        cursors = [peer.db.execute("SELECT max(rowid) FROM blocks").fetchone()[0] for peer in voters]
         for h, block in enumerate(scenario["blocks"], 1):
             system_roots = None
             protocol.blocks.system_payload = None
@@ -79,15 +81,28 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
             votes = []
             for i, e in enumerate(engines):
                 # Read only bytes accepted by this replica's block validator.
-                local = decode(protocol.blocks.peers[i].raw(payload["k"])) if publish else None
+                peer = voters[i]
+                local = decode(peer.raw(payload["k"], payload["h"])) if publish else None
+                siblings = []
+                if variant == "r2_v2":
+                    for rowid, block_hash, raw in peer.db.execute(
+                            "SELECT rowid,h,body FROM blocks WHERE rowid>? ORDER BY rowid", (cursors[i],)):
+                        if local is None or block_hash != local["h"]:
+                            siblings.append(decode(raw))
+                        cursors[i] = rowid
+                    siblings.sort(key=lambda member: member["h"])
+                group = checkpoint_blocks(local, siblings, variant, block["miner"])
                 verified, accounts = validate_transfers(protocol.runtime, e.balances(), requests[i],
                     decode(certs[i]["value"]), local, plain(rejected))
                 require(verified == outcomes and accounts == states, "local proof disagreement")
-                result = e.apply_step(block, verified, local is not None)
+                result = e.apply_step(block, verified, bool(group),
+                                      producers=[(b["h"], b["root"]) for b in group])
                 require(all(accounts[k]["balance"] == b + result["net"].get(str(k), 0)
                             for k, b in enumerate(balances)), "L2 vs net posting")
                 body = dict(height=h, prev=prev, input=block, payload=local, batch=certs[0],
                             rejected=plain(rejected), transfer_root=digest(plain(accounts)), result=result)
+                if siblings:
+                    body["siblings"] = siblings
                 if system_roots is not None:
                     require(local["system"]["state"] == system_roots[i], "wrong graph commitment")
                     body["system_root"] = system_roots[i]
