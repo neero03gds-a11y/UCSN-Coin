@@ -298,3 +298,7 @@ The goal at this revision was to preserve financial outcomes across routing and 
 ### 2026-12-16 · Q17 · Egyidejű poolgyanú / Concurrent pool checks
 
 [Többpoolos mérés / Multipool trial](../../experiments/mining/Q17_MULTIPOOL.md) · [Q17 és kézbesítések / Q17 and ingress](../../experiments/mining/q17_multipool.json) · [Jóváírási idő / Settlement timing](../../experiments/mining/q17_payment_timing.json). A rögzített 6,25% közös csomóponti keretben 24 párosított bemenetet vizsgáltunk. Each of 24 traces uses one shared 6.25% node allocation across pool identities.
+
+### 2026-12-16 · Q17 · Kapacitás-visszatérés / Capacity return
+
+[Blokkidők és helyreállás / Block timing and recovery](../../experiments/mining/Q17_HASH_RETURN.md) · [Measurements](../../experiments/mining/q17_hash_return.json).
