@@ -84,6 +84,13 @@ def validate_transfers(runtime, balances, requests, bodies, payload, rejected):
     return results, states
 
 
+def derive_work(body, peer, members, unit):
+    transition = getattr(peer.work_rules, "transition", None)
+    if transition is not None:
+        now_ms = body["result"]["time"] * (1000 if unit == "s" else 1)
+        body["q17"] = transition(members, body["payload"], now_ms)
+
+
 def payment_refs(block):
     if block is None:
         return {}
@@ -250,7 +257,7 @@ class CheckpointReplay:
         genesis = initial_blocks("dag2" if mode == "dag2" else "3D")
         self.peer = LocalBlocks(path, mode, SEED, tuple(genesis), runtime=self.runtime, parallel_blocks=variant=="r2_v2")
         stack.callback(self.peer.close)
-        profile = work_profile(scenario)
+        profile = work_profile(scenario, variant)
         if profile:
             self.peer.work_rules = profile.Rules(manifest, encode)
         self.system = SystemState(manifest["system_address"], self.runtime.owners)
@@ -290,8 +297,11 @@ class CheckpointReplay:
                     for k, b in enumerate(start)), "recovered net mismatch")
         if siblings:
             body["siblings"] = siblings
+        derive_work(body, self.peer, group, e.unit)
         self.finalized.record(body)
         self.prev = digest(body)
+        if "q17" in body:
+            self.peer.work_rules.commit(body, self.prev)
         return body
 
     def check_record(self, h, row):

@@ -13,6 +13,7 @@
 
 | Sprint | Current position |
 |---|---|
+| S04 · Q17 | The [Q17 v2 retarget](../../experiments/mining/Q17_RESTART.md#v2-en) produced identical per-block targets on three replicas and a rebuilt node during continuous mining and across restarts at the end of 64T and 256T pauses. |
 | S04 · Q18 | [v2 fee postings](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees-en) passed same-checkpoint, deadline, duplicate and cold-restart trials. |
 | S01 · Shared runner | Across 33 targeted trials R2-P9 v1, R2-P9 v2 and DAG-2 matched their financial controls. Across all 15 process cuts the original payment resumed from intact durable data. [Trials and scope](../../experiments/hold_notice/INTEGRATED.md) |
 | S01 · Accepted and tested | Final credit is available by recipient ID. An unacknowledged hold notice is retired. Proof retention is separate. |

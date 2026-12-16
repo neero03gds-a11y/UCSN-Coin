@@ -2,7 +2,7 @@
 import os
 
 from model import require
-from h3_wallet_replica import encode, decode
+from h3_wallet_replica import encode, decode, digest
 from h3_i3b3_local_blocks import frames, parent_block
 from h3_i3b1_certified_blocks import new_mask
 
@@ -69,6 +69,10 @@ def restore_producer(protocol, replay, bodies, directory):
             raw = encode(member)
             for peer in ledger.peers:
                 require(peer.accept(raw) in ("accepted", "duplicate"), "missing certified graph history")
+        if "q17" in body:
+            checkpoint_hash = digest(body)
+            for peer in ledger.peers:
+                peer.work_rules.commit(body, checkpoint_hash)
         protocol.slots += len(body["rejected"])
         if p is None:
             continue

@@ -20,10 +20,38 @@ Az első blokkig a visszatéréstől átlagosan 1,005 T telt el teljes kapacitá
 
 Beállításonként 60 000 pálya futott, három véletlenmaggal (402–404, egyenként 20 000 pálya). A párosítás blokkmagasságonként azonos exponenciális munkamintákat használ. A következő relatív célérték 2^(E/H), ahol E a beszámított idő és az elfogadott blokkok számának különbsége, H a felezési idő T-ben. Minden blokknál E értéke a beszámított blokközzel nő, majd eggyel csökken. A folyamatos, korlátozatlan kontroll első blokkjának és 8T-s blokkszámának átlaga és 95. percentilise egyezett az archivált eredményekkel.
 
-Egy külön, rögzített időbélyegsoron az első visszatérő blokk előtti és utáni magasságon a blokkelőzményekből újraszámoltuk a célértéket. Mindkét modell és felezési idő pontosan ugyanazokat a célokat adta, mint a folyamatos követés. Ez a matematikai modell visszajátszása. Egy folyamat újraindítása, a tartós csomóponti állapot és az egész számú konszenzuscél külön integrációs feladat. A blokktermelés valós értékű célt és azonnali blokkelfogadást feltételez. A blokkszámok terhelési forgatókönyvek, nem egy fizikai hálózat mért áteresztőképessége.
+Egy külön, rögzített időbélyegsoron az első visszatérő blokk előtti és utáni magasságon a blokkelőzményekből újraszámoltuk a célértéket. Mindkét modell és felezési idő pontosan ugyanazokat a célokat adta, mint a folyamatos követés. Ez a matematikai modell visszajátszása. A folyamat újraindítását, a tartós állapotot és az egész számú célt az alábbi v2-próba vizsgálja. A blokktermelés valós értékű célt és azonnali blokkelfogadást feltételez. A blokkszámok terhelési forgatókönyvek, nem egy fizikai hálózat mért áteresztőképessége.
 
 ## English
 
 After a 256-target-interval (T) total mining pause and full-capacity return, the unbounded 8T and 32T block-only rules generated means of 254.63 and 174.04 blocks in the first 8 T. Capping the elapsed time credited to each accepted block at 8 T reduced those means to 11.37 and 8.92. All rules used the same pre-pause target for the first returning block. At a sustained drop to 10% capacity without a complete pause, the 8T rule generated 36.65 blocks over 64 T without the cap and 28.08 with it. The tradeoff remains open. This paired idealized simulation does not select production parameters or exercise a live node restart.
 
 Run from the repository root with Python and NumPy: `python experiments/mining/q17_restart.py`.
+
+<a id="v2"></a>
+## R2-P9 v2 · Blokkonkénti célérték és naplós helyreállítás
+
+A `q17-retarget-v1` profil a v2 blokképítést, a beérkező közvetlen SHA-256d és szimulált AuxPoW munkák ellenőrzését, valamint a lezárási szavazást ugyanahhoz az egész számú célhoz köti. A profil és a paraméterei a genezis részei. A laborban T = 1000 ms, a felezési idő H = 8T, a beszámított blokköz plafonja 8T. Az éles értékek kiválasztása nyitott.
+
+Az első elfogadott blokk rögzíti a kezdőidőt. Minden további blokkra a három óra konszenzus szerinti mediánját használjuk: E változása `min(eltelt_ms, 8000) − 1000`. A következő cél kitevője `q = floor(256 × E / H)`, a cél pedig `floor((2^244 − 1) × 2^(q/256))`, az 1 és 2^256 − 1 közötti tartományra korlátozva. A szavazók egész számokkal számolnak. Üres lezáráskor a cél és a bányászat időalapja változatlan. Az egy lezárásban elfogadott blokkok közös időpontot kapnak. A később elfogadott testvérblokk munkája az eredeti lezáráshoz és koordinátához tartozó céllal ellenőrizhető.
+
+| Esemény a 64T és a 256T próbában | A következő munka célja a kezdeti cél arányában |
+|---|---:|
+| Utolsó blokk a szünet előtt | 0,957603281 |
+| Üres lezárás a szünetben | 0,957603281 |
+| Első visszatérő blokk elfogadása után | 1,756252160 |
+
+A három szavazó és a két egyező naplóból újraépített negyedik csomópont minden blokk célját pontosan ugyanarra az egészre számolta. Folyamatos bányászatnál 24 blokkot ellenőriztünk. A két leállási hossznál 7–7 blokk és egy üres lezárás szerepelt. A megszakítás nélküli futás teljes naplója bájtra egyezett az első visszatérő blokk előtt, illetve után újraindított futáséval. A 64T próbában a folyamatot a visszatérő lezárás írása közben is leállítottuk: nulla tartós szavazói naplóbejegyzésnél újraszavazás, kettőnél a meglévő döntés átvétele adott azonos naplót. A teszt minden célértéket független, nagy pontosságú számítással is összevet.
+
+<a id="v2-en"></a>
+## R2-P9 v2 · Per-block targets and journal recovery
+
+Select `"work_profile": "q17-retarget-v1"` in an R2-P9 v2 scenario and set each epoch's `work_mode` to `direct` or `aux`. The profile binds the laboratory parameters to genesis. Each voter validates work against its local target and includes both the accepted block targets and the next job target in its checkpoint vote. Elapsed time comes from the existing consensus median in milliseconds. The first accepted block sets the time origin. Empty checkpoints leave the last mining time and target intact. Blocks finalized together share a timestamp. Late siblings retain the target of the job for their original checkpoint and coordinate.
+
+The lab uses T = 1000 ms, H = 8T and an 8T elapsed-time cap. Its signed exponent rounds down to 1/256 of an octave before the scaled target rounds down to a bounded 256-bit integer. Across 24 continuously mined blocks and separate 64T and 256T pauses, every voter and the node rebuilt from two matching journals agreed with the independent decimal reference at every block. Both pauses produced the same first-return target (0.957603281 × initial) and next target (1.756252160 × initial). Fresh processes started on either side of the return reproduced the uninterrupted journal byte for byte. Abrupt exits before the first durable return commit and after the second commit also reproduced the reference through re-voting and adoption respectively. Production timing parameters remain open.
+
+[Implementáció / Implementation](q17_work.py) · [Próbák / Tests](test_q17_retarget.py)
+
+```sh
+python -B -m unittest discover -s experiments/mining -p test_q17_retarget.py -v
+```

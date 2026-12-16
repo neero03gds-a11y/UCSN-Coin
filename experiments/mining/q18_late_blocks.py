@@ -20,17 +20,16 @@ from h3_i3b3_local_blocks import LocalBlocks
 from ucsn_units import ATOMS
 
 
-def trial(early, epochs, *, fresh_payment=True):
+def trial(early, epochs, *, fresh_payment=True, work_profile="s04-dual-v1"):
     scenario = decode((LAB / "scenario.json").read_bytes())
     scenario["blocks"] = scenario["blocks"][:epochs]
-    scenario["work_profile"] = "s04-dual-v1"
+    scenario["work_profile"] = work_profile
     scenario["opening"][2][1] = 20 * ATOMS
     scenario["blocks"][0].update(payments=[[0, 2, 0, 10 * ATOMS, 50]], miner=0, work_mode="direct")
     if epochs == 2:
         # A fresh transaction gives the next checkpoint an ordinary, valid publication.
         scenario["blocks"][1].update(payments=[[3, 0, 1, ATOMS, 50]] if fresh_payment else [], miner=0, work_mode="direct")
     publish, commit, close = Protocol.publish, Journal.commit, SerializedLedger.close
-    rules = Rules(identity(scenario, "r2_v2"), encode)
     rounds = {}
     list_vote = checkpoint_lists.list_vote
     blocks = {}
@@ -52,7 +51,7 @@ def trial(early, epochs, *, fresh_payment=True):
             ledger = protocol.blocks
             blocks[0] = encode(primary)
             blocks[1] = candidate(primary, primary, 1, primary["k"], primary["tick"],
-                                  rules, ledger.genesis, "aux")
+                                  ledger.peers[0].work_rules, ledger.genesis, "aux")
             if early:
                 deliver(range(0, 64, 2))
         return primary
@@ -157,7 +156,8 @@ def trial(early, epochs, *, fresh_payment=True):
         groups = [[len(set(votes.values())), len(votes)] for _, votes in sorted(rounds.items())]
         assert groups == ([[2, 3], [1, 3]] if early else [[1, 3]])
         assert summary["metrics"].get("checkpoint_list_revotes", 0) == int(bool(early))
-        return dict(early=early, epochs=epochs, fresh_payment=fresh_payment,
+        work_changes = {"q17": [b["q17"] for b in bodies]} if "q17" in bodies[0] else {}
+        return dict(**work_changes, early=early, epochs=epochs, fresh_payment=fresh_payment,
                     distinct_lists_and_votes=groups,
                     sibling_reward_checkpoint={m: rewarded_at[decode(blocks[m])["h"]] for m in rebuilt},
                     peers_with_both_after_reopen=len(reopened), committed=len(bodies),

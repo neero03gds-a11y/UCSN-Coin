@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-16 · S04 · Q17 · V2 célérték és helyreállítás / V2 target and recovery
+
+[Magyar mérési leírás](../../experiments/mining/Q17_RESTART.md#v2) · [English results](../../experiments/mining/Q17_RESTART.md#v2-en) · [Per-block comparison and process restarts](../../experiments/mining/test_q17_retarget.py).
+
 ### 2026-12-16 · S04 · Q18 · A bányászdíj kifizetése / Miner fee payout
 
 Az R2-P9 v2 szimulált főkönyve a hitelesített U díj nagyobbik felét az első blokk előállítójának könyveli. A második rész legkésőbb a következő végleges lezárásban elkölthető. A késői blokk, az ismételt beadás, a leállítás utáni folytatás és a félbeszakadt írás próbája kiterjed a replikák egyenlegeire. [Döntés és próbák](../../experiments/mining/Q18_PEER_ORDER.md#q18-fees)

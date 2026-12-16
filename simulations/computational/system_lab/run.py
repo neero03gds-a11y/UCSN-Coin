@@ -13,6 +13,7 @@ from h3_wallet_replica import encode, decode, digest
 from system_address import identity, join, SystemState, block_messages, work_profile
 from system_index import SystemIndex
 from checkpoint import Journal, opening, anchor, attest, recover, validate_transfers, checkpoint_blocks, Finalized, lock_voters
+from checkpoint import derive_work
 from checkpoint_lists import common_lists
 from continuation import atomic_json, workload, save_clock, restore_producer
 
@@ -23,7 +24,7 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
         if restarting:
             stack.enter_context(lock_voters(directory))
             scenario = workload(directory, scenario)
-        profile = validate_run(scenario, notice_state, partitions, notice_factory)
+        profile = validate_run(scenario, notice_state, partitions, notice_factory, variant)
         if not restarting:
             directory.mkdir()
             if variant == "r2_v2":
@@ -32,13 +33,13 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
                           restarting, profile)
 
 
-def validate_run(scenario, notice_state, partitions, notice_factory):
+def validate_run(scenario, notice_state, partitions, notice_factory, variant=None):
     require(bool(scenario["blocks"]), "empty script")
     require(notice_factory is None or notice_state is not None, "custom notice driver needs durable state")
     require(not partitions or (notice_state is not None and
             all(type(h) is int and 1 <= h <= len(scenario["blocks"]) for h in partitions)),
             "partition trial needs a durable admission run and valid epochs")
-    profile = work_profile(scenario)
+    profile = work_profile(scenario, variant)
     for block in scenario["blocks"]:
         require(block.get("work_mode") in ("direct", "aux") if profile else "work_mode" not in block,
                 "work mode and network profile disagree")
@@ -164,6 +165,7 @@ def run_locked(scenario, variant, directory, faults, notice_state, partitions, n
                 if system_roots is not None:
                     require(local["system"]["state"] == system_roots[i], "wrong graph commitment")
                     body["system_root"] = system_roots[i]
+                derive_work(body, peer, group, e.unit)
                 votes.append(attest(i, digest(body)))
             record = dict(body=body, votes=votes)
             if faults and h == 2:
@@ -179,6 +181,9 @@ def run_locked(scenario, variant, directory, faults, notice_state, partitions, n
                 prev = journal.commit(record, e.snapshot())
                 history.record(body)
                 require(journal.balances() == e.balances(), "postings")
+            if "q17" in body:
+                for peer in protocol.blocks.peers:
+                    peer.work_rules.commit(body, prev)
             committed_siblings.extend(siblings)
             if notice_state is not None:
                 protocol.remember_final_credit(record)

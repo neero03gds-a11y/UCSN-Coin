@@ -14,7 +14,7 @@ VARIANTS = ("r2_v1", "r2_v2", "dag2")
 TYPES = ("profile", "data_vote", "trust_vote")
 
 
-def work_profile(scenario):
+def work_profile(scenario, variant=None):
     if "work_profile" not in scenario:
         return None
     # Keep the optional research module out of historical runs.
@@ -22,7 +22,10 @@ def work_profile(scenario):
     root = str(HERE.parents[2])
     if root not in sys.path:
         sys.path.insert(0, root)
-    from experiments.mining import auxpow
+    from experiments.mining import auxpow, q17_work
+    if scenario["work_profile"] == q17_work.PROFILE:
+        require(variant == "r2_v2" and __debug__, "Q17 requires the v2 lab")
+        return q17_work
     require(scenario["work_profile"] == auxpow.PROFILE and __debug__, "unsupported work profile")
     return auxpow
 
@@ -37,9 +40,11 @@ def identity(scenario, variant):
     require(unit in ("s", "ms"), "unknown clock unit")
     if unit == "ms":
         fields.append(dict(time_unit=unit, tie_break="epoch/order"))
-    profile = work_profile(scenario)
+    profile = work_profile(scenario, variant)
     if profile:
         fields.append(dict(work_profile=profile.PROFILE, target=profile.TARGET, chain=profile.CHAIN))
+    if profile and hasattr(profile, "PARAMETERS"):
+        fields.append(profile.PARAMETERS)
     genesis = digest(fields)
     return dict(network=NETWORK, version=1, variant=variant, genesis=genesis,
                 system_address="ucsn-sys-v1-" + digest(["UCSN-system-address-v1", NETWORK, variant, genesis]))
