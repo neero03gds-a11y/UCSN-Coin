@@ -131,7 +131,7 @@ class Background:
         require(actual == expected, "altered payment protocol traffic")
         self.control_done += 1
 
-    def inject(self, slot, load):
+    def inject(self, slot, load, *, blocks=None):
         tx_period, block_period = LOADS[load]
         if load == "heavy_l2":
             for src, dst, body in self.control.get(slot % self.control_period, ()):
@@ -143,7 +143,9 @@ class Background:
             for dst in old.MEMBERS:
                 self.mesh.message(USER, source, dst, body, partial(self.accept, body))
             self.transfers += 1
-        if block_period and slot % block_period == 0:
+        if blocks is None:
+            blocks = int(bool(block_period) and slot % block_period == 0)
+        for _ in range(blocks):
             for frame in self.frames:
                 self.admit(self.root, frame)
             self.broadcasts += 1

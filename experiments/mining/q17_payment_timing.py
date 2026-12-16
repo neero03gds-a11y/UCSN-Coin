@@ -18,6 +18,14 @@ from system_address import identity
 def settle(block, start, pools, manifest):
     mesh = TrialMesh(period=Q17_RESERVATION_PERIOD)
     feed = BurstFeed(mesh, block, start, pools)
+    latency = settle_on_feed(mesh, feed, start, manifest)
+    require(latency > previous.DEADLINE and len(feed.probes) == len(pools), "incomplete schedule")
+    feed.background.check()
+    mesh.audit()
+    return latency
+
+
+def settle_on_feed(mesh, feed, start, manifest):
     mesh.t = start - WARM
     while mesh.t < start:
         feed.step()
@@ -43,9 +51,6 @@ def settle(block, start, pools, manifest):
         require(set(protocol.proofs[999]) == {"request", "hold", "debit", "credit"},
                 "missing certified payment stages")
         latency = mesh.t - start
-    require(latency > previous.DEADLINE and len(feed.probes) == len(pools), "incomplete schedule")
-    feed.background.check()
-    mesh.audit()
     return latency
 
 

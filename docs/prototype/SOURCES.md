@@ -302,3 +302,7 @@ The goal at this revision was to preserve financial outcomes across routing and 
 ### 2026-12-16 · Q17 · Kapacitás-visszatérés / Capacity return
 
 [Blokkidők és helyreállás / Block timing and recovery](../../experiments/mining/Q17_HASH_RETURN.md) · [Measurements](../../experiments/mining/q17_hash_return.json).
+
+### 2026-12-16 · Q17 · Fizetések a visszatérési hullámban / Return-wave settlement
+
+[64-node v2 / 24 párosított futás](../../experiments/mining/Q17_RETURN_PAYMENTS.md) · [Paired block schedules and settlement times](../../experiments/mining/q17_return_payments.json).

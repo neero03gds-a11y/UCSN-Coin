@@ -44,10 +44,14 @@ class BurstFeed:
         self.pools = pools
         self.probes = []
 
+    def inject_background(self, offset):
+        if offset <= previous.DEADLINE:
+            self.background.inject(offset + WARM, "heavy_l2")
+
     def step(self):
         mesh, start = self.mesh, self.start
+        self.inject_background(mesh.t - start)
         if mesh.t <= start + previous.DEADLINE:
-            self.background.inject(mesh.t - start + WARM, "heavy_l2")
             if mesh.t == start:
                 for key, ident, request, shares in self.pools:
                     probe = SystemProbe(mesh, request, lambda t: t // 40, ident, expected_pool=key)
