@@ -105,13 +105,15 @@ def restart(channel, folder):
     channel.close()
 
 
-def trial(cut, folder):
+def trial(cut, folder, *, next_block=None):
     folder.mkdir()
     out = folder / "run"
     data = fixture.decode((fixture.LAB / "scenario.json").read_bytes())
     data["blocks"] = data["blocks"][:1]
     data["opening"][2][1] = 20 * ATOMS
     data["blocks"][0].update(payments=[[0, 2, 0, 10 * ATOMS, 50]], miner=0, work_mode="direct")
+    if next_block is not None:
+        data["blocks"].append(next_block)
     data["work_profile"] = "s04-dual-v1"
     (folder / "input.json").write_bytes(fixture.encode(data))
     rules = fixture.Rules(fixture.identity(data, "r2_v2"), fixture.encode)
@@ -129,6 +131,8 @@ def trial(cut, folder):
 
     def publish_pair(protocol, producer, outcomes):
         a = publish(protocol, producer, outcomes)
+        if hashes:
+            return a
         ledger = protocol.blocks
         b = fixture.candidate(a, a, 1, a["k"], a["tick"], rules, ledger.genesis, "aux")
         hashes.extend([a["h"], fixture.decode(b)["h"]])
@@ -169,6 +173,12 @@ def trial(cut, folder):
         expected[2] -= 10*ATOMS + ATOMS//20
         for reward in event["block_rewards"]:
             expected[reward["miner"]] += reward["normal"] + reward["activity"] + reward["remint"]
+        if next_block is not None:
+            second = fixture.decode(state[0][1][2])["body"]
+            for wallet, delta in second["result"]["net"].items():
+                expected[int(wallet)] += delta
+            totals = second["result"]
+            expected[second["payload"]["root"]] += totals["normal"] + totals["activity"][0] + totals["remint"][0]
         assert state[1] == expected
         return state
     parent, child = SPAWN.Pipe()

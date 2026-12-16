@@ -50,6 +50,14 @@ Mindkét esetben ugyanazt a két blokkot és ugyanazokat az egyenlegeket kaptuk 
 
 A meglévő futási könyvtár a szokásos `python ucsn.py run --out <könyvtár>` paranccsal is megnyitható. A `python ucsn.py resume <v2-könyvtár>` közvetlenül a mentett lezárások felzárkóztatását futtatja. A próba külön operációsrendszer-folyamatot állít le és friss folyamatot indít. A három szavazó hálózata szimulált. [Leállításos próba](q18_cold_start.py)
 
+### Új fizetés a felzárkózás után
+
+A hibamentes kétszakaszos futásban Kriszti ugyanannak a címzettnek küldött 10, majd 1 UCSN-t (azonosítók: 0 és 3). A három tárolt napló, a tárcák egyenlege, az egyszeri 0,05 és 0,005 UCSN díj, valamint a három különböző blokk egyenként 50 UCSN normál jutalma egyezett az elvárással.
+
+Mindkét leállítási ponton külön folyamat állt le. A sikeres felzárkózás után a futtató a meglévő könyvtárhoz adta be az új fizetést tartalmazó bemenetet. Az indító a mentett munkaterheléstől való eltérés miatt elutasította. További kontrollként azonos, előre megadott kétlépéses bemenettel is elvégeztük a próbát: az első naplóbejegyzés ekkor bájtra egyezett a hibamentes referencia első bejegyzésével. Az újraindítás a meglévő lezárást ellenőrizte, a következő lépést nem futtatta. Mindkét esetben a három napló egymással egyezett, egyetlen lezárással. A második fizetés, díja és blokkjutalma hiányzott.
+
+A parancssori próba az összes vizsgált eset után 1-es kóddal tér vissza, ha bármelyik teljes napló vagy egyenleg eltér a hibamentes futástól. [Felzárkózás utáni fizetés próbája](q18_next_payment.py)
+
 ## English
 
 The v2 receiver keeps each distinct, valid block by hash. Each receiver records the first valid inclusion of a transaction ID and verifies the certified request and credit references on later inclusions. Identical payments in sibling blocks have one inclusion record while both blocks survive.
