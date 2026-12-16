@@ -19,17 +19,20 @@ from continuation import atomic_json, workload, save_clock, restore_producer
 
 def execute(scenario, variant, directory, faults=True, *, notice_state=None, partitions=None, notice_factory=None):
     restarting = variant == "r2_v2" and directory.is_dir()
-    if not restarting:
-        directory.mkdir()
     with ExitStack() as stack:
-        if variant == "r2_v2":
+        if restarting:
             stack.enter_context(lock_voters(directory))
-            if restarting:
-                scenario = workload(directory, scenario)
-        return run_locked(scenario, variant, directory, faults, notice_state, partitions, notice_factory, restarting)
+            scenario = workload(directory, scenario)
+        profile = validate_run(scenario, notice_state, partitions, notice_factory)
+        if not restarting:
+            directory.mkdir()
+            if variant == "r2_v2":
+                stack.enter_context(lock_voters(directory))
+        return run_locked(scenario, variant, directory, faults, notice_state, partitions, notice_factory,
+                          restarting, profile)
 
 
-def run_locked(scenario, variant, directory, faults, notice_state, partitions, notice_factory, restarting):
+def validate_run(scenario, notice_state, partitions, notice_factory):
     require(bool(scenario["blocks"]), "empty script")
     require(notice_factory is None or notice_state is not None, "custom notice driver needs durable state")
     require(not partitions or (notice_state is not None and
@@ -39,6 +42,10 @@ def run_locked(scenario, variant, directory, faults, notice_state, partitions, n
     for block in scenario["blocks"]:
         require(block.get("work_mode") in ("direct", "aux") if profile else "work_mode" not in block,
                 "work mode and network profile disagree")
+    return profile
+
+
+def run_locked(scenario, variant, directory, faults, notice_state, partitions, notice_factory, restarting, profile):
     if not restarting and variant == "r2_v2":
         atomic_json(directory / "startup.json", scenario)
         (directory / "voters").mkdir()
