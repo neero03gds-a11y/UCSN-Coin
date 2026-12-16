@@ -17,13 +17,19 @@ A folyamatos kontroll mellett a második blokk után kiléptünk a poolból és 
 
 A teszt feladatazonosító, nonce és bányász szerint összeveti az összes tartós bejegyzést a keresési tartományok találataival. Ellenőrzi a három blokkjutalmat, a pool termelői címének záróegyenlegét az aktivitási jóváírásokkal együtt, valamint a három replika és a két naplóból felépített negyedik csomópont egyezését. A kontroll és az újraindított futás minden lezárási bejegyzése bájtra egyezett. Külön párhuzamos próba két külön blokkszintű nonce és mindkettő ismétlése esetén is két jóváírást és egyetlen kiválasztott bizonyítékot adott.
 
-A mérés közös termelői címre könyvel. A bányászok közötti pénzbeli felosztás képlete és az élő pool csatlakozási protokollja nyitott.
+**[Q19-döntés](../../docs/prototype/QUESTIONS.md#q19) · 2026-12-16.** A v2 az elfogadott blokk jutalmát egyszer írja jóvá a termelő címére. A pool maga választja meg, hogyan osztja fel ezt a jutalmat a bányászai között. Egy poolon belül azonos elszámolási feltételek mellett egyenlő igazolt munkáért egyenlő díjazás jár. A táblázatban szereplő 6 és 5 bejegyzés a részteljesítmények darabszáma. A célváltás miatt a munkamennyiség összevetéséhez minden bejegyzésnél a kiadáskor érvényes részteljesítmény-célértéket kell figyelembe venni.
+
+**Javasolt következő próba.** Két bányász kapcsolódjon a poolhoz a munkafeladatok lekérésére és az igazolt részteljesítmények beadására. Az egyik beadás visszaigazolása vesszen el célváltás előtt. Újracsatlakozáskor mindkét fél ugyanazt a nyugtát és az eredeti célérték szerint elszámolt munkát lássa. Eltérő nehézségű feladatoknál is ellenőrizzük az egyenértékű hozzájárulásokat.
 
 ## English
 
 The pool assigned the even and odd nonce lanes of each direct SHA-256d job to two miners. It verified each nonce on the original v2 header using the block target and a pool share target of 16 times the block target, capped at the 256-bit maximum. SQLite stores immutable job thresholds, one receipt per job and nonce, and at most one selected block proof per job. Selecting the proof and crediting the share are atomic. Retrying delivery reads back the same proof.
 
-The uninterrupted control and a fresh process started after the second block recorded identical share sets and byte-identical checkpoint records. After retargeting, a previously unseen old share and an alternative block solution on the old job each earned one receipt. An old nonce meeting only the new share threshold was rejected. Duplicate shares, a repeated winning nonce, and redelivery of the block produced no additional credit. Three replicas and a fourth node rebuilt from two journals recorded three base subsidies of 50 UCSN each. The two workers contributed six and five distinct shares. The test verifies the producer balance including separate activity credits. Worker payout policy and live pool transport remain open.
+The uninterrupted control and a fresh process started after the second block recorded identical share sets and byte-identical checkpoint records. After retargeting, a previously unseen old share and an alternative block solution on the old job each earned one receipt. An old nonce meeting only the new share threshold was rejected. Duplicate shares, a repeated winning nonce, and redelivery of the block produced no additional credit. Three replicas and a fourth node rebuilt from two journals recorded three base subsidies of 50 UCSN each. The two workers contributed six and five distinct shares. The test verifies the producer balance including separate activity credits.
+
+**[Q19 decision](../../docs/prototype/QUESTIONS.en.md#q19) · 2026-12-16.** Each pool chooses how to distribute its block rewards. Equal amounts of verified work within a pool earn equal pay under the same settlement terms. The six and five receipts in this trial are counts. To compare contributions across the retarget, weight each receipt using the share target at issuance.
+
+**Proposed next trial.** Connect two miners to the pool to request jobs and submit shares. Drop an acknowledgement before a retarget, then reconnect and retry. Both sides should see the same receipt and work credited at its original share target. Check equivalent contributions across different share difficulties.
 
 [Pool](q19_pool.py) · [V2 trial](q19_trial.py) · [Receipt, reward and restart checks](test_q19_pool.py)
 
