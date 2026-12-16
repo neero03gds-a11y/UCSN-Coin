@@ -63,6 +63,22 @@ A korábbi indító az első lezárás ellenőrzése után kilépett. A javítot
 
 Mind a négy változatban a két díj összege 0,055 UCSN volt. Kriszti 20 UCSN induló egyenlegéből 8,945 UCSN maradt. Anna két külön blokkért, Béla egyért kapott blokkonként 50 UCSN normál jutalmat. Egy további indítás mindegyik változatban változatlanul hagyta a naplókat és az egyenlegeket. A régebbi futásokból hiányzó szimulációs időrés pontos értéke utólag nem rekonstruálható. Az új futások a szavazásnál ezt is mentik. [Felzárkózás utáni fizetés próbája](q18_next_payment.py)
 
+### Melyik blokk az első a közös könyvelésben?
+
+2026-12-16 · R2-P9 v2. A [mérőprogram](q18_order_clock.py) két érvényes blokkot ad át ugyanazon azonosított utalással, koordinátával és sorszámmal. A helyi első előfordulást mind a 64 fogadó adatbázisából olvassa. A közös sorrendet a három végleges napló blokkjutalom-bejegyzéseiből ellenőrzi, és összeveti a visszajátszással újraépített naplóval. A mérésben a két blokk beadási sorrendje és Béla javaslati időrése változik. A szimulátor egy időrése 10 ms.
+
+| Anna / Béla javaslati időrése | A jelenlegi könyvelésben első (32–32) | Első lenne javaslati idő szerint, egyezéskor a meglévő sorrenddel |
+|---|---|---|
+| 130 / 129 | Béla | Béla |
+| 130 / 130 | Béla | Béla |
+| 130 / 131, 132 vagy 133 | Béla | Anna |
+
+Mind az öt blokkpárnál a 64–0, 32–32 és 0–64 beérkezési eloszlás ugyanazt a lezárási lenyomatot adta az adott páron belül. A három replika és a helyreállított napló mind a 15 futásban bájtra egyezett. A 130/131 pár 32–32-es futásának lenyomata `8b497f0e2648eb4f1deeacf766871775a269a5e72d7b464536accd83da552bb2`. Az idő szerinti oszlop a véglegesített blokkadatokból számolt összehasonlítás. A mérésben a pénzügyi motor a meglévő elszámolást futtatta.
+
+A különböző lezárások sorrendjét a napló magassága adja. Azonos lezárásban a [könyvelési sorrendet](../../simulations/computational/system_lab/checkpoint.py) a blokk sorszáma, majd a hashe határozza meg. A 64 fogadó első észleléseiről nincs többségi szavazás. Ha a szavazók halmazai eltérnek, [egyesítik a blokklistákat és újraszavaznak](../../simulations/computational/system_lab/checkpoint_lists.py). A külön késleltetési próbában az első lezáráskor csak 32 fogadónál jelen lévő második blokk így ugyanabba a lezárásba került. Amikor minden fogadóhoz későn érkezett, a második lezárás könyvelte, új utalás nélkül is. A helyreállított naplóban az eredeti utalás egyszer szerepelt.
+
+A [blokk előállítója](../../simulations/computational/block_geometry/T05_integrated_scheduling/h3_i3b3_serialized_stage.py) a javaslat összeállításának szimulációs időrését írja a blokkba a munkabizonyíték előállítása előtt. A blokk `t` mezője ugyanaz az időpont másodpercben. Az [ellenőrző](../../simulations/computational/block_geometry/T05_integrated_scheduling/h3_i3b3_local_blocks.py) vizsgálja a két mező egyezését és az időhöz kötött bizonyítékokat. Sem a bányászat időtartamáról, sem a hálózat első fizikai észleléséről nincs független időigazolás. A díj páratlan egységét a már meglévő könyvelési sorrend alapján lehetne kiosztani. Az alternatív időalapú rangsor és a díj tényleges kifizetése külön protokolldöntést, illetve megvalósítást igényel. A vizsgálat szimulált v2 hálózaton futott.
+
 ## English
 
 The v2 receiver keeps each distinct, valid block by hash. Each receiver records the first valid inclusion of a transaction ID and verifies the certified request and credit references on later inclusions. Identical payments in sibling blocks have one inclusion record while both blocks survive.
@@ -77,7 +93,14 @@ Cold startup now revalidates and adopts a checkpoint from two independent matchi
 
 With the next payment, both process cuts reproduced all three uninterrupted journals byte for byte, whether the 1 UCSN request was submitted after recovery or planned in advance. IDs 0 and 3 settled once each with fees of 0.05 and 0.005 UCSN. The sender retained 8.945 UCSN. Anna received two normal block subsidies and Béla one, each 50 UCSN for a distinct block. Launching the completed run again left every entry and balance unchanged. New v2 runs also save the simulation scheduler at the vote boundary for repeatable block timing.
 
+### First block in the common ledger
+
+On 2026-12-16 the [v2 ordering probe](q18_order_clock.py) delivered two valid blocks sharing one certified payment, coordinate and index. Across 15 runs, local first inclusions in the databases of 64 receivers split 64–0, 32–32 or 0–64. Within each fixed pair all three arrival patterns produced the same checkpoint hash. All three journals and the rebuilt journal matched byte for byte in every run. Anna proposed at tick 130. At Béla's ticks 129, 130, 131, 132 and 133 the committed reward order put Béla first for these particular hashes. Ranking the committed inputs by proposal tick with the existing order as the tiebreaker would put Béla first at 129 and 130, and Anna first at 131 through 133. The latter ranking was computed for comparison. No fee payout was exercised.
+
+The existing financial order is checkpoint height, then block index and hash within a checkpoint. The 64 receivers do not vote on first arrival. If the three voters see different sets, they reconcile and revote on the union. A separate half-visible sibling case settled both blocks in the first checkpoint. A sibling delivered to all receivers after that checkpoint settled in the second, even without a new payment. Recovery retained one payment. In this lab the signed tick marks proposal assembly before sealing the work, with 10 ms per tick. The seconds field encodes the same instant. Neither field measures mining duration or independently attests global arrival time. Using committed order to allocate an odd fee unit is a proposal. These measurements do not change the fee protocol.
+
 ```sh
+python experiments/mining/q18_order_clock.py
 python experiments/mining/q18_cold_start.py
 python experiments/mining/q18_next_payment.py
 python experiments/mining/q18_voter_reconnect.py

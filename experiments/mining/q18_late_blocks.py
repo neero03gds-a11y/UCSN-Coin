@@ -118,6 +118,11 @@ def trial(early, epochs, *, fresh_payment=True):
             result = body["result"]
             members = ([body["payload"]] if body["payload"] else []) + body.get("siblings", [])
             entries = result.get("block_rewards")
+            if not members:
+                assert result["published"] is False and result["normal"] == 0
+                assert result["activity"] == result["remint"] == [0, 0]
+                assert entries is None
+                continue
             if entries is None:
                 assert len(members) == 1
                 member, = members
