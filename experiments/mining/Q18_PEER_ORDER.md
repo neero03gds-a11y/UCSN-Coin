@@ -26,6 +26,17 @@ Mindkét próbában összevetettük a három újranyitott könyvelő naplóját 
 
 [Próbakód](q18_peer_order.py) · [Mind a 14 eredmény](q18_peer_order.json) · [Fogadói és adatbázis-migrációs tesztek](test_q18_peers.py) · [Könyvelési próba](q18_shared_coordinate.py) · [Módosítás előtti eredmények](https://github.com/neero03gds-a11y/UCSN-Coin/blob/f03b594050f62849b1df4edf84d5b5b894fa99dd/experiments/mining/Q18_PEER_ORDER.md)
 
+### Egy szavazó kapcsolata megszakad
+
+A v2 minden szavazónál tartósan rögzíti a függő lezárás előző naplógyökerét, magasságát, elsődleges blokkhashét, a kötegtanúsítvány lenyomatát és a helyi blokklistát. Újraszavazás előtt a közös listát is elmenti. Hiányos üzenetváltásnál a véglegesítő megőrzi az ellenőrzött szavazatokat, és növekvő várakozási idővel megismétli az üzenetváltást. A próbában a várakozás 1 szimulált időrésről indul, legfeljebb 64-re nő. A függő bejegyzést a végleges napló és az egyenlegek sikeres könyvelésével egy SQLite-tranzakcióban törli.
+
+| A kiesés helye | Kiesett üzenetváltások | Automatikus újrapróbálások | Végleges lezárások |
+|---|---:|---:|---:|
+| Első blokklista-egyeztetés | 1 / 3 | 1 / 3 | Futásonként 1 |
+| Szavazás a közös listára | 1 / 3 | 1 / 3 | Futásonként 1 |
+
+A 64 csomópontos próbában egy szavazó be- és kimenő listaüzenetei vesztek el. Kiesés közben mindhárom adatbázist független kapcsolaton is megnyitottuk: függő lezárás volt bennük, végleges tétel még nem. A megszakított könyvelés visszagörgetése megőrizte a függő bejegyzést. Az újranyitott három napló és a két naplóból külön újjáépített főkönyv a hibamentes futás naplógyökerét adta. Anna és Béla külön-külön 50 UCSN normál blokkjutalmat kapott. Kriszti 10 UCSN utalásához egy 0,05 UCSN díj tartozott. [Megszakításos próba](q18_voter_reconnect.py)
+
 ## English
 
 The v2 receiver keeps each distinct, valid block by hash. Each receiver records the first valid inclusion of a transaction ID and verifies the certified request and credit references on later inclusions. Identical payments in sibling blocks have one inclusion record while both blocks survive.
@@ -34,7 +45,10 @@ Seven block pairs were replayed in both arrival orders on independent stores. Ca
 
 Receiver tests cover local inclusion of a previously settled L2 payment. The separate accounting fixture checks both scheduled subsidies for an accepted pair. The checkpoint regression repeats all-A-first, evenly mixed and all-B-first delivery on 64 simulated receivers. The three voting journals and quorum recovery retain both hashes, pay the scheduled 50 UCSN normal subsidy per block and post one 10 UCSN transfer with one 0.05 UCSN commission. All three runs produce the same checkpoint hash. The separate late-delivery trial recovers both scheduled subsidies when all receivers get the sibling after checkpoint one, and when half start with it. In the first case the second checkpoint pays the late producer, even without a new payment. In the split case the three reachable voters exchange signed inventories, fetch missing blocks, and revote on the union before financial posting. In both cases each journal and the independently rebuilt ledger agree on one transfer and one fee.
 
+The reconnect trial drops a voter's traffic during either the initial inventory exchange or the union revote. Pending lists are durable before transmission. The finalizer retains valid replies and automatically retries an incomplete round. The pending entry is cleared atomically with the financial commit. One and three interrupted exchanges in either phase produced the same recovered checkpoint as the uninterrupted control.
+
 ```sh
+python experiments/mining/q18_voter_reconnect.py
 python experiments/mining/q18_peer_order.py
 python -m unittest discover -s experiments/mining -p test_q18_peers.py
 python experiments/mining/q18_shared_coordinate.py

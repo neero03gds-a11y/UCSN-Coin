@@ -90,7 +90,7 @@ def execute(scenario, variant, directory, faults=True, *, notice_state=None, par
                             lists[i].append((k, block_hash))
                         cursors[i] = rowid
                     lists[i].sort()
-                lists = common_lists(protocol.mesh, voters, lists, [prev, h, primary])
+                lists = common_lists(protocol.mesh, voters, lists, [prev, h, primary], journals, digest(certs[0]))
             votes = []
             for i, e in enumerate(engines):
                 peer = voters[i]

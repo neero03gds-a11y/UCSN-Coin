@@ -13,6 +13,34 @@ from ucsn_units import ATOMS
 
 
 class FinalizedSiblings(unittest.TestCase):
+    def test_reconnect_resumes_both_rounds(self):
+        from q18_voter_reconnect import trial
+        control = trial(0)["recovered_root"]
+        for cut in (1, 2):
+            with self.subTest(exchange=cut):
+                result = trial(cut, lost_exchanges=3)
+                self.assertEqual(result["recovered_root"], control)
+                self.assertEqual(result["automatic_retries"], 3)
+
+    def test_pending_list_survives_reopen(self):
+        context = ["parent", 1, "primary"]
+        local = [(80, "b")]
+        union = [(80, "a"), (80, "b")]
+        with TemporaryDirectory() as work:
+            path = Path(work) / "replica.db"
+            with closing(Journal(path)) as j:
+                self.assertEqual(j.prepare_list(context, "batch", local), local)
+            with closing(Journal(path)) as j:
+                self.assertEqual(j.prepare_list(context, "batch", union), local)
+                j.prepare_revote(context, union)
+            with closing(Journal(path)) as j:
+                self.assertEqual(j.pending()["agreed"], [list(k) for k in union])
+                with self.assertRaises(ValueError):
+                    j.prepare_list(context, "different batch", [])
+                with self.assertRaises(ValueError):
+                    j.prepare_revote(context, local)
+                self.assertEqual(j.pending()["agreed"], [list(k) for k in union])
+
     def test_late_rewards_and_split_vote(self):
         from q18_late_blocks import trial
         for early, fresh in ((0, True), (32, True), (0, False)):

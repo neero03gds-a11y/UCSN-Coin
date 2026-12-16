@@ -144,6 +144,8 @@ class Journal:
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS commits(
              height INTEGER PRIMARY KEY, root TEXT UNIQUE, body BLOB NOT NULL);
+            CREATE TABLE IF NOT EXISTS pending_checkpoint(
+             singleton INTEGER PRIMARY KEY CHECK(singleton=1), body BLOB NOT NULL);
             CREATE TABLE IF NOT EXISTS accounts(
              wallet INTEGER PRIMARY KEY, balance BLOB NOT NULL CHECK(typeof(balance)='blob' AND length(balance)=8));
         """)
@@ -154,6 +156,37 @@ class Journal:
     def records(self):
         return list(self.db.execute("SELECT height,root,body FROM commits ORDER BY height"))
 
+    def pending(self):
+        row = self.db.execute("SELECT body FROM pending_checkpoint WHERE singleton=1").fetchone()
+        return decode(row[0]) if row else None
+
+    def prepare_list(self, context, batch_hash, keys):
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            checkpoint = self.pending()
+            if checkpoint is None:
+                tip = self.db.execute("SELECT height,root FROM commits ORDER BY height DESC LIMIT 1").fetchone()
+                prev, height, _ = context
+                require((tip is None and height == 1) or tip == (height-1, prev), "stale pending checkpoint")
+                checkpoint = dict(context=context, batch=batch_hash, initial=keys, agreed=None)
+                self.db.execute("INSERT INTO pending_checkpoint VALUES(1,?)", (encode(checkpoint),))
+            require(checkpoint["context"] == context and checkpoint["batch"] == batch_hash,
+                    "another checkpoint is pending")
+            return [tuple(key) for key in checkpoint["initial"]]
+
+    def prepare_revote(self, context, keys):
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            checkpoint = self.pending()
+            require(checkpoint is not None and checkpoint["context"] == context, "missing pending checkpoint")
+            keys = [list(key) for key in keys]
+            require(set(map(tuple, checkpoint["initial"])).issubset(map(tuple, keys)), "lost proposed block")
+            if checkpoint["agreed"] is None:
+                checkpoint["agreed"] = keys
+                self.db.execute("UPDATE pending_checkpoint SET body=? WHERE singleton=1", (encode(checkpoint),))
+            else:
+                require(checkpoint["agreed"] == keys, "changed pending revote")
+
     def commit(self, record, snapshot, fail=False):
         body = record["body"]
         h = body["height"]
@@ -161,6 +194,16 @@ class Journal:
         quorum(root, record["votes"])
         require(body["result"]["state"] == digest(snapshot), "unbound snapshot")
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            pending = self.pending()
+            if pending is not None:
+                primary = body["payload"]
+                keys = sorted([b["k"], b["h"]] for b in body.get("siblings", []))
+                voted = pending["agreed"] if pending["agreed"] is not None else pending["initial"]
+                require(pending["context"] == [body["prev"], h, primary["h"] if primary else None]
+                        and pending["batch"] == digest(body["batch"]) and voted == keys,
+                        "commit disagrees with pending checkpoint")
+                self.db.execute("DELETE FROM pending_checkpoint WHERE singleton=1")
             row = self.db.execute("SELECT height,root FROM commits ORDER BY height DESC LIMIT 1").fetchone()
             require((not row and h == 1) or (row and row == (h-1, body["prev"])), "stale append")
             self.db.execute("INSERT INTO commits VALUES(?,?,?)", (h, root, encode(record)))
