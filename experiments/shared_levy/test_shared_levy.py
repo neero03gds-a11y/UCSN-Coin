@@ -55,11 +55,18 @@ class Trial(unittest.TestCase):
         self.assertEqual([receipt[k] for k in ("levy","sender_levy","recipient_levy","sender_debit","recipient_credit")],
                          [50,25,25,10030,9975])
         self.assert_final(path,receipt)
-        control=self.fresh("m01")
-        result=lab.execute(control,self.sign(sender_share_bps=10000),100)
+        result=lab.terms(dict(self.intent,sender_share_bps=10000))
         self.assertEqual((result["sender_debit"],result["recipient_credit"],result["levy"]),(10055,10000,50))
-        self.assert_final(control,result)
         print("ECO-R004 example 50/50: sender 10030, recipient 9975, pool 50, U 5; M01 control 10055/10000.")
+
+    def test_fixed_half_rejects_alternative_split(self):
+        path=self.fresh()
+        before=lab.snapshot(path)
+        for share in (0,1,3333,4999,5001,9999,10000):
+            with self.subTest(share=share), self.assertRaisesRegex(ValueError,"50/50"):
+                lab.execute(path,self.sign(sender_share_bps=share),100)
+            self.assertEqual(lab.snapshot(path),before)
+        self.assert_final(path,lab.execute(path,self.sign(sender_share_bps=5000),100))
 
     def test_integer_grid_and_residual(self):
         count=0

@@ -70,6 +70,9 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-17 · Q68/Q69 · Rögzített 50/50 / Fixed 50/50
+[Magyar döntés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#eco-r004-fixed-half) · [English decision](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#eco-r004-fixed-half) · [main commit](https://github.com/neero03gds-a11y/UCSN-Coin/commit/c5d26edc4421aa1220520bce74bbdb9bb1ceca69). A v2 Q69 labor kizárja a többi arány végrehajtását, nyolc helyi teszt sikeres; a változó arány és M01 csak aritmetikai kontroll. / The v2 Q69 lab rejects other splits, eight local tests passed; variable shares and M01 are arithmetic controls only. Rounding and the remaining Q68 rules are open; no distributed integration.
+
 ### 2026-12-17 · Q68 · Elfogadott részlet / Accepted detail
 
 [Magyar döntés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#eco-r004-recipient-deduction) · [English decision](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#eco-r004-recipient-deduction) · [main commit](https://github.com/neero03gds-a11y/UCSN-Coin/commit/0c0fd2f78df46152c05a5ff0e2fc042a9cc71610). A fogadói saját jutalékrész az utalásból levonható, külön előzetes fedezet nélkül. / The recipient's agreed contribution may be deducted from the incoming amount without separate prior funding. A Q69 labor már ezt a módot vizsgálta; a többi szabály és a hálózati integráció nyitott. / The Q69 lab already exercises this funding method; other rules and network integration remain open.

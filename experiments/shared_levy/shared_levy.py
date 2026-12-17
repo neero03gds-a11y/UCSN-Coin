@@ -5,7 +5,8 @@ import sqlite3
 from contextlib import closing
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-DOMAIN = "UCSN-ECO-R004-Q69-experiment-v1"
+DOMAIN = "UCSN-ECO-R004-Q69-experiment-v2-fixed-half"
+FIXED_SHARE_BPS = 5000
 LIMIT = 2**63-1  # SQLite lab bound, not a network currency bound
 FIELDS = {"network", "sender", "recipient", "amount", "bps", "sender_share_bps", "operations", "nonce", "expires"}
 
@@ -36,6 +37,7 @@ def integer(value, low=0, high=LIMIT):
 
 
 def terms(i):
+    # Generalized arithmetic is retained only for comparison; execute enforces the approved split.
     require(type(i) is dict and set(i) == FIELDS, "wrong intent fields")
     for k in ("network", "sender", "recipient"):
         hex_field(i[k], 64)
@@ -94,6 +96,7 @@ def execute(path, witness, now, checkpoint=lambda _: None):
     require(type(witness) is dict and set(witness) == {"intent","approvals"}, "exactly two approvals required")
     i = witness["intent"]
     t = terms(i)
+    require(i["sender_share_bps"] == FIXED_SHARE_BPS, "joint levy split must be 50/50")
     integer(now)
     approvals = witness["approvals"]
     require(type(approvals) is dict and set(approvals) == {"sender","recipient"}, "exactly two approvals required")
