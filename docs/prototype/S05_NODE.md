@@ -198,6 +198,14 @@ A csomópont a teljes, kanonikusan kódolt, aláírt közzététel vagy frissít
 
 A saját címre aláírt `participation=false` után az újbóli csatlakozásig az új szavazat, a szavazatmódosítás és az új közösségi részesedés szünetel. A korábbi voksok megmaradnak a szokásos névjegyverzió- és tevékenységszabályok szerint. Visszavonásuk külön művelet. A normál utalás, a bejövő jóváírás és a már megszerzett járandóság elszámolása tovább működik. Az újbóli csatlakozás saját aláírt `participation=true` üzenettel történik.
 
+### Utalási jutalék önkéntes kilépéskor
+
+A `wallet-quote` a küldő legutolsó végleges részvételi állapotából számol. A végleges kilépés után `bps=0`, `commission=0` és `debit=amount+ops`. A címzett a teljes összeget kapja. Az aktív küldő szokásos jutaléka kilépett címzett esetén is érvényes. Végleges visszalépéstől ismét az aktív díjszabás jár. A csomópont a blokk ellenőrzésekor és újrajátszásakor is az aláírt megbízás előtti végleges állapotból ellenőrzi a kulcsot.
+
+Az igazolt foglalás leköti az eredeti összeget és mindkét díjtételt. Az S05 ezen a magasságon előbb befejezi az utalást. Ha a kilépési kérelem eközben `occupied` választ kap, a következő magasságra frissített kérelem szükséges. Egy korábbi, csak kiajánlott utalás a kilépés véglegesítése után friss ajánlatot és aláírást igényel. A már teljesült megbízás ismételt beadása az eredeti nyugtát adja.
+
+Új `ws06-v2` hálózaton a `payments.exit_commission` alapértéke `sender-participation-v1`, és része a hálózatazonosítónak. Korábbi `ws06-v2` napló folytatásához a három szavazó és az olvasó konfigurációjában állítsd ezt a mezőt `legacy` értékre. Ez az eredeti hálózatazonosítót és a korábban aláírt díjakat használja. Az új szabály teszthálózatához külön adatkönyvtár és a hozzá tartozó tárcakapcsolati profil kell.
+
 <a id="incoming-transfers"></a>
 ### Végleges beérkező utalások visszakeresése
 

@@ -22,6 +22,7 @@ class Replay:
         self.system = identity(scenario, "r2_v2")["system_address"]
         self.community = community.Registry() if "community" in self.policy else None
         self.engine = opening(scenario, variant="r2_v2")
+        self.engine.sender_exit_commission = self.policy.get("exit_commission") == payment.EXIT_COMMISSION
         self.prev = anchor(scenario, "r2_v2")
         self.rules = work_profile(scenario, "r2_v2").Rules(identity(scenario, "r2_v2"), encode)
         self.blocks = list(initial_blocks("3D"))

@@ -29,6 +29,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_commission_rate(bps, exempt):
+    if exempt:
+        require(bps == 0, "exited sender requires zero commission")
+    else:
+        require(bps == 25 or 50 <= bps <= 10000, "unsupported fee")
+
+
 def uint(value):
     return type(value) is int and value >= 0
 
@@ -73,6 +80,7 @@ class EconomyState:
         self.buffer = 0
         self.seen = set()
         self.exited = set()
+        self.sender_exit_commission = False
         self.rewards = None
         if indexed:
             from rewards import RewardIndex
@@ -120,7 +128,7 @@ class EconomyState:
             n, s, d, amount, bps = p[:5]
             ops = p[5] if len(p) == 6 else 0
             require(all(map(uint, p)) and s != d and amount > 0, "invalid payment")
-            require(bps == 25 or 50 <= bps <= 10000, "unsupported fee")
+            check_commission_rate(bps, self.sender_exit_commission and s in self.exited)
             require(all(k in self.wallets and self.wallets[k].created <= now for k in (s, d)),
                     "unknown or future wallet")
             require(n not in self.seen and n not in result, "duplicate transaction")

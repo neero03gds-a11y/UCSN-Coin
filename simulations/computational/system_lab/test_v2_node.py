@@ -200,7 +200,8 @@ class Standalone(unittest.TestCase):
         keys = self.enable_payments()
         config = json.loads(self.config.read_text())
         rates = [[1, 17], [4, 53]]
-        config["payments"].update(settlement=v2.settlement.NATIVE, community="ws06-v2", profile_rates=rates)
+        config["payments"].update(settlement=v2.settlement.NATIVE, community="ws06-v2", profile_rates=rates,
+                                  exit_commission="legacy")
         self.config.write_text(json.dumps(config))
         owner, voter = map(v2.public, (keys[4], keys[3]))
         _, pa, _ = self.start(0)
@@ -274,6 +275,82 @@ class Standalone(unittest.TestCase):
         commit(signed(3, owner, "trust_vote", True))
         self.assertEqual(info()["profile"]["ratings"]["trust_vote"]["yes"], 1)
 
+
+    def test_exit_commission_at_certified_hold_and_finalized_participation(self):
+        keys = self.enable_payments()
+        config = json.loads(self.config.read_text())
+        config["payments"].update(settlement=v2.settlement.NATIVE, community="ws06-v2", profile_rates=[[1, 17]])
+        self.config.write_text(json.dumps(config))
+        anna, bela = map(v2.public, keys[3:])
+        _, pa, _ = self.start(0)
+
+        def quote(sender, recipient, amount):
+            return self.call(pa, "wallet-quote", sender=sender, recipient=recipient, amount=amount)
+
+        def sign(q, bps=None):
+            intent = {k: q[k] for k in v2.payment.FIELDS - {"nonce"}}
+            intent.update(source_key=q["sender"], destination_key=q["recipient"], nonce="ac" * 16)
+            if bps is not None:
+                intent["bps"] = bps
+            return dict(intent=intent, sig=v2.signature(keys[q["source"]], [v2.payment.DOMAIN, intent]))
+
+        def participation(value):
+            q = self.call(pa, "community-info", target=anna, viewer=anna)
+            i = {k: q[k] for k in ("network", "system", "prev", "height", "producer", "target")}
+            i.update(sender=anna, version=q["profile"]["version"], kind="participation", value=value, fee_atoms=0)
+            return self.call(pa, "community-submit",
+                             message=dict(intent=i, sig=v2.signature(keys[3], [v2.community.DOMAIN, i])))
+
+        first = sign(quote(anna, bela, 1000000))
+        pending = self.call(pa, "submit", payment=first)
+        pb = self.stop_receiver_after_hold(pa)
+        self.assertEqual(self.call(pa)["reserved"][3:], [1005005, 0])
+        self.assertEqual(participation(False)["status"], "occupied")
+        peer, _, _ = self.start(1, [pa], port=pb)
+        self.wait(pb, 1)
+        self.assertEqual(self.wait(pa, 1)["balances"][3:], [3994995, 1000000])
+        self.stop(peer)
+
+        stale = sign(quote(anna, bela, 500000))
+        self.assertEqual(participation(False)["status"], "pending")
+        self.assertEqual(quote(anna, bela, 500000)["bps"], 50)
+        self.start(1, [pa], port=pb)
+        self.wait(pa, 2)
+        self.assertEqual(self.call(pa, "submit", payment=stale)["status"], "not-included")
+        self.assertEqual(self.call(pa, "submit", payment=first), dict(pending, status="finalized"))
+
+        q = quote(anna, bela, 500000)
+        self.assertEqual((q["bps"], q["commission"], q["ops"], q["debit"]), (0, 0, 5, 500005))
+        with self.assertRaisesRegex(ValueError, "exited sender requires zero"):
+            self.call(pa, "submit", payment=sign(q, 50))
+        second = sign(q)
+        self.call(pa, "submit", payment=second)
+        self.wait(pa, 3)
+
+        q = quote(bela, anna, 250000)
+        self.assertEqual((q["bps"], q["commission"], q["ops"], q["debit"]), (50, 1250, 5, 251255))
+        with self.assertRaisesRegex(ValueError, "unsupported fee"):
+            self.call(pa, "submit", payment=sign(q, 0))
+        back = sign(q)
+        self.call(pa, "submit", payment=back)
+        self.wait(pa, 4)
+        participation(True)
+        final = self.wait(pa, 5)
+        self.assertEqual(quote(anna, bela, 500000)["bps"], 50)
+        self.assertEqual(final["balances"][3:], [3744990, 1248745])
+        self.assertFalse(any(final["reserved"]))
+
+        _, pc, _ = self.start(2, [pa])
+        _, reader, _ = self.start("exit-fee-reader", [pc])
+        for port in (pa, pb, pc, reader):
+            self.assertEqual(self.wait(port, 5), final)
+            for w, expected in ((first, (5000, 5, 1005005)), (second, (0, 5, 500005)), (back, (1250, 5, 251255))):
+                receipt = self.call(port, "submit", payment=w)
+                self.assertEqual(receipt["status"], "finalized")
+                self.assertEqual(tuple(receipt[k] for k in ("commission", "operations", "debit")), expected)
+                body = self.call(port, "get", requester=keys[4], height=receipt["height"])["body"]
+                self.assertEqual((body["result"]["charged"], body["result"]["operations_charged"]), expected[:2])
+            self.assertEqual(self.call(port), final)
 
     def test_ws06_activity_expires_at_quoted_height_and_reactivates_after_finality(self):
         keys = self.enable_payments()

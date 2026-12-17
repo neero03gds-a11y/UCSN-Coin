@@ -17,12 +17,16 @@ from h3_wallet_replica import digest
 DOMAIN = "UCSN-S05-external-payment-v1"
 FIELDS = {"network", "prev", "height", "producer", "source", "destination", "amount", "bps", "ops", "nonce"}
 PROFILE = "q15-active48-v2-lab-v1"
+EXIT_COMMISSION = "sender-participation-v1"
 
 
 def check_policy(policy, scenario):
-    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community", "profile_rates"}
+    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community", "profile_rates", "exit_commission"}
             and policy.get("settlement", settlement.LEGACY) in (settlement.LEGACY, settlement.NATIVE)
             and uint(policy["ops"]) and policy["ops"] < 2**64, "invalid payment policy")
+    if "exit_commission" in policy:
+        require(policy.get("community") == "ws06-v2" and policy["exit_commission"] in (EXIT_COMMISSION, "legacy"),
+                "invalid exit commission policy")
     if policy.get("community") == "ws06-v2":
         rates = policy.get("profile_rates")
         require(type(rates) is list and 0 < len(rates) <= 256, "missing profile tariff")
@@ -65,7 +69,8 @@ class Owner:
         require(all(uint(i[k]) for k in ("height", "producer", "source", "destination", "amount", "bps", "ops"))
                 and 0 < i["height"] < 2**60 and i["producer"] < 3 and i["source"] == self.account
                 and i["destination"] < len(self.policy["owners"]) and i["source"] != i["destination"]
-                and 0 < i["amount"] < 2**64 and 50 <= i["bps"] <= 10000 and i["ops"] == self.policy["ops"],
+                and 0 < i["amount"] < 2**64 and i["ops"] == self.policy["ops"]
+                and (50 <= i["bps"] <= 10000 or (i["bps"] == 0 and self.policy.get("exit_commission") == EXIT_COMMISSION)),
                 "invalid signed payment terms")
         if keyed:
             owners = self.policy["owners"]

@@ -198,6 +198,14 @@ For a publication or update, nodes verify the approved `fee_atoms` against the e
 
 An owner-signed `participation=false` addressed to the same account suspends new votes, vote revisions and new community allocations until re-entry. Earlier votes keep counting under ordinary version and activity rules and can be separately withdrawn. Transfers, incoming credits and previously earned entitlements continue to settle. Re-entry requires the owner’s signed `participation=true` message.
 
+### Transfer commission after voluntary exit
+
+The `wallet-quote` uses the sender’s last finalized participation state. After a finalized exit it returns `bps=0`, `commission=0` and `debit=amount+ops`. The recipient receives the full amount. An active sender pays the usual commission even when the recipient has exited. Finalized re-entry restores the active rate. Block verification and journal replay validate the signed rate against the finalized parent state.
+
+A certified hold covers the original amount and both fee components. S05 completes the transfer at the selected height. An exit request that receives `occupied` needs a fresh request anchored at the next height. An unused payment quote from before a finalized exit requires a fresh quote and signature. Resubmission of a completed order returns its original receipt.
+
+New `ws06-v2` networks default to `payments.exit_commission=sender-participation-v1`, which is bound to the network ID. To continue an earlier `ws06-v2` journal, set this field to `legacy` on all voters and readers. This reconstructs the original network ID and preserves historical signed fees. Use a separate data directory and matching wallet connection profile for the new test network.
+
 <a id="incoming-transfers"></a>
 ### Retrieving finalized incoming transfers
 

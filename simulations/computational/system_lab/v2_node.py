@@ -16,7 +16,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from checkpoint import CheckpointReplay, Journal, anchor, quorum as check_lab_finality
 from h3_transfer_proofs import payment_network
 from h3_wallet_replica import decode, digest, encode
-from model import require
+from model import check_commission_rate, require
 from system_address import identity
 import v2_community as community
 import v2_payment as payment
@@ -62,7 +62,15 @@ def load_config(path):
     require({"policy", "opening"} <= genesis.keys() <= {"policy", "opening", "work_profile", "time_unit"},
             "expected genesis parameters without future blocks")
     if "payments" in config:
-        payment.check_policy(config["payments"], genesis)
+        policy = config["payments"]
+        payment.check_policy(policy, genesis)
+        if policy.get("community") == "ws06-v2":
+            # Consensus changes get a distinct genesis binding. An explicitly legacy
+            # configuration reconstructs the exact policy hashed by older journals.
+            if policy.get("exit_commission") == "legacy":
+                del policy["exit_commission"]
+            else:
+                policy["exit_commission"] = payment.EXIT_COMMISSION
     return dict(genesis, blocks=[]), sorted(voters), config.get("payments")
 
 
@@ -387,6 +395,9 @@ class Node:
         require(intent["prev"] == body["prev"] and intent["height"] == body["height"], "payment anchor mismatch")
         verify(self.voters[intent["producer"]], [payment.DOMAIN, "candidate", self.network, root], proof)
 
+    def commission_exempt(self, sender):
+        return self.policy.get("exit_commission") == payment.EXIT_COMMISSION and sender in self.community.opted_out
+
     def payment_accounts(self, first, second):
         owners = self.policy["owners"]
         require(first != second and owners.count(first) == owners.count(second) == 1,
@@ -472,6 +483,7 @@ class Node:
                 return prior
             require(self.member == self.voters[intent["producer"]], "submit to the signed producer")
             require(intent["prev"] == self.tip and intent["height"] == self.height + 1, "stale payment anchor")
+            check_commission_rate(r["bps"], self.commission_exempt(self.policy["owners"][r["source"]]))
             require(r["amount"] + r["fee"] + r["ops"] <= self.balances[r["source"]], "insufficient funds")
             build = proposal.build if self.native_proposals else payment.build
             body = await asyncio.to_thread(build, self.scenario, self.owners, self.log.records(), witness)
@@ -588,8 +600,9 @@ class Node:
             amount = request["amount"]
             require(type(amount) is int and 0 < amount < 2**64, "invalid payment amount")
             quote = self.handle(dict(network=self.network, op="payment-info"))
+            exempt = self.commission_exempt(sender)
             quote.update(sender=sender, recipient=recipient, source=source, destination=destination,
-                         amount=amount, bps=50)
+                         amount=amount, bps=0 if exempt else 50)
             commission = payment.terms(quote)["fee"]
             total = amount + commission + quote["ops"]
             require(total <= self.balances[source] - self.reserved()[source], "insufficient available funds")
