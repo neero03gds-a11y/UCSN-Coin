@@ -173,6 +173,15 @@ Provide a data directory, network ID, initial state, networking, peer discovery,
 
 **Status** – requires hardware. The [closed testnet kit](S05_TESTNET.md) supports local key generation, a shared public configuration and comparison of signed results from all three voters. The standalone S05 node verifies actual winning proofs from all three Q19 lanes. The first physical network run remains pending. [Q26–Q28](QUESTIONS.en.md#q26)
 
+**S06 v2 published-kit trial.** Three Linux network namespaces ran release `12ec4d5`. All voters finalized Anna's transfer before the first voter's network interface was detached from the bridge. Heights reached 1/2/2 as the connected pair finalized Bela's return transfer. Restoring the link let the same process catch up automatically. All voters reported the same final block, balances and two receipts. Resubmitting Bela's signed order returned its original receipt. Anna and Bela finished with 4,244,995 and 748,745 spendable atoms, respectively, and zero reservations or pending incoming payments. [GitHub run and downloadable evidence](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50071928841)
+
+**Suggested integration order before the hardware trial**
+
+1. Q24/Q54 – upgrade one node at a time between two published kits, reusing its data directory. Check voter identities, receipts and single posting while both versions run. Verify a backup on a separate instance.
+2. Q27/Q28 – rotate the isolated voter. With all three voters separated, verify that finality stops. Measure catch-up as pairs rejoin and a link fails again.
+3. Q25/W08.3 – use the same wallet client with its own key and saved order to query balances, history and receipts from two nodes. After reconnect, match the previously pending order to the same final debit.
+4. Q67 – record wire bytes, elapsed time and database growth per operation in packaged node trials, with an idle baseline. Physical energy use belongs to S07.
+
 Use Windows, Lubuntu and MacBook with separate processes, keys and valueless test funds. Record assignments, clock skew, bandwidth, versions and logs. Rotate roles to isolate hardware effects.
 
 **Completion.** For all three architectures test installation, connection, two-way payment, cable or radio loss, partition, rejoin, host restart and catch-up. Logs establish matching state, receipt outcome and single posting. Three machines test functionality. Large-scale behaviour requires additional evidence.

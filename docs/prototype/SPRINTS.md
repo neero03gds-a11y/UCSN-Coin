@@ -173,6 +173,15 @@ Legyen saját adatkönyvtár, hálózatazonosító, induló állapot, valódi h�
 
 **Állapot** – fizikai gépek szükségesek. A [zárt hálózat indítócsomagja](S05_TESTNET.md) külön gépenkénti kulcsot, közös konfigurációt és három aláírt csomóponti eredményt összevető parancsot ad. Az önálló S05 a Q19 pool mindhárom ágának konkrét bizonyítékát ellenőrzi. Az első fizikai hálózati futás még hátravan. [Q26–Q28](QUESTIONS.md#q26)
 
+**S06 v2 · GitHub-próba a közzétett csomagból.** A `12ec4d5` kiadást három külön Linux hálózati névtérben indítottuk el. Anna utalása mindhárom szavazón véglegesült. Ezután az első szavazó hálózati csatolóját leválasztottuk a hídról. Béla visszautalása közben a blokkmagasságok 1/2/2-re váltottak. Visszakapcsolás után ugyanaz az első folyamat automatikusan felzárkózott. A három végleges blokkazonosító, az egyenlegek és mindkét nyugta egyezett. Béla aláírt megbízásának újrabeadása az eredeti nyugtát adta vissza. Anna 4 244 995, Béla 748 745 elkölthető atommal zárt, foglalás és függő bejövő tétel nélkül. [GitHub-futás és letölthető mérési jegyzőkönyv](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50071928841)
+
+**Fizikai gépek előtt javasolt integrációs sorrend**
+
+1. Q24/Q54 – két kiadott ZIP között csomópontonkénti frissítés a meglévő adatkönyvtárral. A régi és az új verzió együttes futása alatt ellenőrizzük a nyugtákat, a szavazóazonosságot és az egyszeri könyvelést. Külön példányon ellenőrizzük a mentés visszaolvashatóságát.
+2. Q27/Q28 – a szakadáspróbában forgassuk a leválasztott szavazót. Mindhárom szavazót különválasztva mérjük a véglegesítés megállását, majd páronkénti visszakapcsolás és ismételt szakadás mellett a felzárkózás idejét.
+3. Q25/W08.3 – ugyanaz a tárcakliens saját kulccsal és mentett megbízással kérje le két külön node-ról az egyenleget, az előzményeket és a nyugtát. Újracsatlakozáskor a korábban függő művelet ugyanahhoz a végleges terheléshez vezessen.
+4. Q67 – a csomagolt node próbái rögzítsék műveletenként a hálózati bájtokat, az időt és az adatbázis növekedését, az alapjárati forgalmat külön mérve. A fizikai gépek energiafogyasztása az S07 méréséhez tartozik.
+
 Windows, Lubuntu és MacBook külön folyamatokkal, önálló kulcsokkal, érték nélküli tesztegyenlegekkel. Rögzítendő a gépkiosztás, óraeltérés, sávszélesség, verzió és naplózás. Forgassuk a gépek szerepeit a hardverhatás elkülönítéséhez.
 
 **Lezárás.** Mindhárom architektúra teljesít telepítést, csatlakozást, kétirányú fizetést, fizikai kapcsolatvesztést, különválást, visszatérést, gépújraindítást és felzárkózást. Naplókkal igazolt az egyező végállapot, a korábbi nyugták sorsa és az egyszeri könyvelés. Három gép a működést teszteli, nagy hálózati skálázást még nem igazol.
