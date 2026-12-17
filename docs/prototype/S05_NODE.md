@@ -91,3 +91,20 @@ A csomópont a beérkezett első szavazatokat és a jelölteket saját SQLite-ad
 | A harmadik első szavazat mentése után, a második körös szavazat előtt a folyamat kilépett. | Társak nélkül újraindítva már lemezről kiválasztotta a nyertest. Egy második újraindításkor is ugyanazt a szavazatot adta vissza. Egyetlen második körös szavazatnál az egyenlegek még a nyitóértéken álltak. A társ visszatérésekor pontosan egy blokk és egy terhelés véglegesült. Üres adatkönyvtárból ugyanez az eredmény épült fel. |
 
 A próbák a rögzített három csomópont leállását, újraindítását és az üzenetek késését modellezik. A korábbi végleges naplók visszaolvashatók. Frissítéskor a csomópont a saját, még függő régi első szavazatához ugyanarra a jelöltre írja alá a kör adatait. A második kör használatához mindhárom első szavazat ilyen igazolása szükséges. [Futtatható próbák](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="network-settlement"></a>
+## A foglalás, terhelés és jóváírás hálózati igazolása
+
+Az új S05 fizetési tesztháló konfigurációjába kerüljön a `"settlement": "network-v1"` mező a `payments` objektumon belül. A három szavazó és az olvasó ugyanazt a konfigurációt használja. A profil része a hálózatazonosítónak, ezért új adatkönyvtárakkal indítható. A korábbi hálózat a saját konfigurációjával és naplójával használható tovább. A kliens a fenti `sign-payment` és `submit` parancsokat használja.
+
+A szavazók először kiválasztanak egy blokkjelöltet. A termelő által összeállított blokkban ellenőrzik az aláírt megbízást, a három műveletet és a várható egyenlegeket. Ezután a foglaláshoz, a terheléshez és a jóváíráshoz külön-külön legalább két szavazó saját Ed25519-aláírása szükséges. Mindegyik aláírás a hálózathoz, a blokkhoz, az adott művelethez és az előző lépéshez kötődik. A csomópont a saját aláírását továbbítás előtt lemezre írja. A `get` válasz `settlement` mezőjében a három művelet igazolásai visszaolvashatók.
+
+Az igazolt foglalás az összeg, a jutalék és az üzemeltetési díj együttesével csökkenti a küldő elkölthető fedezetét. A `node status` számlánként mutatja a könyvelt (`balances`), foglalt (`reserved`) és elkölthető (`available`) összeget. A végleges blokkot és az egyenlegeket a csomópont az igazolt jóváíráskor egyetlen adatbázis-tranzakcióban írja ki. Ekkor megszűnik a foglalás. A három tesztszavazó mindegyike vezeti mindkét számlát.
+
+| Egy gépen, külön folyamatok között, TCP-n végzett próba | Eredmény |
+|---|---|
+| A fogadó csomópont közvetlenül a kétaláírásos foglalás mentése után, a terhelés első aláírása előtt leállt. | 5 000 000 atomból 1 005 005 foglalásban volt, 3 994 995 maradt elkölthető. A másik csomópont elutasította a 4 000 000 atomos második megbízást. |
+| A fogadó kapcsolat nélkül újraindult, majd ismét megkapta az eredeti aláírt megbízást. Ezután a kezdeményező csomópont is újraindult és visszakapcsolódott. | A foglalás lemezről helyreállt. Egyetlen blokk véglegesült. A küldő egyenlege 3 994 995 atom lett, a címzetté 1 000 000. Mindhárom szavazó és az üres adatbázissal induló olvasó ugyanazt a blokkot, egyenlegeket és végleges nyugtát adta. |
+| Külön futásban a másik két szavazó egymással kapcsolatban maradt, amíg a fogadó állt. | A terhelést és a jóváírást ketten igazolták. A visszatérő fogadó felzárkózott, az újrabeadás ugyanazt a végleges nyugtát adta. |
+
+A teszt egy utalást kezel blokkonként, három előre megadott szavazóval. A blokkjelölt belső műveleti bizonyítékait továbbra is az L2-labor állítja össze. A hálózati profilban a könyveléshez a külön csomópontoktól begyűjtött igazolásokat élő feldolgozáskor és napló-visszajátszáskor is ellenőrzi a rendszer. [Futtatható tesztek](../../simulations/computational/system_lab/test_v2_node.py)

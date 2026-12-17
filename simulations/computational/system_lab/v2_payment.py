@@ -6,6 +6,7 @@ import tempfile
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
+import v2_settlement as settlement
 from model import fee, require, uint
 from network import Protocol, decode, encode
 from continuation import restore_producer
@@ -19,7 +20,8 @@ PROFILE = "q15-active48-v2-lab-v1"
 
 
 def check_policy(policy, scenario):
-    require(isinstance(policy, dict) and set(policy) == {"owners", "ops"}
+    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement"}
+            and policy.get("settlement", settlement.PROFILE) == settlement.PROFILE
             and uint(policy["ops"]) and policy["ops"] < 2**64, "invalid payment policy")
     keys = policy["owners"]
     require(isinstance(keys, list) and len(keys) == len(scenario["opening"]), "one public key per account required")

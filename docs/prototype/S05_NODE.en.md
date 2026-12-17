@@ -91,3 +91,20 @@ Each node saves the first ballots and their candidates in its own SQLite databas
 | The process exited after saving the third first ballot and before casting a second ballot. | Restarting without peers selected the winner from disk. A second restart returned the same signed ballot. With one second vote, balances still matched genesis. Reconnecting a peer finalized one block and one debit. An empty node recovered the same result. |
 
 These trials cover crash, restart and delayed delivery with three fixed voters. Previously finalized journals remain readable. On upgrade, a node signs the round context for the original candidate of its own pending legacy vote. A runoff requires all three first votes with this context. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="network-settlement"></a>
+## Network certificates for hold, debit and credit
+
+Set `"settlement": "network-v1"` inside the `payments` object for a new S05 payment network. Use the same configuration on all three voters and the reader. The profile contributes to the network ID and requires fresh data directories. Existing networks can continue with their original configuration and journals. Clients use the same `sign-payment` and `submit` commands.
+
+The voters first select one proposed block. Each checks the owner-signed instruction, the three proposed operations and the resulting balances. Hold, debit and credit then each require a separate quorum of at least two distinct voter Ed25519 signatures. Each signature binds the network, checkpoint, operation and previous step. The node persists its signature before forwarding it. The `settlement` field of the `get` response contains the signatures for all three operations.
+
+A certified hold reduces the sender's available funds by the amount plus commission and operating fee. The `node status` command returns `balances`, `reserved` and `available` per account. Once credit is certified, the node persists the final checkpoint and account balances in one database transaction and releases the hold. All three voters replicate both accounts.
+
+| Separate-process TCP trial on one host | Result |
+|---|---|
+| The receiving node exited immediately after persisting the two-signature hold, before the first debit signature. | Of the sender's 5,000,000 atoms, 1,005,005 were reserved and 3,994,995 remained available. Another node rejected a competing 4,000,000-atom order. |
+| The receiver restarted offline and received the original signed instruction again. The initiating node also restarted and reconnected. | The hold survived. One block finalized, leaving the sender with 3,994,995 atoms and the recipient with 1,000,000. All three voters and a reader starting with an empty database returned the same final block, balances and final receipt. |
+| In a separate run, the other two voters communicated while the receiver stayed offline. | They certified debit and credit. The returning receiver caught up and returned the same final receipt on resubmission. |
+
+These trials use one transfer per checkpoint and three preconfigured voters. The L2 lab still assembles the inner operation proofs for the proposed block. The network profile requires the independent node certificates during both live settlement and journal replay. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)

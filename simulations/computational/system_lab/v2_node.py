@@ -18,6 +18,7 @@ from model import require
 from system_address import identity
 import v2_payment as payment
 import v2_rounds as rounds
+import v2_settlement as settlement
 from v2_rounds import VERSION, signature, verify
 
 LIMIT = 4 * 1024 * 1024
@@ -73,6 +74,7 @@ class Node:
         self.network = digest(binding)
         self.owners = None if self.policy is None else {
             n: payment.Owner(key, self.network, self.policy, n) for n, key in enumerate(self.policy["owners"])}
+        self.network_settlement = bool(self.policy and self.policy.get("settlement") == settlement.PROFILE)
         self.submission = asyncio.Lock()
         stack.enter_context(payment_network(manifest))
         lock = stack.enter_context(closing(sqlite3.connect(directory / "running.lock", timeout=0)))
@@ -84,6 +86,7 @@ class Node:
             db.execute("INSERT OR IGNORE INTO binding VALUES(1,?,?)", (self.network, self.member))
             require(db.execute("SELECT network,owner FROM binding").fetchone() == (self.network, self.member),
                     "journal belongs to a different network or key")
+            db.execute("CREATE TABLE IF NOT EXISTS settling(height INTEGER PRIMARY KEY, packet BLOB NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS own_vote(height INTEGER PRIMARY KEY, packet BLOB NOT NULL)")
             db.execute("""CREATE TABLE IF NOT EXISTS first_ballots(
                           height INTEGER, member TEXT, packet BLOB NOT NULL, PRIMARY KEY(height,member))""")
@@ -95,8 +98,15 @@ class Node:
             body = pending["body"]
             root = digest(body)
             self.check_source(body, root, pending["source_votes"])
-            require(self.votes(root, pending["votes"], body) == {self.member}, "invalid saved ballot")
+            members = self.votes(root, pending["votes"], body)
+            if "settlement" in pending:
+                require(self.network_settlement and len(members) >= 2, "invalid saved settlement selection")
+                settlement.checked(pending["settlement"], settlement.statements(self.network, body, root), self.voters)
+            else:
+                require(members == {self.member}, "invalid saved ballot")
             self.stage(body, root)
+            if "settlement" in pending and len(pending["settlement"].get("credit", {})) >= 2:
+                self.receive(body, pending["votes"], pending["source_votes"], pending["settlement"])
 
     def votes(self, root, votes, body=None):
         require(isinstance(votes, list) and 1 <= len(votes) <= 3, "invalid vote count")
@@ -131,6 +141,9 @@ class Node:
             require(height == self.height + 1 and root == digest(record["body"]), "invalid local journal")
             self.check_source(record["body"], root, record["source_votes"])
             require(len(self.votes(root, record["votes"], record["body"])) >= 2, "missing voter quorum")
+            if self.network_settlement:
+                messages = settlement.statements(self.network, record["body"], root)
+                require(settlement.checked(record["settlement"], messages, self.voters), "missing settlement quorum")
             self.derive(record["body"], root)
             self.advance(record["body"], root)
         require(not self.height or self.balances == self.log.balances(), "local balances differ from replay")
@@ -161,6 +174,8 @@ class Node:
         require(type(height) is int and 0 < height < 2**63, "invalid height")
         db = self.log.db
         row = db.execute("SELECT body FROM commits WHERE height=?", (height,)).fetchone()
+        if not row and self.network_settlement:
+            row = db.execute("SELECT packet FROM settling WHERE height=?", (height,)).fetchone()
         if not row:
             row = db.execute("SELECT packet FROM own_vote WHERE height=?", (height,)).fetchone()
         return decode(row[0]) if row else None
@@ -205,7 +220,7 @@ class Node:
             return
         height = self.height + 1
         pending = self.packet(height)
-        if pending is None or pending["votes"][0].get("round") == 2:
+        if pending is None or "settlement" in pending or pending["votes"][0].get("round") == 2:
             return
         if "round" not in pending["votes"][0]:
             # Upgrade a durable pre-rounds first vote for exactly its original candidate.
@@ -228,7 +243,27 @@ class Node:
         self.stage(chosen["body"], root)
         self.persist_vote(chosen["body"], chosen["source_votes"], split)
 
-    def receive(self, body, votes, source_votes, *, local=False):
+    def save_settlement(self, packet):
+        with self.log.db:
+            self.log.db.execute("INSERT OR REPLACE INTO settling VALUES(?,?)",
+                                (packet["body"]["height"], encode(packet)))
+
+    def settle(self, packet, pending, evidence, root):
+        messages = settlement.statements(self.network, packet["body"], root)
+        settlement.checked(evidence, messages, self.voters)
+        saved = pending.get("settlement", {}) if pending else {}
+        combined = settlement.merge(saved, evidence)
+        packet["settlement"] = combined
+        if not pending or pending.get("settlement") != combined:
+            self.save_settlement(packet)
+        if self.member in self.voters:
+            before = encode(combined)
+            settlement.attest_next(combined, messages, self.member, self.key)
+            if encode(combined) != before:
+                self.save_settlement(packet)
+        return len(combined["credit"]) >= 2
+
+    def receive(self, body, votes, source_votes, evidence=None, *, local=False):
         require(len(encode(body)) <= LIMIT - 8192, "checkpoint exceeds S05 frame limit")
         root = digest(body)
         self.check_source(body, root, source_votes)
@@ -240,8 +275,15 @@ class Node:
         require(body["height"] == self.height + 1 and body["prev"] == self.tip, "missing predecessor")
         pending = self.packet(self.height + 1)
         number = votes[0].get("round", 1) if votes else 1
-        prior = pending["votes"][0] if pending else None
-        if pending and len(members) < 2 and number == 1:
+        selected = pending is not None and "settlement" in pending
+        if selected:
+            if len(members) < 2:
+                return
+            require(digest(pending["body"]) == root, "conflicting selected checkpoint")
+        if evidence is not None:
+            require(self.network_settlement and len(members) >= 2, "unselected settlement evidence")
+        prior = pending["votes"][0] if pending and not selected else None
+        if prior and len(members) < 2 and number == 1:
             if prior.get("round") == 2 or digest(pending["body"]) != root:
                 require(not local and self.owners is not None, "already voted for a different candidate")
                 if prior.get("round") != 2:
@@ -269,11 +311,14 @@ class Node:
                     own = self.persist_vote(body, source_votes, split)
                 votes = [*votes, own]
             if len(votes) >= 2:
-                self.log.commit(dict(body=body, source_votes=source_votes,
-                                     votes=sorted(votes, key=lambda v: v["member"])),
-                                self.replay.engine.snapshot())
+                packet = dict(body=body, source_votes=source_votes, votes=sorted(votes, key=lambda v: v["member"]))
+                if self.network_settlement:
+                    if not self.settle(packet, pending, {} if evidence is None else evidence, root):
+                        return
+                self.log.commit(packet, self.replay.engine.snapshot())
                 self.advance(body, root)
                 with self.log.db:
+                    self.log.db.execute("DELETE FROM settling WHERE height<=?", (self.height,))
                     self.log.db.execute("DELETE FROM own_vote WHERE height<=?", (self.height,))
                     self.log.db.execute("DELETE FROM first_ballots WHERE height<=?", (self.height,))
         except Exception:
@@ -308,12 +353,26 @@ class Node:
                         payment=digest([payment.DOMAIN, witness["intent"]]))
         return payment.receipt(body, "finalized" if height <= self.height else "pending")
 
+    def reserved(self):
+        amounts = [0] * len(self.balances)
+        packet = self.packet(self.height + 1)
+        if packet and len(packet.get("settlement", {}).get("hold", {})) >= 2:
+            intent = packet["body"]["input"]["external_payment"]["intent"]
+            r = payment.terms(intent)
+            amounts[r["source"]] = r["amount"] + r["fee"] + r["ops"]
+        return amounts
+
     async def submit(self, request):
         require(request["network"] == self.network, "foreign network")
         witness = request["payment"]
         r = self.authorize(witness)
         intent = witness["intent"]
         async with self.submission:
+            if self.network_settlement and intent["height"] == self.height + 1:
+                reserved = self.reserved()[r["source"]]
+                if reserved and self.packet(intent["height"])["body"]["input"]["external_payment"]["intent"] != intent:
+                    require(r["amount"] + r["fee"] + r["ops"] <= self.balances[r["source"]] - reserved,
+                            "insufficient available funds after reservation")
             prior = self.previous_receipt(witness)
             if prior:
                 return prior
@@ -333,7 +392,17 @@ class Node:
         require(request["network"] == self.network, "foreign network")
         op = request["op"]
         if op == "status":
-            return dict(height=self.height, checkpoint=self.tip, block=self.block, balances=self.balances)
+            state = dict(height=self.height, checkpoint=self.tip, block=self.block, balances=self.balances)
+            if self.network_settlement:
+                held = self.reserved()
+                state.update(reserved=held, available=[balance - hold for balance, hold in zip(self.balances, held)])
+            return state
+        if op == "settle":
+            require(self.network_settlement, "network settlement disabled")
+            packet = request["packet"]
+            require(len(packet["votes"]) >= 2, "missing checkpoint quorum")
+            self.receive(packet["body"], packet["votes"], packet["source_votes"], packet["settlement"])
+            return self.packet(packet["body"]["height"])
         if op == "payment-info":
             require(self.policy is not None and self.member in self.voters, "no direct payment producer here")
             return dict(network=self.network, height=self.height + 1, prev=self.tip,
@@ -345,7 +414,7 @@ class Node:
             verify(request["requester"], [VERSION, op, self.network, request["nonce"], height, slot],
                    request["signature"])
             packet = self.packet(height)
-            if packet and height > self.height and packet["votes"][0].get("round") == 1:
+            if packet and "settlement" not in packet and height > self.height and packet["votes"][0].get("round") == 1:
                 row = self.log.db.execute("SELECT packet FROM first_ballots WHERE height=? AND member=?",
                                           (height, self.voters[slot])).fetchone()
                 if row:
@@ -437,7 +506,14 @@ async def serve(node, listen, peers):
                 _, packet = await call(address, node.network, op, requester=node.key, height=height, **query)
                 if packet and node.height < height:
                     require(packet["body"]["height"] == height, "wrong response height")
-                    node.receive(packet["body"], packet["votes"], packet["source_votes"])
+                    node.receive(packet["body"], packet["votes"], packet["source_votes"], packet.get("settlement"))
+                if node.network_settlement:
+                    ours = node.packet(height)
+                    if ours and "settlement" in ours and (packet or {}).get("settlement") != ours["settlement"]:
+                        _, reply = await call(address, node.network, "settle", packet=ours)
+                        if node.height < height:
+                            require(reply["body"]["height"] == height, "wrong settlement height")
+                            node.receive(reply["body"], reply["votes"], reply["source_votes"], reply["settlement"])
                 if node.height >= height:
                     continue
             except (OSError, *INVALID) as exc:

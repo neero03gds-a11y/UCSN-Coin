@@ -123,12 +123,14 @@ class Standalone(unittest.TestCase):
         self.assertNotIn(fresh_key, [key, *self.voters])
         self.assertEqual(self.wait(fresh_port, 3), final)
 
-    def enable_payments(self):
+    def enable_payments(self, *, settlement=False):
         keys = [v2.Ed25519PrivateKey.generate() for _ in self.scenario["opening"]]
         config = json.loads(self.config.read_bytes())
         # Use funded sender and recipient accounts distinct from all three mining reward slots.
         config["genesis"]["opening"][3:] = [[0, 5000000], [0, 0]]
         config["payments"] = dict(owners=list(map(v2.public, keys)), ops=5)
+        if settlement:
+            config["payments"]["settlement"] = v2.settlement.PROFILE
         self.config.write_text(json.dumps(config))
         return keys
 
@@ -141,6 +143,136 @@ class Standalone(unittest.TestCase):
         return json.loads(command("node", "sign-payment", "--quote", self.root / "quote",
                                   "--key", self.root / "external.seed", "--source", source,
                                   "--destination", destination, "--amount", amount))
+
+    def stop_receiver_after_hold(self, sender_port):
+        hook = """import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import v2_node as v
+save = v.Node.save_settlement
+def cut(node, packet):
+    save(node, packet)
+    proof = packet["settlement"]
+    if len(proof["hold"]) >= 2:
+        assert not proof["debit"] and not proof["credit"]
+        os._exit(77)
+v.Node.save_settlement = cut
+v.main()
+"""
+        receiver, pb, _ = self.start(1, [sender_port], runner=[sys.executable, "-B", "-c", hook, str(LAB)])
+        self.assertEqual(receiver.wait(timeout=12), 77)
+        return pb
+
+    def test_network_reservation_restart_and_exactly_once(self):
+        keys = self.enable_payments(settlement=True)
+        a, pa, _ = self.start(0)
+        w = self.sign_payment(pa, keys[3], 1000000)
+        # This second order fits the opening balance, but not the available balance after the hold.
+        competing = self.sign_payment(pa, keys[3], 4000000)
+        pending = self.call(pa, "submit", payment=w)
+        pb = self.stop_receiver_after_hold(pa)
+        held = self.call(pa)
+        self.assertEqual(held["height"], 0)
+        self.assertEqual(held["balances"][3:], [5000000, 0])
+        self.assertEqual(held["reserved"][3:], [1005005, 0])
+        self.assertEqual(held["available"][3:], [3994995, 0])
+        with self.assertRaisesRegex(ValueError, "insufficient available funds"):
+            self.call(pa, "submit", payment=competing)
+
+        # Recover the stopped process without a network or a new client instruction.
+        receiver, _, _ = self.start(1, port=pb)
+        self.assertEqual(self.call(pb), held)
+        proof = self.call(pb, "get", requester=keys[4], height=1)["settlement"]
+        self.assertEqual([len(proof[k]) for k in v2.settlement.PHASES], [2, 0, 0])
+        self.assertEqual(self.call(pb, "submit", payment=w), pending)
+        with self.assertRaisesRegex(ValueError, "insufficient available funds"):
+            self.call(pb, "submit", payment=self.sign_payment(pb, keys[3], 4000000))
+        # Also lose the initiating process. It recovers its own hold and resumes from the other peer.
+        self.stop(a)
+        a, _, _ = self.start(0, [pb], pa)
+        final = self.wait(pa, 1)
+        self.assertEqual(final, self.wait(pb, 1))
+        self.assertEqual(final["balances"][3:], [3994995, 1000000])
+        self.assertEqual(final["available"], final["balances"])
+        self.assertFalse(any(final["reserved"]))
+        packet = self.call(pa, "get", requester=keys[4], height=1)
+        for phase in v2.settlement.PHASES:
+            self.assertEqual(set(packet["settlement"][phase]), set(self.voters[:2]))
+
+        _, pc, _ = self.start(2, [pb])
+        self.assertEqual(self.wait(pc, 1), final)
+        reader, pr, _ = self.start("fresh-phases", [pc])
+        self.assertEqual(self.wait(pr, 1), final)
+        self.stop(reader)
+        _, pr, _ = self.start("fresh-phases", port=pr)
+        for port in (pa, pb, pc, pr):
+            for _ in range(2):
+                self.assertEqual(self.call(port, "submit", payment=w), dict(pending, status="finalized"))
+            self.assertEqual(self.call(port, "submit", payment=competing)["status"], "not-included")
+            self.assertEqual(self.call(port), final)
+
+        # A crash after the last signature was saved but before the atomic ledger write must
+        # also complete on restart, even if the restarted process cannot reach any peers.
+        hook = """import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import v2_node as v
+save = v.Node.save_settlement
+def cut(node, packet):
+    save(node, packet)
+    if len(packet["settlement"]["credit"]) >= 2:
+        os._exit(78)
+v.Node.save_settlement = cut
+v.main()
+"""
+        runner = [sys.executable, "-B", "-c", hook, str(LAB)]
+        stopped, _, _ = self.start("before-posting", [pc], runner=runner)
+        self.assertEqual(stopped.wait(timeout=12), 78)
+        _, resumed, _ = self.start("before-posting")
+        self.assertEqual(self.call(resumed), final)
+        self.assertEqual(self.call(resumed, "submit", payment=w), dict(pending, status="finalized"))
+
+        with ExitStack() as stack:
+            observer = v2.Node(self.root / "certificate-check", self.config, stack)
+            def receive(evidence):
+                observer.receive(packet["body"], packet["votes"], packet["source_votes"], evidence)
+            evidence = packet["settlement"]
+            for bad in (dict(evidence, hold={}), dict(evidence, debit={}), dict(evidence, credit=evidence["debit"]),
+                        dict(evidence, hold={self.voters[2]: next(iter(evidence["hold"].values()))})):
+                with self.assertRaises(ValueError):
+                    receive(bad)
+                self.assertEqual(observer.height, 0)
+            receive({})
+            self.assertEqual(observer.height, 0)
+            partial = dict(evidence, credit={self.voters[0]: evidence["credit"][self.voters[0]]})
+            receive(partial)
+            receive(partial)
+            self.assertEqual(observer.height, 0)
+            self.assertEqual(observer.balances[3:], [5000000, 0])
+            receive(evidence)
+            self.assertEqual(observer.balances, final["balances"])
+            # Replay must require these proofs even for a journal with a valid block and ledger snapshot.
+            with observer.log.db:
+                observer.log.db.execute("UPDATE commits SET body=? WHERE height=1",
+                                        (v2.encode(dict(packet, settlement=partial)),))
+            with self.assertRaisesRegex(ValueError, "missing settlement quorum"):
+                observer.restore()
+
+    def test_other_two_voters_finish_while_receiver_is_down(self):
+        keys = self.enable_payments(settlement=True)
+        _, pa, _ = self.start(0)
+        w = self.sign_payment(pa, keys[3], 1000000)
+        pending = self.call(pa, "submit", payment=w)
+        pb = self.stop_receiver_after_hold(pa)
+        _, pc, _ = self.start(2, [pa])
+        final = self.wait(pc, 1)
+        self.assertEqual(self.wait(pa, 1), final)
+        self.assertEqual(final["balances"][3:], [3994995, 1000000])
+        decision = self.call(pc, "get", requester=keys[4], height=1)
+        for phase in ("debit", "credit"):
+            self.assertEqual(set(decision["settlement"][phase]), {self.voters[0], self.voters[2]})
+        self.start(1, [pc], pb)
+        self.assertEqual(self.wait(pb, 1), final)
+        self.assertEqual(self.call(pb, "submit", payment=w), dict(pending, status="finalized"))
+        self.assertEqual(self.call(pb), final)
 
     def test_owner_payment_over_tcp_and_recovery(self):
         keys = self.enable_payments()
@@ -273,6 +405,20 @@ class Standalone(unittest.TestCase):
             self.assertEqual(receipt["status"], "finalized" if r == expected else "not-included")
         self.assertEqual(self.call(port), state)
         return state
+
+    def test_only_runoff_winner_can_reserve_and_settle(self):
+        keys = self.enable_payments(settlement=True)
+        members, receipts = self.isolated_candidates(1, keys)
+        ports = [port for _, port in members]
+        for process, port in members:
+            self.stop(process)
+        for n, port in enumerate(ports):
+            self.start(n, [ports[(n + 1) % 3]], port)
+        for port in ports:
+            state = self.check_runoff(port, 1, receipts, keys, [5000000, 0])
+            self.assertEqual(state["balances"], state["available"])
+            evidence = self.call(port, "get", requester=keys[4], height=1)["settlement"]
+            self.assertTrue(all(len(evidence[phase]) >= 2 for phase in v2.settlement.PHASES))
 
     def test_rotating_runoff_on_three_consecutive_heights(self):
         keys = self.enable_payments()
