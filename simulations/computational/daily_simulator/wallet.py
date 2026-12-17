@@ -10,6 +10,10 @@ WINDOW = 365 * DAY
 REFERENCE_INCOME = frozenset({"transfer", "normal_mining", "operations"})
 
 
+def recently_active(now, last):
+    return last is not None and 0 <= now - last < PERIOD
+
+
 @dataclass
 class Reference:
     incoming: deque = field(default_factory=deque)
@@ -60,9 +64,7 @@ class Wallet:
     reference: Reference = field(default_factory=Reference)
 
     def eligible(self, now):
-        return (self.last_owner_activity is not None
-                and 0 <= now - self.last_owner_activity < PERIOD
-                and self.excluded_until <= now)
+        return recently_active(now, self.last_owner_activity) and self.excluded_until <= now
 
     def receive(self, now, amount, kind, remint_is_income=False):
         if amount < 0:

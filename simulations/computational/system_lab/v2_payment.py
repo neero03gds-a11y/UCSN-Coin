@@ -77,12 +77,16 @@ class Owner:
             return False
 
 
+def next_tick(last, unit):
+    # S05 lab clock uses the Q17 target interval, expressed in the configured unit.
+    from experiments.mining.q17_work import INTERVAL_MS
+    return max(last, 0) + (INTERVAL_MS if unit == "ms" else INTERVAL_MS // 1000)
+
+
 def block_input(witness, last, unit):
     i = witness["intent"]
     r = terms(i)
-    # S05 lab clock uses the Q17 target interval, expressed in the configured unit.
-    from experiments.mining.q17_work import INTERVAL_MS
-    tick = max(last, 0) + (INTERVAL_MS if unit == "ms" else INTERVAL_MS // 1000)
+    tick = next_tick(last, unit)
     return dict(miner=i["producer"], clock=[tick] * 3, work_mode="aux", external_payment=witness,
                 payments=[[r[k] for k in ("tx", "source", "destination", "amount", "bps", "ops")]])
 

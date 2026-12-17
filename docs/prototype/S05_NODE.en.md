@@ -165,3 +165,12 @@ Use the hexadecimal owner keys from genesis. The outer `height` and `checkpoint`
 Resubmission and a later transfer in the opposite direction preserved the first reference. Three voters and a reader that caught up from an empty database and then restarted without peers returned identical results. This provides the prior-payment prerequisite for W03.13 trust voting. Vote admission and target-profile verification remain separate work. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)
 
 Two voters finalized the return transfer while only its producer initiated TCP connections. When the peer has no candidate at the queried height, the connecting voter relays its saved first-round ballot. The receiver applies the same candidate checks and settlement rules used when pulling a ballot.
+
+<a id="data-vote-activity"></a>
+### Thirty-day owner activity for data verification votes
+
+On a WS06-enabled S05 network, `community-info` reports voter activity for the **next quoted block height**. The last owner activity comes from finalized economic history. The permission query, candidate builder and verifying peers use the same protocol clock. Target role and profile version have separate admission rules.
+
+A new or amended data vote requires less than 30 days since the last qualifying owner action. At the deadline the existing vote still counts and can be withdrawn. Incoming funds, voting and pending outgoing payments do not renew the clock. The first newly finalized owner payment restores data voting. Trust voting continues to use the prior finalized transfer between the two wallets.
+
+The TCP test finalized a data vote one second before expiry. The next candidate fell exactly on the deadline. Its quote reported inactivity, the amendment was rejected and a trust vote could still finalize. All three voters allowed the amendment after the first new outgoing payment finalized. A reader starting with an empty database obtained the same result and retained it after an offline restart. A test-only protocol clock skipped the idle interval while preserving the full 30-day threshold. A separate transition test covers one millisecond before expiry. [Network test](../../simulations/computational/system_lab/test_v2_node.py) · [Vote transitions](../../simulations/computational/system_lab/test_v2_community.py)

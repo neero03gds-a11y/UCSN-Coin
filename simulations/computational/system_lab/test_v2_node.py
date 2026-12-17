@@ -196,6 +196,94 @@ class Standalone(unittest.TestCase):
         _, pa, _ = self.start(0, [pr], port=pa)
         self.assertEqual(info(pa, 1)["profile"], info(pr, 1)["profile"])
 
+    def test_ws06_activity_expires_at_quoted_height_and_reactivates_after_finality(self):
+        keys = self.enable_payments()
+        config = json.loads(self.config.read_text())
+        config["payments"].update(settlement=v2.settlement.NATIVE, community=v2.community.FEATURE)
+        self.config.write_text(json.dumps(config))
+        voter, target = map(v2.public, keys[3:])
+        period = 30 * 86400
+        # Skip the idle interval on every test process, including replay. Keep the
+        # real 30-day rule, economic ledger, signatures and settlement certificates.
+        clock = """import sys
+sys.path.insert(0, sys.argv.pop(1))
+import v2_node as v
+step = v.payment.next_tick
+def advance(last, unit):
+    assert unit == 's'
+    return 30*86400 if last == 2 else step(last, unit)
+v.payment.next_tick = advance
+v.main()
+"""
+        runner = [sys.executable, "-B", "-c", clock, str(LAB)]
+        _, pa, _ = self.start(0, runner=runner)
+        b, pb, _ = self.start(1, [pa], runner=runner)
+        c, pc, _ = self.start(2, [pa], runner=runner)
+
+        def info(port=pa):
+            return self.call(port, "community-info", target=target, viewer=voter)
+
+        def send(kind, value):
+            q = info()
+            intent = {k: q[k] for k in ("network", "system", "prev", "height", "producer", "target")}
+            key = keys[4] if kind == "publish" else keys[3]
+            intent.update(sender=v2.public(key), version=q["profile"]["version"], kind=kind, value=value)
+            msg = dict(intent=intent, sig=v2.signature(key, [v2.community.DOMAIN, intent]))
+            return self.call(pa, "community-submit", message=msg)
+
+        def finalized(height, expected_time):
+            for port in (pa, pb, pc):
+                self.wait(port, height)
+                packet = self.call(port, "get", requester=keys[4], height=height)
+                self.assertEqual(packet["body"]["input"]["clock"], [expected_time] * 3)
+
+        def pay(source, destination, amount):
+            witness = self.sign_payment(pa, keys[source], amount, source=source, destination=destination)
+            return self.call(pa, "submit", payment=witness)
+
+        send("publish", dict(role="charity", registry="https://example.org/org", has_tax_id=False,
+                             has_registration_id=False))
+        finalized(1, 1)
+        self.assertFalse(info()["permissions"]["data_vote"])
+        pay(3, 4, 100000)
+        finalized(2, 2)
+        pay(4, 3, 1000)  # Incoming funds do not refresh the voter's own activity.
+        finalized(3, period)
+        self.assertTrue(info()["permissions"]["data_vote"])
+        send("data_vote", True)
+        finalized(4, 2 + period - 1)
+        old_vote = dict(yes=1, no=0, own=True)
+        for port in (pa, pb, pc):
+            self.assertEqual(info(port)["permissions"], dict(data_vote=False, trust_vote=True))
+            self.assertEqual(info(port)["profile"]["ratings"]["data_vote"], old_vote)
+        with self.assertRaisesRegex(ValueError, "recent owner activity required"):
+            send("data_vote", False)
+        # A trust vote can occupy that exact boundary second and does not reactivate data voting.
+        send("trust_vote", True)
+        finalized(5, 2 + period)
+        self.stop(b)
+        self.stop(c)
+        pending = pay(3, 4, 100)
+        self.assertEqual(pending["status"], "pending")
+        self.assertFalse(info()["permissions"]["data_vote"])
+        self.assertEqual(info()["profile"]["ratings"]["data_vote"], old_vote)
+        _, pb, _ = self.start(1, [pa], runner=runner)
+        _, pc, _ = self.start(2, [pa], runner=runner)
+        finalized(6, 2 + period + 1)
+        for port in (pa, pb, pc):
+            self.assertTrue(info(port)["permissions"]["data_vote"])
+        send("data_vote", False)
+        finalized(7, 2 + period + 2)
+        reader, pr, _ = self.start("activity-reader", [pb], runner=runner)
+        self.wait(pr, 7)
+        self.stop(reader)
+        _, pr, _ = self.start("activity-reader", runner=runner)
+        for port in (pa, pb, pc, pr):
+            view = info(port)
+            self.assertTrue(view["permissions"]["data_vote"])
+            self.assertEqual(view["profile"]["ratings"]["data_vote"], dict(yes=0, no=1, own=False))
+            self.assertEqual(view["prev"], info()["prev"])
+
     def sign_payment(self, port, key, amount, *, source=3, destination=4):
         quote = json.loads(command("node", "payment-info", "--connect", f"127.0.0.1:{port}",
                                    "--network", self.network))

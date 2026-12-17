@@ -3,6 +3,7 @@ from copy import deepcopy
 from urllib.parse import urlsplit
 
 from model import require
+from wallet import recently_active
 from h3_wallet_replica import digest, encode
 from v2_rounds import verify
 
@@ -50,10 +51,6 @@ def check_card(card, owner):
         identifiers = ()
     for field in identifiers:
         require(card.get("has_" + field) is (field in card), "identifier missing or inconsistent: " + field)
-
-
-def recently_active(now, last):
-    return last is not None and 0 <= now-last < 30*86400
 
 
 class Registry:

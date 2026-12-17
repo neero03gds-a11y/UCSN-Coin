@@ -38,11 +38,10 @@ class Replay:
         height = len(self.blocks) - self.initial + 1
         require(intent["prev"] == self.prev and intent["height"] == height, "wrong proposal anchor")
         if system:
-            from experiments.mining.q17_work import INTERVAL_MS
             require(self.community is not None, "community messages disabled")
             keys = self.policy["owners"]
             community.verify_message(witness, self.owners[0].network, self.system, keys)
-            tick = max(self.engine.last, 0) + (INTERVAL_MS if self.engine.unit == "ms" else INTERVAL_MS // 1000)
+            tick = payment.next_tick(self.engine.last, self.engine.unit)
             wallet = self.engine.wallets[keys.index(intent["sender"])]
             pair = tuple(sorted((keys.index(intent["sender"]), keys.index(intent["target"]))))
             self.community = self.community.transition(intent, self.engine.seconds(tick), wallet, pair in self.first_transfers)

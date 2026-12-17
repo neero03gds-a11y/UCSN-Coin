@@ -150,7 +150,7 @@ class Node:
         if self.community is not None:
             engine = self.replay.engine
             self.activity = [w.last_owner_activity for w in engine.wallets.values()]
-            self.public_time = engine.seconds(max(0, engine.last))
+            self.next_vote_time = engine.seconds(payment.next_tick(engine.last, engine.unit))
         self.staged = None
         self.first_transfers = {}
         for height, root, raw in self.log.records():
@@ -199,7 +199,7 @@ class Node:
         if self.community is not None:
             engine = self.replay.engine
             self.activity = [w.last_owner_activity for w in engine.wallets.values()]
-            self.public_time = engine.seconds(max(0, engine.last))
+            self.next_vote_time = engine.seconds(payment.next_tick(engine.last, engine.unit))
         self.staged = None
 
     def packet(self, height):
@@ -480,7 +480,7 @@ class Node:
             certificate = None if packet is None else dict(body=base64.b64encode(encode(packet["body"])).decode("ascii"), votes=packet["votes"])
             return dict(network=self.network, system=self.system, target=target, viewer=viewer,
                         binding=self.binding, proof=branch, certificate=certificate,
-                        permissions=dict(data_vote=community.recently_active(self.public_time, self.activity[keys.index(viewer)]),
+                        permissions=dict(data_vote=community.recently_active(self.next_vote_time, self.activity[keys.index(viewer)]),
                                          trust_vote=tuple(sorted((keys.index(target), keys.index(viewer)))) in self.first_transfers),
                         producer=self.voters.index(self.member) if self.member in self.voters else None,
                         prev=self.tip, height=self.height+1,

@@ -1,4 +1,5 @@
 import unittest
+from fractions import Fraction
 from types import SimpleNamespace
 from v2_community import Registry, check_card
 
@@ -28,6 +29,19 @@ class ProfileRules(unittest.TestCase):
                         has_registration_id=False), dict(state, trust=99)):
             with self.assertRaises(ValueError):
                 check_card(invalid, "owner")
+
+    def test_data_vote_keeps_millisecond_precision_and_ignores_m03(self):
+        registry = Registry()
+        wallet = SimpleNamespace(last_owner_activity=Fraction(125, 1000), excluded_until=90*86400)
+        card = dict(role="charity", website="https://example.org", has_tax_id=False, has_registration_id=False)
+        publish = dict(target="org", sender="org", kind="publish", version=0, value=card)
+        registry = registry.transition(publish, 0, wallet, False)
+        vote = dict(target="org", sender="viewer", kind="data_vote", version=1, value=True)
+        deadline = wallet.last_owner_activity + 30*86400
+        before = registry.transition(vote, deadline - Fraction(1, 1000), wallet, False)
+        self.assertTrue(before.summary("org", "viewer")["ratings"]["data_vote"]["own"])
+        with self.assertRaisesRegex(ValueError, "recent owner activity required"):
+            registry.transition(vote, deadline, wallet, False)
 
     def test_activity_boundary_tie_replacement_withdrawal(self):
         registry = Registry()
