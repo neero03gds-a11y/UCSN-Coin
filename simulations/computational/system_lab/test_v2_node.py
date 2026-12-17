@@ -609,7 +609,22 @@ v.main()
                 time.sleep(.04)
             self.fail(f"missing {phase} signatures at {port}")
 
+        anna, bela = map(v2.public, keys[3:])
+        def check_balances(port, amounts):
+            state = self.call(port)
+            for owner, values in zip((anna, bela), amounts, strict=True):
+                confirmed, reserved, available, incoming = values
+                self.assertEqual(self.call(port, "wallet-balance", owner=owner), dict(
+                    version=1, network=self.network, owner=owner, height=state["height"], checkpoint=state["checkpoint"],
+                    confirmed=confirmed, reserved=reserved, available=available, pending_incoming=incoming))
+
+        before_hold = [(5000000, 0, 5000000, 0), (0, 0, 0, 0)]
+        after_hold = [(5000000, 1005005, 3994995, 0), (0, 0, 0, 1000000)]
+        settled = [(3994995, 0, 3994995, 0), (1000000, 0, 1000000, 0)]
         b_hold = wait_for_evidence(pb, "hold", 1)
+        check_balances(pb, before_hold)
+        with self.assertRaisesRegex(ValueError, "unknown or ambiguous wallet owner"):
+            self.call(pb, "wallet-balance", owner="00" * 32)
         hold = self.call(pa, "settle", packet=b_hold)
         first = self.call(pb, "settle", packet=hold)
         self.assertEqual(len(first["settlement"]["debit"]), 1)
@@ -630,10 +645,12 @@ v.main()
         self.assertEqual(held["available"][3:], [3994995, 0])
         self.assertEqual(held["reserved"][3:], [1005005, 0])
         self.assertEqual(self.call(pr, "incoming-transfers", recipient=wallets["second"])["receipts"], [])
+        check_balances(pr, after_hold)
         self.stop(reader)
         _, pr, _ = self.start("empty", runner=[*runner, "open"])
         self.assertEqual(packet(pr), first)
         self.assertEqual(self.call(pr), held)
+        check_balances(pr, after_hold)
 
         debit = self.call(pa, "settle", packet=first)
         self.assertEqual(len(debit["settlement"]["debit"]), 2)
@@ -644,6 +661,7 @@ v.main()
         self.assertEqual(len(credit["settlement"]["credit"]), 1)
         self.call(pr, "settle", packet=credit)
         self.assertEqual(self.call(pr), held)
+        check_balances(pr, after_hold)
         self.assertEqual(self.call(pr, "prior-transfer", **wallets), empty_history)
         self.assertEqual(self.call(pr, "incoming-transfers", recipient=wallets["second"])["receipts"], [])
         self.assertEqual(self.call(pr, "outgoing-transfers", sender=wallets["first"])["receipts"], [])
@@ -662,6 +680,11 @@ v.main()
             self.assertEqual(packet(port)["body"], final["body"])
             self.assertEqual(self.call(port, "submit", payment=order), dict(pending, status="finalized"))
             self.assertEqual(self.call(port), state)
+            check_balances(port, settled)
+
+        cli = json.loads(command("node", "wallet-balance", "--connect", f"127.0.0.1:{pr}", "--network",
+                                 self.network, "--owner", bela, "--node-key", identity))
+        self.assertEqual(cli, dict(node=identity, **self.call(pr, "wallet-balance", owner=bela)))
 
     def test_native_voters_recompute_order_work_and_economy(self):
         keys = self.enable_payments(settlement=True)

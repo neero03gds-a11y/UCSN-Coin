@@ -223,6 +223,14 @@ A certified hold covers the original amount and both fee components. S05 complet
 
 New `ws06-v2` networks default to `payments.exit_commission=sender-participation-v1`, which is bound to the network ID. To continue an earlier `ws06-v2` journal, set this field to `legacy` on all voters and readers. This reconstructs the original network ID and preserves historical signed fees. Use a separate data directory and matching wallet connection profile for the new test network.
 
+### Single-wallet balance (Q25)
+
+`wallet-balance` returns the responding node’s locally verified view in atoms for one registered owner public key. Response version 1 includes the height and checkpoint of the finalized tip. `confirmed` is the finalized balance. `reserved` includes the amount and fees of an outgoing hold certified by two voters at the next height. `available` is confirmed minus reserved. `pending_incoming` is the net amount due to the recipient of a certified hold. It moves to the finalized balance after the second credit signature and commit. Pending values can change at the same finalized tip as the node receives settlement evidence.
+
+```sh
+python ucsn.py node wallet-balance --connect 127.0.0.1:7401 --network NETWORK --owner OWNER --node-key NODE_KEY
+```
+
 <a id="incoming-transfers"></a>
 ### Retrieving finalized incoming transfers
 

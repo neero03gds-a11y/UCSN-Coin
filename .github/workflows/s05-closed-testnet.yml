@@ -25,7 +25,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r simulations/computational/system_lab/requirements.txt
       - working-directory: simulations/computational/system_lab
-        run: python -B -m unittest -v test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart
+        run: >-
+          python -B -m unittest -v
+          test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart
+          test_v2_node.Standalone.test_native_proposal_empty_reader_waits_for_debit_quorum
   pool:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

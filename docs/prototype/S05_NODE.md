@@ -223,6 +223,14 @@ Az igazolt foglalás leköti az eredeti összeget és mindkét díjtételt. Az S
 
 Új `ws06-v2` hálózaton a `payments.exit_commission` alapértéke `sender-participation-v1`, és része a hálózatazonosítónak. Korábbi `ws06-v2` napló folytatásához a három szavazó és az olvasó konfigurációjában állítsd ezt a mezőt `legacy` értékre. Ez az eredeti hálózatazonosítót és a korábban aláírt díjakat használja. Az új szabály teszthálózatához külön adatkönyvtár és a hozzá tartozó tárcakapcsolati profil kell.
 
+### Egy tárca egyenlege (Q25)
+
+A `wallet-balance` a regisztrált tulajdonos hexadecimális nyilvános kulcsához adja vissza a csomópont helyben ellenőrzött állapotát, atomokban. A válasz verziója 1. A `height` és a `checkpoint` a végleges előzmény végét jelöli. A `confirmed` a végleges egyenleg, a `reserved` a következő magasságon már két szavazó által igazolt kimenő foglalás a díjakkal együtt, az `available` a kettő különbsége. A `pending_incoming` ugyanilyen foglalásból a címzettnek várható nettó összeg. A második jóváírási aláírás és a végleges könyvelés után ez az összeg átkerül a végleges egyenlegbe. A függő összegek azonos végleges blokkmagasságon is változhatnak, ahogy a helyi csomópont további igazolásokat kap.
+
+```sh
+python ucsn.py node wallet-balance --connect 127.0.0.1:7401 --network NETWORK --owner OWNER --node-key NODE_KEY
+```
+
 <a id="incoming-transfers"></a>
 ### Végleges beérkező utalások visszakeresése
 

@@ -465,14 +465,33 @@ class Node:
                         payment=digest([payment.DOMAIN, witness["intent"]]))
         return payment.receipt(body, "finalized" if height <= self.height else "pending")
 
-    def reserved(self):
-        amounts = [0] * len(self.balances)
+    def held_payment(self):
         packet = self.packet(self.height + 1)
         if packet and len(packet.get("settlement", {}).get("hold", {})) >= 2:
-            intent = packet["body"]["input"]["external_payment"]["intent"]
-            r = payment.terms(intent)
+            return payment.terms(packet["body"]["input"]["external_payment"]["intent"])
+        return None
+
+    def reserved(self):
+        amounts = [0] * len(self.balances)
+        r = self.held_payment()
+        if r:
             amounts[r["source"]] = r["amount"] + r["fee"] + r["ops"]
         return amounts
+
+    def wallet_balance(self, owner):
+        require(self.native_proposals, "network-v2 required")
+        keys = self.policy["owners"]
+        require(type(owner) is str and keys.count(owner) == 1, "unknown or ambiguous wallet owner")
+        account = keys.index(owner)
+        confirmed = self.balances[account]
+        held = self.held_payment()
+        reserved = incoming = 0
+        if held and held["source"] == account:
+            reserved = held["amount"] + held["fee"] + held["ops"]
+        if held and held["destination"] == account:
+            incoming = held["amount"]
+        return dict(version=1, network=self.network, owner=owner, height=self.height, checkpoint=self.tip,
+                    confirmed=confirmed, reserved=reserved, available=confirmed-reserved, pending_incoming=incoming)
 
     async def submit(self, request):
         require(request["network"] == self.network, "foreign network")
@@ -562,6 +581,8 @@ class Node:
                         producer=self.voters.index(self.member) if self.member in self.voters else None,
                         prev=self.tip, height=self.height+1,
                         profile=view)
+        if op == "wallet-balance":
+            return self.wallet_balance(request["owner"])
         if op == "status":
             state = dict(height=self.height, checkpoint=self.tip, block=self.block, balances=self.balances)
             if self.network_settlement:
@@ -823,10 +844,12 @@ def main(argv=None):
     for field in ("source", "destination", "amount"):
         sign.add_argument("--" + field, type=int, required=True)
     sign.add_argument("--bps", type=int, default=50)
-    for action in ("status", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
+    for action in ("status", "wallet-balance", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--connect", type=endpoint, required=True)
         cmd.add_argument("--network", required=True)
+        if action == "wallet-balance":
+            cmd.add_argument("--owner", required=True, help="registered wallet public key")
         if action == "prior-transfer":
             cmd.add_argument("--first", required=True, help="first registered owner public key")
             cmd.add_argument("--second", required=True, help="second registered owner public key")
@@ -835,7 +858,7 @@ def main(argv=None):
             cmd.add_argument("--" + role, required=True, help=f"registered {role} public key")
             cmd.add_argument("--cursor", type=Path, help="JSON cursor from the preceding response")
             cmd.add_argument("--limit", type=int, default=25)
-        if action in ("prior-transfer", "incoming-transfers", "outgoing-transfers"):
+        if action in ("wallet-balance", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
             cmd.add_argument("--node-key", help="expected responding node public key")
         if action == "offer":
             cmd.add_argument("--dir", type=Path, required=True)
@@ -865,6 +888,8 @@ def main(argv=None):
                               discover=args.discover, advertise=args.advertise))
     else:
         fields = {}
+        if args.action == "wallet-balance":
+            fields["owner"] = args.owner
         if args.action == "prior-transfer":
             fields.update(first=args.first, second=args.second)
         if args.action in ("incoming-transfers", "outgoing-transfers"):
@@ -879,6 +904,6 @@ def main(argv=None):
             key = local_key(args.dir)
             fields = dict(record=record, signature=signature(key, [VERSION, "offer", args.network, digest(record)]))
         member, data = asyncio.run(call(args.connect, args.network, args.action, **fields))
-        if args.action in ("prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
+        if args.action in ("wallet-balance", "prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
             require(member == args.node_key, "unexpected responding node")
         print(json.dumps(dict(node=member, **data)))
