@@ -158,7 +158,7 @@ Két külön, érvényes és elfogadott blokk azonos koordinátán is külön-k�
 
 **Állapot** – folyamatban. A [külön kulcsú v2 csomópont](S05_NODE.md) TCP-n üres könyvtárból felzárkózott, majd megszakítás után egyező blokkot és egyenlegeket adott. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
 
-**[Cake Wallet alapváltozat · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin).** A tárca fejlesztése párhuzamosan indulhat, egyértelműen jelölt helyi tesztadatokkal. Az aláírás maradjon a készüléken, a Coin elérését közös modul kezelje. Az első közös próbához egyeztetett tesztcímek és aláírási példák ([Q21](QUESTIONS.md#q21)), valamint verziózott felület ([Q25](QUESTIONS.md#q25)) kell a hálózat azonosításához, az egyenleg, az előzmények és a díjak lekéréséhez, az aláírt utalás beküldéséhez és az állapot újracsatlakozás utáni egyeztetéséhez. A [Coin belső A → B próbája](../../simulations/computational/system_lab/test_wallet_baseline.py) összehasonlítási alapot ad az egyenlegekhez és az igazolt jóváíráshoz. A labor maga ír alá. A külső beküldés és a közös Cake-próba még hátravan. A sprint sorrendje változatlan.
+**[Cake Wallet alapváltozat · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin).** A tárca fejlesztése párhuzamosan indulhat, egyértelműen jelölt helyi tesztadatokkal. Az aláírás maradjon a készüléken, a Coin elérését közös modul kezelje. Az első közös próbához egyeztetett tesztcímek és aláírási példák ([Q21](QUESTIONS.md#q21)), valamint verziózott felület ([Q25](QUESTIONS.md#q25)) kell a hálózat azonosításához, az egyenleg, az előzmények és a díjak lekéréséhez, az aláírt utalás beküldéséhez és az állapot újracsatlakozás utáni egyeztetéséhez. A [Coin belső A → B próbája](../../simulations/computational/system_lab/test_wallet_baseline.py) összehasonlítási alapot ad az egyenlegekhez és az igazolt jóváíráshoz. A labor maga ír alá. A [közös WS06–S05 próbában](../../simulations/computational/system_lab/s05_exit_roundtrip_test.dart) a tárcák a végleges részvételhez tartozó díjat mutatták és írták alá, az oda-vissza utalás nyugtái egyeztek. A sprint sorrendje változatlan.
 
 **Közös Wallet Core és API.** Azonos tesztkliens kérjen címet, egyenleget, jogosultságot, kifizetési állapotot, igazolást és hálózati díjelőnézetet mindhárom rendszertől. Küldjön aláírt próbautalást és ellenőrizze a végállapotot újracsatlakozáskor. A hálózat az összeg, a jutalék, az esetleges U és a teljes terhelés hiteles forrása. A W08.2 kompatibilitási próba és a végleges tárcaválasztás külön feladat.
 
@@ -169,7 +169,7 @@ Legyen saját adatkönyvtár, hálózatazonosító, induló állapot, valódi h�
 <a id="s06"></a>
 ### S06 · Zárt fizikai teszthálózat
 
-**Állapot** – fizikai gépek szükségesek. [Q26–Q28](QUESTIONS.md#q26)
+**Állapot** – fizikai gépek szükségesek. A [zárt hálózat indítócsomagja](S05_TESTNET.md) külön gépenkénti kulcsot, közös konfigurációt és három aláírt csomóponti eredményt összevető parancsot ad. Az önálló S05 a Q19 pool mindhárom ágának konkrét bizonyítékát ellenőrzi. Az első fizikai hálózati futás még hátravan. [Q26–Q28](QUESTIONS.md#q26)
 
 Windows, Lubuntu és MacBook külön folyamatokkal, önálló kulcsokkal, érték nélküli tesztegyenlegekkel. Rögzítendő a gépkiosztás, óraeltérés, sávszélesség, verzió és naplózás. Forgassuk a gépek szerepeit a hardverhatás elkülönítéséhez.
 

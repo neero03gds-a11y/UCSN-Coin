@@ -158,7 +158,7 @@ Two distinct valid accepted blocks at one coordinate each earn their scheduled b
 
 **Status** – in progress. The [standalone v2 node](S05_NODE.en.md) caught up from an empty directory over TCP and matched the final block and balances after interruption. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20) · [Q65](QUESTIONS.en.md#q65) · [Q66](QUESTIONS.en.md#q66)
 
-**[Cake Wallet base version · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/en/07_CAKE_INTEGRATION_SPRINT.md#coin).** Wallet development can start in parallel using clearly labelled local test data. Keep signing on the device and isolate Coin access behind the same module. For the first joint trial, agree on test addresses and signatures ([Q21](QUESTIONS.en.md#q21)) and a versioned interface ([Q25](QUESTIONS.en.md#q25)) for network identity, balances, history, quotes, signed submission and status after reconnect. The [Coin-only A → B test](../../simulations/computational/system_lab/test_wallet_baseline.py) provides expected balances and a durable credit for comparison. The lab signs internally. External submission and the Cake trial remain unverified. Sprint order is unchanged.
+**[Cake Wallet base version · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/en/07_CAKE_INTEGRATION_SPRINT.md#coin).** Wallet development can start in parallel using clearly labelled local test data. Keep signing on the device and isolate Coin access behind the same module. For the first joint trial, agree on test addresses and signatures ([Q21](QUESTIONS.en.md#q21)) and a versioned interface ([Q25](QUESTIONS.en.md#q25)) for network identity, balances, history, quotes, signed submission and status after reconnect. The [Coin-only A → B test](../../simulations/computational/system_lab/test_wallet_baseline.py) provides expected balances and a durable credit for comparison. The lab signs internally. The [joint WS06–S05 trial](../../simulations/computational/system_lab/s05_exit_roundtrip_test.dart) verified the fee preview, signatures and final receipts for transfers in both directions using finalized sender participation. Sprint order is unchanged.
 
 **Common Wallet Core and API.** Use the same test client to request addresses, balances, eligibility, payout state, proofs and quotes from all variants. Send a signed test payment and verify final state after reconnecting. The network supplies authoritative amount, levy, any U and total debit. W08.2 compatibility and final wallet selection remain separate.
 
@@ -169,7 +169,7 @@ Provide a data directory, network ID, initial state, networking, peer discovery,
 <a id="s06"></a>
 ### S06 · Private physical testnet
 
-**Status** – requires hardware. [Q26–Q28](QUESTIONS.en.md#q26)
+**Status** – requires hardware. The [closed testnet kit](S05_TESTNET.md) supports local key generation, a shared public configuration and comparison of signed results from all three voters. The standalone S05 node verifies actual winning proofs from all three Q19 lanes. The first physical network run remains pending. [Q26–Q28](QUESTIONS.en.md#q26)
 
 Use Windows, Lubuntu and MacBook with separate processes, keys and valueless test funds. Record assignments, clock skew, bandwidth, versions and logs. Rotate roles to isolate hardware effects.
 
