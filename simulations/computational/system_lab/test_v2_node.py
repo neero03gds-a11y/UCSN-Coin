@@ -239,6 +239,10 @@ class Standalone(unittest.TestCase):
             self.call(pa, "community-submit", message=signed(4, owner, "publish", card, charge-1))
         before = self.call(pa)["balances"][4]
         self.assertEqual(commit(msg)["operations_charged"], charge)
+        for port in (pa, pb, pc):
+            transfers = self.call(port, "incoming-transfers", recipient=owner)
+            self.assertEqual([(r["height"], r["amount"]) for r in transfers["receipts"]], [(1, 100000)])
+            self.assertEqual(transfers["cursor"]["height"], 2)
         self.assertEqual(self.call(pa)["balances"][4], before-charge)
         commit(signed(3, owner, "data_vote", True))
         update = signed(4, owner, "publish", dict(card, name="Új név"))
@@ -444,6 +448,7 @@ v.main()
         self.assertEqual(held["balances"][3:], [5000000, 0])
         self.assertEqual(held["available"][3:], [3994995, 0])
         self.assertEqual(held["reserved"][3:], [1005005, 0])
+        self.assertEqual(self.call(pr, "incoming-transfers", recipient=wallets["second"])["receipts"], [])
         self.stop(reader)
         _, pr, _ = self.start("empty", runner=[*runner, "open"])
         self.assertEqual(packet(pr), first)
@@ -459,6 +464,7 @@ v.main()
         self.call(pr, "settle", packet=credit)
         self.assertEqual(self.call(pr), held)
         self.assertEqual(self.call(pr, "prior-transfer", **wallets), empty_history)
+        self.assertEqual(self.call(pr, "incoming-transfers", recipient=wallets["second"])["receipts"], [])
         final = self.call(pa, "settle", packet=credit)
         self.assertEqual(len(final["settlement"]["credit"]), 2)
         for port in (pr, pb):
@@ -519,6 +525,81 @@ v.main()
         self.assertIn("proofs", legacy["body"]["payload"])
         _, reader, _ = self.start("old-reader", [pb])
         self.assertEqual(self.wait(reader, 1), state)
+
+    def test_incoming_transfers_resume_on_recovered_and_lagging_readers(self):
+        keys = self.enable_payments(settlement=True)
+        recipient = v2.public(keys[4])
+        _, pa, _ = self.start(0)
+        _, pb, _ = self.start(1, [pa])
+        _, pc, _ = self.start(2, [pa])
+
+        def page(port, **fields):
+            return self.call(port, "incoming-transfers", recipient=recipient, **fields)
+
+        def pay(source, destination, amount):
+            witness = self.sign_payment(pa, keys[source], amount, source=source, destination=destination)
+            self.call(pa, "submit", payment=witness)
+            for port in (pa, pb, pc):
+                self.wait(port, witness["intent"]["height"])
+            receipt = self.call(pb, "payment-receipt", payment=witness)
+            self.assertEqual(self.call(pa, "submit", payment=witness), receipt)
+            return dict(receipt, sender=v2.public(keys[source]))
+
+        genesis = page(pa)
+        self.assertEqual((genesis["receipts"], genesis["more"]), ([], False))
+        first = pay(3, 4, 100000)
+        reader, pr, identity = self.start("inbox-reader", [pb])
+        self.wait(pr, 1)
+        saved = page(pr)["cursor"]
+        self.stop(reader)
+        pay(4, 3, 500)  # Outgoing from the recipient.
+        second = pay(2, 4, 60000)
+        third = pay(3, 4, 80000)
+        pay(3, 2, 1000)  # The final checkpoint contains no transfer to this recipient.
+        state = self.call(pa)
+        self.assertEqual(state["balances"][4], 239493)
+        old, pr, restored = self.start("inbox-reader")
+        self.assertEqual(restored, identity)
+        self.assertEqual(page(pr)["receipts"], [first])
+        with self.assertRaisesRegex(ValueError, "reader behind"):
+            page(pr, cursor=page(pb)["cursor"])
+        self.stop(old)
+        _, pr, restored = self.start("inbox-reader", [pc])
+        self.assertEqual(restored, identity)
+        self.wait(pr, 5)
+        for port in (pa, pb, pc, pr):
+            first_page = page(port, cursor=genesis["cursor"], limit=1)
+            self.assertEqual((first_page["receipts"], first_page["cursor"], first_page["more"]), ([first], saved, True))
+            next_page = page(port, cursor=saved, limit=1)
+            self.assertEqual((next_page["receipts"], next_page["more"]), ([second], True))
+            last = page(port, cursor=next_page["cursor"], limit=1)
+            self.assertEqual((last["receipts"], last["more"]), ([third], False))
+            self.assertEqual((last["cursor"]["height"], last["cursor"]["checkpoint"]), (5, state["checkpoint"]))
+            self.assertEqual(page(port, cursor=last["cursor"])["receipts"], [])
+            self.assertEqual(page(port)["receipts"], [first, second, third])
+            self.assertEqual(self.call(port), state)
+
+        for changes in (dict(network="wrong"), dict(recipient=v2.public(keys[3])), dict(checkpoint="0"*64),
+                        dict(height=-1), dict(height=True)):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                page(pr, cursor=dict(saved, **changes))
+        for limit in (0, 101, True):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                page(pr, limit=limit)
+        cursor_file = self.root / "incoming-cursor.json"
+        cursor_file.write_text(json.dumps(saved))
+        cli = json.loads(command("node", "incoming-transfers", "--connect", f"127.0.0.1:{pr}",
+                                 "--network", self.network, "--recipient", recipient, "--node-key", identity,
+                                 "--cursor", cursor_file, "--limit", 1))
+        self.assertEqual(cli, dict(page(pr, cursor=saved, limit=1), node=identity))
+        caught_up = page(pr)["cursor"]
+        fourth = pay(3, 4, 5000)
+        self.wait(pr, 6)
+        for port in (pa, pb, pc, pr):
+            resumed = page(port, cursor=caught_up)
+            self.assertEqual((resumed["receipts"], resumed["more"]), ([fourth], False))
+            self.assertEqual(page(port, cursor=resumed["cursor"])["receipts"], [])
+
 
     def test_prior_transfer_replay_direction_and_fresh_reader(self):
         keys = self.enable_payments(settlement=True)

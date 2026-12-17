@@ -1,6 +1,7 @@
 """Standalone R2-P9 v2 development node. One process, identity and journal per peer."""
 import argparse
 import base64
+from bisect import bisect_right
 import asyncio
 from contextlib import ExitStack, closing
 import json
@@ -153,6 +154,7 @@ class Node:
             self.next_vote_time = engine.seconds(payment.next_tick(engine.last, engine.unit))
         self.staged = None
         self.first_transfers = {}
+        self.incoming_heights = {}
         for height, root, raw in self.log.records():
             record = decode(raw)
             require(height == self.height + 1 and root == digest(record["body"]), "invalid local journal")
@@ -192,6 +194,10 @@ class Node:
         self.height, self.tip = body["height"], root
         if self.native_proposals:
             self.first_transfers = self.replay.first_transfers
+            payment_order = body["input"].get("external_payment")
+            if payment_order is not None:
+                destination = payment_order["intent"]["destination"]
+                self.incoming_heights.setdefault(destination, []).append(self.height)
         if body["payload"] is not None:
             self.block = body["payload"]["h"]
         self.balances = self.replay.engine.balances()
@@ -385,6 +391,37 @@ class Node:
                 "unknown, identical or ambiguous payment owner")
         return owners.index(first), owners.index(second)
 
+    def incoming_transfers(self, recipient, cursor, limit):
+        require(self.native_proposals, "network-v2 required")
+        owners = self.policy["owners"]
+        require(owners.count(recipient) == 1, "unknown or ambiguous recipient")
+        require(type(limit) is int and 1 <= limit <= 100, "invalid history page size")
+        after = 0
+        if cursor is not None:
+            require(type(cursor) is dict and cursor.get("network") == self.network
+                    and cursor.get("recipient") == recipient, "foreign history cursor")
+            after = cursor.get("height")
+            require(type(after) is int and 0 <= after < 2**63, "invalid history height")
+            require(after <= self.height, "reader behind history cursor")
+            if after == 0:
+                root = anchor(self.scenario, "r2_v2")
+            else:
+                root, = self.log.db.execute("SELECT root FROM commits WHERE height=?", (after,)).fetchone()
+            require(cursor.get("checkpoint") == root, "history checkpoint mismatch")
+
+        heights = self.incoming_heights.get(owners.index(recipient), [])
+        start = bisect_right(heights, after)
+        receipts = []
+        for height in heights[start:start + limit]:
+            body = self.packet(height)["body"]
+            sender = body["input"]["external_payment"]["intent"]["source"]
+            receipts.append(dict(payment.receipt(body, "finalized"), sender=owners[sender]))
+        more = start + len(receipts) < len(heights)
+        end = receipts[-1] if more else dict(height=self.height, checkpoint=self.tip)
+        return dict(recipient=recipient, height=self.height, checkpoint=self.tip, receipts=receipts,
+                    more=more, cursor=dict(network=self.network, recipient=recipient, height=end["height"],
+                                           checkpoint=end["checkpoint"]))
+
     def previous_receipt(self, witness):
         height = witness["intent"]["height"]
         packet = self.packet(height)
@@ -522,6 +559,8 @@ class Node:
             receipt = self.previous_receipt(witness)
             return receipt or dict(status="unknown", height=witness["intent"]["height"],
                                    payment=digest([payment.DOMAIN, witness["intent"]]))
+        if op == "incoming-transfers":
+            return self.incoming_transfers(request["recipient"], request.get("cursor"), request.get("limit", 25))
         if op == "prior-transfer":
             require(self.native_proposals, "network-v2 required")
             accounts = self.payment_accounts(request["first"], request["second"])
@@ -704,13 +743,18 @@ def main(argv=None):
     for field in ("source", "destination", "amount"):
         sign.add_argument("--" + field, type=int, required=True)
     sign.add_argument("--bps", type=int, default=50)
-    for action in ("status", "offer", "payment-info", "submit", "prior-transfer"):
+    for action in ("status", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--connect", type=endpoint, required=True)
         cmd.add_argument("--network", required=True)
         if action == "prior-transfer":
             cmd.add_argument("--first", required=True, help="first registered owner public key")
             cmd.add_argument("--second", required=True, help="second registered owner public key")
+        if action == "incoming-transfers":
+            cmd.add_argument("--recipient", required=True, help="registered recipient public key")
+            cmd.add_argument("--cursor", type=Path, help="JSON cursor from the preceding response")
+            cmd.add_argument("--limit", type=int, default=25)
+        if action in ("prior-transfer", "incoming-transfers"):
             cmd.add_argument("--node-key", help="expected responding node public key")
         if action == "offer":
             cmd.add_argument("--dir", type=Path, required=True)
@@ -734,6 +778,10 @@ def main(argv=None):
         fields = {}
         if args.action == "prior-transfer":
             fields.update(first=args.first, second=args.second)
+        if args.action == "incoming-transfers":
+            fields.update(recipient=args.recipient, limit=args.limit)
+            if args.cursor:
+                fields["cursor"] = decode(args.cursor.read_bytes())
         if args.action == "submit":
             fields["payment"] = decode(args.payment.read_bytes())
         if args.action == "offer":
@@ -741,6 +789,6 @@ def main(argv=None):
             key = local_key(args.dir)
             fields = dict(record=record, signature=signature(key, [VERSION, "offer", args.network, digest(record)]))
         member, data = asyncio.run(call(args.connect, args.network, args.action, **fields))
-        if args.action == "prior-transfer" and args.node_key:
+        if args.action in ("prior-transfer", "incoming-transfers") and args.node_key:
             require(member == args.node_key, "unexpected responding node")
         print(json.dumps(dict(node=member, **data)))

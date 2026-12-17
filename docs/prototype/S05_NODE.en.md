@@ -197,3 +197,16 @@ On a `ws06-v2` network the first pair in `payments.profile_rates` takes effect a
 For a publication or update, nodes verify the approved `fee_atoms` against the entire canonical signed message size, rounding up to a whole atom. The system address receives the message. The charge flows from the publisher into block operating-fee settlement. An incorrect charge, insufficient funds or a stale quote cannot cause a new debit. Voting, withdrawals and lookups are free.
 
 An owner-signed `participation=false` addressed to the same account suspends new votes, vote revisions and new community allocations until re-entry. Earlier votes keep counting under ordinary version and activity rules and can be separately withdrawn. Transfers, incoming credits and previously earned entitlements continue to settle. Re-entry requires the owner’s signed `participation=true` message.
+
+<a id="incoming-transfers"></a>
+### Retrieving finalized incoming transfers
+
+Query a `network-v2` voter or reader with the recipient's registered hexadecimal public key. The response lists direct payments credited to that recipient in ascending height order. Each entry contains the sender's public key and all fields from the original finalized payment receipt. The `amount` is the recipient credit in atoms and `debit` is the sender charge including fees. An outstanding hold or partially certified payment becomes visible only after final credit. Mining rewards and community operations are separate ledger events.
+
+```sh
+python ucsn.py node incoming-transfers --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --recipient OWNER --limit 25
+```
+
+The `receipts` array is one page. The outer `height` and `checkpoint` identify the responding node's finalized tip. Page size is 1–100 and defaults to 25. After processing a page, save its entire `cursor` object as JSON and pass `--cursor cursor.json` on the next call. A true `more` flag indicates additional receipts. The last page, including an empty page, advances the cursor through the observed tip for later polling. A different node can resume after checking the network, recipient, height and checkpoint. A lagging reader returns `reader behind history cursor` until it catches up.
+
+A reader went offline and missed two incoming payments. All three voters and the recovered reader returned identical receipts, including on one-entry pages. Resubmission left a single history entry. In a separate upgrade test, nodes running the previous `997e113` revision finalized a payment of 50,000 atoms. Using the same identity and journal offline, the new node returned the original receipt. Rolling back to the earlier executable preserved the block, balances and receipt. [Executable network test](../../simulations/computational/system_lab/test_v2_node.py)

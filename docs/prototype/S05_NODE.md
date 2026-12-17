@@ -197,3 +197,16 @@ A `ws06-v2` hálózat konfigurációjában a `payments.profile_rates` első pár
 A csomópont a teljes, kanonikusan kódolt, aláírt közzététel vagy frissítés bájtjai alapján, felfelé kerekítve ellenőrzi a jóváhagyott `fee_atoms` értéket. A rendszercím az üzenetet fogadja. A terhelés a közzétevőtől a blokk üzemeltetési díjelszámolásába kerül. Hibás díj, elégtelen fedezet vagy elavult ajánlat nem eredményez új terhelést. A szavazás, a visszavonás és az olvasás díjmentes.
 
 A saját címre aláírt `participation=false` után az újbóli csatlakozásig az új szavazat, a szavazatmódosítás és az új közösségi részesedés szünetel. A korábbi voksok megmaradnak a szokásos névjegyverzió- és tevékenységszabályok szerint. Visszavonásuk külön művelet. A normál utalás, a bejövő jóváírás és a már megszerzett járandóság elszámolása tovább működik. Az újbóli csatlakozás saját aláírt `participation=true` üzenettel történik.
+
+<a id="incoming-transfers"></a>
+### Végleges beérkező utalások visszakeresése
+
+Az S05 `network-v2` szavazójától vagy olvasójától a címzett regisztrált, hexadecimális nyilvános kulcsával kérhetők le a közvetlenül neki teljesült utalások. A lekérdezéshez elegendő a címzett azonosítója. A válasz magasság szerint növekvő sorrendben tartalmazza a küldő nyilvános kulcsát és az utalás eredeti végleges nyugtájának mezőit. Az `amount` a címzettnek jóváírt összeg atomokban, a `debit` a küldő díjakkal növelt terhelése. Egy foglalás vagy részleges igazolás csak a végleges jóváírást követően jelenhet meg itt. A bányászjutalmak és a közösségi műveletek külön könyvelési események.
+
+```sh
+python ucsn.py node incoming-transfers --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --recipient OWNER --limit 25
+```
+
+A `receipts` az adott oldal, a `height` és a `checkpoint` a válaszadó végleges láncvége. A lapméret 1–100, alapértéke 25. Az oldal feldolgozása után mentsük el a teljes `cursor` objektumot JSON-ként, és a következő kérésben adjuk meg a `--cursor cursor.json` kapcsolóval. A `more: true` további elérhető nyugtát jelez. Az utolsó vagy üres oldal folytatási pontja már a megvizsgált láncvégre mutat, így később ugyanonnan lehet folytatni. Másik csomópont is használható. Ellenőrzi a hálózatot, a címzettet, a magasságot és az adott lezárást. Egy lemaradt olvasó `reader behind history cursor` hibát ad a felzárkózásáig.
+
+A próbában a leállított olvasó két beérkező utalásról maradt le. A három szavazó és a felzárkózott olvasó egyező nyugtákat adott egyesével lapozva is. Az újrabeadás egyszer szerepelt az előzményekben. Egy külön verzióváltási próbában a korábbi `997e113` csomópontok véglegesítettek egy 50 000 atomos utalást. Az új kód ugyanazzal a kulccsal és adatbázissal, társak nélkül visszaadta a korábbi nyugtát. Az előző verzióra visszaállított csomóponton is egyezett a blokk, az egyenleg és a nyugta. [Futtatható hálózati próba](../../simulations/computational/system_lab/test_v2_node.py)
