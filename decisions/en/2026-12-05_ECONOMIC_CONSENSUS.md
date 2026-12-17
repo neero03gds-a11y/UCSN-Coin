@@ -255,3 +255,8 @@ New requirement from the project owner: continuous settlement must have a define
 ## 2026-12-17 – ECO-R004/Q68: recipient-share deduction (ACCEPTED, partial)
 
 Project owner decision: the shared levy may be deducted from the transfer. Under a jointly funded community levy, the recipient's voluntarily accepted share may be deducted from the incoming transfer; no separate prior recipient balance is required for that share. Incoming amount and net credited amount differ by the approved recipient share. Both parties' prior approvals remain required. Other [ECO-R004](../../research/en/2026-12-05_joint_levy.md) choices remain open: precise offer gross/net semantics, split and rate, residual atom, U payer, M02–M05, expiry, cancellation and distributed atomic settlement. Standard M01 sender-paid fees and production integration status remain unchanged. ACCEPTED for funding the recipient contribution; PARTIAL ECO-R004, not INTEGRATED.
+
+<a id="eco-r004-fixed-half"></a>
+## 2026-12-17 – ECO-R004/Q68: fixed 50/50 levy split (ACCEPTED, partial)
+
+Project owner decision: fixed 50/50. In joint community-levy payments, the sender and recipient each accept a 50% share; the split is not configurable. Both parties must approve beforehand. The recipient contribution may be deducted from the incoming amount. Handling an odd indivisible atom requires a separate decision. Levy rate, operating fee U payer, gross/net offer semantics, M02–M05, expiry, cancellation and distributed atomic settlement remain open. Standard M01 sender-paid fees remain unchanged. ACCEPTED for the split; PARTIAL ECO-R004, not INTEGRATED.

@@ -255,3 +255,8 @@ A projektgazda új követelménye: a folyamatos kiosztásnak meghatározott telj
 ## 2026-12-17 – ECO-R004/Q68: fogadói jutalékrész levonhatósága (ACCEPTED, részleges)
 
 Projektgazdai döntés: „Le vonható az utalásból az osztott jutalék.” A megosztott közösségi jutaléknál a fogadó önként vállalt része levonható a beérkező utalásból; e részhez nem kell előzetes külön fogadói fedezet. A beérkező és a nettó jóváírt összeg különbözik a jóváhagyott fogadói résszel. Mindkét fél előzetes jóváhagyása szükséges. Az [ECO-R004](../../research/hu/2026-12-05_kozos_jutalek.md) más gazdasági és technológiai döntései nyitottak: az ajánlat pontos bruttó/nettó jelentése, a megosztási arány és kulcs, a maradék atom, U viselője, M02–M05, lejárat, visszavonás, hálózati atomi elszámolás. Az M01 küldőoldali díjviselés alapmodellje és az éles integráció státusza változatlan. ACCEPTED a fogadói hozzájárulás finanszírozására; PARTIAL ECO-R004, nem INTEGRATED.
+
+<a id="eco-r004-fixed-half"></a>
+## 2026-12-17 – ECO-R004/Q68: rögzített 50/50 jutalékmegosztás (ACCEPTED, részleges)
+
+Projektgazdai döntés: „Rögzített 50/50.” A megosztott közösségi jutaléknál a küldő és a fogadó egyenlő hányadot, 50–50%-ot vállal; a megosztási arány nem választható. Mindkét fél előzetes jóváhagyása szükséges. A fogadói saját rész a beérkező összegből levonható. A páratlan egész atom maradékának kezelése külön döntést igényel. A díjkulcs, az üzemeltetési díj U viselője, az ajánlat bruttó/nettó jelentése, M02–M05, lejárat, visszavonás és hálózati atomi elszámolás továbbra is nyitott. A szokásos M01 fizetésben a küldő állja a teljes díjat, változatlanul. ACCEPTED a megosztási arányra; PARTIAL ECO-R004, nem INTEGRATED.
