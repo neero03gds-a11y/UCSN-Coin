@@ -37,16 +37,23 @@ class Replay:
 
         height = len(self.blocks) - self.initial + 1
         require(intent["prev"] == self.prev and intent["height"] == height, "wrong proposal anchor")
+        charge = None
         if system:
             require(self.community is not None, "community messages disabled")
             keys = self.policy["owners"]
-            community.verify_message(witness, self.owners[0].network, self.system, keys)
+            community.verify_message(witness, self.owners[0].network, self.system, self.policy)
             tick = payment.next_tick(self.engine.last, self.engine.unit)
             wallet = self.engine.wallets[keys.index(intent["sender"])]
             pair = tuple(sorted((keys.index(intent["sender"]), keys.index(intent["target"]))))
             self.community = self.community.transition(intent, self.engine.seconds(tick), wallet, pair in self.first_transfers)
             block = dict(miner=intent["producer"], clock=[tick]*3, work_mode="aux", payments=[], system_message=witness)
             transactions, content = (), {"system_message": digest(witness)}
+            if intent.get("fee_atoms", 0):
+                number = 3 * height + intent["producer"]
+                transactions = (number,)
+                charge = (number, keys.index(intent["sender"]), intent["fee_atoms"])
+            if intent["kind"] == "participation":
+                self.engine.exited = {keys.index(key) for key in self.community.opted_out}
         else:
             order = self.owners[intent["source"]].check(witness)
             block = payment.block_input(witness, self.engine.last, self.engine.unit)
@@ -73,11 +80,14 @@ class Replay:
                     "wrong network payment block")
         # transition verifies the PoW, its anchor, and the per-lane target before changing the ledger.
         change = self.rules.transition([payload], payload, now_ms)
-        result = self.engine.apply_step(block, dict.fromkeys(transactions, True), True, members=[payload])
+        result = self.engine.apply_step(block, {} if system else dict.fromkeys(transactions, True),
+                                        True, members=[payload], profile_charge=charge)
         body = dict(profile=settlement.NATIVE, height=height, prev=self.prev, input=block,
                     payload=payload, q17=change, result=result)
         if self.community is not None:
             body["community_root"] = community.proof(self.community, self.policy["owners"])["root"]
+        if self.policy.get("community") == "ws06-v2":
+            body["exited"] = sorted(self.engine.exited)
         self.prev = digest(body)
         if not system:
             pair = tuple(sorted((intent["source"], intent["destination"])))

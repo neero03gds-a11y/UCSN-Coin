@@ -20,11 +20,22 @@ PROFILE = "q15-active48-v2-lab-v1"
 
 
 def check_policy(policy, scenario):
-    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community"}
+    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community", "profile_rates"}
             and policy.get("settlement", settlement.LEGACY) in (settlement.LEGACY, settlement.NATIVE)
             and uint(policy["ops"]) and policy["ops"] < 2**64, "invalid payment policy")
+    if policy.get("community") == "ws06-v2":
+        rates = policy.get("profile_rates")
+        require(type(rates) is list and 0 < len(rates) <= 256, "missing profile tariff")
+        last = 0
+        for row in rates:
+            require(type(row) is list and len(row) == 2 and all(uint(n) for n in row)
+                    and last < row[0] < 2**53 and 0 < row[1] <= 10**9, "invalid profile tariff")
+            last = row[0]
+        require(rates[0][0] == 1, "profile tariff must start at height one")
+    else:
+        require("profile_rates" not in policy, "tariff requires ws06-v2")
     if "community" in policy:
-        require(policy["community"] == "ws06-v1" and policy.get("settlement") == settlement.NATIVE
+        require(policy["community"] in ("ws06-v1", "ws06-v2") and policy.get("settlement") == settlement.NATIVE
                 and len(set(policy["owners"])) == len(policy["owners"]), "invalid WS06 network policy")
     keys = policy["owners"]
     require(isinstance(keys, list) and len(keys) == len(scenario["opening"]), "one public key per account required")

@@ -56,6 +56,7 @@ def check_card(card, owner):
 class Registry:
     def __init__(self):
         self.cards = {}
+        self.opted_out = set()
         self.ballots = {}
         self.archived = {}
 
@@ -83,7 +84,14 @@ class Registry:
         require(type(event["version"]) is int and event["version"] == current["version"], "stale profile version")
         value = event["value"]
         updated = deepcopy(self)
-        if kind in ("publish", "new-activity", "withdraw"):
+        if kind == "participation":
+            require(sender == target and type(value) is bool, "signed own participation choice required")
+            require(value == (sender in self.opted_out), "participation already in requested state")
+            if value:
+                updated.opted_out.remove(sender)
+            else:
+                updated.opted_out.add(sender)
+        elif kind in ("publish", "new-activity", "withdraw"):
             require(sender == target, "profile owner signature required")
             if kind == "withdraw":
                 require(current["card"] and value is None, "no current card to withdraw")
@@ -105,6 +113,7 @@ class Registry:
                 require(sender in votes, "no active vote")
                 del votes[sender]
             else:
+                require(sender not in self.opted_out, "voluntary exit")
                 if kind == "data_vote":
                     require(recently_active(now, wallet.last_owner_activity), "recent owner activity required")
                 else:
@@ -113,15 +122,40 @@ class Registry:
         return updated
 
 
-def verify_message(witness, network, system, owners):
+def publication_fee(event, rates):
+    if event["kind"] not in ("publish", "new-activity"):
+        return 0
+    rate = next(rate for start, rate in reversed(rates) if start <= event["height"])
+    # Hex Ed25519 signatures have a fixed width. Iterate because the approved fee
+    # itself is part of the signed wire message and can grow by a decimal digit.
+    atoms = 0
+    while True:
+        size = len(encode(dict(intent=dict(event, fee_atoms=atoms), sig="0"*128)))
+        total = (size * rate + 1023) // 1024
+        if total == atoms:
+            return atoms
+        atoms = total
+
+
+def verify_message(witness, network, system, policy):
+    owners = policy["owners"]
+    priced = policy["community"] == "ws06-v2"
     require(type(witness) is dict and set(witness) == {"intent", "sig"}, "invalid signed system message")
     event = witness["intent"]
     fields = {"network", "system", "sender", "target", "height", "prev", "producer", "kind", "value", "version"}
-    require(type(event) is dict and set(event) == fields and event["kind"] in KINDS and event["network"] == network
+    if priced:
+        fields.add("fee_atoms")
+    kinds = (*KINDS, "participation") if priced else KINDS
+    require(type(event) is dict and set(event) == fields and event["kind"] in kinds and event["network"] == network
             and event["system"] == system and event["sender"] in owners and event["target"] in owners
             and type(event["producer"]) is int and 0 <= event["producer"] < 3 and type(event["height"]) is int
             and 0 < event["height"] < 2**60 and type(event["prev"]) is str and len(event["prev"]) == 64
             and len(encode(event)) <= 12288, "invalid or foreign system intent")
+    if priced:
+        require(type(witness["sig"]) is str and len(witness["sig"]) == 128
+                and bytes.fromhex(witness["sig"]).hex() == witness["sig"], "invalid signature encoding")
+        require(type(event["fee_atoms"]) is int and
+                event["fee_atoms"] == publication_fee(event, policy["profile_rates"]), "incorrect approved data fee")
     verify(event["sender"], [DOMAIN, event], witness["sig"])
     return event
 

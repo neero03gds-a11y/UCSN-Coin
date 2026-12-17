@@ -189,3 +189,11 @@ Minden kiosztás külön kontrollt és megszakított futást kapott ugyanabból 
 | Adatszavazat | Az első verzión egyetlen „igen” váltotta fel a korábbi „nem”-et. A küldő és a címzett egyenlege változatlan maradt. |
 
 Minden futásban a három szavazó és az üres adatbázisból felzárkózó olvasó ugyanazt a végleges blokkot, teljes számlaállapotot, névjegyet és értékelést adta. Az ismételt beadás minden csomóponton az eredeti eredményt adta vissza: a győztes művelet állapota `finalized`, a másik kettőé `not-included`. A kontroll és az újraindítás összehasonlítása a lezárás tartalmára és az állapotra vonatkozik. A határozatot eltérő érvényes szavazópárok is aláírhatják. [Futtatható teszt](../../simulations/computational/system_lab/test_v2_node.py)
+
+## WS06 · Közzétételi adatdíj és önkéntes kilépés
+
+A `ws06-v2` hálózat konfigurációjában a `payments.profile_rates` első párja az 1. blokkmagasságon lép hatályba. A további párok magassága szigorúan nő. A második érték az egész atom/1024 bájt egységár. A díjtábla a hálózatazonosító része. A fejlesztői példában `[[1,17],[5,23]]` használható. Ezek mérési tarifák.
+
+A csomópont a teljes, kanonikusan kódolt, aláírt közzététel vagy frissítés bájtjai alapján, felfelé kerekítve ellenőrzi a jóváhagyott `fee_atoms` értéket. A rendszercím az üzenetet fogadja. A terhelés a közzétevőtől a blokk üzemeltetési díjelszámolásába kerül. Hibás díj, elégtelen fedezet vagy elavult ajánlat nem eredményez új terhelést. A szavazás, a visszavonás és az olvasás díjmentes.
+
+A saját címre aláírt `participation=false` után az újbóli csatlakozásig az új szavazat, a szavazatmódosítás és az új közösségi részesedés szünetel. A korábbi voksok megmaradnak a szokásos névjegyverzió- és tevékenységszabályok szerint. Visszavonásuk külön művelet. A normál utalás, a bejövő jóváírás és a már megszerzett járandóság elszámolása tovább működik. Az újbóli csatlakozás saját aláírt `participation=true` üzenettel történik.

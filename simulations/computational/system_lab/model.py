@@ -72,6 +72,7 @@ class EconomyState:
         self.samples = (0, 0)
         self.buffer = 0
         self.seen = set()
+        self.exited = set()
         self.rewards = None
         if indexed:
             from rewards import RewardIndex
@@ -129,12 +130,13 @@ class EconomyState:
                              bps=bps, fee=fee(amount, bps), ops=ops)
         return result
 
-    def apply_step(self, block, outcomes, published, *, producers=None, members=()):
+    def apply_step(self, block, outcomes, published, *, producers=None, members=(), profile_charge=None):
         """One certified epoch may finish without a graph block."""
         require(published == (any(outcomes.values()) or "system_messages" in block or bool(members) or bool(producers)),
                 "publication disagrees with certified outcomes")
         if published:
-            return self.apply(block, list(outcomes), outcomes, members=members, producers=producers)
+            return self.apply(block, list(outcomes), outcomes, members=members, producers=producers,
+                              profile_charge=profile_charge)
         tick = clock(self.last, block["clock"], self.unit)
         now = self.seconds(tick)
         requests = self.requests(block, now)
@@ -150,7 +152,7 @@ class EconomyState:
                           normal=0, activity=[0, 0], remint=[0, 0], charged=0,
                           net={}, paid={}, state=digest(self.snapshot())))
 
-    def apply(self, block, order, outcomes, *, producers=None, members=()):
+    def apply(self, block, order, outcomes, *, producers=None, members=(), profile_charge=None):
         tick = clock(self.last, block["clock"], self.unit)
         now = self.seconds(tick)
         requests = self.requests(block, now)
@@ -192,6 +194,13 @@ class EconomyState:
                 charged += event.commission
                 if event.operations:
                     funded_operations[n] = event.operations
+        if profile_charge is not None:
+            number, payer, atoms = profile_charge
+            require(not order and uint(atoms) and atoms > 0 and self.wallets[payer].balance >= atoms,
+                    "insufficient funds for profile publication")
+            self.wallets[payer].balance -= atoms
+            delta[payer] -= atoms
+            funded_operations[number] = atoms
         self.seen.update(order)
         operations = sum(funded_operations.values())
         require([v + delta[i] for i, v in enumerate(opening)] == self.balances()
@@ -300,7 +309,14 @@ class EconomyState:
             self.buffer = self.rewards.allocate(b, ac, rc, self.buffer)
             eligible, credited = self.rewards.details()
         else:
-            self.buffer, eligible, credited = allocate_rewards(b, self.wallets, now, ac, rc, self.buffer)
+            participants = ({k: w for k, w in self.wallets.items() if k not in self.exited}
+                            if self.exited else self.wallets)
+            if not self.exited or any(w.created <= now for w in participants.values()):
+                self.buffer, eligible, credited = allocate_rewards(b, participants, now, ac, rc, self.buffer)
+            else:
+                self.buffer += ac
+                b.fee_carry += rc
+                eligible, credited = [], []
         b.height += 1
         if b.height % cfg.block_cycle == 0:
             b.block_boundary(self.engine.schedule)

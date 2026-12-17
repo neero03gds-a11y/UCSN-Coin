@@ -196,6 +196,81 @@ class Standalone(unittest.TestCase):
         _, pa, _ = self.start(0, [pr], port=pa)
         self.assertEqual(info(pa, 1)["profile"], info(pr, 1)["profile"])
 
+    def test_ws06_priced_publication_and_voluntary_exit(self):
+        keys = self.enable_payments()
+        config = json.loads(self.config.read_text())
+        rates = [[1, 17], [4, 53]]
+        config["payments"].update(settlement=v2.settlement.NATIVE, community="ws06-v2", profile_rates=rates)
+        self.config.write_text(json.dumps(config))
+        owner, voter = map(v2.public, (keys[4], keys[3]))
+        _, pa, _ = self.start(0)
+        _, pb, _ = self.start(1, [pa])
+        _, pc, _ = self.start(2, [pa])
+
+        def info(port=pa, target=owner):
+            return self.call(port, "community-info", target=target, viewer=voter)
+
+        def signed(index, target, kind, value, override=None):
+            quote = info(target=target)
+            i = {k: quote[k] for k in ("network", "system", "prev", "height", "producer", "target")}
+            i.update(sender=v2.public(keys[index]), version=quote["profile"]["version"], kind=kind, value=value)
+            i["fee_atoms"] = v2.community.publication_fee(i, rates) if override is None else override
+            return dict(intent=i, sig=v2.signature(keys[index], [v2.community.DOMAIN, i]))
+
+        def commit(msg):
+            receipt = self.call(pa, "community-submit", message=msg)
+            for port in (pa, pb, pc):
+                self.wait(port, receipt["height"])
+            state = self.call(pa)
+            self.assertEqual(self.call(pa, "community-submit", message=msg)["status"], "finalized")
+            self.assertEqual(self.call(pa), state)
+            return self.call(pa, "get", requester=keys[4], height=receipt["height"])["body"]["result"]
+
+        card = dict(role="charity", name="Segítség 🌍", registry="https://example.org/org", has_tax_id=False,
+                    has_registration_id=False)
+        with self.assertRaisesRegex(ValueError, "insufficient funds"):
+            self.call(pa, "community-submit", message=signed(4, owner, "publish", card))
+        self.call(pa, "submit", payment=self.sign_payment(pa, keys[3], 100000))
+        self.wait(pb, 1)
+        msg = signed(4, owner, "publish", card)
+        charge = (len(v2.encode(msg)) * 17 + 1023) // 1024
+        self.assertEqual(msg["intent"]["fee_atoms"], charge)
+        with self.assertRaisesRegex(ValueError, "incorrect approved data fee"):
+            self.call(pa, "community-submit", message=signed(4, owner, "publish", card, charge-1))
+        before = self.call(pa)["balances"][4]
+        self.assertEqual(commit(msg)["operations_charged"], charge)
+        self.assertEqual(self.call(pa)["balances"][4], before-charge)
+        commit(signed(3, owner, "data_vote", True))
+        update = signed(4, owner, "publish", dict(card, name="Új név"))
+        self.assertEqual(update["intent"]["fee_atoms"], (len(v2.encode(update)) * 53 + 1023) // 1024)
+        commit(update)
+        commit(signed(3, owner, "data_vote", True))
+        commit(signed(3, owner, "trust_vote", False))
+        expected = info()["profile"]["ratings"]
+        result = commit(signed(3, voter, "participation", False))
+        self.assertNotIn(3, result["eligible"])
+        self.assertNotIn(3, result["credited"])
+        for port in (pa, pb, pc):
+            self.assertFalse(info(port)["participating"])
+            self.assertEqual(info(port)["permissions"], dict(data_vote=False, trust_vote=False))
+            self.assertEqual(info(port)["profile"]["ratings"], expected)
+        for kind in ("data_vote", "trust_vote"):
+            with self.assertRaisesRegex(ValueError, "voluntary exit"):
+                self.call(pa, "community-submit", message=signed(3, owner, kind, False))
+        self.call(pa, "submit", payment=self.sign_payment(pa, keys[3], 100))
+        self.wait(pa, 8)
+        self.assertFalse(info()["participating"])
+        _, reader, _ = self.start("exit-reader", [pb])
+        self.assertEqual(self.wait(reader, 8), self.call(pa))
+        self.assertEqual(info(reader)["profile"]["ratings"], expected)
+        self.assertFalse(info(reader)["participating"])
+        commit(signed(3, voter, "participation", True))
+        self.assertEqual(info()["permissions"], dict(data_vote=True, trust_vote=True))
+        self.assertEqual(info()["profile"]["ratings"], expected)
+        commit(signed(3, owner, "trust_vote", True))
+        self.assertEqual(info()["profile"]["ratings"]["trust_vote"]["yes"], 1)
+
+
     def test_ws06_activity_expires_at_quoted_height_and_reactivates_after_finality(self):
         keys = self.enable_payments()
         config = json.loads(self.config.read_text())

@@ -369,7 +369,7 @@ class Node:
             return
         if "system_message" in body["input"]:
             require(self.community is not None, "WS06 disabled")
-            intent = community.verify_message(body["input"]["system_message"], self.network, self.system, self.policy["owners"])
+            intent = community.verify_message(body["input"]["system_message"], self.network, self.system, self.policy)
             require((intent["prev"], intent["height"]) == (body["prev"], body["height"]), "system anchor mismatch")
             verify(self.voters[intent["producer"]], [community.DOMAIN, "candidate", self.network, root], proof)
             return
@@ -448,7 +448,7 @@ class Node:
     async def submit_community(self, request):
         require(self.community is not None and request["network"] == self.network, "WS06 disabled or foreign network")
         witness = request["message"]
-        event = community.verify_message(witness, self.network, self.system, self.policy["owners"])
+        event = community.verify_message(witness, self.network, self.system, self.policy)
         async with self.submission:
             receipt = self.community_receipt(witness)
             if receipt["status"] != "unknown":
@@ -470,7 +470,7 @@ class Node:
             keys = self.policy["owners"]
             if op == "community-receipt":
                 witness = request["message"]
-                community.verify_message(witness, self.network, self.system, keys)
+                community.verify_message(witness, self.network, self.system, self.policy)
                 return self.community_receipt(witness)
             target, viewer = request["target"], request["viewer"]
             require(target in keys and viewer in keys, "unknown WS06 account")
@@ -478,10 +478,12 @@ class Node:
             branch = community.proof(self.community, keys, target, request.get("version"))
             packet = self.packet(self.height) if self.height else None
             certificate = None if packet is None else dict(body=base64.b64encode(encode(packet["body"])).decode("ascii"), votes=packet["votes"])
-            return dict(network=self.network, system=self.system, target=target, viewer=viewer,
+            participates = viewer not in self.community.opted_out
+            participation = {"participating": participates} if self.policy["community"] == "ws06-v2" else {}
+            return dict(**participation, network=self.network, system=self.system, target=target, viewer=viewer,
                         binding=self.binding, proof=branch, certificate=certificate,
-                        permissions=dict(data_vote=community.recently_active(self.next_vote_time, self.activity[keys.index(viewer)]),
-                                         trust_vote=tuple(sorted((keys.index(target), keys.index(viewer)))) in self.first_transfers),
+                        permissions=dict(data_vote=participates and community.recently_active(self.next_vote_time, self.activity[keys.index(viewer)]),
+                                         trust_vote=participates and tuple(sorted((keys.index(target), keys.index(viewer)))) in self.first_transfers),
                         producer=self.voters.index(self.member) if self.member in self.voters else None,
                         prev=self.tip, height=self.height+1,
                         profile=view)

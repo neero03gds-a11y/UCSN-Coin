@@ -189,3 +189,11 @@ Each assignment ran twice from the same finalized prefix with identical identiti
 | Data vote | A single yes replaced the no vote on version one. Sender and recipient balances were unchanged. |
 
 All three voters and a reader starting with an empty database returned the same finalized block, account state, profile and counts. Repeated submissions on each node returned `finalized` for the winner and `not-included` for both other candidates, without changing the state. The control and restart runs compare finalized contents and outcomes. Different valid voter pairs can certify the same block. [Executable test](../../simulations/computational/system_lab/test_v2_node.py)
+
+## WS06 · Publication fees and voluntary exit
+
+On a `ws06-v2` network the first pair in `payments.profile_rates` takes effect at height 1. Subsequent activation heights strictly increase. The second value is the whole-atom price per 1024 bytes. The schedule is bound to the network ID. The development example uses `[[1,17],[5,23]]` as measurement inputs.
+
+For a publication or update, nodes verify the approved `fee_atoms` against the entire canonical signed message size, rounding up to a whole atom. The system address receives the message. The charge flows from the publisher into block operating-fee settlement. An incorrect charge, insufficient funds or a stale quote cannot cause a new debit. Voting, withdrawals and lookups are free.
+
+An owner-signed `participation=false` addressed to the same account suspends new votes, vote revisions and new community allocations until re-entry. Earlier votes keep counting under ordinary version and activity rules and can be separately withdrawn. Transfers, incoming credits and previously earned entitlements continue to settle. Re-entry requires the owner’s signed `participation=true` message.
