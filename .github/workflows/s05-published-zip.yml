@@ -36,7 +36,7 @@ jobs:
           EXPECTED: ${{ inputs.digest || '87e286c7036f4a59458ddc799d8c0535f80c411081395daa553f64404bff4764' }}
         run: |
           [[ "$ARTIFACT_ID" =~ ^[0-9]+$ && "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
-          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > published.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > published.zip
           python - <<'PY'
           import hashlib, os, zipfile
           from pathlib import Path
