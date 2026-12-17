@@ -210,3 +210,21 @@ python ucsn.py node incoming-transfers --connect 127.0.0.1:7401 --network NETWOR
 The `receipts` array is one page. The outer `height` and `checkpoint` identify the responding node's finalized tip. Page size is 1–100 and defaults to 25. After processing a page, save its entire `cursor` object as JSON and pass `--cursor cursor.json` on the next call. A true `more` flag indicates additional receipts. The last page, including an empty page, advances the cursor through the observed tip for later polling. A different node can resume after checking the network, recipient, height and checkpoint. A lagging reader returns `reader behind history cursor` until it catches up.
 
 A reader went offline and missed two incoming payments. All three voters and the recovered reader returned identical receipts, including on one-entry pages. Resubmission left a single history entry. In a separate upgrade test, nodes running the previous `997e113` revision finalized a payment of 50,000 atoms. Using the same identity and journal offline, the new node returned the original receipt. Rolling back to the earlier executable preserved the block, balances and receipt. [Executable network test](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="outgoing-transfers"></a>
+### Finalized outgoing transfers
+
+Query a `network-v2` voter or reader with the sender's registered hexadecimal public key. Each finalized direct payment receipt includes the recipient public key, the credited amount (`amount`), commission (`commission`), operating fee (`operations`) and total sender charge (`debit`). Both sides share the payment ID, block ID and checkpoint.
+
+```sh
+python ucsn.py node outgoing-transfers --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --sender OWNER --limit 25
+```
+
+Pagination and resume follow the [incoming transfer](#incoming-transfers) protocol. The outgoing cursor binds the network, sender, direction and verified checkpoint. A hold or a partially certified debit appears as a transfer only after final credit. On restart the node reconstructs both lists from its verified journal.
+
+| Direction | Credited atoms | Commission | Operating fee | Total debit |
+| --- | ---: | ---: | ---: | ---: |
+| Anna → Béla | 1,000,000 | 5,000 | 5 | 1,005,005 |
+| Béla → Anna | 250,000 | 1,250 | 5 | 251,255 |
+
+A reader went offline before both transfers, restarted with its original identity and database, and caught up from a peer. Resubmitting both original signed instructions twice on each of the three voters and the reader returned the original receipts. Each payment appeared once in the sender's outgoing list and once in the recipient's incoming list. Opening balances of 5,000,000 and zero became 4,244,995 and 748,745 atoms with no outstanding holds. [Executable network tests](../../simulations/computational/system_lab/test_v2_node.py)

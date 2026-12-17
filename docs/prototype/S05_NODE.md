@@ -210,3 +210,21 @@ python ucsn.py node incoming-transfers --connect 127.0.0.1:7401 --network NETWOR
 A `receipts` az adott oldal, a `height` és a `checkpoint` a válaszadó végleges láncvége. A lapméret 1–100, alapértéke 25. Az oldal feldolgozása után mentsük el a teljes `cursor` objektumot JSON-ként, és a következő kérésben adjuk meg a `--cursor cursor.json` kapcsolóval. A `more: true` további elérhető nyugtát jelez. Az utolsó vagy üres oldal folytatási pontja már a megvizsgált láncvégre mutat, így később ugyanonnan lehet folytatni. Másik csomópont is használható. Ellenőrzi a hálózatot, a címzettet, a magasságot és az adott lezárást. Egy lemaradt olvasó `reader behind history cursor` hibát ad a felzárkózásáig.
 
 A próbában a leállított olvasó két beérkező utalásról maradt le. A három szavazó és a felzárkózott olvasó egyező nyugtákat adott egyesével lapozva is. Az újrabeadás egyszer szerepelt az előzményekben. Egy külön verzióváltási próbában a korábbi `997e113` csomópontok véglegesítettek egy 50 000 atomos utalást. Az új kód ugyanazzal a kulccsal és adatbázissal, társak nélkül visszaadta a korábbi nyugtát. Az előző verzióra visszaállított csomóponton is egyezett a blokk, az egyenleg és a nyugta. [Futtatható hálózati próba](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="outgoing-transfers"></a>
+### Végleges kimenő utalások
+
+A `network-v2` szavazó és az olvasó a küldő regisztrált, hexadecimális nyilvános kulcsával adja vissza a közvetlenül általa indított, végleges utalásokat. Egy nyugta tartalmazza a címzett nyilvános kulcsát, a címzettnek jóváírt összeget (`amount`), a jutalékot (`commission`), az üzemeltetési díjat (`operations`) és a teljes terhelést (`debit`). A küldő és a címzett listáján a megbízás-, blokk- és lezárásazonosító egyezik.
+
+```sh
+python ucsn.py node outgoing-transfers --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --sender OWNER --limit 25
+```
+
+A lapozás és a folytatás a [beérkező utalásoknál](#incoming-transfers) leírt módon működik. A kimenő lista `cursor` objektuma a hálózathoz, a küldőhöz, az irányhoz és az ellenőrzött lezáráshoz kötődik. A foglalás és a részben igazolt terhelés csak a végleges jóváírás után jelenik meg utalásként. Újraindításkor a csomópont a helyben ellenőrzött naplóból építi vissza mindkét listát.
+
+| Irány | Jóváírás (atom) | Jutalék | Üzemeltetési díj | Teljes terhelés |
+| --- | ---: | ---: | ---: | ---: |
+| Anna → Béla | 1 000 000 | 5 000 | 5 | 1 005 005 |
+| Béla → Anna | 250 000 | 1 250 | 5 | 251 255 |
+
+Az olvasó mindkét utalás előtt leállt. Ugyanazzal a kulccsal és adatbázissal indult újra, majd a hálózatról felzárkózott. Mindhárom szavazón és az olvasón kétszer újra beadtuk mindkét eredeti megbízást. Mindkét átutalás egyszer szerepelt a küldő kimenő listáján és egyszer a címzett beérkező listáján. Anna 5 000 000, Béla nulla atommal indult. A végleges egyenlegük 4 244 995 és 748 745 atom volt, nyitott foglalás nélkül. [Futtatható hálózati próbák](../../simulations/computational/system_lab/test_v2_node.py)

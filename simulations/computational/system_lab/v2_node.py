@@ -155,6 +155,7 @@ class Node:
         self.staged = None
         self.first_transfers = {}
         self.incoming_heights = {}
+        self.outgoing_heights = {}
         for height, root, raw in self.log.records():
             record = decode(raw)
             require(height == self.height + 1 and root == digest(record["body"]), "invalid local journal")
@@ -196,8 +197,9 @@ class Node:
             self.first_transfers = self.replay.first_transfers
             payment_order = body["input"].get("external_payment")
             if payment_order is not None:
-                destination = payment_order["intent"]["destination"]
-                self.incoming_heights.setdefault(destination, []).append(self.height)
+                intent = payment_order["intent"]
+                self.incoming_heights.setdefault(intent["destination"], []).append(self.height)
+                self.outgoing_heights.setdefault(intent["source"], []).append(self.height)
         if body["payload"] is not None:
             self.block = body["payload"]["h"]
         self.balances = self.replay.engine.balances()
@@ -392,14 +394,23 @@ class Node:
         return owners.index(first), owners.index(second)
 
     def incoming_transfers(self, recipient, cursor, limit):
+        return self.transfer_history(recipient, cursor, limit, outgoing=False)
+
+    def transfer_history(self, owner, cursor, limit, *, outgoing):
+        if outgoing:
+            role, other_role, other_index = "sender", "recipient", "destination"
+            index = self.outgoing_heights
+        else:
+            role, other_role, other_index = "recipient", "sender", "source"
+            index = self.incoming_heights
         require(self.native_proposals, "network-v2 required")
         owners = self.policy["owners"]
-        require(owners.count(recipient) == 1, "unknown or ambiguous recipient")
+        require(owners.count(owner) == 1, f"unknown or ambiguous {role}")
         require(type(limit) is int and 1 <= limit <= 100, "invalid history page size")
         after = 0
         if cursor is not None:
             require(type(cursor) is dict and cursor.get("network") == self.network
-                    and cursor.get("recipient") == recipient, "foreign history cursor")
+                    and cursor.get(role) == owner and other_role not in cursor, "foreign history cursor")
             after = cursor.get("height")
             require(type(after) is int and 0 <= after < 2**63, "invalid history height")
             require(after <= self.height, "reader behind history cursor")
@@ -409,18 +420,20 @@ class Node:
                 root, = self.log.db.execute("SELECT root FROM commits WHERE height=?", (after,)).fetchone()
             require(cursor.get("checkpoint") == root, "history checkpoint mismatch")
 
-        heights = self.incoming_heights.get(owners.index(recipient), [])
+        heights = index.get(owners.index(owner), [])
         start = bisect_right(heights, after)
         receipts = []
         for height in heights[start:start + limit]:
             body = self.packet(height)["body"]
-            sender = body["input"]["external_payment"]["intent"]["source"]
-            receipts.append(dict(payment.receipt(body, "finalized"), sender=owners[sender]))
+            counterparty = body["input"]["external_payment"]["intent"][other_index]
+            entry = payment.receipt(body, "finalized")
+            entry[other_role] = owners[counterparty]
+            receipts.append(entry)
         more = start + len(receipts) < len(heights)
         end = receipts[-1] if more else dict(height=self.height, checkpoint=self.tip)
-        return dict(recipient=recipient, height=self.height, checkpoint=self.tip, receipts=receipts,
-                    more=more, cursor=dict(network=self.network, recipient=recipient, height=end["height"],
-                                           checkpoint=end["checkpoint"]))
+        next_cursor = {role: owner, "network": self.network, "height": end["height"], "checkpoint": end["checkpoint"]}
+        return {role: owner, "height": self.height, "checkpoint": self.tip, "receipts": receipts,
+                "more": more, "cursor": next_cursor}
 
     def previous_receipt(self, witness):
         height = witness["intent"]["height"]
@@ -561,6 +574,8 @@ class Node:
                                    payment=digest([payment.DOMAIN, witness["intent"]]))
         if op == "incoming-transfers":
             return self.incoming_transfers(request["recipient"], request.get("cursor"), request.get("limit", 25))
+        if op == "outgoing-transfers":
+            return self.transfer_history(request["sender"], request.get("cursor"), request.get("limit", 25), outgoing=True)
         if op == "prior-transfer":
             require(self.native_proposals, "network-v2 required")
             accounts = self.payment_accounts(request["first"], request["second"])
@@ -743,18 +758,19 @@ def main(argv=None):
     for field in ("source", "destination", "amount"):
         sign.add_argument("--" + field, type=int, required=True)
     sign.add_argument("--bps", type=int, default=50)
-    for action in ("status", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers"):
+    for action in ("status", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--connect", type=endpoint, required=True)
         cmd.add_argument("--network", required=True)
         if action == "prior-transfer":
             cmd.add_argument("--first", required=True, help="first registered owner public key")
             cmd.add_argument("--second", required=True, help="second registered owner public key")
-        if action == "incoming-transfers":
-            cmd.add_argument("--recipient", required=True, help="registered recipient public key")
+        if action in ("incoming-transfers", "outgoing-transfers"):
+            role = "sender" if action == "outgoing-transfers" else "recipient"
+            cmd.add_argument("--" + role, required=True, help=f"registered {role} public key")
             cmd.add_argument("--cursor", type=Path, help="JSON cursor from the preceding response")
             cmd.add_argument("--limit", type=int, default=25)
-        if action in ("prior-transfer", "incoming-transfers"):
+        if action in ("prior-transfer", "incoming-transfers", "outgoing-transfers"):
             cmd.add_argument("--node-key", help="expected responding node public key")
         if action == "offer":
             cmd.add_argument("--dir", type=Path, required=True)
@@ -778,8 +794,9 @@ def main(argv=None):
         fields = {}
         if args.action == "prior-transfer":
             fields.update(first=args.first, second=args.second)
-        if args.action == "incoming-transfers":
-            fields.update(recipient=args.recipient, limit=args.limit)
+        if args.action in ("incoming-transfers", "outgoing-transfers"):
+            role = "sender" if args.action == "outgoing-transfers" else "recipient"
+            fields = {role: getattr(args, role), "limit": args.limit}
             if args.cursor:
                 fields["cursor"] = decode(args.cursor.read_bytes())
         if args.action == "submit":
@@ -789,6 +806,6 @@ def main(argv=None):
             key = local_key(args.dir)
             fields = dict(record=record, signature=signature(key, [VERSION, "offer", args.network, digest(record)]))
         member, data = asyncio.run(call(args.connect, args.network, args.action, **fields))
-        if args.action in ("prior-transfer", "incoming-transfers") and args.node_key:
+        if args.action in ("prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
             require(member == args.node_key, "unexpected responding node")
         print(json.dumps(dict(node=member, **data)))

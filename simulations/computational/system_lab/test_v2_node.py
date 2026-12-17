@@ -465,6 +465,7 @@ v.main()
         self.assertEqual(self.call(pr), held)
         self.assertEqual(self.call(pr, "prior-transfer", **wallets), empty_history)
         self.assertEqual(self.call(pr, "incoming-transfers", recipient=wallets["second"])["receipts"], [])
+        self.assertEqual(self.call(pr, "outgoing-transfers", sender=wallets["first"])["receipts"], [])
         final = self.call(pa, "settle", packet=credit)
         self.assertEqual(len(final["settlement"]["credit"]), 2)
         for port in (pr, pb):
@@ -577,6 +578,11 @@ v.main()
             self.assertEqual((last["cursor"]["height"], last["cursor"]["checkpoint"]), (5, state["checkpoint"]))
             self.assertEqual(page(port, cursor=last["cursor"])["receipts"], [])
             self.assertEqual(page(port)["receipts"], [first, second, third])
+            outgoing = dict(sender=v2.public(keys[3]), limit=1)
+            for expected_height, more in ((1, True), (4, True), (5, False)):
+                sent = self.call(port, "outgoing-transfers", **outgoing)
+                self.assertEqual(([r["height"] for r in sent["receipts"]], sent["more"]), ([expected_height], more))
+                outgoing["cursor"] = sent["cursor"]
             self.assertEqual(self.call(port), state)
 
         for changes in (dict(network="wrong"), dict(recipient=v2.public(keys[3])), dict(checkpoint="0"*64),
@@ -600,6 +606,67 @@ v.main()
             self.assertEqual((resumed["receipts"], resumed["more"]), ([fourth], False))
             self.assertEqual(page(port, cursor=resumed["cursor"])["receipts"], [])
 
+
+    def test_bidirectional_transfer_history_after_catchup_and_resubmission(self):
+        keys = self.enable_payments(settlement=True)
+        anna, bela = map(v2.public, keys[3:])
+        _, pa, _ = self.start(0)
+        reader, pr, identity = self.start("history-reader", [pa])
+        def sent(port, sender, **kwargs):
+            return self.call(port, "outgoing-transfers", sender=sender, **kwargs)
+
+        def received(port, recipient, **kwargs):
+            return self.call(port, "incoming-transfers", recipient=recipient, **kwargs)
+
+        saved = sent(pr, anna)["cursor"]
+        self.stop(reader)
+        forward = self.sign_payment(pa, keys[3], 1000000)
+        self.assertEqual(self.call(pa, "submit", payment=forward)["status"], "pending")
+        self.assertEqual(sent(pa, anna)["receipts"], [])
+        self.assertEqual(received(pa, bela)["receipts"], [])
+
+        _, pb, _ = self.start(1, [pa])
+        _, pc, _ = self.start(2, [pa, pb])
+        for port in (pa, pb, pc):
+            self.wait(port, 1)
+        back = self.sign_payment(pb, keys[4], 250000, source=4, destination=3)
+        self.call(pb, "submit", payment=back)
+        state = self.wait(pa, 2)
+        self.assertEqual(state["balances"][3:], [4244995, 748745])
+        self.assertFalse(any(state["reserved"]))
+        _, pr, restored = self.start("history-reader", [pc])
+        self.assertEqual(restored, identity)
+        reference = []
+        for port in (pa, pb, pc, pr):
+            self.assertEqual(self.wait(port, 2), state)
+            pair = []
+            for order, sender, recipient, height, amount, fee, debit in (
+                (forward, anna, bela, 1, 1000000, 5000, 1005005),
+                (back, bela, anna, 2, 250000, 1250, 251255),
+            ):
+                receipt = self.call(port, "payment-receipt", payment=order)
+                self.assertEqual(receipt["payment"], digest([v2.payment.DOMAIN, order["intent"]]))
+                self.assertEqual((receipt["status"], receipt["height"], receipt["amount"], receipt["commission"],
+                                  receipt["operations"], receipt["debit"]), ("finalized", height, amount, fee, 5, debit))
+                packet = self.call(port, "get", requester=keys[4], height=height)
+                self.assertEqual(receipt["block"], packet["body"]["payload"]["h"])
+                self.assertEqual(receipt["checkpoint"], digest(packet["body"]))
+                for _ in range(2):
+                    self.assertEqual(self.call(port, "submit", payment=order), receipt)
+                    self.assertEqual(sent(port, sender)["receipts"], [dict(receipt, recipient=recipient)])
+                    self.assertEqual(received(port, recipient)["receipts"], [dict(receipt, sender=sender)])
+                pair.append(receipt)
+            self.assertEqual(self.call(port), state)
+            if reference:
+                self.assertEqual(pair, reference)
+            reference = pair
+        cli = json.loads(command("node", "outgoing-transfers", "--connect", f"127.0.0.1:{pr}", "--sender", anna,
+                                 "--network", self.network, "--node-key", identity))
+        self.assertEqual(cli, dict(sent(pr, anna, cursor=saved), node=identity))
+        self.assertEqual(sent(pr, anna, cursor=cli["cursor"])["receipts"], [])
+        for bad in (received(pr, anna)["cursor"], sent(pr, bela)["cursor"]):
+            with self.assertRaisesRegex(ValueError, "foreign history cursor"):
+                sent(pr, anna, cursor=bad)
 
     def test_prior_transfer_replay_direction_and_fresh_reader(self):
         keys = self.enable_payments(settlement=True)
