@@ -62,12 +62,16 @@ jobs:
           if [[ "$RUNNER_OS" == Windows ]]; then py="$PWD/../venv/Scripts/python.exe"; else py="$PWD/../venv/bin/python"; fi
           "$py" -m pip install -r simulations/computational/system_lab/requirements.txt
           cd simulations/computational/system_lab
-          "$py" -B -m unittest -v test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart
           "$py" -B - <<'PY'
           import json, unittest
-          from test_v2_node import Standalone, command, v2
+          from test_v2_node import LAB, Standalone, command, v2
 
           class Acceptance(Standalone):
+              @classmethod
+              def setUpClass(cls):
+                  # These CLI scenarios build a fresh testnet and never consume historical replay fixtures.
+                  cls.scenario = json.loads((LAB / "scenario.json").read_bytes())
+
               def test_restart_after_both_final_receipts(self):
                   keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
                   anna, bela = map(v2.public, keys)
@@ -100,5 +104,7 @@ jobs:
                   after = json.loads(command(*args))
                   self.assertEqual(after, before)
                   print("Verified after restart:", json.dumps(after, sort_keys=True))
-          unittest.main(argv=["acceptance", "Acceptance.test_restart_after_both_final_receipts"], verbosity=2)
+          unittest.main(argv=["acceptance",
+                              "Acceptance.test_three_host_kit_roundtrip_and_compare_after_seed_restart",
+                              "Acceptance.test_restart_after_both_final_receipts"], verbosity=2)
           PY

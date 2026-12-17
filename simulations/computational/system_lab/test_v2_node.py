@@ -28,19 +28,18 @@ def command(*args):
 class Standalone(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        store = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(store.cleanup)
-        cls.folder = Path(store.name)
         cls.scenario = json.loads((LAB / "scenario.json").read_text())
         cls.scenario["blocks"] = cls.scenario["blocks"][:3]
         cls.scenario["work_profile"] = "q15-active48-v2-lab-v1"
         for block in cls.scenario["blocks"]:
             block["work_mode"] = "aux"
-        path = cls.folder / "scenario.json"
-        path.write_text(json.dumps(cls.scenario))
-        cls.reference = json.loads(command("run", "--v2", "--clean", "--scenario", path, "--out",
-                                           cls.folder / "producer", "--export-checkpoints", cls.folder / "wire"))
-        cls.records = [json.loads((cls.folder / "wire" / f"{height}.json").read_bytes()) for height in (1, 2, 3)]
+
+    def prepare_wire(self):
+        path = self.root / "scenario.json"
+        path.write_text(json.dumps(self.scenario))
+        self.reference = json.loads(command("run", "--v2", "--clean", "--scenario", path, "--out",
+                                           self.root / "producer", "--export-checkpoints", self.root / "wire"))
+        self.records = [json.loads((self.root / "wire" / f"{height}.json").read_bytes()) for height in (1, 2, 3)]
 
     def setUp(self):
         stack = ExitStack()
@@ -85,7 +84,7 @@ class Standalone(unittest.TestCase):
 
     def offer(self, port, height):
         return json.loads(command("node", "offer", "--dir", self.root / "0", "--connect", f"127.0.0.1:{port}",
-                                  "--network", self.network, self.folder / "wire" / f"{height}.json"))
+                                  "--network", self.network, self.root / "wire" / f"{height}.json"))
 
     def run_pool_trial(self, full):
         from unittest.mock import patch
@@ -190,6 +189,7 @@ class Standalone(unittest.TestCase):
             self.assertEqual(self.call(port), final)
 
     def test_empty_peer_live_catchup_restart_and_relay(self):
+        self.prepare_wire()
         # Start voter A alone. One signed vote cannot change any balance.
         a, pa, _ = self.start(0)
         genesis = self.call(pa)
@@ -1632,6 +1632,7 @@ v.main()
                 node.votes(root, [dict(firsts[0], round=2, split=firsts)])
 
     def test_owner_proof_required_on_peer_replay(self):
+        self.prepare_wire()
         keys = self.enable_payments()
         _, port, _ = self.start(0)
         witness = self.sign_payment(port, keys[3], 1000000)
@@ -1669,6 +1670,7 @@ v.main()
                 replica.handle(dict(network=replica.network, op="offer", record=self.records[0]))
 
     def test_tcp_peer_identity_and_network_binding(self):
+        self.prepare_wire()
         _, port, key = self.start(0)
         self.assertEqual(key, self.voters[0])
         with self.assertRaisesRegex(ValueError, "foreign network"):
@@ -1684,6 +1686,7 @@ v.main()
         self.assertEqual(self.call(port)["height"], 0)
 
     def test_invalid_quorum_foreign_network_and_recomputed_state(self):
+        self.prepare_wire()
         with ExitStack() as stack:
             node = v2.Node(self.root / "observer", self.config, stack)
             keys = [v2.local_key(self.root / str(i)) for i in range(2)]

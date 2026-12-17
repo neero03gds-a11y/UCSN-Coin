@@ -33,6 +33,14 @@ python ucsn.py testnet compare --config network.json --connect IP_A:7401 IP_B:74
 
 A két aláírt megbízás birtokában add hozzá a `--order anna.json --order bela.json` argumentumokat. A fájl a node által fogadott `{"intent":…,"sig":…}` boríték vagy a tárca `payment` mezőt tartalmazó mentett tranzakciója. Az összehasonlítás csak olvas. Mindhárom külön szavazó aláírását, a magasságot, a lezárást, a végleges blokkot, a teljes egyenleglistát és a nyitott foglalásokat ellenőrzi. A megadott utalásokhoz a megbízás azonosítóját, az összegeket és a végleges nyugták egyezését is ellenőrzi. Eltérésnél hibakóddal lép ki. A fenti két normál utalással Anna záróegyenlege 4 244 995, Béláé 748 745 atom.
 
+Egy tárca egyenlegét a saját nyilvános címével is lekérdezheted. Az alábbi példában Anna a korábban összegyűjtött hálózatazonosítót és az első szavazó ismert nyilvános kulcsát használja.
+
+```sh
+python ucsn.py node wallet-balance --connect IP_A:7401 --network NETWORK --node-key KEY_A --owner ANNA_PUBLIC_HEX
+```
+
+A `confirmed` a végleges egyenleg, a `reserved` az igazolt kimenő foglalás a díjakkal együtt, az `available` az elkölthető összeg. A `pending_incoming` az igazolt foglalásból várható bejövő összeg. A fenti próba végén Annánál a `confirmed` és az `available` egyaránt 4 244 995 atom, a két függő tétel nulla.
+
 ## Q19 pool és külső bányász
 
 A termelő és a helyi Q19-poolszolgáltatás egy külön pool-adatbázison keresztül adja át a feladatot és a kiválasztott bizonyítékot. Egy ilyen adatbázis egy termelőhöz tartozik. A többi szavazó és az olvasó a hálózaton kapott blokkból ellenőriz. A bányász külön TCP-kliens. A termelő `serve` parancsához add hozzá a `--pool-db /absolute/path/pool.db` argumentumot. Indítsd el a poolszervert ugyanazzal a fájllal, majd a klienst:
