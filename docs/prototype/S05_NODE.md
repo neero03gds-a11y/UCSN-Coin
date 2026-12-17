@@ -8,6 +8,21 @@ A csomópont önálló Python-folyamatban fut. Az első indításkor Ed25519-kul
 
 Minden lezárásnál ellenőrzi a v2 forrásigazolását, az előző lezárás azonosítóját, a blokkbizonyítékot és a fizetési igazolásokat. Ugyanazzal a v2 könyveléssel újraszámolja a díjakat, jutalmakat és egyenlegeket. A három beállított szavazó közül két külön kulcs érvényes szavazata után a napló és az egyenlegek egy SQLite-tranzakcióban válnak véglegessé. Egy később indított, saját kulcsú csomópont ezt az igazolt előzményt egyetlen elérhető társtól is letöltheti. A nyilvános kulcsok listáján kívüli csomópont ellenőrizhet és továbbadhat lezárást.
 
+## Automatikus társkeresés
+
+Az első indításkor add meg a `--discover` kapcsolót a részt vevő szavazóknak és az olvasónak. Az első szavazó várhat bejövő kapcsolatra. A többieknek elég egy elérhető társ címe, például `--peer 127.0.0.1:7401`. A szavazó a figyelési címét hirdeti. Ha minden interfészen figyel, a `--advertise IP:PORT` kapcsolóval add meg a többi gépről elérhető, konkrét címet. A porttovábbítást a hálózaton kell beállítani.
+
+A három konfigurált szavazó a saját címét, portját és a címváltozás sorszámát a hálózatazonosítóhoz kötve írja alá. A résztvevők ezeket az aláírt rekordokat cserélik és helyi SQLite-adatbázisba mentik. A régebbi címhirdetés nem írja felül az újabbat. A tanult címen érkező válaszhoz a megfelelő szavazó kulcsa szükséges. A társkeresés az érintett adatkönyvtárban újraindítás után is aktív.
+
+Az olvasó első és következő indítása ugyanazzal a könyvtárral:
+
+```sh
+python ucsn.py node serve --config network.json --dir Olvaso --discover --peer 127.0.0.1:7401
+python ucsn.py node serve --config network.json --dir Olvaso
+```
+
+A `test_discovered_voters_survive_seed_loss_and_reader_restart` próbában a két megmaradt szavazó az első társ és az olvasó leállítása után véglegesíti Anna utalását. Az olvasó mentett címről szinkronizál. A próba összeveti a blokkot, a teljes egyenleglistát, a nyugtát, valamint újrabeadás után mindkét fél előzményeit.
+
 ## Indítás és reprodukció
 
 Python 3.11 vagy újabb és a [függőségek](../../simulations/computational/system_lab/requirements.txt) szükségesek. A repó gyökeréből ez a parancs végigviszi a gép saját TCP-hálózatán a többszereplős próbát, a három szavazó és az új csomópont létrehozását is beleértve.

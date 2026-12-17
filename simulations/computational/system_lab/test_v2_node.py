@@ -51,10 +51,11 @@ class Standalone(unittest.TestCase):
         genesis = {k: v for k, v in self.scenario.items() if k != "blocks"}
         self.config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=self.voters)))
 
-    def start(self, name, peers=(), port=0, *, runner=None):
+    def start(self, name, peers=(), port=0, *, runner=None, discover=False):
         entry = runner or [*CLI, "node"]
         proc = subprocess.Popen([*entry, "serve", "--dir", str(self.root / str(name)),
                                  "--config", str(self.config), "--listen", f"127.0.0.1:{port}",
+                                 *(["--discover"] if discover else []),
                                  *[arg for p in peers for arg in ("--peer", f"127.0.0.1:{p}")]],
                                 stdout=subprocess.PIPE, text=True)
         self.addCleanup(proc.stdout.close)
@@ -84,6 +85,54 @@ class Standalone(unittest.TestCase):
     def offer(self, port, height):
         return json.loads(command("node", "offer", "--dir", self.root / "0", "--connect", f"127.0.0.1:{port}",
                                   "--network", self.network, self.folder / "wire" / f"{height}.json"))
+
+    def test_discovered_voters_survive_seed_loss_and_reader_restart(self):
+        keys = self.enable_payments(settlement=True)
+        seed, pa, _ = self.start(0, discover=True)
+        _, pb, _ = self.start(1, [pa], discover=True)
+        _, pc, _ = self.start(2, [pa], discover=True)
+        reader, pr, member = self.start("discovery-reader", [pa], discover=True)
+
+        def contacts(port):
+            return self.call(port, "peer-exchange", contacts=[])
+
+        for port in (pa, pb, pc, pr):
+            deadline = time.monotonic() + 10
+            while len(contacts(port)) != 3 and time.monotonic() < deadline:
+                time.sleep(.05)
+            records = contacts(port)
+            self.assertEqual({(r["member"], r["port"]) for r in records}, set(zip(self.voters, (pa, pb, pc))))
+
+        # Endpoints are signed by their voter for this network. Replies must also
+        # prove live possession of the expected key when following a saved address.
+        with self.assertRaisesRegex(ValueError, "signature"):
+            self.call(pr, "peer-exchange", contacts=[dict(records[0], port=1, seq=records[0]["seq"] + 1)])
+        with self.assertRaisesRegex(ValueError, "unexpected peer identity"):
+            asyncio.run(v2.call(("127.0.0.1", pc), self.network, "status", expected_member=self.voters[1]))
+        self.assertEqual(contacts(pr), records)
+        self.stop(seed)
+        self.stop(reader)
+        payment = self.sign_payment(pb, keys[3], 1000000)
+        self.call(pb, "submit", payment=payment)
+        final = self.wait(pc, 1)
+        self.assertEqual(self.wait(pb, 1), final)
+        self.assertEqual(final["balances"][3:], [3994995, 1000000])
+        self.assertFalse(any(final["reserved"]))
+
+        _, recovered, same_member = self.start("discovery-reader")
+        self.assertEqual(same_member, member)
+        self.assertEqual(self.wait(recovered, 1), final)
+        receipt = self.call(pb, "payment-receipt", payment=payment)
+        self.assertEqual((receipt["status"], receipt["commission"], receipt["operations"], receipt["debit"]),
+                         ("finalized", 5000, 5, 1005005))
+        anna, bela = map(v2.public, keys[3:])
+        for port in (pb, pc, recovered):
+            self.assertEqual(self.call(port, "submit", payment=payment), receipt)
+            self.assertEqual(self.call(port, "outgoing-transfers", sender=anna)["receipts"],
+                             [dict(receipt, recipient=bela)])
+            self.assertEqual(self.call(port, "incoming-transfers", recipient=bela)["receipts"],
+                             [dict(receipt, sender=anna)])
+            self.assertEqual(self.call(port), final)
 
     def test_empty_peer_live_catchup_restart_and_relay(self):
         # Start voter A alone. One signed vote cannot change any balance.

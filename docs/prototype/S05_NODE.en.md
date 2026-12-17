@@ -8,6 +8,21 @@ Each process generates an Ed25519 identity on first start and maintains its own 
 
 For each checkpoint, the node checks v2 source finality, the predecessor, block proof and payment certificates. It replays the v2 ledger to derive fees, rewards and balances. Two distinct configured voter signatures authorize an atomic commit of the checkpoint and the account balances. A fresh node can retrieve and independently verify this certified history from any available relay. Nodes outside the voter roster can verify and relay the history.
 
+## Automatic peer discovery
+
+Start participating voters and the reader with `--discover` once. The first voter may wait for inbound connections. Other nodes need one reachable seed, for example `--peer 127.0.0.1:7401`. Voters advertise their listening address. When binding to a wildcard, use `--advertise IP:PORT` to specify a concrete address reachable from the other machines. Configure port forwarding separately when needed.
+
+Each of the three configured voters signs its address, port and address sequence number bound to the network ID. Nodes exchange these records and persist them in local SQLite storage. An earlier announcement cannot replace a later one. Replies from a learned address must verify under the expected voter key. Discovery stays enabled for the same data directory across restarts.
+
+First launch and restart of the reader using the same directory:
+
+```sh
+python ucsn.py node serve --config network.json --dir Reader --discover --peer 127.0.0.1:7401
+python ucsn.py node serve --config network.json --dir Reader
+```
+
+In `test_discovered_voters_survive_seed_loss_and_reader_restart`, the two remaining voters finalize Anna’s payment after the seed and reader stop. The reader resumes from a saved contact. The test compares the block, full balances, receipt and both parties’ history after resubmission.
+
 ## Running the trial
 
 Install the [dependencies](../../simulations/computational/system_lab/requirements.txt) for Python 3.11 or later. Run the following from the repository root to start the voters and the joining node on loopback TCP.

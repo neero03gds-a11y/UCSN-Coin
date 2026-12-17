@@ -19,6 +19,7 @@ from h3_wallet_replica import decode, digest, encode
 from model import check_commission_rate, require
 from system_address import identity
 import v2_community as community
+from v2_peers import PeerBook
 import v2_payment as payment
 import v2_proposal as proposal
 import v2_rounds as rounds
@@ -92,6 +93,7 @@ class Node:
         self.network_settlement = profile in (settlement.LEGACY, settlement.NATIVE)
         self.native_proposals = profile == settlement.NATIVE
         self.submission = asyncio.Lock()
+        self.peer_book = None
         if not self.native_proposals:
             stack.enter_context(payment_network(manifest))
         lock = stack.enter_context(closing(sqlite3.connect(directory / "running.lock", timeout=0)))
@@ -527,6 +529,10 @@ class Node:
     def handle(self, request):
         require(request["network"] == self.network, "foreign network")
         op = request["op"]
+        if op == "peer-exchange":
+            require(self.peer_book is not None, "peer discovery disabled")
+            self.peer_book.accept(request["contacts"])
+            return list(self.peer_book.contacts.values())
         if op in ("community-info", "community-receipt"):
             require(self.community is not None, "WS06 disabled")
             keys = self.policy["owners"]
@@ -654,7 +660,7 @@ async def close_writer(writer):
         pass
 
 
-async def call(address, network, op, *, requester=None, **args):
+async def call(address, network, op, *, requester=None, expected_member=None, **args):
     nonce = secrets.token_hex(16)
     request = dict(network=network, nonce=nonce, op=op, **args)
     if requester is not None:
@@ -670,6 +676,7 @@ async def call(address, network, op, *, requester=None, **args):
             reply = decode(await reader.readline())
             if "error" in reply:
                 raise ValueError(reply["error"])
+            require(expected_member is None or reply["member"] == expected_member, "unexpected peer identity")
             data = reply["data"]
             verify(reply["member"], [VERSION, "reply", digest(request), digest(data)], reply["signature"])
             return reply["member"], data
@@ -677,7 +684,7 @@ async def call(address, network, op, *, requester=None, **args):
             await close_writer(writer)
 
 
-async def serve(node, listen, peers):
+async def serve(node, listen, peers, *, discover=False, advertise=None):
     async def connected(reader, writer):
         try:
             async with asyncio.timeout(120):
@@ -700,10 +707,33 @@ async def serve(node, listen, peers):
         finally:
             await close_writer(writer)
 
-    async def follow(address):
+    async def exchange(address, expected):
+        try:
+            _, records = await call(address, node.network, "peer-exchange", expected_member=expected,
+                                    contacts=list(node.peer_book.contacts.values()))
+            node.peer_book.accept(records)
+        except (OSError, *INVALID) as exc:
+            logging.debug("peer exchange %s: %s", address, exc)
+
+    async def discover_peers():
+        while True:
+            targets = dict.fromkeys(peers)
+            for member in node.voters:
+                address = node.peer_book.address(member)
+                if member != node.member and address:
+                    targets[address] = member
+            await asyncio.gather(*(exchange(address, expected) for address, expected in targets.items()))
+            await asyncio.sleep(1)
+
+    async def follow(address=None, member=None):
         turn = 0
         while True:
             try:
+                if member is not None:
+                    address = node.peer_book.address(member)
+                    if address is None:
+                        await asyncio.sleep(.2)
+                        continue
                 height = node.height + 1
                 node.prepare_runoff()
                 query = {}
@@ -712,7 +742,8 @@ async def serve(node, listen, peers):
                                                 (height,)).fetchone()[0] >= 2:
                     op, query = "get-first", {"slot": turn - 1}
                 turn = (turn + 1) % 4
-                peer, packet = await call(address, node.network, op, requester=node.key, height=height, **query)
+                peer, packet = await call(address, node.network, op, expected_member=member,
+                                          requester=node.key, height=height, **query)
                 if packet and node.height < height:
                     require(packet["body"]["height"] == height, "wrong response height")
                     node.receive(packet["body"], packet["votes"], packet["source_votes"], packet.get("settlement"))
@@ -721,15 +752,15 @@ async def serve(node, listen, peers):
                     # A peer accepting only inbound connections cannot pull a final certificate
                     # that reached us on another link. Repair its first gap using the signed tip.
                     if not packet and node.height and turn == 0:
-                        _, state = await call(address, node.network, "status")
+                        _, state = await call(address, node.network, "status", expected_member=member)
                         peer_height = state["height"]
                         require(type(peer_height) is int and 0 <= peer_height < 2**63, "invalid peer height")
                         send_height = min(height, peer_height + 1)
                     ours = node.packet(send_height)
                     if ours and "system_message" in ours["body"]["input"] and send_height <= node.height and len((packet or {}).get("votes", [])) < 2:
-                        await call(address, node.network, "community-final", packet=ours)
+                        await call(address, node.network, "community-final", packet=ours, expected_member=member)
                     elif ours and "settlement" in ours and (packet or {}).get("settlement") != ours["settlement"]:
-                        _, reply = await call(address, node.network, "settle", packet=ours)
+                        _, reply = await call(address, node.network, "settle", packet=ours, expected_member=member)
                         if node.height < send_height:
                             require(reply["body"]["height"] == send_height, "wrong settlement height")
                             node.receive(reply["body"], reply["votes"], reply["source_votes"], reply["settlement"])
@@ -737,7 +768,7 @@ async def serve(node, listen, peers):
                           and send_height == height and ours and "settlement" not in ours
                           and ours["votes"][0].get("round") == 1):
                         # The peer cannot pull our first ballot on an inbound-only connection.
-                        await call(address, node.network, "relay-first", packet=ours)
+                        await call(address, node.network, "relay-first", packet=ours, expected_member=member)
                 if node.height >= height:
                     continue
             except (OSError, *INVALID) as exc:
@@ -747,9 +778,20 @@ async def serve(node, listen, peers):
     node.prepare_runoff()
     server = await asyncio.start_server(connected, *listen, limit=LIMIT)
     async with server, asyncio.TaskGroup() as group:
-        print(json.dumps(dict(node=node.member, network=node.network, port=server.sockets[0].getsockname()[1])), flush=True)
-        for peer in peers:
-            group.create_task(follow(peer))
+        host, port = server.sockets[0].getsockname()[:2]
+        saved = node.log.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='voter_contacts'").fetchone()
+        if discover or advertise or saved:
+            node.peer_book = PeerBook(node)
+            if node.member in node.voters:
+                node.peer_book.publish(node.member, node.key, advertise or (host, port))
+            group.create_task(discover_peers())
+            for member in node.voters:
+                if member != node.member:
+                    group.create_task(follow(member=member))
+        else:
+            for peer in peers:
+                group.create_task(follow(peer))
+        print(json.dumps(dict(node=node.member, network=node.network, port=port)), flush=True)
         await server.serve_forever()
 
 
@@ -765,6 +807,8 @@ def main(argv=None):
     start.add_argument("--config", type=Path, required=True)
     start.add_argument("--listen", type=endpoint, default=("127.0.0.1", 0))
     start.add_argument("--peer", type=endpoint, action="append", default=[])
+    start.add_argument("--discover", action="store_true", help="enable and remember signed voter discovery")
+    start.add_argument("--advertise", type=endpoint, help="reachable numeric IP:PORT for this discovery voter")
     sign = sub.add_parser("sign-payment", help="sign the producer quote offline using a raw Ed25519 seed file")
     sign.add_argument("--key", type=Path, required=True)
     sign.add_argument("--quote", type=Path, required=True)
@@ -802,7 +846,8 @@ def main(argv=None):
         print(encode(dict(intent=intent, sig=signature(key, [payment.DOMAIN, intent]))).decode())
     elif args.action == "serve":
         with ExitStack() as stack:
-            asyncio.run(serve(Node(args.dir, args.config, stack), args.listen, args.peer))
+            asyncio.run(serve(Node(args.dir, args.config, stack), args.listen, args.peer,
+                              discover=args.discover, advertise=args.advertise))
     else:
         fields = {}
         if args.action == "prior-transfer":
