@@ -1,0 +1,64 @@
+name: S06 published kit rolling upgrade
+on:
+  workflow_dispatch:
+  push:
+    branches: [prototype]
+    paths:
+      - '.github/workflows/s06-rolling-upgrade.yml'
+      - 'experiments/testnet/s06_rolling_upgrade.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: experiments/testnet
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch two published S05 kits and check SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17091828526/zip" > old.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17094819214/zip" > new.zip
+          python - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          releases = [
+              ("old", 17091828526, "6fbb1d780fac2e29b8a9867121288d6963fa016a", "87e286c7036f4a59458ddc799d8c0535f80c411081395daa553f64404bff4764"),
+              ("new", 17094819214, "12ec4d5b7262435731497397e41750bcc3220bb4", "2ac64bcc84388796813cf82fdd000034cabd0f167edf8aea72feea056e830f11"),
+          ]
+          for role, artifact, commit, expected in releases:
+              with open(role + ".zip", "rb") as f:
+                  assert hashlib.file_digest(f, "sha256").hexdigest() == expected
+              with zipfile.ZipFile(role + ".zip") as outer:
+                  assert outer.namelist() == ["s05-testnet.zip"]
+                  with outer.open("s05-testnet.zip") as f, zipfile.ZipFile(f) as kit:
+                      kit.extractall(role + "-kit")
+              assert (Path(role + "-kit") / "docs/prototype/S05_TESTNET.md").is_file()
+          Path("upgrade-sources.json").write_text(json.dumps(releases, indent=2))
+          PY
+          for role in old new; do
+            python -m venv "$role-env"
+            "$role-env/bin/python" -m pip install -r "$role-kit/simulations/computational/system_lab/requirements.txt"
+          done
+      - name: Roll each voter, pay across versions, restore an offline backup
+        run: |
+          "$RUNNER_TEMP/new-env/bin/python" experiments/testnet/s06_rolling_upgrade.py \
+            "$RUNNER_TEMP/old-kit" "$RUNNER_TEMP/new-kit" \
+            "$RUNNER_TEMP/old-env/bin/python" "$RUNNER_TEMP/new-env/bin/python" "$RUNNER_TEMP/upgrade-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s06-rolling-upgrade-evidence
+          path: |
+            ${{ runner.temp }}/upgrade-sources.json
+            ${{ runner.temp }}/upgrade-report.json
+          if-no-files-found: error
