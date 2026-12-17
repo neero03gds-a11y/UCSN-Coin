@@ -17,6 +17,7 @@ from h3_wallet_replica import decode, digest, encode
 from model import require
 from system_address import identity
 import v2_payment as payment
+import v2_proposal as proposal
 import v2_rounds as rounds
 import v2_settlement as settlement
 from v2_rounds import VERSION, signature, verify
@@ -74,9 +75,12 @@ class Node:
         self.network = digest(binding)
         self.owners = None if self.policy is None else {
             n: payment.Owner(key, self.network, self.policy, n) for n, key in enumerate(self.policy["owners"])}
-        self.network_settlement = bool(self.policy and self.policy.get("settlement") == settlement.PROFILE)
+        profile = self.policy.get("settlement") if self.policy else None
+        self.network_settlement = profile in (settlement.LEGACY, settlement.NATIVE)
+        self.native_proposals = profile == settlement.NATIVE
         self.submission = asyncio.Lock()
-        stack.enter_context(payment_network(manifest))
+        if not self.native_proposals:
+            stack.enter_context(payment_network(manifest))
         lock = stack.enter_context(closing(sqlite3.connect(directory / "running.lock", timeout=0)))
         lock.execute("BEGIN EXCLUSIVE")
         self.log = stack.enter_context(closing(Journal(directory / "node.db", verify_quorum=self.quorum)))
@@ -132,7 +136,10 @@ class Node:
 
     def restore(self):
         self.cache.close()
-        self.replay = CheckpointReplay(self.scenario, "r2_v2", ":memory:", self.cache, owners=self.owners)
+        if self.native_proposals:
+            self.replay = proposal.Replay(self.scenario, self.owners)
+        else:
+            self.replay = CheckpointReplay(self.scenario, "r2_v2", ":memory:", self.cache, owners=self.owners)
         self.height, self.tip, self.block = 0, anchor(self.scenario, "r2_v2"), None
         self.balances = self.replay.engine.balances()
         self.staged = None
@@ -151,6 +158,12 @@ class Node:
     def derive(self, body, root):
         require(type(body["height"]) is int and body["height"] == self.height + 1 and body["prev"] == self.tip,
                 "disconnected checkpoint")
+        if self.native_proposals:
+            require(body.get("profile") == settlement.NATIVE and isinstance(body.get("payload"), dict),
+                    "expected network payment proposal")
+            expected = self.replay.derive(body["input"]["external_payment"], payload=body["payload"])
+            require(encode(expected) == encode(body) and self.replay.prev == root, "invalid network checkpoint")
+            return
         if self.owners is not None:
             witness = body["input"]["external_payment"]
             expected_input = payment.block_input(witness, self.replay.engine.last, self.replay.engine.unit)
@@ -379,7 +392,8 @@ class Node:
             require(self.member == self.voters[intent["producer"]], "submit to the signed producer")
             require(intent["prev"] == self.tip and intent["height"] == self.height + 1, "stale payment anchor")
             require(r["amount"] + r["fee"] + r["ops"] <= self.balances[r["source"]], "insufficient funds")
-            body = await asyncio.to_thread(payment.build, self.scenario, self.owners, self.log.records(), witness)
+            build = proposal.build if self.native_proposals else payment.build
+            body = await asyncio.to_thread(build, self.scenario, self.owners, self.log.records(), witness)
             # Other peers can finalize while work is in progress.
             prior = self.previous_receipt(witness)
             if prior:

@@ -1,5 +1,6 @@
 """Public CLI and TCP tests for the standalone v2 journal; no access to peer databases."""
 import asyncio
+import base64
 from contextlib import ExitStack
 from copy import deepcopy
 import json
@@ -162,6 +163,159 @@ v.main()
         receiver, pb, _ = self.start(1, [sender_port], runner=[sys.executable, "-B", "-c", hook, str(LAB)])
         self.assertEqual(receiver.wait(timeout=12), 77)
         return pb
+
+    def test_native_proposal_empty_reader_waits_for_debit_quorum(self):
+        keys = self.enable_payments(settlement=True)
+        # Fail the process if a producer or verifier enters the lab's proof path.
+        # B's automatic push is delayed so we can reproduce each signed TCP delivery.
+        guard = """import asyncio, os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import v2_node as v
+def forbidden(*args, **kwargs):
+    os._exit(79)
+v.payment.Protocol.__init__ = v.payment.build = v.CheckpointReplay = forbidden
+call = v.call
+gated = sys.argv.pop(1) == 'gated'
+async def transport(address, network, op, **args):
+    if gated and op == 'settle':
+        await asyncio.Event().wait()
+    return await call(address, network, op, **args)
+v.call = transport
+v.main()
+"""
+        runner = [sys.executable, "-B", "-c", guard, str(LAB)]
+        _, pa, _ = self.start(0, runner=[*runner, "open"])
+        order = self.sign_payment(pa, keys[3], 1000000)
+        pending = self.call(pa, "submit", payment=order)
+        _, pb, _ = self.start(1, [pa], runner=[*runner, "gated"])
+
+        def packet(port):
+            return self.call(port, "get", requester=keys[4], height=1)
+
+        def wait_for_evidence(port, phase, count):
+            deadline = time.monotonic() + 8
+            while time.monotonic() < deadline:
+                p = packet(port)
+                if p and len(p.get("settlement", {}).get(phase, {})) == count:
+                    return p
+                time.sleep(.04)
+            self.fail(f"missing {phase} signatures at {port}")
+
+        b_hold = wait_for_evidence(pb, "hold", 1)
+        hold = self.call(pa, "settle", packet=b_hold)
+        first = self.call(pb, "settle", packet=hold)
+        self.assertEqual(len(first["settlement"]["debit"]), 1)
+        self.assertEqual(first["body"]["profile"], v2.settlement.NATIVE)
+        self.assertNotIn("proofs", first["body"]["payload"])
+        self.assertNotIn("batch", first["body"])
+        self.assertFalse((self.root / "empty").exists())
+        reader, pr, identity = self.start("empty", [pb], runner=[*runner, "open"])
+        self.assertNotIn(identity, self.voters)
+        self.assertEqual(wait_for_evidence(pr, "debit", 1), first)
+        self.call(pr, "settle", packet=first)
+        held = self.call(pr)
+        self.assertEqual(held["height"], 0)
+        self.assertEqual(held["balances"][3:], [5000000, 0])
+        self.assertEqual(held["available"][3:], [3994995, 0])
+        self.assertEqual(held["reserved"][3:], [1005005, 0])
+        self.stop(reader)
+        _, pr, _ = self.start("empty", runner=[*runner, "open"])
+        self.assertEqual(packet(pr), first)
+        self.assertEqual(self.call(pr), held)
+
+        debit = self.call(pa, "settle", packet=first)
+        self.assertEqual(len(debit["settlement"]["debit"]), 2)
+        self.assertEqual(debit["settlement"]["credit"], {})
+        self.call(pr, "settle", packet=debit)
+        credit = self.call(pb, "settle", packet=debit)
+        self.assertEqual(len(credit["settlement"]["credit"]), 1)
+        self.call(pr, "settle", packet=credit)
+        self.assertEqual(self.call(pr), held)
+        final = self.call(pa, "settle", packet=credit)
+        self.assertEqual(len(final["settlement"]["credit"]), 2)
+        for port in (pr, pb):
+            self.call(port, "settle", packet=final)
+            self.call(port, "settle", packet=final)
+        _, pc, _ = self.start(2, [pr], runner=[*runner, "open"])
+        state = self.wait(pc, 1)
+        self.assertEqual(state["balances"][3:], [3994995, 1000000])
+        self.assertEqual(state["available"], state["balances"])
+        self.assertFalse(any(state["reserved"]))
+        for port in (pa, pb, pc, pr):
+            self.assertEqual(self.wait(port, 1), state)
+            self.assertEqual(packet(port)["body"], final["body"])
+            self.assertEqual(self.call(port, "submit", payment=order), dict(pending, status="finalized"))
+            self.assertEqual(self.call(port), state)
+
+    def test_native_voters_recompute_order_work_and_economy(self):
+        keys = self.enable_payments(settlement=True)
+        _, port, _ = self.start(0)
+        order = self.sign_payment(port, keys[3], 1000000)
+        self.call(port, "submit", payment=order)
+        proposed = self.call(port, "get", requester=keys[4], height=1)["body"]
+        producer, other = (v2.local_key(self.root / str(i)) for i in range(2))
+        with ExitStack() as stack:
+            replica = v2.Node(self.root / "checking-native", self.config, stack)
+            for field in ("payment", "work", "state", "proofs", "batch"):
+                bad = deepcopy(proposed)
+                if field == "payment":
+                    bad["payload"]["payment"]["fee"] += 1
+                elif field == "work":
+                    bad["payload"]["work"]["anchor"] = "0"*64
+                elif field == "state":
+                    bad["result"]["net"]["4"] += 1
+                elif field == "proofs":
+                    bad["payload"]["proofs"] = []
+                else:
+                    bad["batch"] = {}
+                root = digest(bad)
+                source = v2.signature(producer, [v2.payment.DOMAIN, "candidate", replica.network, root])
+                votes = [v2.rounds.ballot(k, v2.public(k), replica.network, bad) for k in (producer, other)]
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    replica.receive(bad, votes, source)
+                self.assertEqual(replica.height, 0)
+                self.assertEqual(replica.balances[3:], [5000000, 0])
+                self.assertIsNone(replica.packet(1))
+
+    def test_historical_network_v1_certificates_still_replay(self):
+        keys = self.enable_payments(settlement=True)
+        config = json.loads(self.config.read_bytes())
+        config["payments"]["settlement"] = v2.settlement.LEGACY
+        self.config.write_text(json.dumps(config))
+        _, pa, _ = self.start(0)
+        _, pb, _ = self.start(1, [pa])
+        order = self.sign_payment(pa, keys[3], 1000000)
+        self.call(pa, "submit", payment=order)
+        state = self.wait(pb, 1)
+        legacy = self.call(pb, "get", requester=keys[4], height=1)
+        self.assertIn("proofs", legacy["body"]["payload"])
+        _, reader, _ = self.start("old-reader", [pb])
+        self.assertEqual(self.wait(reader, 1), state)
+
+    def test_native_credits_two_ws03_trial_public_keys(self):
+        # Public recipient fixtures copied from two disposable accounts in the WS03 Linux key screen.
+        # The S05 genesis maps public keys to numbered accounts. The WS03 label is local to the wallet.
+        addresses = (
+            "ws03-local-VAiQyQolLmErULOqxEYZBtEz5K6QepMcO-7qm2VTmdU=",
+            "ws03-local-bvlD9h8Sb9QmSjQe4bSUAdtgXTqZp1MhlFWIhvRXUts=",
+        )
+        keys = self.enable_payments(settlement=True)
+        config = json.loads(self.config.read_bytes())
+        config["payments"]["owners"][3:] = [
+            base64.urlsafe_b64decode(label.removeprefix("ws03-local-")).hex() for label in addresses]
+        config["genesis"]["opening"][3:] = [[0, 0], [0, 0]]
+        self.config.write_text(json.dumps(config))
+        _, pa, _ = self.start(0)
+        _, pb, _ = self.start(1, [pa])
+        for h, amount in enumerate((100000, 250000), start=1):
+            order = self.sign_payment(pa, keys[2], amount, source=2, destination=h+2)
+            receipt = self.call(pa, "submit", payment=order)
+            state = self.wait(pb, h)
+            self.assertEqual(self.wait(pa, h), state)
+            self.assertEqual(self.call(pb, "submit", payment=order), dict(receipt, status="finalized"))
+        self.assertEqual(state["balances"][3:], [100000, 250000])
+        _, reader, _ = self.start("ws03-reader", [pb])
+        self.assertEqual(self.wait(reader, 2), state)
 
     def test_network_reservation_restart_and_exactly_once(self):
         keys = self.enable_payments(settlement=True)

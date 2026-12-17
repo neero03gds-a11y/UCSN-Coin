@@ -1,5 +1,7 @@
 # Önálló R2-P9 v2 csomópont
 
+A jelenlegi S05 fizetési próba a [hálózati igazolásokat használó `network-v2` profillal](#native-settlement) fut.
+
 [English](S05_NODE.en.md) · [Sprint](SPRINTS.md#s05) · [Futtatható próba](../../simulations/computational/system_lab/test_v2_node.py)
 
 A csomópont önálló Python-folyamatban fut. Az első indításkor Ed25519-kulcsot hoz létre, és saját SQLite-naplót nyit. Induláskor csak a genezisparamétereket, három szavazó **nyilvános** kulcsát és a megadott társak hálózati címét ismeri. A következő lezárást TCP-n kéri le. A kérést a csomópont saját kulcsa hitelesíti, a válasz aláírása az adott kéréshez és annak egyszeri azonosítójához kötött.
@@ -95,7 +97,7 @@ A próbák a rögzített három csomópont leállását, újraindítását és a
 <a id="network-settlement"></a>
 ## A foglalás, terhelés és jóváírás hálózati igazolása
 
-Az új S05 fizetési tesztháló konfigurációjába kerüljön a `"settlement": "network-v1"` mező a `payments` objektumon belül. A három szavazó és az olvasó ugyanazt a konfigurációt használja. A profil része a hálózatazonosítónak, ezért új adatkönyvtárakkal indítható. A korábbi hálózat a saját konfigurációjával és naplójával használható tovább. A kliens a fenti `sign-payment` és `submit` parancsokat használja.
+A korábbi hálózati próba megismétléséhez kerüljön a konfigurációba a `"settlement": "network-v1"` mező a `payments` objektumon belül. A három szavazó és az olvasó ugyanazt a konfigurációt használja. A profil része a hálózatazonosítónak, ezért új adatkönyvtárakkal indítható. A korábbi hálózat a saját konfigurációjával és naplójával használható tovább. A kliens a fenti `sign-payment` és `submit` parancsokat használja.
 
 A szavazók először kiválasztanak egy blokkjelöltet. A termelő által összeállított blokkban ellenőrzik az aláírt megbízást, a három műveletet és a várható egyenlegeket. Ezután a foglaláshoz, a terheléshez és a jóváíráshoz külön-külön legalább két szavazó saját Ed25519-aláírása szükséges. Mindegyik aláírás a hálózathoz, a blokkhoz, az adott művelethez és az előző lépéshez kötődik. A csomópont a saját aláírását továbbítás előtt lemezre írja. A `get` válasz `settlement` mezőjében a három művelet igazolásai visszaolvashatók.
 
@@ -121,3 +123,24 @@ A kontroll és a megszakított futás ugyanazt a genezist, tesztkulcsokat és al
 | B, majd egy üres adatbázisú olvasó csatlakozott | Mind a négy csomóponton a teljes végleges blokk és minden számla könyvelt, foglalt és elkölthető egyenlege egyezett a kontrollal. Csak ezután ismételte meg a kliens a beadást. Mind a négyen a kontrollban kapott végleges nyugtát adták, változatlan egyenlegekkel. |
 
 A kontrollnál egy egyirányú kapcsolat hibája is előjött. Ha egy társ máshonnan megkapta a végleges igazolást, már a következő magasságot kérhette attól a csomóponttól, amelyik még az előzőre várt. Az S05 most ilyenkor időszakonként lekéri a társ aláírt állapotát, és elküldi az első hiányzó lezárást. Egy külön próbában a kizárólag bejövő kapcsolatot fogadó szavazó két blokkot pótolt így. Minden próba egy gépen, külön folyamatokkal és saját adatbázisokkal futott. [Futtatható tesztek](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="native-settlement"></a>
+## Blokképítés a küldő és a hálózat aláírásaiból
+
+Új S05-teszthálóhoz a `payments` objektumban állítsuk be a `"settlement": "network-v2"` profilt. A hálózatazonosító a profilt is tartalmazza. Minden résztvevő ugyanazzal a konfigurációval, új adatkönyvtárból indul. A korábbi `network-v1` konfiguráció a saját hálózatával és naplójával tovább használható.
+
+A termelő a küldő Ed25519-aláírásával ellátott megbízásból építi a jelöltet. Az R2-P9 szülőválasztás a helyi végleges előzményből és a megbízásból megismételhető. A szavazók ebből újraszámolják a blokk tartalmát, a díjakat és a várható könyvelést, valamint ellenőrzik a munkabizonyítékot az adott ág célértékével. A jelöltben nincs laborbeli sorrendi, foglalási, terhelési vagy jóváírási tanúsítvány.
+
+A kiválasztott jelölt mellé kerülnek a külön csomópontoktól begyűjtött igazolások a végleges rekord `settlement` mezőjében. A foglalás és a terhelés a küldőhöz és a díjakkal növelt összeghez kötött, a jóváírás a címzetthez és a neki szánt összeghez. Minden lépés ugyanarra a hálózatra, megbízásra, jelöltre és az előző lépésre hivatkozik. A végleges könyveléshez mindhárom lépésnél két külön szavazó aláírása szükséges. Az igazolások többféle érvényes szavazópártól érkezhetnek, ezért a blokkazonosító a kiválasztott jelöltet azonosítja.
+
+| Üres, saját kulcsú olvasó próbája | Megfigyelés |
+|---|---|
+| A laborbizonyítékot előállító útvonal letiltva, a társ a kétaláírásos foglalást és egyetlen terhelési aláírást ad át TCP-n. | A megismételt küldés és az olvasó újraindítása után 1 005 005 atom foglalásban marad. A címzett könyvelt egyenlege nulla. |
+| Beérkezik a második terhelési aláírás, majd az első jóváírási aláírás. | A terhelés már igazolt. Az olvasó a második jóváírási aláírásig megtartja a foglalást. |
+| Megérkezik a teljes igazolás, majd megismétlődik a kézbesítés és az ügyfélbeadás. | Egy végleges blokk, egy terhelés, egy jóváírás. A küldőnél 3 994 995 atom, a címzettnél 1 000 000 atom, nyitott foglalás nulla. Mindhárom szavazón és az olvasón egyezik a blokk, az összes számla és a nyugta. |
+
+### Első közös próba a WS03 tárcával
+
+A WS03 önálló Linux-kulcskezelő felületén két eldobható próbafiókot hoztunk létre. Mindkettőn lefutott a helyi próbaaláírás ellenőrzése. A felületről kimásolt két nyilvános azonosítóból kinyert Ed25519-kulcsot a teszt az S05 tesztháló két induló számlájához rendelte. Az S05 tesztküldő ezután 100 000 és 250 000 atomot utalt nekik. Az ismételt beadás és az olvasó kétblokkos felzárkózása után is ennyi volt a két számla egyenlege. A futtatható próba csak a nyilvános címzettazonosítókat tárolja.
+
+A WS03 `signChallenge` jelenleg helyi kulcsbirtoklási próbát ír alá. A következő közös küldési próbához a zárolás feloldása és az összeg, címzett, jutalék és díj jóváhagyása után a tárcának az S05 aláírandó megbízását kell előállítania, majd a nyugtát a hálózatról visszaolvasnia. A fenti próba a csomópontokon ellenőrizte a jóváírást. [Tárca kulcskezelője](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/2bc4f55c1b08982c255dbc4e588499cc820871c7/integration/cake/keys/lib/ucsn_lab/ws03/vault.dart) · [Futtatható S05-próbák](../../simulations/computational/system_lab/test_v2_node.py)

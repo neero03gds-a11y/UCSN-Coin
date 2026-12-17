@@ -21,7 +21,7 @@ PROFILE = "q15-active48-v2-lab-v1"
 
 def check_policy(policy, scenario):
     require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement"}
-            and policy.get("settlement", settlement.PROFILE) == settlement.PROFILE
+            and policy.get("settlement", settlement.LEGACY) in (settlement.LEGACY, settlement.NATIVE)
             and uint(policy["ops"]) and policy["ops"] < 2**64, "invalid payment policy")
     keys = policy["owners"]
     require(isinstance(keys, list) and len(keys) == len(scenario["opening"]), "one public key per account required")

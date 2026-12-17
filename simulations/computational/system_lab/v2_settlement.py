@@ -3,17 +3,28 @@ from h3_wallet_replica import digest
 from model import require
 from v2_rounds import signature, verify
 
-PROFILE = "network-v1"
+LEGACY = "network-v1"
+NATIVE = "network-v2"
+PROFILE = NATIVE
 DOMAIN = "UCSN-S05-network-settlement-v1"
 PHASES = ("hold", "debit", "credit")
 
 
 def statements(network, body, root):
-    proof, = body["payload"]["proofs"]
+    if body.get("profile") == NATIVE:
+        # The proposal contains proposed terms only. Each statement commits to the actual
+        # operation and its predecessor, independently of which two voters signed it.
+        order = body["payload"]["payment"]
+        total = order["amount"] + order["fee"] + order["ops"]
+        commands = {"hold": [order["source"], total], "debit": [order["source"], total],
+                    "credit": [order["destination"], order["amount"]]}
+    else:
+        proof, = body["payload"]["proofs"]
+        commands = {phase: proof[phase]["command"] for phase in PHASES}
     previous = digest(body["input"]["external_payment"])
     result = {}
     for phase in PHASES:
-        message = [DOMAIN, network, body["height"], body["prev"], root, phase, previous, proof[phase]["command"]]
+        message = [DOMAIN, network, body["height"], body["prev"], root, phase, previous, commands[phase]]
         result[phase] = message
         previous = digest(message)
     return result

@@ -1,5 +1,7 @@
 # Standalone R2-P9 v2 node
 
+The current S05 payment trial uses the [`network-v2` profile with independent voter certificates](#native-settlement).
+
 [Magyar](S05_NODE.md) · [Sprint](SPRINTS.en.md#s05) · [Executable test](../../simulations/computational/system_lab/test_v2_node.py)
 
 Each process generates an Ed25519 identity on first start and maintains its own SQLite journal. Bootstrap takes the genesis parameters, exactly three voter public keys and one or more peer endpoints. Each node signs its request for the next checkpoint. The serving peer signs the response, binding it to that request and its nonce.
@@ -95,7 +97,7 @@ These trials cover crash, restart and delayed delivery with three fixed voters. 
 <a id="network-settlement"></a>
 ## Network certificates for hold, debit and credit
 
-Set `"settlement": "network-v1"` inside the `payments` object for a new S05 payment network. Use the same configuration on all three voters and the reader. The profile contributes to the network ID and requires fresh data directories. Existing networks can continue with their original configuration and journals. Clients use the same `sign-payment` and `submit` commands.
+To reproduce the earlier trial, set `"settlement": "network-v1"` inside the `payments` object. Use the same configuration on all three voters and the reader. The profile contributes to the network ID and requires fresh data directories. Existing networks can continue with their original configuration and journals. Clients use the same `sign-payment` and `submit` commands.
 
 The voters first select one proposed block. Each checks the owner-signed instruction, the three proposed operations and the resulting balances. Hold, debit and credit then each require a separate quorum of at least two distinct voter Ed25519 signatures. Each signature binds the network, checkpoint, operation and previous step. The node persists its signature before forwarding it. The `settlement` field of the `get` response contains the signatures for all three operations.
 
@@ -121,3 +123,24 @@ The uninterrupted control and interrupted run used the same genesis, test identi
 | B joined, followed by a reader with an empty database | On all four nodes the entire finalized block and every account's posted, reserved and available balances matched the control. Only then did the client retry. Each node returned the control's final receipt and retained the same balances. |
 
 The control also exposed a one-way synchronization gap. A voter that had received a final certificate on another link could already be requesting the next height from a peer still waiting for that certificate. In this case S05 periodically reads the peer's signed status and sends its first missing finalized checkpoint. An independent regression test recovered two missing blocks on an inbound-only voter. All trials ran on one host, with separate processes and databases. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="native-settlement"></a>
+## Building blocks from owner and network signatures
+
+Set `"settlement": "network-v2"` inside `payments` for a new S05 trial network. The network ID includes the profile. All participants start from new data directories with the same configuration. Existing `network-v1` configurations continue to operate with their own networks and journals.
+
+The producer builds a proposal from the owner's Ed25519-signed instruction. Each voter reproduces R2-P9 parent selection from its own finalized history and the instruction. It recomputes the block contents, fees and projected ledger state and checks the proof of work against the lane target. The proposal contains no lab-generated ordering, hold, debit or credit certificates.
+
+The finalized record carries the selected proposal alongside independent node signatures in its `settlement` field. Hold and debit bind the sender and total charge, credit binds the recipient and transferred amount. Every step binds the network, instruction, candidate and preceding step. Posting requires two distinct voter signatures for each of the three steps. Different valid voter pairs can attest to the same candidate, so the block identifier refers to that candidate.
+
+| Fresh observer with its own key | Result |
+|---|---|
+| With lab proof generation disabled, a peer delivers a certified hold and one debit signature over TCP. | Duplicate delivery and an offline restart preserve the 1,005,005-atom hold. The posted recipient balance is zero. |
+| The second debit signature and then the first credit signature arrive. | Debit is certified. The observer retains the hold while waiting for the second credit signature. |
+| The full certificate arrives, then both certificate delivery and client submission repeat. | One finalized block, one debit, one credit. The sender has 3,994,995 atoms, the recipient has 1,000,000 and all holds are cleared. All three voters and the observer agree on the block, every balance and the receipt. |
+
+### First trial with the WS03 wallet
+
+Two disposable accounts were created in the standalone WS03 Linux key screen. Both passed its local signing challenge. The test decoded the two public identifiers copied from the screen and assigned their Ed25519 keys to two accounts at S05 genesis. An S05 test sender transferred 100,000 and 250,000 atoms to the respective accounts. These were their final balances after retry and two-block reader catch-up. Only the public recipient identifiers are included in the executable fixture.
+
+WS03 currently signs a local proof of key possession through `signChallenge`. A wallet-originated transfer trial needs a separate S05 payment signing operation after unlock and review of the recipient, amount, commission and operating fee, followed by receipt retrieval from a node. The trial above verified receipt of funds on the nodes. [Wallet key store](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/2bc4f55c1b08982c255dbc4e588499cc820871c7/integration/cake/keys/lib/ucsn_lab/ws03/vault.dart) · [Executable S05 tests](../../simulations/computational/system_lab/test_v2_node.py)
