@@ -58,8 +58,13 @@ jobs:
         shell: bash
         run: |
           test -f docs/prototype/S05_TESTNET.md
-          python -m venv ../venv
-          if [[ "$RUNNER_OS" == Windows ]]; then py="$PWD/../venv/Scripts/python.exe"; else py="$PWD/../venv/bin/python"; fi
+          # Windows venv launchers can leave the actual node alive when the published test kills its parent.
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            py=python
+          else
+            python -m venv ../venv
+            py="$PWD/../venv/bin/python"
+          fi
           "$py" -m pip install -r simulations/computational/system_lab/requirements.txt
           cd simulations/computational/system_lab
           "$py" -B - <<'PY'

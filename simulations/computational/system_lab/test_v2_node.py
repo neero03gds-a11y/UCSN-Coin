@@ -67,7 +67,14 @@ class Standalone(unittest.TestCase):
     @staticmethod
     def stop(proc):
         if proc.poll() is None:
-            proc.kill()
+            if sys.platform == "win32" and sys.prefix != sys.base_prefix:
+                # The Windows venv executable launches a child that owns the database and socket.
+                result = subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                                        capture_output=True, timeout=10)
+                if result.returncode and proc.poll() is None:
+                    result.check_returncode()
+            else:
+                proc.kill()
         proc.wait(timeout=5)
 
     def call(self, port, op="status", **fields):

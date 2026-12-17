@@ -23,12 +23,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r simulations/computational/system_lab/requirements.txt
-      - working-directory: simulations/computational/system_lab
-        run: >-
-          python -B -m unittest -v
-          test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart
-          test_v2_node.Standalone.test_native_proposal_empty_reader_waits_for_debit_quorum
+      - name: Install and test the node in a clean Python environment
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/s05-venv"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            py="$(cygpath -u "$RUNNER_TEMP")/s05-venv/Scripts/python.exe"
+          else
+            py="$RUNNER_TEMP/s05-venv/bin/python"
+          fi
+          "$py" -m pip install -r simulations/computational/system_lab/requirements.txt
+          cd simulations/computational/system_lab
+          "$py" -B -m unittest -v \
+            test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart \
+            test_v2_node.Standalone.test_native_proposal_empty_reader_waits_for_debit_quorum
   pool:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
