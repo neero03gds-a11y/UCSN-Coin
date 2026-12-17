@@ -246,12 +246,12 @@ class Journal:
 
 class CheckpointReplay:
     """Derive the checkpoint body from signed inputs and a verified local prefix."""
-    def __init__(self, scenario, variant, path, stack, *, original=None):
+    def __init__(self, scenario, variant, path, stack, *, original=None, owners=None):
         self.scenario, self.variant = scenario, variant
         self.legacy_anchor = digest([DOMAIN, variant, original or scenario])
         self.engine = opening(scenario, variant=variant)
         self.prev, self.order_root = anchor(scenario, variant), batch.GENESIS
-        self.runtime = i1.Runtime(len(scenario["opening"]), max(1, len(scenario["blocks"])))
+        self.runtime = i1.Runtime(len(scenario["opening"]), max(1, len(scenario["blocks"])), owners=owners)
         self.finalized = Finalized()
         manifest = identity(scenario, variant)
         mode = "dag2" if variant == "dag2" else "r2"

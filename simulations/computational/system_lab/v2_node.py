@@ -17,6 +17,7 @@ from h3_transfer_proofs import payment_network
 from h3_wallet_replica import decode, digest, encode
 from model import require
 from system_address import identity
+import v2_payment as payment
 
 VERSION = "ucsn-s05-r2_v2-1"
 LIMIT = 4 * 1024 * 1024
@@ -57,7 +58,7 @@ def verify(member, message, value):
 
 def load_config(path):
     config = decode(path.read_bytes())
-    require(set(config) == {"version", "genesis", "voters"} and config["version"] == VERSION,
+    require({"version", "genesis", "voters"} <= set(config) <= {"version", "genesis", "voters", "payments"} and config["version"] == VERSION,
             "wrong v2 configuration")
     voters = config["voters"]
     require(isinstance(voters, list) and len(voters) == len(set(voters)) == 3, "three distinct voters required")
@@ -66,16 +67,24 @@ def load_config(path):
     genesis = config["genesis"]
     require({"policy", "opening"} <= genesis.keys() <= {"policy", "opening", "work_profile", "time_unit"},
             "expected genesis parameters without future blocks")
-    return dict(genesis, blocks=[]), sorted(voters)
+    if "payments" in config:
+        payment.check_policy(config["payments"], genesis)
+    return dict(genesis, blocks=[]), sorted(voters), config.get("payments")
 
 
 class Node:
     def __init__(self, directory, config, stack):
         self.key = local_key(directory)
         self.member = public(self.key)
-        self.scenario, self.voters = load_config(config)
+        self.scenario, self.voters, self.policy = load_config(config)
         manifest = identity(self.scenario, "r2_v2")
-        self.network = digest([VERSION, manifest, self.voters])
+        binding = [VERSION, manifest, self.voters]
+        if self.policy is not None:
+            binding.extend([payment.DOMAIN, self.policy])
+        self.network = digest(binding)
+        self.owners = None if self.policy is None else {
+            n: payment.Owner(key, self.network, self.policy, n) for n, key in enumerate(self.policy["owners"])}
+        self.submission = asyncio.Lock()
         stack.enter_context(payment_network(manifest))
         lock = stack.enter_context(closing(sqlite3.connect(directory / "running.lock", timeout=0)))
         lock.execute("BEGIN EXCLUSIVE")
@@ -106,14 +115,14 @@ class Node:
 
     def restore(self):
         self.cache.close()
-        self.replay = CheckpointReplay(self.scenario, "r2_v2", ":memory:", self.cache)
+        self.replay = CheckpointReplay(self.scenario, "r2_v2", ":memory:", self.cache, owners=self.owners)
         self.height, self.tip, self.block = 0, anchor(self.scenario, "r2_v2"), None
         self.balances = self.replay.engine.balances()
         self.staged = None
         for height, root, raw in self.log.records():
             record = decode(raw)
             require(height == self.height + 1 and root == digest(record["body"]), "invalid local journal")
-            check_lab_finality(root, record["source_votes"])
+            self.check_source(record["body"], root, record["source_votes"])
             self.quorum(root, record["votes"])
             self.derive(record["body"], root)
             self.advance(record["body"], root)
@@ -122,6 +131,14 @@ class Node:
     def derive(self, body, root):
         require(type(body["height"]) is int and body["height"] == self.height + 1 and body["prev"] == self.tip,
                 "disconnected checkpoint")
+        if self.owners is not None:
+            witness = body["input"]["external_payment"]
+            expected_input = payment.block_input(witness, self.replay.engine.last, self.replay.engine.unit)
+            require(encode(body["input"]) == encode(expected_input) and not body.get("siblings")
+                    and body["payload"] is not None and not body["rejected"], "invalid direct payment block")
+            req = self.authorize(witness)
+            batch = decode(body["batch"]["value"])
+            require(batch == [dict(request=req, signature=witness)], "payment differs from signed order")
         expected = self.replay.derive(body["height"], body["payload"], body.get("siblings", []),
                                       body["batch"], body["rejected"], block=body["input"])
         require(encode(expected) == encode(body) and self.replay.prev == root, "invalid v2 checkpoint")
@@ -144,7 +161,7 @@ class Node:
     def receive(self, body, votes, source_votes, *, local=False):
         require(len(encode(body)) <= LIMIT - 8192, "checkpoint exceeds S05 frame limit")
         root = digest(body)
-        check_lab_finality(root, source_votes)
+        self.check_source(body, root, source_votes)
         members = set() if local else self.votes(root, votes)
         if body["height"] <= self.height:
             row = self.log.db.execute("SELECT root FROM commits WHERE height=?", (body["height"],)).fetchone()
@@ -183,16 +200,70 @@ class Node:
             self.restore()
             raise
 
+    def authorize(self, witness):
+        require(self.owners is not None, "direct payments are disabled on this network")
+        source = witness["intent"]["source"]
+        require(type(source) is int and source in self.owners, "unknown payment owner")
+        return self.owners[source].check(witness)
+
+    def check_source(self, body, root, proof):
+        if self.owners is None:
+            check_lab_finality(root, proof)
+            return
+        witness = body["input"]["external_payment"]
+        self.authorize(witness)
+        intent = witness["intent"]
+        require(intent["prev"] == body["prev"] and intent["height"] == body["height"], "payment anchor mismatch")
+        verify(self.voters[intent["producer"]], [payment.DOMAIN, "candidate", self.network, root], proof)
+
+    def previous_receipt(self, witness):
+        height = witness["intent"]["height"]
+        packet = self.packet(height)
+        if packet is None:
+            return None
+        body = packet["body"]
+        if body["input"]["external_payment"]["intent"] != witness["intent"]:
+            require(height <= self.height, "another payment occupies this height")
+            return dict(status="not-included", height=height, checkpoint=digest(body),
+                        payment=digest([payment.DOMAIN, witness["intent"]]))
+        return payment.receipt(body, "finalized" if height <= self.height else "pending")
+
+    async def submit(self, request):
+        require(request["network"] == self.network, "foreign network")
+        witness = request["payment"]
+        r = self.authorize(witness)
+        intent = witness["intent"]
+        async with self.submission:
+            prior = self.previous_receipt(witness)
+            if prior:
+                return prior
+            require(self.member == self.voters[intent["producer"]], "submit to the signed producer")
+            require(intent["prev"] == self.tip and intent["height"] == self.height + 1, "stale payment anchor")
+            require(r["amount"] + r["fee"] + r["ops"] <= self.balances[r["source"]], "insufficient funds")
+            body = await asyncio.to_thread(payment.build, self.scenario, self.owners, self.log.records(), witness)
+            # Other peers can finalize while work is in progress.
+            prior = self.previous_receipt(witness)
+            if prior:
+                return prior
+            proof = signature(self.key, [payment.DOMAIN, "candidate", self.network, digest(body)])
+            self.receive(body, [], proof, local=True)
+            return self.previous_receipt(witness)
+
     def handle(self, request):
         require(request["network"] == self.network, "foreign network")
         op = request["op"]
         if op == "status":
             return dict(height=self.height, checkpoint=self.tip, block=self.block, balances=self.balances)
+        if op == "payment-info":
+            require(self.policy is not None and self.member in self.voters, "no direct payment producer here")
+            return dict(network=self.network, height=self.height + 1, prev=self.tip,
+                        producer=self.voters.index(self.member), ops=self.policy["ops"])
         if op == "get":
             verify(request["requester"], [VERSION, "get", self.network, request["nonce"], request["height"]],
                    request["signature"])
             return self.packet(request["height"])
         if op == "offer":
+            require(self.owners is None, "this network requires owner-signed payments")
             require(self.member in self.voters, "only configured voters propose")
             record = request["record"]
             body = record["body"]
@@ -223,7 +294,7 @@ async def call(address, network, op, *, requester=None, **args):
     if requester is not None:
         request.update(requester=public(requester), signature=signature(
             requester, [VERSION, "get", network, nonce, args["height"]]))
-    async with asyncio.timeout(8):
+    async with asyncio.timeout(120 if op == "submit" else 8):
         reader, writer = await asyncio.open_connection(*address, limit=LIMIT)
         try:
             writer.write(encode(request) + b"\n")
@@ -241,10 +312,10 @@ async def call(address, network, op, *, requester=None, **args):
 async def serve(node, listen, peers):
     async def connected(reader, writer):
         try:
-            async with asyncio.timeout(8):
+            async with asyncio.timeout(120):
                 try:
-                    request = decode(await reader.readline())
-                    data = node.handle(request)
+                    request = decode(await asyncio.wait_for(reader.readline(), timeout=8))
+                    data = await node.submit(request) if request["op"] == "submit" else node.handle(request)
                     msg = [VERSION, "reply", digest(request), digest(data)]
                     reply = dict(member=node.member, data=data, signature=signature(node.key, msg))
                 except INVALID as exc:
@@ -290,21 +361,38 @@ def main(argv=None):
     start.add_argument("--config", type=Path, required=True)
     start.add_argument("--listen", type=endpoint, default=("127.0.0.1", 0))
     start.add_argument("--peer", type=endpoint, action="append", default=[])
-    for action in ("status", "offer"):
+    sign = sub.add_parser("sign-payment", help="sign the producer quote offline using a raw Ed25519 seed file")
+    sign.add_argument("--key", type=Path, required=True)
+    sign.add_argument("--quote", type=Path, required=True)
+    for field in ("source", "destination", "amount"):
+        sign.add_argument("--" + field, type=int, required=True)
+    sign.add_argument("--bps", type=int, default=50)
+    for action in ("status", "offer", "payment-info", "submit"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--connect", type=endpoint, required=True)
         cmd.add_argument("--network", required=True)
         if action == "offer":
             cmd.add_argument("--dir", type=Path, required=True)
             cmd.add_argument("record", type=Path)
+        if action == "submit":
+            cmd.add_argument("payment", type=Path)
     args = cli.parse_args(argv)
     if args.action == "key":
         print(public(local_key(args.dir)))
+    elif args.action == "sign-payment":
+        quote = decode(args.quote.read_bytes())
+        intent = {k: quote[k] for k in ("network", "height", "prev", "ops", "producer")}
+        intent.update(source=args.source, destination=args.destination, amount=args.amount,
+                      bps=args.bps, nonce=secrets.token_hex(16))
+        key = Ed25519PrivateKey.from_private_bytes(args.key.read_bytes())
+        print(encode(dict(intent=intent, sig=signature(key, [payment.DOMAIN, intent]))).decode())
     elif args.action == "serve":
         with ExitStack() as stack:
             asyncio.run(serve(Node(args.dir, args.config, stack), args.listen, args.peer))
     else:
         fields = {}
+        if args.action == "submit":
+            fields["payment"] = decode(args.payment.read_bytes())
         if args.action == "offer":
             record = decode(args.record.read_bytes())
             key = local_key(args.dir)

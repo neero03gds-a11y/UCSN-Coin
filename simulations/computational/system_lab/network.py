@@ -118,9 +118,9 @@ class Protocol:
     time_unit = "s"
     order_type = batch.Node
 
-    def __init__(self, stack, path, variant, epochs, fault, wallet_count, voter_dir=None, *, settlement_path=None):
+    def __init__(self, stack, path, variant, epochs, fault, wallet_count, voter_dir=None, *, settlement_path=None, owners=None):
         require(variant in VARIANTS, "unknown variant")
-        self.runtime = i1.Runtime(wallet_count, epochs)
+        self.runtime = i1.Runtime(wallet_count, epochs, owners=owners)
         self.mesh = Mesh(variant, fault)
         self.path = path if settlement_path is None else settlement_path
         self.requests = self.runtime.requests
@@ -203,10 +203,11 @@ class Protocol:
         require(len(set(times)) == 1, "clock divergence")
         return times
 
-    def agree(self, epoch, requests):
+    def agree(self, epoch, requests, *, witnesses=None):
         self.requests.update(requests)
         for j, r in requests.items():
-            body = decode(request_proof(self.runtime.owners[r["source"]], r))
+            body = (dict(request=r, signature=witnesses[j]) if witnesses is not None else
+                    decode(request_proof(self.runtime.owners[r["source"]], r)))
             for n in old.MEMBERS:
                 self.mesh.message(USER, (32 + r["source"]) % len(self.mesh.base), n, body,
                                   lambda p, n=n: self.dispatch(self.replicas, self.replicas[n].ingest(p)))

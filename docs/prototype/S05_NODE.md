@@ -42,4 +42,35 @@ A kontroll három lezárást állított elő a 48 blokkos nehézségállítássa
 
 A hibás újraszámolt állapotot két érvényes csomóponti aláírás mellett is elutasította a fogadó. Az ismételt beadás változatlanul hagyta a végleges állapotot.
 
-**Hatókör.** Ebben a próbában a fizetési és bányászati bemenetet a meglévő v2 laborfuttató állította elő, a belső fizetési igazolások a labor kulcsformátumát használják. Az önálló csomópontok hálózati hitelesítése és szavazása saját kulcsokkal működik. Az S05 következő része az új, külső kulccsal aláírt utalás fogadása és végigvitele az önálló csomópontokon. A próba egy gépen, kézzel megadott társcímekkel futott.
+**Hatókör.** Ebben a próbában a fizetési és bányászati bemenetet a meglévő v2 laborfuttató állította elő, a belső fizetési igazolások a labor kulcsformátumát használják. Az önálló csomópontok hálózati hitelesítése és szavazása saját kulcsokkal működik. A következő próbában már közvetlenül egy önálló csomópont kapta meg a külső aláírást. A próba egy gépen, kézzel megadott társcímekkel futott.
+
+<a id="direct-payment"></a>
+## Közvetlenül beadott, tulajdonosi kulccsal aláírt utalás
+
+A küldő a saját gépén Ed25519-kulccsal aláírja a hálózatazonosítót, az előző lezárást, a következő magasságot, a választott termelő sorszámát, a két számlát, az összeget, a jutalékkulcsot, az üzemeltetési díjat és az egyszeri azonosítót. A termelő megépíti a v2 blokkjelöltet a saját, véglegesített előzményeiből. A fizetési bizonyíték az eredeti tulajdonosi aláírást tartalmazza. Ezt a többi csomópont a könyvelés és a későbbi felzárkózás során is ellenőrzi.
+
+Az első tartós szavazat után a nyugta állapota `pending`. Ekkor a végleges egyenlegek még változatlanok. Két külön csomóponti szavazattal a nyugta `finalized` lesz. Ugyanannak az aláírt utalásnak az újraküldése a véglegesítés után bármelyik felzárkózott csomóponton azonos pénzügyi nyugtát ad.
+
+**Beállítás.** Külön tesztháló konfigurációjában a `genesis.work_profile` értéke `q15-active48-v2-lab-v1`. A felső szintű `payments.owners` lista a számlák sorrendjében tartalmazza a 32 bájtos Ed25519 nyilvános kulcsokat kisbetűs hexadecimális alakban. A `payments.ops` az egy utalásra vonatkozó tesztdíj atomban. Ez a beállítás a nyilvános kulcsokkal együtt része a hálózatazonosítónak. Új adatkönyvtárakkal indítsuk a hálózatot. A korábbi konfigurációval továbbra is fut az exportált lezárások próbája.
+
+Az alábbi példában a 3-as számla 1 000 000 atomot küld a 4-esnek, az alapértelmezett 0,5%-os jutalékkal. A `NETWORK` helyére a csomópont által kiírt hálózatazonosító kerül. A külső aláíráshoz a küldő gépén lévő 32 bájtos bináris Ed25519-mag kell. A beadás csak a kész aláírt üzenetet továbbítja.
+
+```sh
+python ucsn.py node payment-info --connect 127.0.0.1:7401 --network NETWORK > quote.json
+python ucsn.py node sign-payment --quote quote.json --key sender.seed --source 3 --destination 4 --amount 1000000 > signed.json
+python ucsn.py node submit --connect 127.0.0.1:7401 --network NETWORK signed.json
+```
+
+**Mérés.** Három szavazó és egy üres adatkönyvtárból induló csomópont futott, külön folyamatokban, egy gépen. Az első utalásnál a kliens a válasz előtt lezárta a TCP-kapcsolatot. A termelőt az első tartós szavazat után leállítottuk. Újraindítás után két szavazó véglegesítette az utalást. A második, ellenkező irányú utalást egy másik szavazó kapta. Mindkét esetben 5 atom volt az üzemeltetési díj.
+
+| Végleges állapot | 3-as számla, atom | 4-es számla, atom |
+|---|---:|---:|
+| Indulás | 5 000 000 | 0 |
+| 1 000 000 atom átutalása a 4-esnek, 5 000 atom jutalék | 3 994 995 | 1 000 000 |
+| 400 000 atom visszautalása, 2 000 atom jutalék | 4 394 995 | 597 995 |
+
+Az új és az újraindított csomópont blokkazonosítója és összes egyenlege is egyezett. A módosított címzett, a másik számla aláírása és az elégtelen fedezet elutasítást kapott. Egy hibás tulajdonosi igazolást vagy könyvelési eredményt tartalmazó lezárást két érvényes csomóponti aláírással is elutasított a visszajátszás.
+
+Két elkülönített szavazóhoz ugyanarra a lezárásra 3 000 000, illetve 4 000 000 atomos megbízás érkezett az 5 000 000 atomos számláról. Egyenként mindkettőnek volt fedezete. A harmadik szavazó a 4 000 000 atomos jelöltet kapta meg először. Újracsatlakozáskor mindhárom csomópont ennél az egy terhelésnél maradt. A másik megbízás újrabeadásakor a válasz `not-included` és a tényleges lezárás azonosítója volt.
+
+**A próba határa.** Ez a fejlesztői változat egy normál utalást kezel lezárásonként, rögzített üzemeltetési díjjal, laborórával és helyi BTC-AuxPoW-munkával. A foglalási, terhelési és jóváírási belső igazolásokat a termelő a meglévő L2-laborlogikával építi. A küldő saját aláírása és a véglegesítő csomópontok szavazatai már független kulcsokról érkeznek. Több egyidejű, különböző jelölt kezelésénél még nyitott a továbbhaladás, ha mindhárom szavazó más jelöltre rögzítette az első szavazatát.

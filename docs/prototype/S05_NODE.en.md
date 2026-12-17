@@ -42,4 +42,35 @@ The control produced three checkpoints using the 48-block difficulty window and 
 
 A state that diverged from local replay was rejected even with two valid node signatures. Resubmission preserved the finalized state.
 
-**Scope.** The existing v2 lab producer provided payment and mining inputs. The inner payment certificates retain their lab key format. The standalone nodes authenticate network messages and cast votes using individual private keys. End-to-end processing of new, externally signed transfers by the standalone nodes remains an S05 task. This test ran on one machine with explicitly configured peer endpoints.
+**Scope.** The existing v2 lab producer provided payment and mining inputs. The inner payment certificates retain their lab key format. The standalone nodes authenticate network messages and cast votes using individual private keys. The following trial submitted an externally signed transfer directly to a standalone node. This test ran on one machine with explicitly configured peer endpoints.
+
+<a id="direct-payment"></a>
+## Submitting an owner-signed payment to a node
+
+The sender signs the network ID, predecessor, next height, producer slot, source and destination accounts, amount, commission rate, operating fee and nonce with an external Ed25519 key. The receiving producer builds a mined v2 candidate from its own finalized history. The payment proof carries the original owner signature. Peers verify that signature during settlement and catch-up.
+
+The first durable vote returns a `pending` receipt. Final balances stay unchanged until two distinct nodes sign the checkpoint. Resubmission of the original envelope to any caught-up node then returns the same `finalized` financial receipt.
+
+**Configuration.** Use a separate development network with `genesis.work_profile` set to `q15-active48-v2-lab-v1`. Add a top-level `payments.owners` list of 32-byte lowercase hex Ed25519 public keys in opening-account order and an integer `payments.ops` fee in atoms. Both are bound to the network ID. Start the new network with fresh data directories. Existing configurations continue to accept exported lab checkpoints.
+
+The commands below transfer 1,000,000 atoms from account 3 to account 4 with the default 0.5% commission. Substitute the network ID printed at startup for `NETWORK`. The external signing command reads a raw 32-byte Ed25519 seed on the sender's machine. Submission sends only the signed envelope.
+
+```sh
+python ucsn.py node payment-info --connect 127.0.0.1:7401 --network NETWORK > quote.json
+python ucsn.py node sign-payment --quote quote.json --key sender.seed --source 3 --destination 4 --amount 1000000 > signed.json
+python ucsn.py node submit --connect 127.0.0.1:7401 --network NETWORK signed.json
+```
+
+**Trial.** Three voters and an initially empty node ran in separate processes on one host. The first client closed its TCP connection before reading the reply. The producer stopped after persisting its first vote. Two nodes finalized on restart. A different producer built the second payment in the opposite direction. Each payment incurred an operating fee of 5 atoms.
+
+| Final state | Account 3, atoms | Account 4, atoms |
+|---|---:|---:|
+| Opening | 5,000,000 | 0 |
+| 1,000,000 sent to account 4, commission 5,000 | 3,994,995 | 1,000,000 |
+| 400,000 sent back, commission 2,000 | 4,394,995 | 597,995 |
+
+The restarted and fresh nodes agreed on the final block and every balance. A changed destination, wrong owner key and insufficient funds were rejected. A checkpoint with a bad owner proof or incorrect ledger result was rejected on replay even with two valid node signatures.
+
+Two isolated voters received competing instructions for 3,000,000 and 4,000,000 atoms at the same height from an account holding 5,000,000 atoms. Each had sufficient funds in isolation. The third voter saw the 4,000,000-atom proposal first. After reconnect all three nodes retained that single debit. Retrying the other instruction returned `not-included` and the actual checkpoint ID.
+
+**Scope.** This implementation handles one ordinary transfer per checkpoint, a configured operating fee, the lab clock and local BTC-AuxPoW work. The producer constructs inner hold, debit and credit certificates with the existing L2 lab protocol. The sender and the network finalizers use independent keys. Concurrent proposals still require a progress mechanism when all three voters persist different first choices at the same height.

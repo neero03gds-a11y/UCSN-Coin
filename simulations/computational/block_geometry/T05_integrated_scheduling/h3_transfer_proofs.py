@@ -62,7 +62,12 @@ class ProofVerifier:
         if min(r["tx"],r["source"],r["destination"],r["fee"],r["ops"])<0 or r["amount"]<=0:return None
         if r["source"] not in self.members or r["destination"] not in self.members:return None
         if r["source"] not in self.owner_keys:return None
-        if not hmac.compare_digest(request_signature(self.owner_keys[r["source"]],r),p["signature"]):return None
+        owner = self.owner_keys[r["source"]]
+        if hasattr(owner, "verify_request"):
+            if not owner.verify_request(r, p["signature"]):
+                return None
+        elif type(p["signature"]) is not str or not hmac.compare_digest(request_signature(owner,r),p["signature"]):
+            return None
         if not self.fee_policy(r):return None
         return r
     def certified(self,proof,kind):

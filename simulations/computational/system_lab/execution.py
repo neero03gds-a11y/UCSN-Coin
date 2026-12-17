@@ -14,10 +14,10 @@ from h3_l2_canonical import RefVerifier, Store
 
 
 class Runtime:
-    def __init__(self, count, epochs):
+    def __init__(self, count, epochs, *, owners=None):
         require(count >= 3 and epochs > 0, "missing producers or epochs")
         self.epochs = epochs
-        self.owners = {w: f"l2-test-owner-{w}".encode() for w in range(count)}
+        self.owners = owners if owners is not None else {w: f"l2-test-owner-{w}".encode() for w in range(count)}
         self.roster = {w: MEMBERS for w in self.owners}
         self.requests = {}
         self.proofs = ProofVerifier(self.roster, KEYS, self.owners, self.fee_policy)

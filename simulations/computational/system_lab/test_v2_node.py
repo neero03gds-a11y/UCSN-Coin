@@ -3,6 +3,7 @@ import asyncio
 from contextlib import ExitStack
 from copy import deepcopy
 import json
+import socket
 from pathlib import Path
 import subprocess
 import sys
@@ -120,6 +121,151 @@ class Standalone(unittest.TestCase):
         _, fresh_port, fresh_key = self.start("fresh", [pr])
         self.assertNotIn(fresh_key, [key, *self.voters])
         self.assertEqual(self.wait(fresh_port, 3), final)
+
+    def enable_payments(self):
+        keys = [v2.Ed25519PrivateKey.generate() for _ in self.scenario["opening"]]
+        config = json.loads(self.config.read_bytes())
+        # Use funded sender and recipient accounts distinct from all three mining reward slots.
+        config["genesis"]["opening"][3:] = [[0, 5000000], [0, 0]]
+        config["payments"] = dict(owners=list(map(v2.public, keys)), ops=5)
+        self.config.write_text(json.dumps(config))
+        return keys
+
+    def sign_payment(self, port, key, amount, *, source=3, destination=4):
+        quote = json.loads(command("node", "payment-info", "--connect", f"127.0.0.1:{port}",
+                                   "--network", self.network))
+        # Only the signing client opens the seed file. Node processes receive the signed envelope.
+        (self.root / "quote").write_text(json.dumps(quote))
+        (self.root / "external.seed").write_bytes(key.private_bytes_raw())
+        return json.loads(command("node", "sign-payment", "--quote", self.root / "quote",
+                                  "--key", self.root / "external.seed", "--source", source,
+                                  "--destination", destination, "--amount", amount))
+
+    def test_owner_payment_over_tcp_and_recovery(self):
+        keys = self.enable_payments()
+        a, pa, _ = self.start(0)
+        genesis = self.call(pa)
+        w = self.sign_payment(pa, keys[3], 1000000)
+        original = deepcopy(w)
+        wrong = self.sign_payment(pa, keys[4], 1000000)
+        changed = deepcopy(w)
+        changed["intent"]["destination"] = 1
+        for bad in (wrong, changed):
+            with self.assertRaisesRegex(ValueError, "signature"):
+                self.call(pa, "submit", payment=bad)
+        costly = self.sign_payment(pa, keys[3], 5000000)
+        with self.assertRaisesRegex(ValueError, "insufficient funds"):
+            self.call(pa, "submit", payment=costly)
+        self.assertEqual(self.call(pa), genesis)
+
+        # Send over TCP and close before reading any reply.
+        with socket.create_connection(("127.0.0.1", pa)) as sock:
+            sock.sendall(v2.encode(dict(network=self.network, op="submit", nonce="lost", payment=w)) + b"\n")
+        deadline = time.monotonic() + 10
+        while self.call(pa, "get", requester=keys[4], height=1) is None:
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(.04)
+        pending = self.call(pa, "submit", payment=w)
+        self.assertEqual(pending["status"], "pending")
+        self.assertEqual(self.call(pa), genesis)
+        with self.assertRaisesRegex(ValueError, "another payment"):
+            self.call(pa, "submit", payment=self.sign_payment(pa, keys[3], 2000000))
+        self.stop(a)
+        b, pb, _ = self.start(1, [pa])
+        a, _, _ = self.start(0, [pb], pa)
+        first = self.wait(pa, 1)
+        self.assertEqual(first, self.wait(pb, 1))
+        self.assertEqual(first["balances"][3:], [3994995, 1000000])
+        confirmed = self.call(pb, "submit", payment=w)
+        self.assertEqual(confirmed, dict(pending, status="finalized"))
+        self.assertEqual((confirmed["commission"], confirmed["operations"], confirmed["debit"]), (5000, 5, 1005005))
+        packet = self.call(pb, "get", requester=keys[4], height=1)
+        self.assertEqual(packet["body"]["payload"]["proofs"][0]["request"]["signature"], original)
+        self.assertEqual(len({v["member"] for v in packet["votes"]}), 2)
+
+        c, pc, _ = self.start(2, [pb])
+        self.assertEqual(self.wait(pc, 1), first)
+        # Second, independently built candidate on another voter after network catch-up.
+        follow_up = self.sign_payment(pb, keys[4], 400000, source=4, destination=3)
+        f = self.root / "signed.json"
+        f.write_text(json.dumps(follow_up))
+        submitted = json.loads(command("node", "submit", "--connect", f"127.0.0.1:{pb}", "--network",
+                                       self.network, f))
+        self.assertEqual(submitted["debit"], 402005)
+        second = self.wait(pa, 2)
+        self.assertEqual(self.wait(pb, 2), second)
+        self.assertEqual(self.wait(pc, 2), second)
+        self.assertEqual(second["balances"][3:], [4394995, 597995])
+        self.stop(a)
+        _, resumed, _ = self.start(0, [pb], pa)
+        self.assertEqual(self.wait(resumed, 2), second)
+        _, fresh, _ = self.start("new-payments", [pc])
+        self.assertEqual(self.wait(fresh, 2), second)
+        for port in (resumed, pb, pc, fresh):
+            self.assertEqual(self.call(port, "submit", payment=w), confirmed)
+            self.assertEqual(self.call(port), second)
+
+    def test_two_competing_submissions_only_one_debit(self):
+        keys = self.enable_payments()
+        a, pa, _ = self.start(0)
+        b, pb, _ = self.start(1)
+        wa = self.sign_payment(pa, keys[3], 3000000)
+        wb = self.sign_payment(pb, keys[3], 4000000)
+        ra = self.call(pa, "submit", payment=wa)
+        rb = self.call(pb, "submit", payment=wb)
+        self.assertEqual((ra["status"], rb["status"]), ("pending", "pending"))
+        # Each payment alone is funded. The remaining voter sees B's candidate first.
+        _, pc, _ = self.start(2, [pb])
+        final = self.wait(pc, 1)
+        self.stop(a)
+        self.stop(b)
+        for voter, port in ((0, pa), (1, pb)):
+            self.start(voter, [pc], port)
+            self.assertEqual(self.wait(port, 1), final)
+        self.assertEqual(final["balances"][3:], [979995, 4000000])
+        for port in (pa, pb, pc):
+            self.assertEqual(self.call(port, "submit", payment=wb), dict(rb, status="finalized"))
+            lost = self.call(port, "submit", payment=wa)
+            self.assertEqual((lost["status"], lost["payment"], lost["checkpoint"]),
+                             ("not-included", ra["payment"], final["checkpoint"]))
+            self.assertEqual(self.call(port), final)
+
+    def test_owner_proof_required_on_peer_replay(self):
+        keys = self.enable_payments()
+        _, port, _ = self.start(0)
+        witness = self.sign_payment(port, keys[3], 1000000)
+        self.call(port, "submit", payment=witness)
+        packet = self.call(port, "get", requester=keys[4], height=1)
+        signer = v2.local_key(self.root / "0")
+        other = v2.local_key(self.root / "1")
+        with ExitStack() as stack:
+            replica = v2.Node(self.root / "validating", self.config, stack)
+            def receive(body):
+                root = digest(body)
+                source = v2.signature(signer, [v2.payment.DOMAIN, "candidate", replica.network, root])
+                votes = [dict(member=v2.public(k), signature=v2.signature(k, [v2.VERSION, "vote", replica.network, root]))
+                         for k in (signer, other)]
+                replica.receive(body, votes, source)
+            first = packet["body"]
+            for change in ("signature", "batch", "amount", "state"):
+                bad = deepcopy(first)
+                if change == "signature":
+                    bad["input"]["external_payment"]["sig"] = "00"*64
+                elif change == "batch":
+                    batch = json.loads(bad["batch"]["value"])
+                    batch[0]["signature"] = "00"*32
+                    bad["batch"]["value"] = v2.encode(batch).decode()
+                elif change == "amount":
+                    bad["input"]["payments"][0][3] += 1
+                else:
+                    bad["result"]["normal"] += 1
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    receive(bad)
+                self.assertEqual(replica.height, 0)
+            receive(first)
+            self.assertEqual(replica.balances[3:], [3994995, 1000000])
+            with self.assertRaisesRegex(ValueError, "requires owner-signed"):
+                replica.handle(dict(network=replica.network, op="offer", record=self.records[0]))
 
     def test_tcp_peer_identity_and_network_binding(self):
         _, port, key = self.start(0)
