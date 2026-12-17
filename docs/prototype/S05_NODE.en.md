@@ -108,3 +108,16 @@ A certified hold reduces the sender's available funds by the amount plus commiss
 | In a separate run, the other two voters communicated while the receiver stayed offline. | They certified debit and credit. The returning receiver caught up and returned the same final receipt on resubmission. |
 
 These trials use one transfer per checkpoint and three preconfigured voters. The L2 lab still assembles the inner operation proofs for the proposed block. The network profile requires the independent node certificates during both live settlement and journal replay. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="debit-restart"></a>
+### All three voters stop after certified debit
+
+The uninterrupted control and interrupted run used the same genesis, test identities and signed instruction for 1,000,000 atoms. Each run started with independent empty journals. Before the stop, the test controlled delivery of signed packets over TCP. Voters A and B each held two valid debit signatures. C still had only its own. All three held the same two-signature reservation, and none had signed credit. The test read this evidence back from the three live processes, then killed all three.
+
+| Restart order | Verified result |
+|---|---|
+| C, one message behind, started alone | The proof recovered from disk matched its pre-stop proof. Of the sender's 5,000,000 atoms, 1,005,005 remained reserved. The recipient's posted balance was zero. |
+| A connected to C | The two voters completed the transfer without another client request. One block finalized, leaving the sender with 3,994,995 atoms, the recipient with 1,000,000 and no remaining reservation. |
+| B joined, followed by a reader with an empty database | On all four nodes the entire finalized block and every account's posted, reserved and available balances matched the control. Only then did the client retry. Each node returned the control's final receipt and retained the same balances. |
+
+The control also exposed a one-way synchronization gap. A voter that had received a final certificate on another link could already be requesting the next height from a peer still waiting for that certificate. In this case S05 periodically reads the peer's signed status and sends its first missing finalized checkpoint. An independent regression test recovered two missing blocks on an inbound-only voter. All trials ran on one host, with separate processes and databases. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)

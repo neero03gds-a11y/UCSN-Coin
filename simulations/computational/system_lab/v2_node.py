@@ -508,11 +508,19 @@ async def serve(node, listen, peers):
                     require(packet["body"]["height"] == height, "wrong response height")
                     node.receive(packet["body"], packet["votes"], packet["source_votes"], packet.get("settlement"))
                 if node.network_settlement:
-                    ours = node.packet(height)
+                    send_height = height
+                    # A peer accepting only inbound connections cannot pull a final certificate
+                    # that reached us on another link. Repair its first gap using the signed tip.
+                    if not packet and node.height and turn == 0:
+                        _, state = await call(address, node.network, "status")
+                        peer_height = state["height"]
+                        require(type(peer_height) is int and 0 <= peer_height < 2**63, "invalid peer height")
+                        send_height = min(height, peer_height + 1)
+                    ours = node.packet(send_height)
                     if ours and "settlement" in ours and (packet or {}).get("settlement") != ours["settlement"]:
                         _, reply = await call(address, node.network, "settle", packet=ours)
-                        if node.height < height:
-                            require(reply["body"]["height"] == height, "wrong settlement height")
+                        if node.height < send_height:
+                            require(reply["body"]["height"] == send_height, "wrong settlement height")
                             node.receive(reply["body"], reply["votes"], reply["source_votes"], reply["settlement"])
                 if node.height >= height:
                     continue

@@ -108,3 +108,16 @@ Az igazolt foglalás az összeg, a jutalék és az üzemeltetési díj együttes
 | Külön futásban a másik két szavazó egymással kapcsolatban maradt, amíg a fogadó állt. | A terhelést és a jóváírást ketten igazolták. A visszatérő fogadó felzárkózott, az újrabeadás ugyanazt a végleges nyugtát adta. |
 
 A teszt egy utalást kezel blokkonként, három előre megadott szavazóval. A blokkjelölt belső műveleti bizonyítékait továbbra is az L2-labor állítja össze. A hálózati profilban a könyveléshez a külön csomópontoktól begyűjtött igazolásokat élő feldolgozáskor és napló-visszajátszáskor is ellenőrzi a rendszer. [Futtatható tesztek](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="debit-restart"></a>
+### Mindhárom szavazó leáll az igazolt terhelés után
+
+A kontroll és a megszakított futás ugyanazt a genezist, tesztkulcsokat és aláírt, 1 000 000 atomos megbízást használta. A két futás külön üres naplókból indult. A megszakítás előtt a teszt TCP-n szabályozta az aláírt üzenetek kézbesítését. Az A és B szavazónál már két érvényes terhelési aláírás volt, C-nél még csak a sajátja. Mindhárom ugyanazt a kétaláírásos foglalást látta, jóváírást még senki sem írt alá. Ezt a teszt mindhárom folyamattól visszaolvasta, majd mindhármat leállította.
+
+| Újraindítás sorrendje | Ellenőrzött eredmény |
+|---|---|
+| C, az egy üzenettel lemaradt szavazó, egyedül | A lemezről visszaolvasott bizonyíték megegyezett a leállítás előttivel. A küldő 5 000 000 atomjából 1 005 005 foglalásban maradt, a címzett könyvelt egyenlege nulla volt. |
+| A csatlakozott C-hez | A két szavazó önállóan befejezte a fizetést, új ügyfélkérés nélkül. Egy blokk véglegesült, a küldőnél 3 994 995 atom maradt, a címzett 1 000 000 atomot kapott, a foglalás megszűnt. |
+| B, majd egy üres adatbázisú olvasó csatlakozott | Mind a négy csomóponton a teljes végleges blokk és minden számla könyvelt, foglalt és elkölthető egyenlege egyezett a kontrollal. Csak ezután ismételte meg a kliens a beadást. Mind a négyen a kontrollban kapott végleges nyugtát adták, változatlan egyenlegekkel. |
+
+A kontrollnál egy egyirányú kapcsolat hibája is előjött. Ha egy társ máshonnan megkapta a végleges igazolást, már a következő magasságot kérhette attól a csomóponttól, amelyik még az előzőre várt. Az S05 most ilyenkor időszakonként lekéri a társ aláírt állapotát, és elküldi az első hiányzó lezárást. Egy külön próbában a kizárólag bejövő kapcsolatot fogadó szavazó két blokkot pótolt így. Minden próba egy gépen, külön folyamatokkal és saját adatbázisokkal futott. [Futtatható tesztek](../../simulations/computational/system_lab/test_v2_node.py)

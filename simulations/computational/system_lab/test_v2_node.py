@@ -3,6 +3,7 @@ import asyncio
 from contextlib import ExitStack
 from copy import deepcopy
 import json
+import shutil
 import socket
 from pathlib import Path
 import subprocess
@@ -255,6 +256,121 @@ v.main()
                                         (v2.encode(dict(packet, settlement=partial)),))
             with self.assertRaisesRegex(ValueError, "missing settlement quorum"):
                 observer.restore()
+
+    def test_all_voters_restart_between_certified_debit_and_credit(self):
+        keys = self.enable_payments(settlement=True)
+        for voter in range(3):
+            # Two independent networks with identical keys and genesis, both starting with empty journals.
+            control = self.root / f"control-{voter}"
+            control.mkdir()
+            shutil.copyfile(self.root / str(voter) / "identity.db", control / "identity.db")
+        control_a, pa, _ = self.start("control-0")
+        order = self.sign_payment(pa, keys[3], 1000000)
+        self.call(pa, "submit", payment=order)
+        control_b, pb, _ = self.start("control-1", [pa])
+        control_c, pc, _ = self.start("control-2", [pb])
+        expected = self.wait(pa, 1)
+        for port in (pb, pc):
+            self.assertEqual(self.wait(port, 1), expected)
+        reference_body = self.call(pa, "get", requester=keys[4], height=1)["body"]
+        reference_receipt = self.call(pa, "submit", payment=order)
+        self.assertEqual(reference_receipt["status"], "finalized")
+        self.assertEqual(expected["balances"][3:], [3994995, 1000000])
+        self.assertFalse(any(expected["reserved"]))
+        self.assertEqual(expected["available"], expected["balances"])
+        for process in (control_a, control_b, control_c):
+            self.stop(process)
+
+        a, pa, _ = self.start(0)
+        c, pc, _ = self.start(2)
+        pending = self.call(pa, "submit", payment=order)
+        self.assertEqual(dict(pending, status="finalized"), reference_receipt)
+        # B receives A's proposal over TCP. Delay B's first automatic settlement transmission.
+        # The test relays the actual signed packets below; no voter or journal is edited.
+        gate = """import asyncio, sys
+sys.path.insert(0, sys.argv.pop(1))
+import v2_node as v
+call = v.call
+async def delay(address, network, op, **args):
+    if op == "settle":
+        await asyncio.Event().wait()
+    return await call(address, network, op, **args)
+v.call = delay
+v.main()
+"""
+        b, pb, _ = self.start(1, [pa], runner=[sys.executable, "-B", "-c", gate, str(LAB)])
+
+        def packet(port):
+            return self.call(port, "get", requester=keys[4], height=1)
+
+        deadline = time.monotonic() + 8
+        proposal = packet(pb)
+        while not proposal or not proposal.get("settlement", {}).get("hold"):
+            self.assertLess(time.monotonic(), deadline, "B did not receive A's proposal")
+            time.sleep(.04)
+            proposal = packet(pb)
+        hold = self.call(pc, "settle", packet=proposal)
+        # C signs the first debit on seeing the certified hold. A and B independently add the second.
+        behind = self.call(pc, "settle", packet=hold)
+        for port, voter in ((pa, self.voters[0]), (pb, self.voters[1])):
+            ahead = self.call(port, "settle", packet=behind)
+            self.assertEqual(packet(port), ahead)
+            self.assertEqual(ahead["body"], behind["body"])
+            self.assertEqual(ahead["settlement"]["hold"], behind["settlement"]["hold"])
+            debit = dict(ahead["settlement"]["debit"])
+            self.assertIn(voter, debit)
+            del debit[voter]
+            self.assertEqual(debit, behind["settlement"]["debit"])
+            self.assertEqual(ahead["settlement"]["credit"], {})
+        self.assertEqual(packet(pc), behind)
+        self.assertEqual(set(behind["settlement"]["hold"]), set(self.voters[1:]))
+        self.assertEqual(set(behind["settlement"]["debit"]), {self.voters[2]})
+        self.assertEqual(behind["settlement"]["credit"], {})
+        interrupted = self.call(pc)
+        self.assertEqual(interrupted["height"], 0)
+        self.assertEqual(interrupted["balances"][3:], [5000000, 0])
+        self.assertEqual(interrupted["reserved"][3:], [1005005, 0])
+        self.assertEqual(interrupted["available"][3:], [3994995, 0])
+        for port in (pa, pb):
+            self.assertEqual(self.call(port), interrupted)
+        for process in (a, b, c):
+            self.stop(process)
+
+        # Start the lagging voter alone, then one up-to-date voter. Use only normal peer traffic.
+        _, pc, _ = self.start(2)
+        self.assertEqual(packet(pc), behind)
+        self.assertEqual(set(behind["settlement"]["hold"]), set(self.voters[1:]))
+        self.assertEqual(self.call(pc), interrupted)
+        _, pa, _ = self.start(0, [pc])
+        for port in (pa, pc):
+            self.assertEqual(self.wait(port, 1), expected)
+        _, pb, _ = self.start(1, [pa])
+        self.assertEqual(self.wait(pb, 1), expected)
+        _, reader, _ = self.start("fresh-after-debit", [pb])
+        self.assertEqual(self.wait(reader, 1), expected)
+
+        # All four are already final before the first retry. A retry only reads the original receipt.
+        for port in (pc, pa, pb, reader):
+            final = packet(port)
+            self.assertEqual(final["body"], reference_body)
+            self.assertEqual(set(final["settlement"]["credit"]), {self.voters[0], self.voters[2]})
+            self.assertEqual(self.call(port, "submit", payment=order), reference_receipt)
+            self.assertEqual(self.call(port), expected)
+
+    def test_finalized_voter_repairs_inbound_only_peer(self):
+        keys = self.enable_payments(settlement=True)
+        a, pa, _ = self.start(0)
+        _, pb, _ = self.start(1, [pa])
+        for amount in (1000000, 100000):
+            order = self.sign_payment(pa, keys[3], amount)
+            self.call(pa, "submit", payment=order)
+            expected = self.wait(pb, order["intent"]["height"])
+            self.assertEqual(self.wait(pa, expected["height"]), expected)
+        self.stop(a)
+        _, pc, _ = self.start(2)
+        self.assertEqual(self.call(pc)["height"], 0)
+        self.start(0, [pc], pa)
+        self.assertEqual(self.wait(pc, 2), expected)
 
     def test_other_two_voters_finish_while_receiver_is_down(self):
         keys = self.enable_payments(settlement=True)
