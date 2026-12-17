@@ -70,6 +70,10 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-17 · Q68 · Elfogadott részlet / Accepted detail
+
+[Magyar döntés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#eco-r004-recipient-deduction) · [English decision](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#eco-r004-recipient-deduction) · [main commit](https://github.com/neero03gds-a11y/UCSN-Coin/commit/0c0fd2f78df46152c05a5ff0e2fc042a9cc71610). A fogadói saját jutalékrész az utalásból levonható, külön előzetes fedezet nélkül. / The recipient's agreed contribution may be deducted from the incoming amount without separate prior funding. A Q69 labor már ezt a módot vizsgálta; a többi szabály és a hálózati integráció nyitott. / The Q69 lab already exercises this funding method; other rules and network integration remain open.
+
 ### 2026-12-17 · S06 Q27/Q28/Q25/Q67 és Q69 / Rotating partitions, costs and shared levy research
 
 - R2-P9 v2: [forgó szakadás és tárca](S06_ROTATION.md) · [rotating partitions and wallet](S06_ROTATION.en.md) · [első mérés / first run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50092155792) · [bővített mérés / expanded run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50093035381). Mindkettő sikeres / both passed. [Naplóösszesítés / log summary](../../experiments/testnet/evidence/s06-rotation-20261217.json). Három Linux-névtér, öt utalás, 720 aláírt alkalmazáskérés / three Linux namespaces, five payments, 720 signed application requests.

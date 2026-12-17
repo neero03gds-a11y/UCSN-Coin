@@ -5,6 +5,8 @@
 
 **Status: research only.** Not part of S05, consensus or Cake Wallet. Approved M01 is unchanged; Q68 remains a decision.
 
+**Elfogadott részlet / Accepted detail · 2026-12-17:** [A fogadói vállalt rész levonható a beérkező összegből](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#eco-r004-recipient-deduction); nem kell hozzá külön előzetes fedezet. [Recipient's agreed share may be deducted from the incoming transfer](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#eco-r004-recipient-deduction); prior separate recipient funding is not required. All other Q68 choices and network integration remain open. The existing lab already exercises this funding method; no code change is needed for this decision.
+
 ## Mért hipotézis / Hypothesis under test
 
 - T bruttó összeg, J = lefelé kerekített T × r; a normál vagy emelt r 50–10000 bázispont. Kedvezményes 25 bázispont és M02–M05 következmények nincsenek implementálva.
