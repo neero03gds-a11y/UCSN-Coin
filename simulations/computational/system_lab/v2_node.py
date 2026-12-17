@@ -417,6 +417,29 @@ class Node:
             require(len(packet["votes"]) >= 2, "missing checkpoint quorum")
             self.receive(packet["body"], packet["votes"], packet["source_votes"], packet["settlement"])
             return self.packet(packet["body"]["height"])
+        if op == "payment-receipt":
+            require(self.native_proposals, "network-v2 required")
+            witness = request["payment"]
+            self.authorize(witness)
+            receipt = self.previous_receipt(witness)
+            return receipt or dict(status="unknown", height=witness["intent"]["height"],
+                                   payment=digest([payment.DOMAIN, witness["intent"]]))
+        if op == "wallet-quote":
+            require(self.native_proposals and self.member in self.voters, "network-v2 producer required")
+            owners = self.policy["owners"]
+            sender, recipient = request["sender"], request["recipient"]
+            require(sender != recipient and owners.count(sender) == owners.count(recipient) == 1,
+                    "unknown, identical or ambiguous payment owner")
+            amount = request["amount"]
+            require(type(amount) is int and 0 < amount < 2**64, "invalid payment amount")
+            quote = self.handle(dict(network=self.network, op="payment-info"))
+            source = owners.index(sender)
+            quote.update(sender=sender, recipient=recipient, source=source, destination=owners.index(recipient),
+                         amount=amount, bps=50)
+            commission = payment.terms(quote)["fee"]
+            total = amount + commission + quote["ops"]
+            require(total <= self.balances[source] - self.reserved()[source], "insufficient available funds")
+            return dict(quote, commission=commission, debit=total)
         if op == "payment-info":
             require(self.policy is not None and self.member in self.voters, "no direct payment producer here")
             return dict(network=self.network, height=self.height + 1, prev=self.tip,

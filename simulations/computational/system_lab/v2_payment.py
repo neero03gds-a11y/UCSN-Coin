@@ -44,12 +44,19 @@ class Owner:
     def check(self, witness):
         require(type(witness) is dict and set(witness) == {"intent", "sig"}, "invalid signed payment")
         i = witness["intent"]
-        require(type(i) is dict and set(i) == FIELDS and i["network"] == self.network, "wrong payment domain")
+        require(type(i) is dict and i.get("network") == self.network, "wrong payment domain")
+        keyed = set(i) == FIELDS | {"source_key", "destination_key"}
+        require(set(i) == FIELDS or (keyed and self.policy.get("settlement") == settlement.NATIVE),
+                "invalid signed payment fields")
         require(all(uint(i[k]) for k in ("height", "producer", "source", "destination", "amount", "bps", "ops"))
                 and 0 < i["height"] < 2**60 and i["producer"] < 3 and i["source"] == self.account
                 and i["destination"] < len(self.policy["owners"]) and i["source"] != i["destination"]
                 and 0 < i["amount"] < 2**64 and 50 <= i["bps"] <= 10000 and i["ops"] == self.policy["ops"],
                 "invalid signed payment terms")
+        if keyed:
+            owners = self.policy["owners"]
+            require(i["source_key"] == owners[i["source"]] and i["destination_key"] == owners[i["destination"]],
+                    "payment key does not match registered account")
         for field, length in (("nonce", 32), ("prev", 64)):
             value = i[field]
             require(type(value) is str and len(value) == length and bytes.fromhex(value).hex() == value,

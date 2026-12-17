@@ -292,6 +292,37 @@ v.main()
         _, reader, _ = self.start("old-reader", [pb])
         self.assertEqual(self.wait(reader, 1), state)
 
+    def test_wallet_quote_and_key_bound_read_only_receipt(self):
+        keys = self.enable_payments(settlement=True)
+        _, port, _ = self.start(0)
+        genesis = self.call(port)
+        sender, recipient = map(v2.public, keys[3:])
+        params = dict(sender=sender, recipient=recipient, amount=1000000)
+        quote = self.call(port, "wallet-quote", **params)
+        self.assertEqual((quote["commission"], quote["ops"], quote["debit"]), (5000, 5, 1005005))
+        for overrides in (dict(recipient="00" * 32), dict(amount=5000000), dict(amount=True)):
+            with self.subTest(overrides=overrides), self.assertRaises(ValueError):
+                self.call(port, "wallet-quote", **(params | overrides))
+        intent = {k: quote[k] for k in v2.payment.FIELDS - {"nonce"}}
+        intent.update(source_key=sender, destination_key=recipient, nonce="01" * 16)
+
+        def sign(i):
+            return dict(intent=i, sig=v2.signature(keys[3], [v2.payment.DOMAIN, i]))
+
+        witness = sign(intent)
+        self.assertEqual(self.call(port, "payment-receipt", payment=witness)["status"], "unknown")
+        for field in ("source_key", "destination_key"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "registered account"):
+                self.call(port, "submit", payment=sign(intent | {field: v2.public(keys[0])}))
+        self.assertEqual(self.call(port), genesis)
+        pending = self.call(port, "submit", payment=witness)
+        self.assertEqual(pending["status"], "pending")
+        self.assertEqual(self.call(port, "payment-receipt", payment=witness), pending)
+        _, peer, _ = self.start(1, [port])
+        self.wait(peer, 1)
+        self.wait(port, 1)
+        self.assertEqual(self.call(peer, "payment-receipt", payment=witness), dict(pending, status="finalized"))
+
     def test_native_credits_two_ws03_trial_public_keys(self):
         # Public recipient fixtures copied from two disposable accounts in the WS03 Linux key screen.
         # The S05 genesis maps public keys to numbered accounts. The WS03 label is local to the wallet.
