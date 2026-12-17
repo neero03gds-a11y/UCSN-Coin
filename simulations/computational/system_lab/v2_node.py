@@ -75,17 +75,21 @@ def load_config(path):
     return dict(genesis, blocks=[]), sorted(voters), config.get("payments")
 
 
+def network_binding(scenario, voters, policy):
+    binding = [VERSION, identity(scenario, "r2_v2"), voters]
+    if policy is not None:
+        binding.extend([payment.DOMAIN, policy])
+    return binding
+
+
 class Node:
     def __init__(self, directory, config, stack):
         self.key = local_key(directory)
         self.member = public(self.key)
         self.scenario, self.voters, self.policy = load_config(config)
-        manifest = identity(self.scenario, "r2_v2")
-        binding = [VERSION, manifest, self.voters]
-        if self.policy is not None:
-            binding.extend([payment.DOMAIN, self.policy])
-        self.binding = binding
-        self.network = digest(binding)
+        self.binding = network_binding(self.scenario, self.voters, self.policy)
+        self.network = digest(self.binding)
+        manifest = self.binding[1]
         self.system = manifest["system_address"]
         self.owners = None if self.policy is None else {
             n: payment.Owner(key, self.network, self.policy, n) for n, key in enumerate(self.policy["owners"])}
@@ -94,6 +98,7 @@ class Node:
         self.native_proposals = profile == settlement.NATIVE
         self.submission = asyncio.Lock()
         self.peer_book = None
+        self.pool_db = None
         if not self.native_proposals:
             stack.enter_context(payment_network(manifest))
         lock = stack.enter_context(closing(sqlite3.connect(directory / "running.lock", timeout=0)))
@@ -488,7 +493,8 @@ class Node:
             check_commission_rate(r["bps"], self.commission_exempt(self.policy["owners"][r["source"]]))
             require(r["amount"] + r["fee"] + r["ops"] <= self.balances[r["source"]], "insufficient funds")
             build = proposal.build if self.native_proposals else payment.build
-            body = await asyncio.to_thread(build, self.scenario, self.owners, self.log.records(), witness)
+            options = {"pool_db": self.pool_db} if self.native_proposals else {}
+            body = await asyncio.to_thread(build, self.scenario, self.owners, self.log.records(), witness, **options)
             # Other peers can finalize while work is in progress.
             prior = self.previous_receipt(witness)
             if prior:
@@ -519,7 +525,8 @@ class Node:
                 return receipt
             require(self.member == self.voters[event["producer"]] and
                     (event["prev"], event["height"]) == (self.tip, self.height+1), "stale system quote")
-            body = await asyncio.to_thread(proposal.build, self.scenario, self.owners, self.log.records(), witness, system=True)
+            body = await asyncio.to_thread(proposal.build, self.scenario, self.owners, self.log.records(), witness,
+                                           system=True, pool_db=self.pool_db)
             receipt = self.community_receipt(witness)
             if receipt["status"] == "unknown":
                 proof = signature(self.key, [community.DOMAIN, "candidate", self.network, digest(body)])
@@ -807,6 +814,7 @@ def main(argv=None):
     start.add_argument("--config", type=Path, required=True)
     start.add_argument("--listen", type=endpoint, default=("127.0.0.1", 0))
     start.add_argument("--peer", type=endpoint, action="append", default=[])
+    start.add_argument("--pool-db", type=Path, help="Q19 local pool database for this network-v2 producer")
     start.add_argument("--discover", action="store_true", help="enable and remember signed voter discovery")
     start.add_argument("--advertise", type=endpoint, help="reachable numeric IP:PORT for this discovery voter")
     sign = sub.add_parser("sign-payment", help="sign the producer quote offline using a raw Ed25519 seed file")
@@ -846,7 +854,14 @@ def main(argv=None):
         print(encode(dict(intent=intent, sig=signature(key, [payment.DOMAIN, intent]))).decode())
     elif args.action == "serve":
         with ExitStack() as stack:
-            asyncio.run(serve(Node(args.dir, args.config, stack), args.listen, args.peer,
+            node = Node(args.dir, args.config, stack)
+            node.pool_db = args.pool_db
+            if node.pool_db:
+                require(node.native_proposals and node.member in node.voters,
+                        "S05 pool production requires a network-v2 voter")
+            elif node.native_proposals and node.member in node.voters:
+                node.pool_db = os.environ.get("UCSN_Q19_POOL_DB")
+            asyncio.run(serve(node, args.listen, args.peer,
                               discover=args.discover, advertise=args.advertise))
     else:
         fields = {}

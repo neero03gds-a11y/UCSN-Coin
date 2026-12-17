@@ -33,7 +33,7 @@ class Replay:
         self.accepted = {n: self.known for n in range(3)}
         self.rng = {}
 
-    def derive(self, witness, *, payload=None, system=False):
+    def derive(self, witness, *, payload=None, system=False, pool_db=None):
         intent = witness["intent"]
 
         height = len(self.blocks) - self.initial + 1
@@ -74,7 +74,10 @@ class Replay:
                          parent_hashes=[self.blocks[p].h.hex() for p in parents],
                          **content, instruction=instruction)
         if payload is None:
-            payload = decode(self.rules.seal(candidate, block["work_mode"]))
+            if pool_db is None:
+                payload = decode(self.rules.seal(candidate, block["work_mode"]))
+            else:
+                payload = decode(self.rules.seal_from_pool(candidate, pool_db, timeout=100))
         else:
             require(isinstance(payload, dict) and "work" in payload and
                     encode({k: v for k, v in payload.items() if k != "work"}) == encode(candidate),
@@ -102,7 +105,7 @@ class Replay:
         return body
 
 
-def build(scenario, owners, rows, witness, *, system=False):
+def build(scenario, owners, rows, witness, *, system=False, pool_db=None):
     # Rebuild from immutable committed rows in the mining thread. Never share a speculative replay.
     replay = Replay(scenario, owners)
     for _, root, raw in rows:
@@ -111,4 +114,4 @@ def build(scenario, owners, rows, witness, *, system=False):
         replay.derive(prior["input"]["system_message" if is_system else "external_payment"],
                       payload=prior["payload"], system=is_system)
         require(replay.prev == root, "local producer history mismatch")
-    return replay.derive(witness, system=system)
+    return replay.derive(witness, system=system, pool_db=pool_db)

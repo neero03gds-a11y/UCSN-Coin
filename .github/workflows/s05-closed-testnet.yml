@@ -1,0 +1,71 @@
+name: S05 closed testnet kit
+on:
+  workflow_dispatch:
+  push:
+    branches: [prototype]
+    paths:
+      - 'ucsn.py'
+      - 'experiments/mining/**'
+      - 'simulations/computational/**'
+      - '.github/workflows/s05-closed-testnet.yml'
+permissions:
+  contents: read
+jobs:
+  startup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r simulations/computational/system_lab/requirements.txt
+      - working-directory: simulations/computational/system_lab
+        run: python -B -m unittest -v test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart
+  pool:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r simulations/computational/system_lab/requirements.txt
+      - uses: actions/checkout@v4
+        with:
+          repository: tevador/RandomX
+          ref: 102f8acf90a7649ada410de5499a7ec62e49e1da
+          path: deps/randomx
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: RavenProject/Ravencoin
+          ref: 6d48ae0175b10283248146ae3080e2ba70966739
+          path: deps/ravencoin
+          persist-credentials: false
+      - run: |
+          bash experiments/mining/q15_native/build.sh deps/randomx deps/ravencoin "$RUNNER_TEMP/native"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO --retry 3 https://bitcoincore.org/bin/bitcoin-core-28.1/bitcoin-28.1-x86_64-linux-gnu.tar.gz
+          echo "07f77afd326639145b9ba9562912b2ad2ccec47b8a305bd075b4f4cb127b7ed7  bitcoin-28.1-x86_64-linux-gnu.tar.gz" | sha256sum -c -
+          tar xzf bitcoin-28.1-x86_64-linux-gnu.tar.gz bitcoin-28.1/bin/{bitcoin-cli,bitcoind}
+          echo "$RUNNER_TEMP/bitcoin-28.1/bin" >> "$GITHUB_PATH"
+          echo "UCSN_Q15_NATIVE=$RUNNER_TEMP/native" >> "$GITHUB_ENV"
+      - working-directory: simulations/computational/system_lab
+        run: |
+          command -v bitcoind && command -v bitcoin-cli && test -f "$UCSN_Q15_NATIVE/librandomx.so"
+          python -B -m unittest -v test_v2_node.Standalone.test_pool_aux_restart_and_finality test_v2_node.Standalone.test_pool_regtest_kawpow_randomx_and_replay
+  package:
+    needs: [startup, pool]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: git archive --format=zip --output="s05-testnet.zip" HEAD ucsn.py LICENSE docs/prototype/S05_TESTNET.md simulations/computational experiments/mining
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s05-testnet-${{ github.sha }}
+          path: s05-testnet.zip

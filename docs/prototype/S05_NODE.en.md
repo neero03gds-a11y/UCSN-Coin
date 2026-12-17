@@ -1,5 +1,7 @@
 # Standalone R2-P9 v2 node
 
+[Closed testnet startup kit, three-voter comparison and Q19 pool trial (Hungarian)](S05_TESTNET.md)
+
 The current S05 payment trial uses the [`network-v2` profile with independent voter certificates](#native-settlement).
 
 [Magyar](S05_NODE.md) · [Sprint](SPRINTS.en.md#s05) · [Executable test](../../simulations/computational/system_lab/test_v2_node.py)

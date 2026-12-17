@@ -51,11 +51,12 @@ class Standalone(unittest.TestCase):
         genesis = {k: v for k, v in self.scenario.items() if k != "blocks"}
         self.config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=self.voters)))
 
-    def start(self, name, peers=(), port=0, *, runner=None, discover=False):
+    def start(self, name, peers=(), port=0, *, runner=None, discover=False, pool_db=None):
         entry = runner or [*CLI, "node"]
         proc = subprocess.Popen([*entry, "serve", "--dir", str(self.root / str(name)),
                                  "--config", str(self.config), "--listen", f"127.0.0.1:{port}",
                                  *(["--discover"] if discover else []),
+                                 *(["--pool-db", str(pool_db)] if pool_db else []),
                                  *[arg for p in peers for arg in ("--peer", f"127.0.0.1:{p}")]],
                                 stdout=subprocess.PIPE, text=True)
         self.addCleanup(proc.stdout.close)
@@ -85,6 +86,60 @@ class Standalone(unittest.TestCase):
     def offer(self, port, height):
         return json.loads(command("node", "offer", "--dir", self.root / "0", "--connect", f"127.0.0.1:{port}",
                                   "--network", self.network, self.folder / "wire" / f"{height}.json"))
+
+    def run_pool_trial(self, full):
+        from unittest.mock import patch
+        mining = LAB.parents[2] / "experiments" / "mining"
+        with patch.object(sys, "path", [str(mining), *sys.path]):
+            from s05_pool_trial import run
+            run(self, full)
+
+    def test_pool_aux_restart_and_finality(self):
+        self.run_pool_trial(False)
+
+    def test_pool_regtest_kawpow_randomx_and_replay(self):
+        import os
+        if not (os.environ.get("UCSN_Q15_NATIVE") and shutil.which(os.environ.get("BITCOIND", "bitcoind"))
+                and shutil.which(os.environ.get("BITCOIN_CLI", "bitcoin-cli"))):
+            self.skipTest("requires Bitcoin Core and native Q15 libraries")
+        self.run_pool_trial(True)
+
+    def test_three_host_kit_roundtrip_and_compare_after_seed_restart(self):
+        keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+        anna, bela = map(v2.public, keys)
+        self.config = self.root / "kit.json"
+        setup = json.loads(command("testnet", "config", "--config", self.config, "--voters", *self.voters,
+                                   "--anna", anna, "--bela", bela))
+        seed, a, _ = self.start(0, discover=True)
+        _, b, _ = self.start(1, [a], discover=True)
+        _, c, _ = self.start(2, [a], discover=True)
+        self.assertEqual(self.network, setup["network"])
+        first = self.sign_payment(a, keys[0], 1000000)
+        self.call(a, "submit", payment=first)
+        for port in (a, b, c):
+            self.wait(port, 1)
+        self.stop(seed)
+        back = self.sign_payment(b, keys[1], 250000, source=4, destination=3)
+        self.call(b, "submit", payment=back)
+        final = self.wait(c, 2)
+        self.assertEqual(self.wait(b, 2), final)
+        self.start(0, port=a)
+        self.assertEqual(self.wait(a, 2), final)
+        self.assertEqual(final["balances"][3:], [4244995, 748745])
+        flags = []
+        for n, order in enumerate((first, back)):
+            path = self.root / f"order-{n}.json"
+            path.write_text(json.dumps(order))
+            flags.extend(["--order", path])
+        report = json.loads(command("testnet", "compare", "--config", self.config, "--connect",
+                                    *(f"127.0.0.1:{port}" for port in (a,b,c)), *flags))
+        self.assertEqual(report["state"], final)
+        self.assertEqual(report["voters"], sorted(self.voters))
+        self.assertEqual(report["receipts"], [self.call(b, "submit", payment=w) for w in (first, back)])
+        duplicate = subprocess.run([*CLI, "testnet", "compare", "--config", str(self.config), "--connect",
+                                    *(f"127.0.0.1:{a}" for _ in range(3))], capture_output=True, text=True)
+        self.assertNotEqual(duplicate.returncode, 0)
+        self.assertIn("three distinct configured voters", duplicate.stderr)
 
     def test_discovered_voters_survive_seed_loss_and_reader_restart(self):
         keys = self.enable_payments(settlement=True)

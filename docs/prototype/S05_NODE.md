@@ -1,5 +1,7 @@
 # Önálló R2-P9 v2 csomópont
 
+[Indítócsomag, három szavazó összehasonlítása és a Q19 poolpróba](S05_TESTNET.md)
+
 A jelenlegi S05 fizetési próba a [hálózati igazolásokat használó `network-v2` profillal](#native-settlement) fut.
 
 [English](S05_NODE.en.md) · [Sprint](SPRINTS.md#s05) · [Futtatható próba](../../simulations/computational/system_lab/test_v2_node.py)
