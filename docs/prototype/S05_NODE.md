@@ -174,3 +174,18 @@ A WS06-ot használó S05-hálózaton a `community-info` az ajánlatban szereplő
 Az adatszavazat leadásának és módosításának feltétele, hogy az utolsó igazolt tulajdonosi művelet óta kevesebb mint 30 nap telt el. A határon a korábbi szavazat benne marad az összesítésben, és visszavonható. A másik féltől kapott utalás, a szavazás és egy függő kimenő utalás nem frissíti a szavazó aktivitását. Az első új, véglegesen teljesült saját utalás visszaállítja a jogosultságot. A bizalmi szavazás továbbra is a két tárca közötti végleges utalást vizsgálja.
 
 A TCP-próbában az adatszavazat 30 nap mínusz egy másodpercnél véglegesült. A következő blokk pontosan a határra esett. A lekérdezés már inaktivitást jelzett, és a szavazat módosítását a csomópont elutasította. Ugyanekkor a bizalmi szavazat véglegesülhetett. Az új saját utalás véglegesítése után mindhárom szavazó engedélyezte a módosítást. Az új eredményt egy üres adatbázisból felzárkóztatott, majd társak nélkül újraindított olvasó is visszaadta. Az üres időszakot csak a tesztben ugrottuk át a protokollórán. A 30 napos küszöb végig változatlan volt. Külön próba az egy ezredmásodperccel korábbi állapotot is ellenőrzi. [Hálózati próba](../../simulations/computational/system_lab/test_v2_node.py) · [Szavazási szabályok próbái](../../simulations/computational/system_lab/test_v2_community.py)
+
+<a id="mixed-runoff"></a>
+### Vegyes 1–1–1 utalással, névjegyfrissítéssel és adatszavazattal
+
+A negyedik blokkmagasságra három külön szavazó kapott egy-egy érvényes, azonos előzményre aláírt műveletet. Az egyik 1 000 000 atomos utalást, a másik egy segélyszervezet névjegyének frissítését, a harmadik a régi névjegyre adott „nem” szavazat „igen”-re módosítását. Három kiosztást próbáltunk ki, így a forgó sorrend által kijelölt termelő mindhárom művelettel sorra került.
+
+Minden kiosztás külön kontrollt és megszakított futást kapott ugyanabból a lezárt előzményből, azonos kulcsokkal és aláírt megbízásokkal. A teszt TCP-n szabályozta az első kör kézbesítését. Mindhárom szavazónál visszaolvasta mindhárom különböző jelölt aláírt első szavazatát, és ellenőrizte, hogy az egyenlegek még változatlanok. A megszakított futásban ezután mindhárom folyamat leállt. A normál csomópontok az újraindításkor a lemezről folytatták a második kört.
+
+| Végleges művelet | Ellenőrzött hatás |
+| --- | --- |
+| Utalás | Egyetlen 1 005 005 atomos terhelés és 1 000 000 atomos jóváírás. A foglalás megszűnt. Az első névjegyverzió és a „nem” adatszavazat megmaradt. |
+| Névjegyfrissítés | A második verzió nulla adatszavazattal indult. A régi „nem” az első verzió előzményeiben maradt. A következő magasságra, de továbbra is az első verzióra aláírt szavazatot a csomópont elutasította. |
+| Adatszavazat | Az első verzión egyetlen „igen” váltotta fel a korábbi „nem”-et. A küldő és a címzett egyenlege változatlan maradt. |
+
+Minden futásban a három szavazó és az üres adatbázisból felzárkózó olvasó ugyanazt a végleges blokkot, teljes számlaállapotot, névjegyet és értékelést adta. Az ismételt beadás minden csomóponton az eredeti eredményt adta vissza: a győztes művelet állapota `finalized`, a másik kettőé `not-included`. A kontroll és az újraindítás összehasonlítása a lezárás tartalmára és az állapotra vonatkozik. A határozatot eltérő érvényes szavazópárok is aláírhatják. [Futtatható teszt](../../simulations/computational/system_lab/test_v2_node.py)

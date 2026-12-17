@@ -908,6 +908,168 @@ v.main()
         self.assertEqual(self.call(port), state)
         return state
 
+    def test_mixed_payment_profile_vote_runoff_restart(self):
+        keys = self.enable_payments(settlement=True)
+        config = json.loads(self.config.read_text())
+        config["payments"]["community"] = v2.community.FEATURE
+        self.config.write_text(json.dumps(config))
+        viewer, target = map(v2.public, keys[3:])
+        roster = sorted(self.voters)
+        voters = [self.voters.index(key) for key in roster]
+        seed = [self.start(voters[0])]
+        seed.extend(self.start(n, [seed[0][1]]) for n in voters[1:])
+        ports = [p for _, p, _ in seed]
+
+        def profile(port, version=None):
+            return self.call(port, "community-info", target=target, viewer=viewer, version=version)["profile"]
+
+        def sign_community(port, kind, value, *, version=None):
+            quote = self.call(port, "community-info", target=target, viewer=viewer)
+            key = keys[4] if kind == "publish" else keys[3]
+            intent = {k: quote[k] for k in ("network", "system", "prev", "height", "producer", "target")}
+            intent.update(kind=kind, value=value, sender=v2.public(key), version=quote["profile"]["version"] if version is None else version)
+            return dict(intent=intent, sig=v2.signature(key, [v2.community.DOMAIN, intent]))
+
+        def submit(port, kind, order):
+            if kind == "payment":
+                return self.call(port, "submit", payment=order)
+            return self.call(port, "community-submit", message=order)
+
+        def seed_commit(kind, order):
+            receipt = submit(ports[0], kind, order)
+            for port in ports:
+                self.wait(port, receipt["height"])
+
+        card = dict(role="charity", name="A", registry="https://example.org/org",
+                    has_tax_id=False, has_registration_id=False)
+        revised = dict(card, name="B")
+        seed_commit("publish", sign_community(ports[0], "publish", card))
+        seed_commit("payment", self.sign_payment(ports[0], keys[3], 100000))
+        seed_commit("data_vote", sign_community(ports[0], "data_vote", False))
+        base = self.call(ports[0])
+        height = base["height"] + 1
+        self.assertEqual(height, 4)
+        kinds = ["payment", "publish", "data_vote"]
+        cases = []
+        for offset in range(3):
+            # Height four picks slot zero. Change which operation that producer receives.
+            submissions = []
+            for slot, port in enumerate(ports):
+                kind = kinds[(slot + offset) % 3]
+                if kind == "payment":
+                    order = self.sign_payment(port, keys[3], 1000000)
+                else:
+                    order = sign_community(port, kind, revised if kind == "publish" else True)
+                submissions.append((kind, order))
+            cases.append(submissions)
+        for process, _, _ in seed:
+            self.stop(process)
+
+        # Pause outbound TCP only. The test delivers the three signed first ballots
+        # through relay-first and reads them back while the ordinary peer loops wait.
+        gate = """import asyncio, pathlib, sys
+sys.path.insert(0, sys.argv.pop(1))
+import v2_node as v
+gate = pathlib.Path(sys.argv.pop(1))
+request = v.call
+async def gated(*args, **kwargs):
+    while not gate.exists():
+        await asyncio.sleep(.02)
+    return await request(*args, **kwargs)
+v.call = gated
+v.main()
+"""
+
+        def trial(submissions, restart):
+            winner = submissions[0][0]
+            folder = self.root / (winner + ("-restart" if restart else "-control"))
+            release = folder / "release"
+            runner = [sys.executable, "-B", "-c", gate, str(LAB), str(release)]
+
+            def launch(entry=None):
+                return [self.start(folder / str(slot), [ports[(slot+1) % 3]], port, runner=entry)[0]
+                        for slot, port in enumerate(ports)]
+
+            for slot, n in enumerate(voters):
+                shutil.copytree(self.root / str(n), folder / str(slot))
+            processes = launch(runner)
+            packets = []
+            for port, (kind, order) in zip(ports, submissions):
+                self.assertEqual(submit(port, kind, order)["status"], "pending")
+                packets.append(self.call(port, "get", requester=keys[4], height=height))
+            split = [packet["votes"][0] for packet in packets]
+            expected = packets[0]["body"]
+            self.assertEqual(v2.rounds.winner(split, roster, self.network, height, base["checkpoint"]), digest(expected))
+            for i, port in enumerate(ports):
+                for slot, packet in enumerate(packets):
+                    if i != slot:
+                        self.call(port, "relay-first", packet=packet)
+                for slot, packet in enumerate(packets):
+                    self.assertEqual(self.call(port, "get-first", requester=keys[4], height=height, slot=slot), packet)
+                self.assertEqual(self.call(port, "get", requester=keys[4], height=height), packets[i])
+                self.assertEqual(self.call(port), base)
+            if restart:
+                for process in processes:
+                    self.stop(process)
+                processes = launch()
+            else:
+                release.touch()
+
+            for port in ports:
+                self.wait(port, height)
+            reader, pr, _ = self.start(folder / "fresh", [ports[0]])
+            self.wait(pr, height)
+            observed = []
+            for port in [*ports, pr]:
+                state = self.call(port)
+                decision = self.call(port, "get", requester=keys[4], height=height)
+                self.assertEqual(decision["body"], expected)
+                self.assertEqual(state["checkpoint"], digest(expected))
+                self.assertEqual(state["block"], expected["payload"]["h"])
+                self.assertGreaterEqual(len({v["member"] for v in decision["votes"]}), 2)
+                if winner == "payment":
+                    for phase in v2.settlement.PHASES:
+                        self.assertGreaterEqual(len(decision["settlement"][phase]), 2)
+                for vote in decision["votes"]:
+                    self.assertEqual((vote["round"], vote["split"]), (2, split))
+                self.assertIsNone(self.call(port, "get", requester=keys[4], height=height+1))
+                self.assertFalse(any(state["reserved"]))
+                sender, recipient = base["balances"][3:]
+                balances = [sender-1005005, recipient+1000000] if winner == "payment" else [sender, recipient]
+                self.assertEqual(state["balances"][3:], balances)
+                view = profile(port)
+                self.assertEqual(view["card"], revised if winner == "publish" else card)
+                self.assertEqual(view["version"], 2 if winner == "publish" else 1)
+                data = view["ratings"]["data_vote"]
+                wanted = {"payment": (0, 1, False), "publish": (0, 0, None), "data_vote": (1, 0, True)}
+                self.assertEqual((data["yes"], data["no"], data["own"]), wanted[winner])
+                self.assertEqual(view["ratings"]["trust_vote"], dict(yes=0, no=0, own=None))
+                if winner == "publish":
+                    self.assertEqual(profile(port, 1)["ratings"]["data_vote"]["no"], 1)
+                receipts = []
+                for kind, order in submissions:
+                    receipt = submit(port, kind, order)
+                    self.assertEqual(receipt["status"], "finalized" if kind == winner else "not-included")
+                    self.assertEqual(submit(port, kind, order), receipt)
+                    receipts.append(receipt)
+                self.assertEqual(self.call(port), state)
+                self.assertEqual(profile(port), view)
+                observed.append((state, view, receipts))
+            self.assertEqual(observed, [observed[0]] * 4)
+            if winner == "publish":
+                stale = sign_community(ports[0], "data_vote", True, version=1)
+                with self.assertRaisesRegex(ValueError, "stale profile version"):
+                    submit(ports[0], "data_vote", stale)
+                self.assertEqual(profile(ports[0]), observed[0][1])
+                self.assertEqual(self.call(ports[0]), observed[0][0])
+            for process in [*processes, reader]:
+                self.stop(process)
+            return observed[0]
+
+        for submissions in cases:
+            control = trial(submissions, restart=False)
+            self.assertEqual(trial(submissions, restart=True), control, submissions[0][0])
+
     def test_only_runoff_winner_can_reserve_and_settle(self):
         keys = self.enable_payments(settlement=True)
         members, receipts = self.isolated_candidates(1, keys)

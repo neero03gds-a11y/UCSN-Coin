@@ -174,3 +174,18 @@ On a WS06-enabled S05 network, `community-info` reports voter activity for the *
 A new or amended data vote requires less than 30 days since the last qualifying owner action. At the deadline the existing vote still counts and can be withdrawn. Incoming funds, voting and pending outgoing payments do not renew the clock. The first newly finalized owner payment restores data voting. Trust voting continues to use the prior finalized transfer between the two wallets.
 
 The TCP test finalized a data vote one second before expiry. The next candidate fell exactly on the deadline. Its quote reported inactivity, the amendment was rejected and a trust vote could still finalize. All three voters allowed the amendment after the first new outgoing payment finalized. A reader starting with an empty database obtained the same result and retained it after an offline restart. A test-only protocol clock skipped the idle interval while preserving the full 30-day threshold. A separate transition test covers one millisecond before expiry. [Network test](../../simulations/computational/system_lab/test_v2_node.py) · [Vote transitions](../../simulations/computational/system_lab/test_v2_community.py)
+
+<a id="mixed-runoff"></a>
+### Mixed 1–1–1 runoff with a payment, profile revision and data vote
+
+At height four, each voter received a different valid instruction signed against the same parent. The candidates were a 1,000,000-atom payment, an update to a charity's profile and a change to an existing data vote from no to yes on the original profile. Three assignments placed each operation with the producer selected by the rotating order.
+
+Each assignment ran twice from the same finalized prefix with identical identities and signed instructions. The test controlled first-round delivery over TCP and read all three signed first ballots back from every voter while checking that account balances were still unchanged. The control then continued running. In the interrupted run all three processes stopped before the second round and the normal executables resumed from their journals.
+
+| Winning operation | Verified effect |
+| --- | --- |
+| Payment | One debit of 1,005,005 atoms and one credit of 1,000,000. The hold cleared. Profile version one and the original no vote remained. |
+| Profile update | Version two began with zero data votes. The no vote remained in version one's history. A new submission anchored to the next height but signed for version one was rejected. |
+| Data vote | A single yes replaced the no vote on version one. Sender and recipient balances were unchanged. |
+
+All three voters and a reader starting with an empty database returned the same finalized block, account state, profile and counts. Repeated submissions on each node returned `finalized` for the winner and `not-included` for both other candidates, without changing the state. The control and restart runs compare finalized contents and outcomes. Different valid voter pairs can certify the same block. [Executable test](../../simulations/computational/system_lab/test_v2_node.py)
