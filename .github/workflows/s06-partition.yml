@@ -1,0 +1,74 @@
+name: S06 published kit network partition
+on:
+  workflow_dispatch:
+  push:
+    branches: [prototype]
+    paths:
+      - '.github/workflows/s06-partition.yml'
+      - 'experiments/testnet/s06_partition.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  partition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: experiments/testnet
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the latest successful prototype testnet kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          api="repos/$GITHUB_REPOSITORY/actions"
+          run=$(gh api "$api/workflows/s05-closed-testnet.yml/runs?branch=prototype&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          gh api "$api/runs/$run/artifacts" > artifacts.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          [kit] = [a for a in json.loads(Path('artifacts.json').read_text())['artifacts']
+                   if a['name'] == 's05-testnet-' + a['workflow_run']['head_sha'] and not a['expired']]
+          info = dict(artifact=kit['id'], digest=kit['digest'], commit=kit['workflow_run']['head_sha'],
+                      run=kit['workflow_run']['id'])
+          Path('s06-source.json').write_text(json.dumps(info))
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              print('KIT_ID=' + str(kit['id']), file=f)
+          PY
+      - name: Verify the archive and install its requirements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$KIT_ID/zip" > published.zip
+          python - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          source = json.loads(Path('s06-source.json').read_text())
+          with open('published.zip', 'rb') as f:
+              assert 'sha256:' + hashlib.file_digest(f, 'sha256').hexdigest() == source['digest']
+          print('Verified', source)
+          with zipfile.ZipFile('published.zip') as outer:
+              assert outer.namelist() == ['s05-testnet.zip']
+              outer.extract('s05-testnet.zip')
+          with zipfile.ZipFile('s05-testnet.zip') as kit:
+              kit.extractall('s05-kit')
+          PY
+          python -m venv s06-env
+          s06-env/bin/python -m pip install -r s05-kit/simulations/computational/system_lab/requirements.txt
+      - name: Split the running voters and rejoin without restart
+        run: |
+          "$RUNNER_TEMP/s06-env/bin/python" experiments/testnet/s06_partition.py "$RUNNER_TEMP/s05-kit" "$RUNNER_TEMP/s06-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s06-partition-evidence
+          path: |
+            ${{ runner.temp }}/s06-source.json
+            ${{ runner.temp }}/s06-report.json
+          if-no-files-found: error
