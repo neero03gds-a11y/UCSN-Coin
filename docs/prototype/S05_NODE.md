@@ -261,3 +261,22 @@ A lapozás és a folytatás a [beérkező utalásoknál](#incoming-transfers) le
 | Béla → Anna | 250 000 | 1 250 | 5 | 251 255 |
 
 Az olvasó mindkét utalás előtt leállt. Ugyanazzal a kulccsal és adatbázissal indult újra, majd a hálózatról felzárkózott. Mindhárom szavazón és az olvasón kétszer újra beadtuk mindkét eredeti megbízást. Mindkét átutalás egyszer szerepelt a küldő kimenő listáján és egyszer a címzett beérkező listáján. Anna 5 000 000, Béla nulla atommal indult. A végleges egyenlegük 4 244 995 és 748 745 atom volt, nyitott foglalás nélkül. [Futtatható hálózati próbák](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="wallet-economy"></a>
+### Kedvezményes utalás és hiteles gazdasági adatok (Q25, M01–M03)
+
+A kísérleti S05 v2 profil **új, külön teszthálózaton** aktiválható: a `testnet config` parancshoz add meg a `--wallet-economy` kapcsolót. A genezishez kötött `payments.wallet_economy = "m02-m03-proof-v1"` paraméter engedélyezi a 25 bázispontos jutalékot és a gazdasági állapotgyökeret. A hálózatazonosító eltér a korábbi S05-étől: nem meglévő adatkönyvtárba történő gördülő frissítés, hanem friss tesztgenezis. Kapcsoló nélkül a korábbi viselkedés és hálózatazonosító változatlan. Az éles paraméterek nincsenek véglegesítve.
+
+- `wallet-quote` kérésben opcionális egész `bps`: 25 (kedvezményes), 50–10000 (normál vagy emelt), illetve kilépett küldőnek 0. Hiányában a korábbi 50/0 alapérték marad. Az új profil válaszában a `commission_rates` mező jelzi a választható kulcsokat. A kedvezményhez az M03 időarányos kizárás jár, a korábbi fennmaradó kizárással összeadva. Az aláírt tranzakcióboríték és a nyugta nem változik. A fizetés küldője fizeti a jutalékot és a külön U-t; a címzett T összeget kap.
+- `wallet-economy` olvasási kérés: `owner` = a tárca 32 bájtos, hexadecimális nyilvános kulcsa. A válasz `network`, `height`, `checkpoint`, `binding`, `view`, `proof` és `certificate` mezőket ad. A `view` csak lezárt állapotból származik, a már lefoglalt, de nem véglegesített utalás nem módosíthatja.
+- A `view` atomokban tartalmazza a bejövő és kimenő referenciaforgalmat, a ténylegesen alkalmazott referenciát és annak forrását, a megszerzett, függő és már kifizetett közösségi járandóságot, illetve ugyanezek jutalékból származó részét. A `participating` nem ugyanaz, mint az `eligible`: az utóbbi a normál aktivitás és kizárás szerinti aktuális jogosultság; a legelső aktivitási lépcső külön kivétel. Minden másodpercben értelmezett időpont vagy időtartam pontos `[számláló, nevező]` tört, a tesztgenezis órájához viszonyítva; nem naptári időbélyeg és nem lebegőpontos szám. A jelenlegi laborkonfiguráció nem végleges gazdasági paraméterezés.
+
+Lekérdezés:
+
+```sh
+python ucsn.py node wallet-economy --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --owner OWNER
+```
+
+**Tárcaoldali bizonyítás.** Ellenőrizd a válaszoló node aláírását és kötését az elvárt hálózathoz; ellenőrizd a `binding` lenyomatát és a tulajdonost. A `certificate` base64-kódolt, kanonikusan kódolt végleges blokkcsomag. Dekódolása után a blokk törzsének lenyomata egyezzen a `checkpoint` értékkel, a magasság egyezzen, és legyen két külön konfigurált szavazó érvényes szavazata; fizetési blokkban a foglalás, terhelés és jóváírás tanúsítványai is ellenőrzendők. A levél `digest(["UCSN-S05-wallet-economy-v1", "leaf", view])`; a `proof.path` oldalcímkézett testvérlenyomatai alapján a szülő `digest(["UCSN-S05-wallet-economy-v1", "branch", left, right])`. Az eredmény egyezzen a `proof.root` és a tanúsított blokk `economic_root` mezőjével. A nulladik magasságon a `certificate` null: ez még nem végleges blokkbizonyíték. Régi, de valódi tanúsítvány önmagában nem igazolja a frissességet; újracsatlakozáskor egyeztesd a lezárást. A proof jelenleg öt tesztfiókon mérhető, skálázása külön feladat.
+
+[Automatikus próba](../../simulations/computational/system_lab/test_v2_node.py) · [Kiadási futás](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50084706362). A megosztott jutalékú fizetési kérelem (ECO-R004/Q68–Q69) nem része ennek a változtatásnak; az M01 alapmodell megmarad.

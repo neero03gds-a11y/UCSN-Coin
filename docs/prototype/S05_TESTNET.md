@@ -65,3 +65,7 @@ python -B -m unittest -v test_v2_node.Standalone.test_pool_regtest_kawpow_random
 ```
 
 Az utolsó próbához a natív könyvtárak mellett a `bitcoind` és a `bitcoin-cli` is szükséges. A próba saját regtestet indít ideiglenes könyvtárral. A kettős találat mentése után, a továbbítás előtt megszakítja a poolt. Megismételt beadáskor összeveti a nyugtákat, és visszaolvassa a Bitcoin-blokk teljes bájtsorát. A Bitcoin Core leállítása után a KAWPOW és a RandomX blokk is véglegesül. Minden ágon a három szavazó és a később indított olvasó által ellenőrzött tényleges bizonyíték, célérték és lezárás egyezik. A három blokk összesen 150 UCSN alapjutalmat ér.
+
+## Opcionális M01–M03 tesztgenezis a tárcához
+
+A `testnet config` parancshoz adott `--wallet-economy` külön hálózatazonosítót hoz létre. Új adatkönyvtár és mindhárom szavazón ezt a funkciót támogató csomag szükséges. A régi és az új hálózat nem keverhető. A [gazdasági tárca API magyar leírása](S05_NODE.md#wallet-economy) és [angol leírása](S05_NODE.en.md#wallet-economy) a díjválasztást és a hiteles kivonat ellenőrzését ismerteti.

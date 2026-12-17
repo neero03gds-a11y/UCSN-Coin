@@ -261,3 +261,22 @@ Pagination and resume follow the [incoming transfer](#incoming-transfers) protoc
 | Béla → Anna | 250,000 | 1,250 | 5 | 251,255 |
 
 A reader went offline before both transfers, restarted with its original identity and database, and caught up from a peer. Resubmitting both original signed instructions twice on each of the three voters and the reader returned the original receipts. Each payment appeared once in the sender's outgoing list and once in the recipient's incoming list. Opening balances of 5,000,000 and zero became 4,244,995 and 748,745 atoms with no outstanding holds. [Executable network tests](../../simulations/computational/system_lab/test_v2_node.py)
+
+<a id="wallet-economy"></a>
+### Discounted transfers and certified economy data (Q25, M01–M03)
+
+This experimental S05 v2 profile is available on a **new, separate test network**: pass `--wallet-economy` to `testnet config`. The genesis-bound `payments.wallet_economy = "m02-m03-proof-v1"` parameter enables the 25-basis-point rate and the economic state root. It changes the network identifier: this is a fresh test genesis, not a rolling upgrade of an existing data directory. Without the flag, the previous behaviour and identifier remain unchanged. Production parameters are not finalized.
+
+- `wallet-quote` accepts an optional integer `bps`: 25 (discount), 50–10000 (normal or increased), or 0 for an exited sender. Omission retains the earlier 50/0 default. The new profile returns selectable rates in `commission_rates`. The M03 proportional exclusion applies to a discounted transfer and accumulates with any remaining exclusion. The signed envelope and receipt are unchanged. Sender pays levy and separate U; recipient receives T.
+- `wallet-economy` is read-only and takes `owner`, the wallet's 32-byte hexadecimal public key. It returns `network`, `height`, `checkpoint`, `binding`, `view`, `proof` and `certificate`. Its view is finalized: a speculative candidate or hold does not change it.
+- `view` contains incoming/outgoing reference volumes, the applied reference and source, earned/pending/paid community claims, and the same totals for levy-derived claims, in atoms. `participating` differs from `eligible`; the latter is ordinary activity/exclusion-based eligibility, subject to the separate opening activity exception. Times and durations in seconds are exact rational `[numerator, denominator]` values relative to the test-genesis clock, not wall-clock dates or floats. This is the present lab policy, not production economics.
+
+Query:
+
+```sh
+python ucsn.py node wallet-economy --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --owner OWNER
+```
+
+**Wallet verification.** Verify the responding node signature and expected network, digest the binding and verify the owner. The `certificate` is a base64-encoded canonical finalized block packet. Decode and verify the body digest against the checkpoint and height, at least two distinct configured voter signatures, and, for payment blocks, the hold/debit/credit certificates. The leaf is `digest(["UCSN-S05-wallet-economy-v1", "leaf", view])`; combine the side-labelled sibling hashes in `proof.path` using `digest(["UCSN-S05-wallet-economy-v1", "branch", left, right])`. Match the result to `proof.root` and the certified body `economic_root`. At height zero the certificate is null: there is no finalized block proof yet. A genuine historical certificate alone cannot establish freshness; reconcile the checkpoint after reconnecting. The current proof is measured on five test accounts; scaling is a separate task.
+
+[Automated test](../../simulations/computational/system_lab/test_v2_node.py) · [Release workflow](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50084706362). Shared-levy payment requests (ECO-R004/Q68–Q69) are not part of this change; M01 is preserved.

@@ -177,6 +177,10 @@ Provide a data directory, network ID, initial state, networking, peer discovery,
 
 **Suggested integration order before the hardware trial**
 
+**Q24/Q54 · Rolling upgrade and backup.** Two published SHA-256-verified kits, `6fbb1d7` and `12ec4d5`, ran in separate Python environments on Linux. Each of three nodes upgraded individually; a new producer finalized with two old voters, and an old producer with two new voters. A height-one offline backup started in a separate directory after the original identity stopped and caught up to height three, matching the blocks, balances and receipts. SQLite integrity checks and replay succeeded. [Run and evidence](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50083791277). Physical, cross-OS and real schema-migration trials remain open.
+
+**Q25 · Wallet economics.** The opt-in [M01–M03 trial profile](S05_NODE.en.md#wallet-economy) exposes 25-basis-point payments, exact exclusion time, and checkpoint-certified reference, eligibility and claim data. Linux and Windows startup trials matched across all three voters and the restarted node; the macOS job of the [release run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50084706362) is still queued. Higher load, the other two prototype network interfaces, and Cake-side proof verification remain open. Q68 shared levy is not an approved integration.
+
 1. Q24/Q54 – upgrade one node at a time between two published kits, reusing its data directory. Check voter identities, receipts and single posting while both versions run. Verify a backup on a separate instance.
 2. Q27/Q28 – rotate the isolated voter. With all three voters separated, verify that finality stops. Measure catch-up as pairs rejoin and a link fails again.
 3. Q25/W08.3 – use the same wallet client with its own key and saved order to query balances, history and receipts from two nodes. After reconnect, match the previously pending order to the same final debit.

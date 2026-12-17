@@ -70,6 +70,13 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-17 · S06 Q24/Q54 és S05 Q25 / Rolling upgrade and wallet economy
+
+- R2-P9 v2: [két közzétett csomag gördülő frissítése és offline mentés / published-kit rolling upgrade and offline backup](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50083791277), sikeres / passed Linux; [kód / code](https://github.com/neero03gds-a11y/UCSN-Coin/commit/33035f194611024aa7b7432f9cde284377367640).
+- R2-P9 v2: [gazdasági tárcafelület](S05_NODE.md#wallet-economy) · [wallet economy interface](S05_NODE.en.md#wallet-economy) · [kód / code](https://github.com/neero03gds-a11y/UCSN-Coin/commit/53cceef799664754956a10cda40e0ef9ff41d273). Külön tesztgenezis, 25 bázispont, igazolt állapotgyökér / Separate test genesis, 25 basis points and certified state root. [Kiadási futás / release run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50084706362): Linux, Windows sikeres / passed; macOS még várakozik / pending.
+- R2-P9 v1, DAG-2: a fenti önálló node próbák nem futottak ezeken / these standalone node trials were not run on these variants.
+- Következő / Next: fizikai teszt, Q27/Q28 forgó szakadás, Q25 Cake bizonyíték-ellenőrzés, Q67 mérés. ECO-R004 Q68/Q69 továbbra is külön, nem jóváhagyott integráció / still a separate, unapproved integration.
+
 ### 2026-12-16 · S04 · Q15 · Hárommódú v2 és Bitcoin Core / Three-proof v2 and Bitcoin Core
 
 [Magyar mérési leírás](../../experiments/mining/Q15_MULTI.md#v2) · [English results](../../experiments/mining/Q15_MULTI.md#v2-en) · [Reproducible tests](../../experiments/mining/test_q15_v2.py).
