@@ -143,6 +143,7 @@ class Node:
         self.height, self.tip, self.block = 0, anchor(self.scenario, "r2_v2"), None
         self.balances = self.replay.engine.balances()
         self.staged = None
+        self.first_transfers = {}
         for height, root, raw in self.log.records():
             record = decode(raw)
             require(height == self.height + 1 and root == digest(record["body"]), "invalid local journal")
@@ -178,6 +179,11 @@ class Node:
 
     def advance(self, body, root):
         self.height, self.tip = body["height"], root
+        if self.native_proposals:
+            intent = body["input"]["external_payment"]["intent"]
+            pair = tuple(sorted((intent["source"], intent["destination"])))
+            if pair not in self.first_transfers:
+                self.first_transfers[pair] = dict(height=self.height, checkpoint=root, block=body["payload"]["h"])
         if body["payload"] is not None:
             self.block = body["payload"]["h"]
         self.balances = self.replay.engine.balances()
@@ -354,6 +360,12 @@ class Node:
         require(intent["prev"] == body["prev"] and intent["height"] == body["height"], "payment anchor mismatch")
         verify(self.voters[intent["producer"]], [payment.DOMAIN, "candidate", self.network, root], proof)
 
+    def payment_accounts(self, first, second):
+        owners = self.policy["owners"]
+        require(first != second and owners.count(first) == owners.count(second) == 1,
+                "unknown, identical or ambiguous payment owner")
+        return owners.index(first), owners.index(second)
+
     def previous_receipt(self, witness):
         height = witness["intent"]["height"]
         packet = self.packet(height)
@@ -411,6 +423,16 @@ class Node:
                 held = self.reserved()
                 state.update(reserved=held, available=[balance - hold for balance, hold in zip(self.balances, held)])
             return state
+        if op == "relay-first":
+            require(self.native_proposals and self.member in self.voters, "network-v2 voter required")
+            packet = request["packet"]
+            require(type(packet) is dict and set(packet) == {"body", "votes", "source_votes"},
+                    "expected first ballot packet")
+            votes = packet["votes"]
+            require(type(votes) is list and len(votes) == 1 and type(votes[0]) is dict
+                    and votes[0].get("round") == 1, "expected one first-round ballot")
+            self.receive(packet["body"], votes, packet["source_votes"])
+            return {}
         if op == "settle":
             require(self.network_settlement, "network settlement disabled")
             packet = request["packet"]
@@ -424,17 +446,19 @@ class Node:
             receipt = self.previous_receipt(witness)
             return receipt or dict(status="unknown", height=witness["intent"]["height"],
                                    payment=digest([payment.DOMAIN, witness["intent"]]))
+        if op == "prior-transfer":
+            require(self.native_proposals, "network-v2 required")
+            accounts = self.payment_accounts(request["first"], request["second"])
+            transfer = self.first_transfers.get(tuple(sorted(accounts)))
+            return dict(height=self.height, checkpoint=self.tip, transfer=transfer)
         if op == "wallet-quote":
             require(self.native_proposals and self.member in self.voters, "network-v2 producer required")
-            owners = self.policy["owners"]
             sender, recipient = request["sender"], request["recipient"]
-            require(sender != recipient and owners.count(sender) == owners.count(recipient) == 1,
-                    "unknown, identical or ambiguous payment owner")
+            source, destination = self.payment_accounts(sender, recipient)
             amount = request["amount"]
             require(type(amount) is int and 0 < amount < 2**64, "invalid payment amount")
             quote = self.handle(dict(network=self.network, op="payment-info"))
-            source = owners.index(sender)
-            quote.update(sender=sender, recipient=recipient, source=source, destination=owners.index(recipient),
+            quote.update(sender=sender, recipient=recipient, source=source, destination=destination,
                          amount=amount, bps=50)
             commission = payment.terms(quote)["fee"]
             total = amount + commission + quote["ops"]
@@ -540,7 +564,7 @@ async def serve(node, listen, peers):
                                                 (height,)).fetchone()[0] >= 2:
                     op, query = "get-first", {"slot": turn - 1}
                 turn = (turn + 1) % 4
-                _, packet = await call(address, node.network, op, requester=node.key, height=height, **query)
+                peer, packet = await call(address, node.network, op, requester=node.key, height=height, **query)
                 if packet and node.height < height:
                     require(packet["body"]["height"] == height, "wrong response height")
                     node.receive(packet["body"], packet["votes"], packet["source_votes"], packet.get("settlement"))
@@ -559,6 +583,11 @@ async def serve(node, listen, peers):
                         if node.height < send_height:
                             require(reply["body"]["height"] == send_height, "wrong settlement height")
                             node.receive(reply["body"], reply["votes"], reply["source_votes"], reply["settlement"])
+                    elif (node.native_proposals and peer in node.voters and op == "get" and packet is None
+                          and send_height == height and ours and "settlement" not in ours
+                          and ours["votes"][0].get("round") == 1):
+                        # The peer cannot pull our first ballot on an inbound-only connection.
+                        await call(address, node.network, "relay-first", packet=ours)
                 if node.height >= height:
                     continue
             except (OSError, *INVALID) as exc:
@@ -592,10 +621,14 @@ def main(argv=None):
     for field in ("source", "destination", "amount"):
         sign.add_argument("--" + field, type=int, required=True)
     sign.add_argument("--bps", type=int, default=50)
-    for action in ("status", "offer", "payment-info", "submit"):
+    for action in ("status", "offer", "payment-info", "submit", "prior-transfer"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--connect", type=endpoint, required=True)
         cmd.add_argument("--network", required=True)
+        if action == "prior-transfer":
+            cmd.add_argument("--first", required=True, help="first registered owner public key")
+            cmd.add_argument("--second", required=True, help="second registered owner public key")
+            cmd.add_argument("--node-key", help="expected responding node public key")
         if action == "offer":
             cmd.add_argument("--dir", type=Path, required=True)
             cmd.add_argument("record", type=Path)
@@ -616,6 +649,8 @@ def main(argv=None):
             asyncio.run(serve(Node(args.dir, args.config, stack), args.listen, args.peer))
     else:
         fields = {}
+        if args.action == "prior-transfer":
+            fields.update(first=args.first, second=args.second)
         if args.action == "submit":
             fields["payment"] = decode(args.payment.read_bytes())
         if args.action == "offer":
@@ -623,4 +658,6 @@ def main(argv=None):
             key = local_key(args.dir)
             fields = dict(record=record, signature=signature(key, [VERSION, "offer", args.network, digest(record)]))
         member, data = asyncio.run(call(args.connect, args.network, args.action, **fields))
+        if args.action == "prior-transfer" and args.node_key:
+            require(member == args.node_key, "unexpected responding node")
         print(json.dumps(dict(node=member, **data)))

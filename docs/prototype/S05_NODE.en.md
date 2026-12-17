@@ -150,3 +150,18 @@ The wallet requests a `wallet-quote` from its configured S05 voter for the sende
 The wallet verified the responding voter's signature and queried `payment-receipt` with the original signed order. A single voter returned a pending receipt. After quorum returned, all three voters and a reader starting with an empty database agreed on the final block and balances. The sender retained 3,994,995 atoms and the recipient received 1,000,000. Reopening the wallet and resubmitting its saved order returned the same final receipt and balances. The trials used separate node processes over local TCP.
 
 [Executable node tests](../../simulations/computational/system_lab/test_v2_node.py) · [Wallet test instructions](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/integration/cake/README.md#s05)
+
+<a id="prior-transfer"></a>
+### Prior finalized transfer between two wallets
+
+S05 `network-v2` voters and readers serve `prior-transfer` for two registered wallet public keys. Either party may have sent the payment. Each node indexes the first direct transfer per pair when the payment is finalized and rebuilds that index from its verified journal at startup. A hold, certified debit or single credit signature leaves the result empty.
+
+```sh
+python ucsn.py node prior-transfer --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --first OWNER_A --second OWNER_B
+```
+
+Use the hexadecimal owner keys from genesis. The outer `height` and `checkpoint` identify the responding node's finalized tip. The `transfer` field contains the first matching height, checkpoint and block ID, or `null` if there is no match through that tip. A lagging reader can speak only for the history it has verified. The client verifies the request-bound response signature and the supplied node key. To inspect the full certified record, request the matching height with `get`.
+
+Resubmission and a later transfer in the opposite direction preserved the first reference. Three voters and a reader that caught up from an empty database and then restarted without peers returned identical results. This provides the prior-payment prerequisite for W03.13 trust voting. Vote admission and target-profile verification remain separate work. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)
+
+Two voters finalized the return transfer while only its producer initiated TCP connections. When the peer has no candidate at the queried height, the connecting voter relays its saved first-round ballot. The receiver applies the same candidate checks and settlement rules used when pulling a ballot.

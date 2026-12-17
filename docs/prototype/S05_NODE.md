@@ -150,3 +150,18 @@ A WS03 küldési próbájában a tárca a `wallet-quote` kéréssel a saját és
 A tárca ellenőrizte a válaszadó szavazó aláírását. A `payment-receipt` lekérdezéshez az eredeti aláírt megbízást használta. Egy szavazóval függő nyugtát kapott. Amikor a többi szavazó csatlakozott, a három szavazó és az üres adatbázisból induló olvasó ugyanazt a végleges blokkot és egyenlegeket mutatta. A küldőnél 3 994 995 atom maradt, a címzett 1 000 000 atomot kapott. A tárca bezárása és feloldása után az eredeti megbízás ismételt beadása azonos végleges nyugtát adott. A próba helyi TCP-hálózaton, külön csomópontfolyamatokkal futott.
 
 [Futtatható S05-próbák](../../simulations/computational/system_lab/test_v2_node.py) · [Tárcaoldali futtatás](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/ws03/cake-native-trial-packages/integration/cake/README.md#s05)
+
+<a id="prior-transfer"></a>
+### Korábbi végleges utalás két tárca között
+
+Az S05 `network-v2` szavazói és olvasói a `prior-transfer` kéréssel megadják az első végleges közvetlen utalás blokkhivatkozását két regisztrált tárca között. Bármelyik fél lehetett a küldő. A csomópont a páronkénti első találatot a végleges könyveléssel együtt veszi fel a memóriába, és induláskor az ellenőrzött naplóból építi vissza. A foglalás, a terhelés igazolása és egyetlen jóváírási aláírás idején a találat még üres.
+
+```sh
+python ucsn.py node prior-transfer --connect 127.0.0.1:7401 --network NETWORK --node-key NODE_KEY --first OWNER_A --second OWNER_B
+```
+
+A két `OWNER` a tárcák genezisben szereplő hexadecimális nyilvános kulcsa. A válasz külső `height` és `checkpoint` mezője a válaszadó végleges láncvégét adja. A `transfer` mező az első utalás magasságát, lezárását és blokkazonosítóját tartalmazza, vagy `null`, ha az adott láncvégig még nincs ilyen utalás. Egy lemaradt olvasó válasza a saját magasságáig érvényes. A kliens ellenőrzi a kéréshez kötött válaszaláírást és a megadott csomópontkulcsot. A találat a teljes hálózati igazolást tartalmazó rekordra mutat, amely magasság szerint a `get` kéréssel kérhető le.
+
+Az ismételt beadás és az ellenkező irányú második utalás megőrizte az első hivatkozást. A három szavazó és az üres adatbázisból felzárkóztatott, majd társak nélkül újraindított olvasó azonos eredményt adott. A W03.13 bizalmi szavazásához ez a korábbi teljesült utalás feltételét ellenőrzi. A szavazat befogadása és a célprofil ellenőrzése külön fejlesztési lépés. [Futtatható próbák](../../simulations/computational/system_lab/test_v2_node.py)
+
+A visszafelé indított második utalást két szavazó véglegesítette, miközben kizárólag a második szavazó kezdeményezett TCP-kapcsolatot. Ha a társnál még nincs jelölt a kért magasságban, a csatlakozó szavazó továbbítja a saját naplójában őrzött első körös szavazatot. A fogadó ugyanazon az ellenőrzésen és elszámoláson vezeti át a jelöltet, mint lekéréskor.
