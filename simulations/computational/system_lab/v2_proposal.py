@@ -9,13 +9,18 @@ from h3_wallet_replica import decode, digest, encode
 from selection_links import init_masks, new_mask
 from model import require
 from system_address import identity, work_profile
+import v2_community as community
 import v2_payment as payment
 import v2_settlement as settlement
 
 
 class Replay:
     def __init__(self, scenario, owners):
+        self.first_transfers = {}
         self.owners = owners
+        self.policy = owners[0].policy
+        self.system = identity(scenario, "r2_v2")["system_address"]
+        self.community = community.Registry() if "community" in self.policy else None
         self.engine = opening(scenario, variant="r2_v2")
         self.prev = anchor(scenario, "r2_v2")
         self.rules = work_profile(scenario, "r2_v2").Rules(identity(scenario, "r2_v2"), encode)
@@ -27,12 +32,26 @@ class Replay:
         self.accepted = {n: self.known for n in range(3)}
         self.rng = {}
 
-    def derive(self, witness, *, payload=None):
+    def derive(self, witness, *, payload=None, system=False):
         intent = witness["intent"]
-        order = self.owners[intent["source"]].check(witness)
+
         height = len(self.blocks) - self.initial + 1
         require(intent["prev"] == self.prev and intent["height"] == height, "wrong proposal anchor")
-        block = payment.block_input(witness, self.engine.last, self.engine.unit)
+        if system:
+            from experiments.mining.q17_work import INTERVAL_MS
+            require(self.community is not None, "community messages disabled")
+            keys = self.policy["owners"]
+            community.verify_message(witness, self.owners[0].network, self.system, keys)
+            tick = max(self.engine.last, 0) + (INTERVAL_MS if self.engine.unit == "ms" else INTERVAL_MS // 1000)
+            wallet = self.engine.wallets[keys.index(intent["sender"])]
+            pair = tuple(sorted((keys.index(intent["sender"]), keys.index(intent["target"]))))
+            self.community = self.community.transition(intent, self.engine.seconds(tick), wallet, pair in self.first_transfers)
+            block = dict(miner=intent["producer"], clock=[tick]*3, work_mode="aux", payments=[], system_message=witness)
+            transactions, content = (), {"system_message": digest(witness)}
+        else:
+            order = self.owners[intent["source"]].check(witness)
+            block = payment.block_input(witness, self.engine.last, self.engine.unit)
+            transactions, content = (order["tx"],), {"payment": order}
         miner = intent["producer"]
         timestamp = block["clock"][0]
         now_ms = timestamp * (1000 if self.engine.unit == "s" else 1)
@@ -43,10 +62,10 @@ class Replay:
         selection = select_light(self, miner, tick, self.index)
         require(selection is not None, "no eligible R2 parents")
         coord, parents, geometric, temporal = selection
-        graph_block = make_block(self.blocks, now_ms / 1000, coord, parents, (order["tx"],), int(instruction, 16))
+        graph_block = make_block(self.blocks, now_ms / 1000, coord, parents, transactions, int(instruction, 16))
         candidate = dict(as_parent(graph_block), root=miner, geom=list(geometric), temp=list(temporal),
                          parent_hashes=[self.blocks[p].h.hex() for p in parents],
-                         payment=order, instruction=instruction)
+                         **content, instruction=instruction)
         if payload is None:
             payload = decode(self.rules.seal(candidate, block["work_mode"]))
         else:
@@ -55,10 +74,17 @@ class Replay:
                     "wrong network payment block")
         # transition verifies the PoW, its anchor, and the per-lane target before changing the ledger.
         change = self.rules.transition([payload], payload, now_ms)
-        result = self.engine.apply_step(block, {order["tx"]: True}, True, members=[payload])
+        result = self.engine.apply_step(block, dict.fromkeys(transactions, True), True, members=[payload])
         body = dict(profile=settlement.NATIVE, height=height, prev=self.prev, input=block,
                     payload=payload, q17=change, result=result)
+        if self.community is not None:
+            body["community_root"] = community.proof(self.community, self.policy["owners"])["root"]
         self.prev = digest(body)
+        if not system:
+            pair = tuple(sorted((intent["source"], intent["destination"])))
+            if pair not in self.first_transfers:
+                evidence = dict(height=height, checkpoint=self.prev, block=payload["h"])
+                self.first_transfers = {**self.first_transfers, pair: evidence}
         self.rules.commit(body, self.prev)
         new_mask(self.blocks, self.masks, parents, graph_block.id)
         self.blocks.append(graph_block)
@@ -66,11 +92,13 @@ class Replay:
         return body
 
 
-def build(scenario, owners, rows, witness):
+def build(scenario, owners, rows, witness, *, system=False):
     # Rebuild from immutable committed rows in the mining thread. Never share a speculative replay.
     replay = Replay(scenario, owners)
     for _, root, raw in rows:
         prior = decode(raw)["body"]
-        replay.derive(prior["input"]["external_payment"], payload=prior["payload"])
+        is_system = "system_message" in prior["input"]
+        replay.derive(prior["input"]["system_message" if is_system else "external_payment"],
+                      payload=prior["payload"], system=is_system)
         require(replay.prev == root, "local producer history mismatch")
-    return replay.derive(witness)
+    return replay.derive(witness, system=system)

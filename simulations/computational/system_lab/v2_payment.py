@@ -20,9 +20,12 @@ PROFILE = "q15-active48-v2-lab-v1"
 
 
 def check_policy(policy, scenario):
-    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement"}
+    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community"}
             and policy.get("settlement", settlement.LEGACY) in (settlement.LEGACY, settlement.NATIVE)
             and uint(policy["ops"]) and policy["ops"] < 2**64, "invalid payment policy")
+    if "community" in policy:
+        require(policy["community"] == "ws06-v1" and policy.get("settlement") == settlement.NATIVE
+                and len(set(policy["owners"])) == len(policy["owners"]), "invalid WS06 network policy")
     keys = policy["owners"]
     require(isinstance(keys, list) and len(keys) == len(scenario["opening"]), "one public key per account required")
     for key in keys:

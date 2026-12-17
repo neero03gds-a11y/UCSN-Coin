@@ -1,5 +1,6 @@
 """Standalone R2-P9 v2 development node. One process, identity and journal per peer."""
 import argparse
+import base64
 import asyncio
 from contextlib import ExitStack, closing
 import json
@@ -16,6 +17,7 @@ from h3_transfer_proofs import payment_network
 from h3_wallet_replica import decode, digest, encode
 from model import require
 from system_address import identity
+import v2_community as community
 import v2_payment as payment
 import v2_proposal as proposal
 import v2_rounds as rounds
@@ -72,7 +74,9 @@ class Node:
         binding = [VERSION, manifest, self.voters]
         if self.policy is not None:
             binding.extend([payment.DOMAIN, self.policy])
+        self.binding = binding
         self.network = digest(binding)
+        self.system = manifest["system_address"]
         self.owners = None if self.policy is None else {
             n: payment.Owner(key, self.network, self.policy, n) for n, key in enumerate(self.policy["owners"])}
         profile = self.policy.get("settlement") if self.policy else None
@@ -142,6 +146,11 @@ class Node:
             self.replay = CheckpointReplay(self.scenario, "r2_v2", ":memory:", self.cache, owners=self.owners)
         self.height, self.tip, self.block = 0, anchor(self.scenario, "r2_v2"), None
         self.balances = self.replay.engine.balances()
+        self.community = getattr(self.replay, "community", None)
+        if self.community is not None:
+            engine = self.replay.engine
+            self.activity = [w.last_owner_activity for w in engine.wallets.values()]
+            self.public_time = engine.seconds(max(0, engine.last))
         self.staged = None
         self.first_transfers = {}
         for height, root, raw in self.log.records():
@@ -149,7 +158,7 @@ class Node:
             require(height == self.height + 1 and root == digest(record["body"]), "invalid local journal")
             self.check_source(record["body"], root, record["source_votes"])
             require(len(self.votes(root, record["votes"], record["body"])) >= 2, "missing voter quorum")
-            if self.network_settlement:
+            if self.network_settlement and "system_message" not in record["body"]["input"]:
                 messages = settlement.statements(self.network, record["body"], root)
                 require(settlement.checked(record["settlement"], messages, self.voters), "missing settlement quorum")
             self.derive(record["body"], root)
@@ -162,7 +171,9 @@ class Node:
         if self.native_proposals:
             require(body.get("profile") == settlement.NATIVE and isinstance(body.get("payload"), dict),
                     "expected network payment proposal")
-            expected = self.replay.derive(body["input"]["external_payment"], payload=body["payload"])
+            is_system = "system_message" in body["input"]
+            expected = self.replay.derive(body["input"]["system_message" if is_system else "external_payment"],
+                                          payload=body["payload"], system=is_system)
             require(encode(expected) == encode(body) and self.replay.prev == root, "invalid network checkpoint")
             return
         if self.owners is not None:
@@ -180,13 +191,15 @@ class Node:
     def advance(self, body, root):
         self.height, self.tip = body["height"], root
         if self.native_proposals:
-            intent = body["input"]["external_payment"]["intent"]
-            pair = tuple(sorted((intent["source"], intent["destination"])))
-            if pair not in self.first_transfers:
-                self.first_transfers[pair] = dict(height=self.height, checkpoint=root, block=body["payload"]["h"])
+            self.first_transfers = self.replay.first_transfers
         if body["payload"] is not None:
             self.block = body["payload"]["h"]
         self.balances = self.replay.engine.balances()
+        self.community = getattr(self.replay, "community", None)
+        if self.community is not None:
+            engine = self.replay.engine
+            self.activity = [w.last_owner_activity for w in engine.wallets.values()]
+            self.public_time = engine.seconds(max(0, engine.last))
         self.staged = None
 
     def packet(self, height):
@@ -300,7 +313,7 @@ class Node:
                 return
             require(digest(pending["body"]) == root, "conflicting selected checkpoint")
         if evidence is not None:
-            require(self.network_settlement and len(members) >= 2, "unselected settlement evidence")
+            require(self.network_settlement and "system_message" not in body["input"] and len(members) >= 2, "unselected settlement evidence")
         prior = pending["votes"][0] if pending and not selected else None
         if prior and len(members) < 2 and number == 1:
             if prior.get("round") == 2 or digest(pending["body"]) != root:
@@ -331,7 +344,7 @@ class Node:
                 votes = [*votes, own]
             if len(votes) >= 2:
                 packet = dict(body=body, source_votes=source_votes, votes=sorted(votes, key=lambda v: v["member"]))
-                if self.network_settlement:
+                if self.network_settlement and "system_message" not in body["input"]:
                     if not self.settle(packet, pending, {} if evidence is None else evidence, root):
                         return
                 self.log.commit(packet, self.replay.engine.snapshot())
@@ -354,6 +367,12 @@ class Node:
         if self.owners is None:
             check_lab_finality(root, proof)
             return
+        if "system_message" in body["input"]:
+            require(self.community is not None, "WS06 disabled")
+            intent = community.verify_message(body["input"]["system_message"], self.network, self.system, self.policy["owners"])
+            require((intent["prev"], intent["height"]) == (body["prev"], body["height"]), "system anchor mismatch")
+            verify(self.voters[intent["producer"]], [community.DOMAIN, "candidate", self.network, root], proof)
+            return
         witness = body["input"]["external_payment"]
         self.authorize(witness)
         intent = witness["intent"]
@@ -372,7 +391,7 @@ class Node:
         if packet is None:
             return None
         body = packet["body"]
-        if body["input"]["external_payment"]["intent"] != witness["intent"]:
+        if body["input"].get("external_payment", {}).get("intent") != witness["intent"]:
             require(height <= self.height, "another payment occupies this height")
             return dict(status="not-included", height=height, checkpoint=digest(body),
                         payment=digest([payment.DOMAIN, witness["intent"]]))
@@ -414,15 +433,70 @@ class Node:
             self.receive(body, [], proof, local=True)
             return self.previous_receipt(witness)
 
+    def community_receipt(self, witness):
+        height = witness["intent"]["height"]
+        packet = self.packet(height)
+        status = "unknown"
+        if packet:
+            same = packet["body"]["input"].get("system_message") == witness
+            if same:
+                status = "finalized" if height <= self.height else "pending"
+            else:
+                status = "not-included" if height <= self.height else "occupied"
+        return dict(status=status, message=digest(witness), height=height)
+
+    async def submit_community(self, request):
+        require(self.community is not None and request["network"] == self.network, "WS06 disabled or foreign network")
+        witness = request["message"]
+        event = community.verify_message(witness, self.network, self.system, self.policy["owners"])
+        async with self.submission:
+            receipt = self.community_receipt(witness)
+            if receipt["status"] != "unknown":
+                return receipt
+            require(self.member == self.voters[event["producer"]] and
+                    (event["prev"], event["height"]) == (self.tip, self.height+1), "stale system quote")
+            body = await asyncio.to_thread(proposal.build, self.scenario, self.owners, self.log.records(), witness, system=True)
+            receipt = self.community_receipt(witness)
+            if receipt["status"] == "unknown":
+                proof = signature(self.key, [community.DOMAIN, "candidate", self.network, digest(body)])
+                self.receive(body, [], proof, local=True)
+            return self.community_receipt(witness)
+
     def handle(self, request):
         require(request["network"] == self.network, "foreign network")
         op = request["op"]
+        if op in ("community-info", "community-receipt"):
+            require(self.community is not None, "WS06 disabled")
+            keys = self.policy["owners"]
+            if op == "community-receipt":
+                witness = request["message"]
+                community.verify_message(witness, self.network, self.system, keys)
+                return self.community_receipt(witness)
+            target, viewer = request["target"], request["viewer"]
+            require(target in keys and viewer in keys, "unknown WS06 account")
+            view = self.community.summary(target, viewer, request.get("version"))
+            branch = community.proof(self.community, keys, target, request.get("version"))
+            packet = self.packet(self.height) if self.height else None
+            certificate = None if packet is None else dict(body=base64.b64encode(encode(packet["body"])).decode("ascii"), votes=packet["votes"])
+            return dict(network=self.network, system=self.system, target=target, viewer=viewer,
+                        binding=self.binding, proof=branch, certificate=certificate,
+                        permissions=dict(data_vote=community.recently_active(self.public_time, self.activity[keys.index(viewer)]),
+                                         trust_vote=tuple(sorted((keys.index(target), keys.index(viewer)))) in self.first_transfers),
+                        producer=self.voters.index(self.member) if self.member in self.voters else None,
+                        prev=self.tip, height=self.height+1,
+                        profile=view)
         if op == "status":
             state = dict(height=self.height, checkpoint=self.tip, block=self.block, balances=self.balances)
             if self.network_settlement:
                 held = self.reserved()
                 state.update(reserved=held, available=[balance - hold for balance, hold in zip(self.balances, held)])
             return state
+        if op == "community-final":
+            packet = request["packet"]
+            require("system_message" in packet["body"]["input"] and len(packet["votes"]) >= 2,
+                    "finalized community block required")
+            self.receive(packet["body"], packet["votes"], packet["source_votes"])
+            return dict(height=self.height)
         if op == "relay-first":
             require(self.native_proposals and self.member in self.voters, "network-v2 voter required")
             packet = request["packet"]
@@ -519,7 +593,7 @@ async def call(address, network, op, *, requester=None, **args):
         if op == "get-first":
             message.append(args["slot"])
         request.update(requester=public(requester), signature=signature(requester, message))
-    async with asyncio.timeout(120 if op == "submit" else 8):
+    async with asyncio.timeout(120 if op in ("submit", "community-submit") else 8):
         reader, writer = await asyncio.open_connection(*address, limit=LIMIT)
         try:
             writer.write(encode(request) + b"\n")
@@ -540,7 +614,12 @@ async def serve(node, listen, peers):
             async with asyncio.timeout(120):
                 try:
                     request = decode(await asyncio.wait_for(reader.readline(), timeout=8))
-                    data = await node.submit(request) if request["op"] == "submit" else node.handle(request)
+                    if request["op"] == "community-submit":
+                        data = await node.submit_community(request)
+                    elif request["op"] == "submit":
+                        data = await node.submit(request)
+                    else:
+                        data = node.handle(request)
                     msg = [VERSION, "reply", digest(request), digest(data)]
                     reply = dict(member=node.member, data=data, signature=signature(node.key, msg))
                 except INVALID as exc:
@@ -578,7 +657,9 @@ async def serve(node, listen, peers):
                         require(type(peer_height) is int and 0 <= peer_height < 2**63, "invalid peer height")
                         send_height = min(height, peer_height + 1)
                     ours = node.packet(send_height)
-                    if ours and "settlement" in ours and (packet or {}).get("settlement") != ours["settlement"]:
+                    if ours and "system_message" in ours["body"]["input"] and send_height <= node.height and len((packet or {}).get("votes", [])) < 2:
+                        await call(address, node.network, "community-final", packet=ours)
+                    elif ours and "settlement" in ours and (packet or {}).get("settlement") != ours["settlement"]:
                         _, reply = await call(address, node.network, "settle", packet=ours)
                         if node.height < send_height:
                             require(reply["body"]["height"] == send_height, "wrong settlement height")

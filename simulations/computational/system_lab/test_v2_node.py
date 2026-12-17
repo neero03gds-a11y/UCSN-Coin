@@ -136,6 +136,66 @@ class Standalone(unittest.TestCase):
         self.config.write_text(json.dumps(config))
         return keys
 
+    def test_ws06_profile_and_independent_votes_over_tcp(self):
+        keys = self.enable_payments()
+        config = json.loads(self.config.read_text())
+        config["payments"].update(settlement=v2.settlement.NATIVE, community=v2.community.FEATURE)
+        self.config.write_text(json.dumps(config))
+        owner, voter = v2.public(keys[4]), v2.public(keys[3])
+        a, pa, _ = self.start(0)
+        _, pb, _ = self.start(1, [pa])
+        _, pc, _ = self.start(2, [pa])
+
+        def info(port=pa, version=None):
+            return self.call(port, "community-info", target=owner, viewer=voter, version=version)
+
+        def message(kind, value):
+            q = info()
+            who = keys[3] if kind.endswith("vote") else keys[4]
+            i = {k: q[k] for k in ("network", "system", "prev", "height", "producer", "target")}
+            i.update(sender=v2.public(who), version=q["profile"]["version"], kind=kind, value=value)
+            return dict(intent=i, sig=v2.signature(who, [v2.community.DOMAIN, i]))
+
+        def run(kind, value):
+            msg = message(kind, value)
+            receipt = self.call(pa, "community-submit", message=msg)
+            self.wait(pa, receipt["height"])
+            self.wait(pb, receipt["height"])
+            self.assertEqual(self.call(pa, "community-submit", message=msg)["status"], "finalized")
+            return info()["profile"]
+
+        card = dict(role="charity", name="Segítség", registry="https://example.org/org",
+                    has_tax_id=False, has_registration_id=False)
+        self.assertEqual(run("publish", card)["card"], card)
+        for kind in ("data_vote", "trust_vote"):
+            with self.assertRaises(ValueError):
+                self.call(pa, "community-submit", message=message(kind, True))
+        self.call(pa, "submit", payment=self.sign_payment(pa, keys[3], 100000))
+        self.wait(pa, 2)
+        self.assertEqual(run("data_vote", True)["ratings"]["data_vote"]["yes"], 1)
+        self.assertEqual(run("trust_vote", False)["ratings"]["trust_vote"]["no"], 1)
+        self.assertEqual(run("data_vote", None)["ratings"]["data_vote"]["yes"], 0)
+        self.assertEqual(run("trust_vote", True)["ratings"]["trust_vote"]["no"], 0)
+        run("data_vote", True)
+        updated = run("publish", dict(card, name="Új név"))
+        self.assertEqual(updated["ratings"]["data_vote"]["yes"], 0)
+        self.assertEqual(updated["ratings"]["trust_vote"]["yes"], 1)
+        self.assertEqual(info(version=1)["profile"]["ratings"]["data_vote"]["yes"], 1)
+        self.assertIsNone(run("withdraw", None)["card"])
+        self.assertEqual(run("new-activity", card)["ratings"]["trust_vote"]["yes"], 0)
+        run("trust_vote", True)
+        self.assertIsNone(run("publish", dict(role="individual"))["ratings"])
+        with self.assertRaises(ValueError):
+            self.call(pa, "community-submit", message=message("trust_vote", False))
+        height = info()["height"] - 1
+        self.wait(pc, height)
+        self.stop(a)
+        _, pr, _ = self.start("fresh-reader", [pb])
+        self.assertEqual(self.wait(pr, height), self.call(pb))
+        self.assertEqual(info(pr)["profile"], info(pb)["profile"])
+        _, pa, _ = self.start(0, [pr], port=pa)
+        self.assertEqual(info(pa, 1)["profile"], info(pr, 1)["profile"])
+
     def sign_payment(self, port, key, amount, *, source=3, destination=4):
         quote = json.loads(command("node", "payment-info", "--connect", f"127.0.0.1:{port}",
                                    "--network", self.network))
