@@ -23,6 +23,8 @@ def configure(args):
     scenario["opening"][3:] = [[0, 5000000], [0, 0]]
     policy = dict(owners=owners, ops=5, settlement=node.settlement.NATIVE,
                   community="ws06-v2", profile_rates=[[1, 17]], exit_commission=node.payment.EXIT_COMMISSION)
+    if getattr(args, "wallet_economy", False):
+        policy["wallet_economy"] = node.payment.WALLET_ECONOMY
     node.payment.check_policy(policy, scenario)
     config = dict(version=node.VERSION, genesis=scenario, voters=voters, payments=policy)
     with args.config.open("x", encoding="utf-8") as output:
@@ -74,6 +76,7 @@ def main(argv=None):
     config.add_argument("--voters", nargs=3, required=True)
     config.add_argument("--anna", required=True)
     config.add_argument("--bela", required=True)
+    config.add_argument("--wallet-economy", action="store_true", help="enable M02/M03 discount and certified economic view on a new network")
     check = sub.add_parser("compare")
     check.add_argument("--config", type=Path, required=True)
     check.add_argument("--connect", nargs=3, type=node.endpoint, required=True)

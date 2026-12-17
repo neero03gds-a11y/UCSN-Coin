@@ -36,7 +36,8 @@ jobs:
           cd simulations/computational/system_lab
           "$py" -B -m unittest -v \
             test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart \
-            test_v2_node.Standalone.test_native_proposal_empty_reader_waits_for_debit_quorum
+            test_v2_node.Standalone.test_native_proposal_empty_reader_waits_for_debit_quorum \
+            test_v2_node.Standalone.test_wallet_economy_discount_and_finalized_proof
   pool:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

@@ -10,6 +10,7 @@ from selection_links import init_masks, new_mask
 from model import require
 from system_address import identity, work_profile
 import v2_community as community
+import v2_economic_view as economic
 import v2_payment as payment
 import v2_settlement as settlement
 
@@ -90,6 +91,8 @@ class Replay:
                     payload=payload, q17=change, result=result)
         if self.community is not None:
             body["community_root"] = community.proof(self.community, self.policy["owners"])["root"]
+        if self.policy.get("wallet_economy") == payment.WALLET_ECONOMY:
+            body["economic_root"] = economic.proof(economic.views(self.engine, self.policy["owners"]))["root"]
         if self.policy.get("community") == "ws06-v2":
             body["exited"] = sorted(self.engine.exited)
         self.prev = digest(body)

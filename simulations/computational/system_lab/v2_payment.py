@@ -18,12 +18,16 @@ DOMAIN = "UCSN-S05-external-payment-v1"
 FIELDS = {"network", "prev", "height", "producer", "source", "destination", "amount", "bps", "ops", "nonce"}
 PROFILE = "q15-active48-v2-lab-v1"
 EXIT_COMMISSION = "sender-participation-v1"
+WALLET_ECONOMY = "m02-m03-proof-v1"
 
 
 def check_policy(policy, scenario):
-    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community", "profile_rates", "exit_commission"}
+    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community", "profile_rates", "exit_commission", "wallet_economy"}
             and policy.get("settlement", settlement.LEGACY) in (settlement.LEGACY, settlement.NATIVE)
             and uint(policy["ops"]) and policy["ops"] < 2**64, "invalid payment policy")
+    if "wallet_economy" in policy:
+        require(policy.get("community") == "ws06-v2" and policy["wallet_economy"] == WALLET_ECONOMY,
+                "invalid wallet economy policy")
     if "exit_commission" in policy:
         require(policy.get("community") == "ws06-v2" and policy["exit_commission"] in (EXIT_COMMISSION, "legacy"),
                 "invalid exit commission policy")
@@ -70,7 +74,8 @@ class Owner:
                 and 0 < i["height"] < 2**60 and i["producer"] < 3 and i["source"] == self.account
                 and i["destination"] < len(self.policy["owners"]) and i["source"] != i["destination"]
                 and 0 < i["amount"] < 2**64 and i["ops"] == self.policy["ops"]
-                and (50 <= i["bps"] <= 10000 or (i["bps"] == 0 and self.policy.get("exit_commission") == EXIT_COMMISSION)),
+                and (50 <= i["bps"] <= 10000 or (i["bps"] == 25 and self.policy.get("wallet_economy") == WALLET_ECONOMY)
+                     or (i["bps"] == 0 and self.policy.get("exit_commission") == EXIT_COMMISSION)),
                 "invalid signed payment terms")
         if keyed:
             owners = self.policy["owners"]

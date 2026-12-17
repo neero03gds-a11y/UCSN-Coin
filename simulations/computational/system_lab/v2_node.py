@@ -19,6 +19,7 @@ from h3_wallet_replica import decode, digest, encode
 from model import check_commission_rate, require
 from system_address import identity
 import v2_community as community
+import v2_economic_view as economic
 from v2_peers import PeerBook
 import v2_payment as payment
 import v2_proposal as proposal
@@ -167,6 +168,8 @@ class Node:
             engine = self.replay.engine
             self.activity = [w.last_owner_activity for w in engine.wallets.values()]
             self.next_vote_time = engine.seconds(payment.next_tick(engine.last, engine.unit))
+        self.committed_economy = None
+        self.cache_economy()
         self.staged = None
         self.first_transfers = {}
         self.incoming_heights = {}
@@ -223,7 +226,12 @@ class Node:
             engine = self.replay.engine
             self.activity = [w.last_owner_activity for w in engine.wallets.values()]
             self.next_vote_time = engine.seconds(payment.next_tick(engine.last, engine.unit))
+        self.cache_economy()
         self.staged = None
+
+    def cache_economy(self):
+        if self.policy and self.policy.get("wallet_economy") == payment.WALLET_ECONOMY:
+            self.committed_economy = economic.views(self.replay.engine, self.policy["owners"])
 
     def packet(self, height):
         require(type(height) is int and 0 < height < 2**63, "invalid height")
@@ -583,6 +591,18 @@ class Node:
                         profile=view)
         if op == "wallet-balance":
             return self.wallet_balance(request["owner"])
+        if op == "wallet-economy":
+            require(self.committed_economy is not None, "wallet economy proof not enabled")
+            owner = request["owner"]
+            require(type(owner) is str and owner in self.policy["owners"], "unknown wallet owner")
+            account = self.policy["owners"].index(owner)
+            proof = economic.proof(self.committed_economy, account)
+            packet = self.packet(self.height) if self.height else None
+            if packet:
+                require(packet["body"]["economic_root"] == proof["root"], "economic view differs from checkpoint")
+            return dict(version=1, network=self.network, height=self.height, checkpoint=self.tip,
+                        binding=self.binding, view=self.committed_economy[account], proof=proof,
+                        certificate=None if packet is None else base64.b64encode(encode(packet)).decode("ascii"))
         if op == "status":
             state = dict(height=self.height, checkpoint=self.tip, block=self.block, balances=self.balances)
             if self.network_settlement:
@@ -635,8 +655,17 @@ class Node:
             require(type(amount) is int and 0 < amount < 2**64, "invalid payment amount")
             quote = self.handle(dict(network=self.network, op="payment-info"))
             exempt = self.commission_exempt(sender)
+            bps = request.get("bps", 0 if exempt else 50)
+            require(type(bps) is int, "invalid commission rate")
+            check_commission_rate(bps, exempt)
+            feature = self.policy.get("wallet_economy") == payment.WALLET_ECONOMY
+            require(bps != 25 or feature, "discount commission not enabled")
             quote.update(sender=sender, recipient=recipient, source=source, destination=destination,
-                         amount=amount, bps=0 if exempt else 50)
+                         amount=amount, bps=bps)
+            if feature:
+                quote["commission_rates"] = {"discount": None if exempt else 25,
+                                             "normal": 0 if exempt else 50,
+                                             "custom_max": None if exempt else 10000}
             commission = payment.terms(quote)["fee"]
             total = amount + commission + quote["ops"]
             require(total <= self.balances[source] - self.reserved()[source], "insufficient available funds")
@@ -844,11 +873,11 @@ def main(argv=None):
     for field in ("source", "destination", "amount"):
         sign.add_argument("--" + field, type=int, required=True)
     sign.add_argument("--bps", type=int, default=50)
-    for action in ("status", "wallet-balance", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
+    for action in ("status", "wallet-balance", "wallet-economy", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--connect", type=endpoint, required=True)
         cmd.add_argument("--network", required=True)
-        if action == "wallet-balance":
+        if action in ("wallet-balance", "wallet-economy"):
             cmd.add_argument("--owner", required=True, help="registered wallet public key")
         if action == "prior-transfer":
             cmd.add_argument("--first", required=True, help="first registered owner public key")
@@ -858,7 +887,7 @@ def main(argv=None):
             cmd.add_argument("--" + role, required=True, help=f"registered {role} public key")
             cmd.add_argument("--cursor", type=Path, help="JSON cursor from the preceding response")
             cmd.add_argument("--limit", type=int, default=25)
-        if action in ("wallet-balance", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
+        if action in ("wallet-balance", "wallet-economy", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
             cmd.add_argument("--node-key", help="expected responding node public key")
         if action == "offer":
             cmd.add_argument("--dir", type=Path, required=True)
@@ -888,7 +917,7 @@ def main(argv=None):
                               discover=args.discover, advertise=args.advertise))
     else:
         fields = {}
-        if args.action == "wallet-balance":
+        if args.action in ("wallet-balance", "wallet-economy"):
             fields["owner"] = args.owner
         if args.action == "prior-transfer":
             fields.update(first=args.first, second=args.second)
@@ -904,6 +933,6 @@ def main(argv=None):
             key = local_key(args.dir)
             fields = dict(record=record, signature=signature(key, [VERSION, "offer", args.network, digest(record)]))
         member, data = asyncio.run(call(args.connect, args.network, args.action, **fields))
-        if args.action in ("wallet-balance", "prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
+        if args.action in ("wallet-balance", "wallet-economy", "prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
             require(member == args.node_key, "unexpected responding node")
         print(json.dumps(dict(node=member, **data)))

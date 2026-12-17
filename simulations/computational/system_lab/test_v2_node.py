@@ -958,6 +958,114 @@ v.main()
         self.wait(port, 1)
         self.assertEqual(self.call(peer, "payment-receipt", payment=witness), dict(pending, status="finalized"))
 
+    def test_wallet_economy_discount_and_finalized_proof(self):
+        from fractions import Fraction
+        from v2_economic_view import DOMAIN
+
+        keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+        anna, bela = map(v2.public, keys)
+        base = ["testnet", "config", "--voters", *self.voters, "--anna", anna, "--bela", bela]
+        legacy = self.root / "legacy.json"
+        old = json.loads(command(*base, "--config", legacy))
+        self.config = self.root / "economy.json"
+        setup = json.loads(command(*base, "--config", self.config, "--wallet-economy"))
+        self.assertNotEqual(old["network"], setup["network"])
+        _, _, old_policy = v2.load_config(legacy)
+        _, _, policy = v2.load_config(self.config)
+        self.assertNotIn("wallet_economy", old_policy)
+        self.assertEqual(policy["wallet_economy"], v2.payment.WALLET_ECONOMY)
+        old_owner = v2.payment.Owner(anna, old["network"], old_policy, 3)
+        terms = dict(network=old["network"], prev="00"*32, height=1, producer=0, source=3,
+                     destination=4, amount=1000000, ops=5, bps=25, nonce="01"*16)
+        with self.assertRaisesRegex(ValueError, "invalid signed payment terms"):
+            old_owner.check(dict(intent=terms, sig=v2.signature(keys[0], [v2.payment.DOMAIN, terms])))
+        a, pa, _ = self.start(0)
+        self.assertEqual(self.network, setup["network"])
+
+        def check(port, owner):
+            reply = self.call(port, "wallet-economy", owner=owner)
+            self.assertEqual(digest(reply["binding"]), self.network)
+            self.assertEqual(reply["network"], self.network)
+            self.assertEqual(reply["view"]["owner"], owner)
+            leaf = digest([DOMAIN, "leaf", reply["view"]])
+            for side, other in reply["proof"]["path"]:
+                self.assertIn(side, ("left", "right"))
+                leaf = digest([DOMAIN, "branch", *([other, leaf] if side == "left" else [leaf, other])])
+            self.assertEqual(leaf, reply["proof"]["root"])
+            if reply["height"]:
+                packet = v2.decode(base64.b64decode(reply["certificate"]))
+                body, root = packet["body"], digest(packet["body"])
+                self.assertEqual((root, body["height"], body["economic_root"]),
+                                 (reply["checkpoint"], reply["height"], leaf))
+                self.assertGreaterEqual(len({vote["member"] for vote in packet["votes"]}), 2)
+                for vote in packet["votes"]:
+                    v2.rounds.check(vote, sorted(self.voters), self.network, root, body)
+                self.assertTrue(v2.settlement.checked(packet["settlement"],
+                                v2.settlement.statements(self.network, body, root), self.voters))
+            else:
+                self.assertIsNone(reply["certificate"])
+            view = reply["view"]
+            self.assertEqual(view["earned_atoms"], view["pending_atoms"] + view["paid_atoms"])
+            self.assertEqual(view["fee_earned_atoms"], view["fee_pending_atoms"] + view["fee_paid_atoms"])
+            return view
+
+        def sign(port, who, amount, bps):
+            source, dest = (anna, bela) if who == 0 else (bela, anna)
+            quote = self.call(port, "wallet-quote", sender=source, recipient=dest, amount=amount, bps=bps)
+            self.assertEqual(quote["bps"], bps)
+            intent = {k: quote[k] for k in v2.payment.FIELDS - {"nonce"}}
+            intent.update(source_key=source, destination_key=dest, nonce=v2.secrets.token_hex(16))
+            return dict(intent=intent, sig=v2.signature(keys[who], [v2.payment.DOMAIN, intent])), quote
+
+        genesis = check(pa, anna)
+        self.assertFalse(genesis["eligible"])
+        self.assertEqual(genesis["reference_atoms"], 0)
+        for bps in (0, 24, 26, 49, 10001, True):
+            with self.assertRaises(ValueError):
+                sign(pa, 0, 1000000, bps)
+        order, quote = sign(pa, 0, 1000000, 25)
+        self.assertEqual((quote["commission"], quote["debit"], quote["commission_rates"]["discount"]),
+                         (2500, 1002505, 25))
+        self.assertEqual(self.call(pa, "submit", payment=order)["status"], "pending")
+        # A speculative candidate must not leak its reference totals into a finalized read.
+        self.assertEqual(check(pa, anna), genesis)
+        _, pb, _ = self.start(1, [pa])
+        _, pc, _ = self.start(2, [pa])
+        for port in (pa, pb, pc):
+            self.wait(port, 1)
+        first = check(pa, anna)
+        self.assertEqual(first["reference_source"], "outgoing")
+        self.assertEqual(first["reference_atoms"], 1000000)
+        self.assertEqual(Fraction(*first["remaining_exclusion_seconds"]), 86400)
+        self.assertFalse(first["eligible"])
+        for port in (pb, pc):
+            self.assertEqual(check(port, anna), first)
+        receipt = self.call(pb, "payment-receipt", payment=order)
+        self.assertEqual((receipt["status"], receipt["commission"], receipt["debit"]),
+                         ("finalized", 2500, 1002505))
+        back, _ = sign(pb, 1, 250000, 50)
+        self.call(pb, "submit", payment=back)
+        for port in (pa, pb, pc):
+            self.wait(port, 2)
+        second = check(pa, anna)
+        self.assertEqual((second["reference_source"], second["reference_atoms"]), ("incoming", 250000))
+        third, _ = sign(pc, 0, 100000, 25)
+        self.call(pc, "submit", payment=third)
+        for port in (pa, pb, pc):
+            self.wait(port, 3)
+        final = check(pa, anna)
+        self.assertEqual(Fraction(*final["excluded_until_seconds"])-Fraction(*first["excluded_until_seconds"]), 34560)
+        self.assertEqual(self.call(pa)["balances"][3:], [4147240, 848745])
+        self.assertEqual(self.call(pc, "submit", payment=order), receipt)
+        self.assertEqual(check(pc, anna), final)
+        self.stop(a)
+        _, _, member = self.start(0, [pb], pa)
+        self.assertEqual(member, self.voters[0])
+        self.assertEqual(self.wait(pa, 3), self.wait(pb, 3))
+        self.assertEqual(check(pa, anna), final)
+        self.assertEqual(check(pb, anna), final)
+        self.assertEqual(self.call(pa, "submit", payment=order), receipt)
+
     def test_native_credits_two_ws03_trial_public_keys(self):
         # Public recipient fixtures copied from two disposable accounts in the WS03 Linux key screen.
         # The S05 genesis maps public keys to numbered accounts. The WS03 label is local to the wallet.
