@@ -9,8 +9,7 @@ from pathlib import Path
 import secrets
 import sqlite3
 
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from checkpoint import CheckpointReplay, Journal, anchor, quorum as check_lab_finality
 from h3_transfer_proofs import payment_network
@@ -18,8 +17,9 @@ from h3_wallet_replica import decode, digest, encode
 from model import require
 from system_address import identity
 import v2_payment as payment
+import v2_rounds as rounds
+from v2_rounds import VERSION, signature, verify
 
-VERSION = "ucsn-s05-r2_v2-1"
 LIMIT = 4 * 1024 * 1024
 INVALID = (ValueError, KeyError, TypeError, IndexError, AssertionError, OverflowError, AttributeError)
 
@@ -43,17 +43,6 @@ def local_key(directory):
 
 def public(key):
     return key.public_key().public_bytes_raw().hex()
-
-
-def signature(key, message):
-    return key.sign(encode(message)).hex()
-
-
-def verify(member, message, value):
-    try:
-        Ed25519PublicKey.from_public_bytes(bytes.fromhex(member)).verify(bytes.fromhex(value), encode(message))
-    except InvalidSignature:
-        raise ValueError("invalid signature") from None
 
 
 def load_config(path):
@@ -96,17 +85,35 @@ class Node:
             require(db.execute("SELECT network,owner FROM binding").fetchone() == (self.network, self.member),
                     "journal belongs to a different network or key")
             db.execute("CREATE TABLE IF NOT EXISTS own_vote(height INTEGER PRIMARY KEY, packet BLOB NOT NULL)")
+            db.execute("""CREATE TABLE IF NOT EXISTS first_ballots(
+                          height INTEGER, member TEXT, packet BLOB NOT NULL, PRIMARY KEY(height,member))""")
         self.cache = ExitStack()
         stack.callback(self.cache.close)
         self.restore()
+        pending = self.packet(self.height + 1)
+        if pending:
+            body = pending["body"]
+            root = digest(body)
+            self.check_source(body, root, pending["source_votes"])
+            require(self.votes(root, pending["votes"], body) == {self.member}, "invalid saved ballot")
+            self.stage(body, root)
 
-    def votes(self, root, votes):
+    def votes(self, root, votes, body=None):
         require(isinstance(votes, list) and 1 <= len(votes) <= 3, "invalid vote count")
         members = set()
+        number = votes[0].get("round", 1)
         for vote in votes:
             member = vote["member"]
             require(member in self.voters and member not in members, "unknown or duplicate voter")
-            verify(member, [VERSION, "vote", self.network, root], vote["signature"])
+            require(vote.get("round", 1) == number, "mixed vote rounds")
+            if "round" in vote:
+                require(self.owners is not None, "unexpected payment ballot")
+                rounds.check(vote, self.voters, self.network, root, body)
+                if number == 2:
+                    require(vote["split"] == votes[0]["split"], "different split certificates")
+            else:
+                require(set(vote) == {"member", "signature"}, "invalid legacy vote")
+                verify(member, [VERSION, "vote", self.network, root], vote["signature"])
             members.add(member)
         return members
 
@@ -123,7 +130,7 @@ class Node:
             record = decode(raw)
             require(height == self.height + 1 and root == digest(record["body"]), "invalid local journal")
             self.check_source(record["body"], root, record["source_votes"])
-            self.quorum(root, record["votes"])
+            require(len(self.votes(root, record["votes"], record["body"])) >= 2, "missing voter quorum")
             self.derive(record["body"], root)
             self.advance(record["body"], root)
         require(not self.height or self.balances == self.log.balances(), "local balances differ from replay")
@@ -158,36 +165,108 @@ class Node:
             row = db.execute("SELECT packet FROM own_vote WHERE height=?", (height,)).fetchone()
         return decode(row[0]) if row else None
 
+    def remember_first(self, packet):
+        vote, = packet["votes"]
+        if vote.get("round") != 1:
+            return
+        height, member = vote["height"], vote["member"]
+        db = self.log.db
+        row = db.execute("SELECT packet FROM first_ballots WHERE height=? AND member=?",
+                         (height, member)).fetchone()
+        if row:
+            require(decode(row[0])["votes"] == [vote], "conflicting first ballot from one voter")
+        else:
+            db.execute("INSERT INTO first_ballots VALUES(?,?,?)", (height, member, encode(packet)))
+
+    def stage(self, body, root):
+        if self.staged != root:
+            if self.staged is not None:
+                self.restore()
+            try:
+                self.derive(body, root)
+                self.staged = root
+            except Exception:
+                self.restore()
+                raise
+
+    def persist_vote(self, body, source, split=None):
+        if self.owners is None:
+            own = dict(member=self.member, signature=signature(self.key, [VERSION, "vote", self.network, digest(body)]))
+        else:
+            own = rounds.ballot(self.key, self.member, self.network, body, split)
+        packet = dict(body=body, source_votes=source, votes=[own])
+        with self.log.db:
+            self.remember_first(packet)
+            self.log.db.execute("INSERT OR REPLACE INTO own_vote VALUES(?,?)", (body["height"], encode(packet)))
+        return own
+
+    def prepare_runoff(self):
+        if self.owners is None or self.member not in self.voters:
+            return
+        height = self.height + 1
+        pending = self.packet(height)
+        if pending is None or pending["votes"][0].get("round") == 2:
+            return
+        if "round" not in pending["votes"][0]:
+            # Upgrade a durable pre-rounds first vote for exactly its original candidate.
+            self.persist_vote(pending["body"], pending["source_votes"])
+        rows = self.log.db.execute("SELECT packet FROM first_ballots WHERE height=? ORDER BY member",
+                                   (height,)).fetchall()
+        packets = [decode(row[0]) for row in rows]
+        split = [packet["votes"][0] for packet in packets]
+        for packet in packets:
+            root = packet["votes"][0]["root"]
+            majority = [vote for vote in split if vote["root"] == root]
+            if len(majority) >= 2:
+                self.receive(packet["body"], majority, packet["source_votes"])
+                return
+        if len(packets) < 3:
+            return
+        root = rounds.winner(split, self.voters, self.network, height, self.tip)
+        chosen = next(p for p in packets if p["votes"][0]["root"] == root)
+        self.check_source(chosen["body"], root, chosen["source_votes"])
+        self.stage(chosen["body"], root)
+        self.persist_vote(chosen["body"], chosen["source_votes"], split)
+
     def receive(self, body, votes, source_votes, *, local=False):
         require(len(encode(body)) <= LIMIT - 8192, "checkpoint exceeds S05 frame limit")
         root = digest(body)
         self.check_source(body, root, source_votes)
-        members = set() if local else self.votes(root, votes)
+        members = set() if local else self.votes(root, votes, body)
         if body["height"] <= self.height:
             row = self.log.db.execute("SELECT root FROM commits WHERE height=?", (body["height"],)).fetchone()
             require(row == (root,), "conflicting finalized checkpoint")
             return
         require(body["height"] == self.height + 1 and body["prev"] == self.tip, "missing predecessor")
         pending = self.packet(self.height + 1)
-        if pending and digest(pending["body"]) != root:
-            require(len(members) >= 2, "already voted for a different candidate")
+        number = votes[0].get("round", 1) if votes else 1
+        prior = pending["votes"][0] if pending else None
+        if pending and len(members) < 2 and number == 1:
+            if prior.get("round") == 2 or digest(pending["body"]) != root:
+                require(not local and self.owners is not None, "already voted for a different candidate")
+                if prior.get("round") != 2:
+                    with self.log.db:
+                        self.remember_first(dict(body=body, votes=votes, source_votes=source_votes))
+                return
         if self.member not in self.voters and len(members) < 2:
             return
+        if number == 1 and prior and prior.get("round") == 2:
+            raise ValueError("first-round quorum contradicts the saved split")
+        if number == 2 and prior:
+            split = votes[0]["split"]
+            original = split[self.voters.index(self.member)]
+            if prior.get("round") == 2:
+                require(prior["split"] == split, "runoff disagrees with durable certificate")
+            else:
+                require(original["root"] == digest(pending["body"]), "split disagrees with durable first vote")
+        self.stage(body, root)
         try:
-            if self.staged != root:
-                if self.staged is not None:
-                    self.restore()
-                self.derive(body, root)
-                self.staged = root
             if len(members) < 2 and self.member not in members:
-                if pending:
-                    own = pending["votes"][0]
+                if prior and prior.get("round", 1) == number:
+                    own = prior
                 else:
-                    own = dict(member=self.member, signature=signature(self.key, [VERSION, "vote", self.network, root]))
-                    # Persist before making a vote visible to any peer. Survives process termination.
-                    with self.log.db:
-                        self.log.db.execute("INSERT INTO own_vote VALUES(?,?)",
-                                            (body["height"], encode(dict(body=body, votes=[own], source_votes=source_votes))))
+                    split = votes[0]["split"] if number == 2 else None
+                    own = self.persist_vote(body, source_votes, split)
                 votes = [*votes, own]
             if len(votes) >= 2:
                 self.log.commit(dict(body=body, source_votes=source_votes,
@@ -196,6 +275,7 @@ class Node:
                 self.advance(body, root)
                 with self.log.db:
                     self.log.db.execute("DELETE FROM own_vote WHERE height<=?", (self.height,))
+                    self.log.db.execute("DELETE FROM first_ballots WHERE height<=?", (self.height,))
         except Exception:
             self.restore()
             raise
@@ -258,6 +338,19 @@ class Node:
             require(self.policy is not None and self.member in self.voters, "no direct payment producer here")
             return dict(network=self.network, height=self.height + 1, prev=self.tip,
                         producer=self.voters.index(self.member), ops=self.policy["ops"])
+        if op == "get-first":
+            height, slot = request["height"], request["slot"]
+            require(type(height) is int and 0 < height < 2**63 and type(slot) is int and 0 <= slot < 3,
+                    "invalid first ballot request")
+            verify(request["requester"], [VERSION, op, self.network, request["nonce"], height, slot],
+                   request["signature"])
+            packet = self.packet(height)
+            if packet and height > self.height and packet["votes"][0].get("round") == 1:
+                row = self.log.db.execute("SELECT packet FROM first_ballots WHERE height=? AND member=?",
+                                          (height, self.voters[slot])).fetchone()
+                if row:
+                    return decode(row[0])
+            return packet
         if op == "get":
             verify(request["requester"], [VERSION, "get", self.network, request["nonce"], request["height"]],
                    request["signature"])
@@ -292,8 +385,10 @@ async def call(address, network, op, *, requester=None, **args):
     nonce = secrets.token_hex(16)
     request = dict(network=network, nonce=nonce, op=op, **args)
     if requester is not None:
-        request.update(requester=public(requester), signature=signature(
-            requester, [VERSION, "get", network, nonce, args["height"]]))
+        message = [VERSION, op, network, nonce, args["height"]]
+        if op == "get-first":
+            message.append(args["slot"])
+        request.update(requester=public(requester), signature=signature(requester, message))
     async with asyncio.timeout(120 if op == "submit" else 8):
         reader, writer = await asyncio.open_connection(*address, limit=LIMIT)
         try:
@@ -328,10 +423,18 @@ async def serve(node, listen, peers):
             await close_writer(writer)
 
     async def follow(address):
+        turn = 0
         while True:
             try:
                 height = node.height + 1
-                _, packet = await call(address, node.network, "get", requester=node.key, height=height)
+                node.prepare_runoff()
+                query = {}
+                op = "get"
+                if turn and node.log.db.execute("SELECT count(*) FROM first_ballots WHERE height=?",
+                                                (height,)).fetchone()[0] >= 2:
+                    op, query = "get-first", {"slot": turn - 1}
+                turn = (turn + 1) % 4
+                _, packet = await call(address, node.network, op, requester=node.key, height=height, **query)
                 if packet and node.height < height:
                     require(packet["body"]["height"] == height, "wrong response height")
                     node.receive(packet["body"], packet["votes"], packet["source_votes"])
@@ -341,6 +444,7 @@ async def serve(node, listen, peers):
                 logging.debug("peer %s: %s", address, exc)
             await asyncio.sleep(.2)
 
+    node.prepare_runoff()
     server = await asyncio.start_server(connected, *listen, limit=LIMIT)
     async with server, asyncio.TaskGroup() as group:
         print(json.dumps(dict(node=node.member, network=node.network, port=server.sockets[0].getsockname()[1])), flush=True)

@@ -73,4 +73,21 @@ The restarted and fresh nodes agreed on the final block and every balance. A cha
 
 Two isolated voters received competing instructions for 3,000,000 and 4,000,000 atoms at the same height from an account holding 5,000,000 atoms. Each had sufficient funds in isolation. The third voter saw the 4,000,000-atom proposal first. After reconnect all three nodes retained that single debit. Retrying the other instruction returned `not-included` and the actual checkpoint ID.
 
-**Scope.** This implementation handles one ordinary transfer per checkpoint, a configured operating fee, the lab clock and local BTC-AuxPoW work. The producer constructs inner hold, debit and credit certificates with the existing L2 lab protocol. The sender and the network finalizers use independent keys. Concurrent proposals still require a progress mechanism when all three voters persist different first choices at the same height.
+**Scope.** This implementation handles one ordinary transfer per checkpoint, a configured operating fee, the lab clock and local BTC-AuxPoW work. The producer constructs inner hold, debit and credit certificates with the existing L2 lab protocol. The sender and the network finalizers use independent keys.
+
+<a id="runoff"></a>
+## Second round following three different first votes
+
+Two of the three payment voters must agree to finalize. Two matching first votes finalize in round one, including when the deciding signature arrives late.
+
+A runoff requires one signed first ballot from each registered voter on the same network, height and predecessor, for three different candidates. Each producer in this prototype can initiate one candidate per height. Producer slots follow the sorted public keys in the network configuration. Heights one, two and three select slots zero, one and two, respectively, and the order repeats. With only two conflicting votes and no retrievable third ballot, settlement waits.
+
+Each node saves the first ballots and their candidates in its own SQLite database and validates the selected block locally. A second ballot signs the round, network, height, predecessor, producer, candidate and digest of the complete first-round certificate. It is persisted before publication. Settlement requires signatures from two distinct voters in the same round. Catch-up independently verifies the split and recomputes the rotating choice.
+
+| Separate-process loopback TCP trial | Result |
+|---|---|
+| Three successive heights began with each voter isolated and supporting its own distinct candidate. After reconnection each voter polled only its next neighbor. | Producer slots zero, one and two won in order. All three voters agreed on the block and balances at each height. Retrying losing payments returned `not-included`. The sender's 5,000,000 atoms became 4,396,985 and the recipient received 600,000. |
+| The minority voter first saw one conflicting first vote. The third voter later voted for the competing proposal. | The delayed 2–1 finalized in round one. Only the 4,000,000-atom payment settled, leaving the sender with 979,995 atoms. |
+| The process exited after saving the third first ballot and before casting a second ballot. | Restarting without peers selected the winner from disk. A second restart returned the same signed ballot. With one second vote, balances still matched genesis. Reconnecting a peer finalized one block and one debit. An empty node recovered the same result. |
+
+These trials cover crash, restart and delayed delivery with three fixed voters. Previously finalized journals remain readable. On upgrade, a node signs the round context for the original candidate of its own pending legacy vote. A runoff requires all three first votes with this context. [Executable tests](../../simulations/computational/system_lab/test_v2_node.py)

@@ -73,4 +73,21 @@ Az új és az újraindított csomópont blokkazonosítója és összes egyenlege
 
 Két elkülönített szavazóhoz ugyanarra a lezárásra 3 000 000, illetve 4 000 000 atomos megbízás érkezett az 5 000 000 atomos számláról. Egyenként mindkettőnek volt fedezete. A harmadik szavazó a 4 000 000 atomos jelöltet kapta meg először. Újracsatlakozáskor mindhárom csomópont ennél az egy terhelésnél maradt. A másik megbízás újrabeadásakor a válasz `not-included` és a tényleges lezárás azonosítója volt.
 
-**A próba határa.** Ez a fejlesztői változat egy normál utalást kezel lezárásonként, rögzített üzemeltetési díjjal, laborórával és helyi BTC-AuxPoW-munkával. A foglalási, terhelési és jóváírási belső igazolásokat a termelő a meglévő L2-laborlogikával építi. A küldő saját aláírása és a véglegesítő csomópontok szavazatai már független kulcsokról érkeznek. Több egyidejű, különböző jelölt kezelésénél még nyitott a továbbhaladás, ha mindhárom szavazó más jelöltre rögzítette az első szavazatát.
+**A próba határa.** Ez a fejlesztői változat egy normál utalást kezel lezárásonként, rögzített üzemeltetési díjjal, laborórával és helyi BTC-AuxPoW-munkával. A foglalási, terhelési és jóváírási belső igazolásokat a termelő a meglévő L2-laborlogikával építi. A küldő saját aláírása és a véglegesítő csomópontok szavazatai már független kulcsokról érkeznek.
+
+<a id="runoff"></a>
+## Második kör három különböző első szavazat után
+
+A közvetlen utalásokat véglegesítő három szavazó közül továbbra is kettő egyetértése szükséges. Ha két első szavazat ugyanazt a jelöltet támogatja, az első körben véglegesíthető a blokk akkor is, ha a második aláírás késve érkezik.
+
+Második körhöz mindhárom regisztrált szavazó aláírt első szavazata kell ugyanazon a hálózaton, azonos magassággal és előző lezárással, három különböző jelöltre. A három termelő ebben a prototípusban magasságonként egy saját jelöltet indíthat. A termelők sorszáma a hálózat konfigurációjában rögzített nyilvános kulcsok rendezett sorrendjéből adódik. Az első magasságon a 0-s, a másodikon az 1-es, a harmadikon a 2-es termelő jelöltje kerül a második körbe, utána a sorrend ismétlődik. Ha a harmadik igazolás még senkitől sem kérhető le, két eltérő első szavazat mellett a könyvelés vár.
+
+A csomópont a beérkezett első szavazatokat és a jelölteket saját SQLite-adatbázisába írja. A kiválasztott blokkot helyben ellenőrzi. A második körös aláírás a kör számát, a hálózatot, a magasságot, az előző lezárást, a termelőt, a jelöltet és a három első szavazat bizonyítékát köti össze. A szavazat lemezre kerül a közzététel előtt. Két külön szavazó ugyanazon körben adott aláírása indítja el a végleges könyvelést. Felzárkózáskor a csomópont maga is ellenőrzi az első kör felosztását és a forgó sorrend szerinti választást.
+
+| Külön folyamatokkal végzett próba egy gépen, TCP-n | Eredmény |
+|---|---|
+| Három egymást követő magasságon először mindegyik szavazó a saját, különböző jelöltjét látta. Visszakapcsoláskor mindegyik csak a következő társát kérdezte. | A 0-s, 1-es és 2-es termelő sorrendben egyszer nyert. Mindhárom szavazó azonos blokkot és egyenlegeket mutatott minden magasságon. Az újrabeadott vesztes megbízások állapota `not-included`. Az 5 000 000 atomos számlán 4 396 985 maradt, a címzett 600 000 atomot kapott. |
+| A kisebbségben lévő szavazó először csak egy eltérő első szavazatot kapott. A harmadik szavazó később a másik jelöltre adta a döntő voksot. | A késői 2–1 első körös véglegesítést adott. Csak a 4 000 000 atomos átutalás teljesült. A küldőnél 979 995 atom maradt. |
+| A harmadik első szavazat mentése után, a második körös szavazat előtt a folyamat kilépett. | Társak nélkül újraindítva már lemezről kiválasztotta a nyertest. Egy második újraindításkor is ugyanazt a szavazatot adta vissza. Egyetlen második körös szavazatnál az egyenlegek még a nyitóértéken álltak. A társ visszatérésekor pontosan egy blokk és egy terhelés véglegesült. Üres adatkönyvtárból ugyanez az eredmény épült fel. |
+
+A próbák a rögzített három csomópont leállását, újraindítását és az üzenetek késését modellezik. A korábbi végleges naplók visszaolvashatók. Frissítéskor a csomópont a saját, még függő régi első szavazatához ugyanarra a jelöltre írja alá a kör adatait. A második kör használatához mindhárom első szavazat ilyen igazolása szükséges. [Futtatható próbák](../../simulations/computational/system_lab/test_v2_node.py)

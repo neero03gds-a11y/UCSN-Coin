@@ -49,8 +49,9 @@ class Standalone(unittest.TestCase):
         genesis = {k: v for k, v in self.scenario.items() if k != "blocks"}
         self.config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=self.voters)))
 
-    def start(self, name, peers=(), port=0):
-        proc = subprocess.Popen([*CLI, "node", "serve", "--dir", str(self.root / str(name)),
+    def start(self, name, peers=(), port=0, *, runner=None):
+        entry = runner or [*CLI, "node"]
+        proc = subprocess.Popen([*entry, "serve", "--dir", str(self.root / str(name)),
                                  "--config", str(self.config), "--listen", f"127.0.0.1:{port}",
                                  *[arg for p in peers for arg in ("--peer", f"127.0.0.1:{p}")]],
                                 stdout=subprocess.PIPE, text=True)
@@ -214,6 +215,16 @@ class Standalone(unittest.TestCase):
         ra = self.call(pa, "submit", payment=wa)
         rb = self.call(pb, "submit", payment=wb)
         self.assertEqual((ra["status"], rb["status"]), ("pending", "pending"))
+        # A first sees just one conflicting first vote. Delay the deciding evidence.
+        self.stop(a)
+        a, _, _ = self.start(0, [pb], pa)
+        slot_b = sorted(self.voters).index(self.voters[1])
+        deadline = time.monotonic() + 8
+        while self.call(pa, "get-first", requester=keys[4], height=1, slot=slot_b)["votes"][0]["member"] != self.voters[1]:
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(.04)
+        self.assertEqual(self.call(pa)["height"], 0)
+        self.assertEqual(self.call(pa, "get", requester=keys[4], height=1)["votes"][0]["round"], 1)
         # Each payment alone is funded. The remaining voter sees B's candidate first.
         _, pc, _ = self.start(2, [pb])
         final = self.wait(pc, 1)
@@ -222,6 +233,8 @@ class Standalone(unittest.TestCase):
         for voter, port in ((0, pa), (1, pb)):
             self.start(voter, [pc], port)
             self.assertEqual(self.wait(port, 1), final)
+        decision = self.call(pc, "get", requester=keys[4], height=1)
+        self.assertEqual([v["round"] for v in decision["votes"]], [1, 1])
         self.assertEqual(final["balances"][3:], [979995, 4000000])
         for port in (pa, pb, pc):
             self.assertEqual(self.call(port, "submit", payment=wb), dict(rb, status="finalized"))
@@ -229,6 +242,157 @@ class Standalone(unittest.TestCase):
             self.assertEqual((lost["status"], lost["payment"], lost["checkpoint"]),
                              ("not-included", ra["payment"], final["checkpoint"]))
             self.assertEqual(self.call(port), final)
+
+    def isolated_candidates(self, height, keys):
+        members = []
+        receipts = {}
+        for n in range(3):
+            process, port, _ = self.start(n)
+            self.assertEqual(self.call(port)["height"], height - 1)
+            w = self.sign_payment(port, keys[3], 100000 * (n + 1))
+            receipt = self.call(port, "submit", payment=w)
+            self.assertEqual(receipt["status"], "pending")
+            members.append((process, port))
+            receipts[n] = (w, receipt)
+        return members, receipts
+
+    def check_runoff(self, port, height, receipts, keys, before):
+        state = self.wait(port, height)
+        packet = self.call(port, "get", requester=keys[4], height=height)
+        slot = (height - 1) % 3
+        expected = next(r for w, r in receipts.values() if w["intent"]["producer"] == slot)
+        self.assertEqual((state["block"], state["checkpoint"]), (expected["block"], expected["checkpoint"]))
+        self.assertEqual(state["balances"][3:], [before[0] - expected["debit"], before[1] + expected["amount"]])
+        self.assertEqual({v["round"] for v in packet["votes"]}, {2})
+        self.assertEqual(len({v["member"] for v in packet["votes"]}), 2)
+        split = packet["votes"][0]["split"]
+        self.assertEqual([v["member"] for v in split], sorted(self.voters))
+        self.assertEqual({v["root"] for v in split}, {r["checkpoint"] for w, r in receipts.values()})
+        for w, r in receipts.values():
+            receipt = self.call(port, "submit", payment=w)
+            self.assertEqual(receipt["status"], "finalized" if r == expected else "not-included")
+        self.assertEqual(self.call(port), state)
+        return state
+
+    def test_rotating_runoff_on_three_consecutive_heights(self):
+        keys = self.enable_payments()
+        before = [5000000, 0]
+        for height in (1, 2, 3):
+            isolated, receipts = self.isolated_candidates(height, keys)
+            ports = [port for proc, port in isolated]
+            for proc, _ in isolated:
+                self.stop(proc)
+            # One directed link per voter; first votes must be relayed around the ring.
+            live = [self.start(n, [ports[(n+1) % 3]], ports[n]) for n in range(3)]
+            states = [self.check_runoff(port, height, receipts, keys, before) for port in ports]
+            self.assertEqual(states, [states[0]] * 3)
+            before = states[0]["balances"][3:]
+            for proc, *_ in live:
+                self.stop(proc)
+
+        self.assertEqual(before, [4396985, 600000])
+
+    def test_restart_after_split_before_second_vote(self):
+        keys = self.enable_payments()
+        isolated, receipts = self.isolated_candidates(1, keys)
+        (a, pa), (b, pb), (c, pc) = isolated
+        self.stop(a)
+        # Cut power at the first event-loop turn after the third first ballot was committed.
+        # The restarted executable is the normal CLI, with no hook or peer access.
+        hook = """import os, sys
+sys.path.insert(0, sys.argv.pop(1))
+import v2_node as v
+normal = v.Node.prepare_runoff
+def cut(node):
+    count = node.log.db.execute("SELECT COUNT(*) FROM first_ballots WHERE height=?", (node.height+1,)).fetchone()[0]
+    if count == 3:
+        assert node.packet(node.height+1)["votes"][0]["round"] == 1
+        os._exit(77)
+    normal(node)
+v.Node.prepare_runoff = cut
+v.main()
+"""
+        runner = [sys.executable, "-B", "-c", hook, str(LAB)]
+        stopped, _, _ = self.start(0, [pb, pc], pa, runner=runner)
+        self.assertEqual(stopped.wait(timeout=12), 77)
+        a, _, _ = self.start(0, [], pa)
+        pending = self.call(pa, "get", requester=keys[4], height=1)
+        self.assertEqual([v["round"] for v in pending["votes"]], [2])
+        self.assertEqual(self.call(pa)["balances"][3:], [5000000, 0])
+        self.stop(a)
+        a, _, _ = self.start(0, [], pa)
+        self.assertEqual(self.call(pa, "get", requester=keys[4], height=1), pending)
+        self.assertEqual(self.call(pa)["height"], 0)
+
+        self.stop(b)
+        b, _, _ = self.start(1, [pa], pb)
+        final = self.check_runoff(pb, 1, receipts, keys, [5000000, 0])
+        self.stop(a)
+        self.stop(c)
+        self.start(0, [pb], pa)
+        self.start(2, [pb], pc)
+        _, fresh, _ = self.start("fresh-runoff", [pc])
+        for port in (pa, pc, fresh):
+            self.assertEqual(self.check_runoff(port, 1, receipts, keys, [5000000, 0]), final)
+        self.assertEqual(self.call(pb, "get", requester=keys[4], height=1),
+                         self.call(fresh, "get", requester=keys[4], height=1))
+
+    def test_pending_legacy_vote_upgrades_for_same_candidate(self):
+        keys = self.enable_payments()
+        process, port, _ = self.start(0)
+        witness = self.sign_payment(port, keys[3], 100000)
+        receipt = self.call(port, "submit", payment=witness)
+        packet = self.call(port, "get", requester=keys[4], height=1)
+        # Reconstruct the prior release's *local* storage format for this voter's own journal.
+        self.stop(process)
+        directory = self.root / "0"
+        with ExitStack() as stack:
+            old = v2.Node(directory, self.config, stack)
+            raw = deepcopy(packet)
+            vote = raw["votes"][0]
+            raw["votes"] = [dict(member=vote["member"], signature=vote["signature"])]
+            with old.log.db:
+                old.log.db.execute("UPDATE own_vote SET packet=? WHERE height=1", (v2.encode(raw),))
+                old.log.db.execute("DROP TABLE first_ballots")
+        _, upgraded, _ = self.start(0)
+        after = self.call(upgraded, "get", requester=keys[4], height=1)
+        self.assertEqual(after, packet)
+        self.assertEqual(self.call(upgraded, "submit", payment=witness), receipt)
+        self.assertEqual(self.call(upgraded)["height"], 0)
+
+    def test_refuse_unproven_or_mixed_rounds(self):
+        self.enable_payments()
+        keys = sorted([v2.local_key(self.root / str(n)) for n in range(3)], key=v2.public)
+        with ExitStack() as stack:
+            node = v2.Node(self.root / "checking", self.config, stack)
+            bodies = [dict(height=1, prev=node.tip, input=dict(miner=i)) for i in range(3)]
+            def vote(i, body, split=None):
+                return v2.rounds.ballot(keys[i], node.voters[i], node.network, body, split)
+            firsts = [vote(i, body) for i, body in enumerate(bodies)]
+            winner = bodies[0]
+            root = digest(winner)
+            seconds = [vote(i, winner, firsts) for i in (0, 1)]
+            node.quorum(root, seconds)
+            # Round one still accepts its historical root-only signatures.
+            legacy = [{"member": firsts[0]["member"], "signature": firsts[0]["signature"]},
+                      vote(1, winner)]
+            node.quorum(root, legacy)
+            with self.assertRaisesRegex(ValueError, "mixed vote rounds"):
+                node.quorum(root, [legacy[0], seconds[1]])
+            with self.assertRaisesRegex(ValueError, "missing voter quorum"):
+                node.quorum(root, seconds[:1])
+            with self.assertRaisesRegex(ValueError, "wrong runoff winner"):
+                node.votes(digest(bodies[1]), [vote(1, bodies[1], firsts)], bodies[1])
+            bad_sig = dict(firsts[2], context_signature="00" * 64)
+            cases = [firsts[:2], [firsts[0], firsts[0], firsts[2]], firsts[::-1],
+                     [*firsts[:2], vote(2, winner)], [*firsts[:2], bad_sig],
+                     [*firsts[:2], vote(2, dict(bodies[2], height=2))],
+                     [*firsts[:2], vote(2, dict(bodies[2], prev="0"*64))]]
+            for split in cases:
+                with self.subTest(split=split), self.assertRaises(ValueError):
+                    node.quorum(root, [vote(i, winner, split) for i in (0, 1)])
+            with self.assertRaises(ValueError):
+                node.votes(root, [dict(firsts[0], round=2, split=firsts)])
 
     def test_owner_proof_required_on_peer_replay(self):
         keys = self.enable_payments()
