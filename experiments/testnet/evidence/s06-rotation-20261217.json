@@ -1,0 +1,1060 @@
+{
+  "package": {
+    "commit": "53cceef799664754956a10cda40e0ef9ff41d273",
+    "artifact": 17130668643,
+    "digest": "sha256:47e7c36eacfe638568ed384a406dda9507b33f55b69fc4abfdc59a3fd62fbeb5"
+  },
+  "runs": [
+    {
+      "run": 50092155792,
+      "commit": "c1a004fc0cd6fedbe7392660d4130f9d113aceaa",
+      "artifact": 17134755640,
+      "artifact_digest": "sha256:065287a71674b4de8c0a8d8d77adfa67220c878e7b9780bc3209affdee3088a9",
+      "measurements": [
+        {
+          "label": "idle_connected_before",
+          "operations": 0,
+          "elapsed_ms": 3000.081173,
+          "totals": {
+            "outbound_bytes": 159714,
+            "inbound_bytes": 162170,
+            "cpu_ticks": 21,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "connected_discount_payment",
+          "operations": 1,
+          "elapsed_ms": 372.665117,
+          "totals": {
+            "outbound_bytes": 101215,
+            "inbound_bytes": 97905,
+            "cpu_ticks": 8,
+            "sqlite_bytes": 40960,
+            "node_db_bytes": 40960
+          }
+        },
+        {
+          "label": "split_0_payment_bps_50",
+          "operations": 1,
+          "elapsed_ms": 339.37679,
+          "totals": {
+            "outbound_bytes": 57974,
+            "inbound_bytes": 55225,
+            "cpu_ticks": 5,
+            "sqlite_bytes": 24576,
+            "node_db_bytes": 24576
+          }
+        },
+        {
+          "label": "split_0_catchup",
+          "operations": 1,
+          "elapsed_ms": 624.635333,
+          "totals": {
+            "outbound_bytes": 32684,
+            "inbound_bytes": 31063,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "split_1_payment_bps_125",
+          "operations": 1,
+          "elapsed_ms": 476.616893,
+          "totals": {
+            "outbound_bytes": 78131,
+            "inbound_bytes": 75102,
+            "cpu_ticks": 6,
+            "sqlite_bytes": 28672,
+            "node_db_bytes": 28672
+          }
+        },
+        {
+          "label": "split_1_catchup",
+          "operations": 1,
+          "elapsed_ms": 871.31946,
+          "totals": {
+            "outbound_bytes": 62392,
+            "inbound_bytes": 60658,
+            "cpu_ticks": 5,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "split_2_payment_bps_25",
+          "operations": 1,
+          "elapsed_ms": 476.544705,
+          "totals": {
+            "outbound_bytes": 66520,
+            "inbound_bytes": 63497,
+            "cpu_ticks": 6,
+            "sqlite_bytes": 24576,
+            "node_db_bytes": 24576
+          }
+        },
+        {
+          "label": "split_2_catchup",
+          "operations": 1,
+          "elapsed_ms": 463.588918,
+          "totals": {
+            "outbound_bytes": 68230,
+            "inbound_bytes": 66756,
+            "cpu_ticks": 3,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "all_isolated_submit",
+          "operations": 1,
+          "elapsed_ms": 226.346906,
+          "totals": {
+            "outbound_bytes": 740,
+            "inbound_bytes": 0,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "pair_01_resume_saved_order",
+          "operations": 1,
+          "elapsed_ms": 479.768672,
+          "totals": {
+            "outbound_bytes": 81649,
+            "inbound_bytes": 78868,
+            "cpu_ticks": 5,
+            "sqlite_bytes": 16384,
+            "node_db_bytes": 16384
+          }
+        },
+        {
+          "label": "pair_02_after_second_split",
+          "operations": 1,
+          "elapsed_ms": 160.199294,
+          "totals": {
+            "outbound_bytes": 11902,
+            "inbound_bytes": 11060,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 8192,
+            "node_db_bytes": 8192
+          }
+        },
+        {
+          "label": "wallet-balance",
+          "operations": 10,
+          "elapsed_ms": 9.68285,
+          "totals": {
+            "outbound_bytes": 8970,
+            "inbound_bytes": 5570,
+            "cpu_ticks": 0,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "incoming-transfers",
+          "operations": 10,
+          "elapsed_ms": 13.476078,
+          "totals": {
+            "outbound_bytes": 18300,
+            "inbound_bytes": 5650,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "outgoing-transfers",
+          "operations": 10,
+          "elapsed_ms": 14.682972,
+          "totals": {
+            "outbound_bytes": 22440,
+            "inbound_bytes": 5620,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "payment-receipt",
+          "operations": 10,
+          "elapsed_ms": 13.0627,
+          "totals": {
+            "outbound_bytes": 8950,
+            "inbound_bytes": 10860,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "wallet-economy-proof",
+          "operations": 10,
+          "elapsed_ms": 29.492633,
+          "totals": {
+            "outbound_bytes": 114216,
+            "inbound_bytes": 11426,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "idempotent-submit",
+          "operations": 10,
+          "elapsed_ms": 12.864585,
+          "totals": {
+            "outbound_bytes": 8950,
+            "inbound_bytes": 10770,
+            "cpu_ticks": 0,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "idle_connected_after",
+          "operations": 0,
+          "elapsed_ms": 3000.107747,
+          "totals": {
+            "outbound_bytes": 194872,
+            "inbound_bytes": 195292,
+            "cpu_ticks": 21,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        }
+      ],
+      "application_measurements": [],
+      "result": {
+        "rotations": 3,
+        "final_height": 5,
+        "wallets": [
+          3945710,
+          1049290
+        ],
+        "isolated_seconds": 6.933216541999997,
+        "final_checkpoint": "400fcff14bbaacc94b4151773c1d98f7bd99345155f459b9e8a4760575724c3a",
+        "original_processes_unchanged": true
+      }
+    },
+    {
+      "run": 50093035381,
+      "commit": "1b46e3e993d6f69c54441ee0a37f8c2456b8efd5",
+      "artifact": 17134303786,
+      "artifact_digest": "sha256:cdebd81b2852480da7204cc01a1566adf9cd1420ce0d2ba088519154625bc9e5",
+      "measurements": [
+        {
+          "label": "idle_connected_before",
+          "operations": 0,
+          "elapsed_ms": 3000.114452,
+          "totals": {
+            "outbound_bytes": 162264,
+            "inbound_bytes": 164180,
+            "cpu_ticks": 21,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "connected_discount_payment",
+          "operations": 1,
+          "elapsed_ms": 341.552071,
+          "totals": {
+            "outbound_bytes": 118796,
+            "inbound_bytes": 115486,
+            "cpu_ticks": 11,
+            "sqlite_bytes": 40960,
+            "node_db_bytes": 40960
+          }
+        },
+        {
+          "label": "split_0_payment_bps_50",
+          "operations": 1,
+          "elapsed_ms": 477.619856,
+          "totals": {
+            "outbound_bytes": 69079,
+            "inbound_bytes": 65524,
+            "cpu_ticks": 6,
+            "sqlite_bytes": 16384,
+            "node_db_bytes": 16384
+          }
+        },
+        {
+          "label": "split_0_catchup",
+          "operations": 1,
+          "elapsed_ms": 313.331188,
+          "totals": {
+            "outbound_bytes": 41714,
+            "inbound_bytes": 40660,
+            "cpu_ticks": 4,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "split_1_payment_bps_125",
+          "operations": 1,
+          "elapsed_ms": 325.109657,
+          "totals": {
+            "outbound_bytes": 71869,
+            "inbound_bytes": 69094,
+            "cpu_ticks": 6,
+            "sqlite_bytes": 28672,
+            "node_db_bytes": 28672
+          }
+        },
+        {
+          "label": "split_1_catchup",
+          "operations": 1,
+          "elapsed_ms": 316.571351,
+          "totals": {
+            "outbound_bytes": 26218,
+            "inbound_bytes": 25296,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 4096,
+            "node_db_bytes": 4096
+          }
+        },
+        {
+          "label": "split_2_payment_bps_25",
+          "operations": 1,
+          "elapsed_ms": 328.225458,
+          "totals": {
+            "outbound_bytes": 58124,
+            "inbound_bytes": 55243,
+            "cpu_ticks": 7,
+            "sqlite_bytes": 24576,
+            "node_db_bytes": 24576
+          }
+        },
+        {
+          "label": "split_2_catchup",
+          "operations": 1,
+          "elapsed_ms": 317.374916,
+          "totals": {
+            "outbound_bytes": 25992,
+            "inbound_bytes": 24858,
+            "cpu_ticks": 2,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "all_isolated_submit",
+          "operations": 1,
+          "elapsed_ms": 254.667043,
+          "totals": {
+            "outbound_bytes": 518,
+            "inbound_bytes": 0,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "pair_01_resume_saved_order",
+          "operations": 1,
+          "elapsed_ms": 641.442188,
+          "totals": {
+            "outbound_bytes": 63683,
+            "inbound_bytes": 60582,
+            "cpu_ticks": 4,
+            "sqlite_bytes": 16384,
+            "node_db_bytes": 16384
+          }
+        },
+        {
+          "label": "pair_02_after_second_split",
+          "operations": 1,
+          "elapsed_ms": 314.052876,
+          "totals": {
+            "outbound_bytes": 12927,
+            "inbound_bytes": 11533,
+            "cpu_ticks": 2,
+            "sqlite_bytes": 8192,
+            "node_db_bytes": 8192
+          }
+        },
+        {
+          "label": "wallet-balance",
+          "operations": 10,
+          "elapsed_ms": 10.720187,
+          "totals": {
+            "outbound_bytes": 8970,
+            "inbound_bytes": 5570,
+            "cpu_ticks": 0,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "incoming-transfers",
+          "operations": 10,
+          "elapsed_ms": 14.555814,
+          "totals": {
+            "outbound_bytes": 18300,
+            "inbound_bytes": 5650,
+            "cpu_ticks": 2,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "outgoing-transfers",
+          "operations": 10,
+          "elapsed_ms": 15.121821,
+          "totals": {
+            "outbound_bytes": 22440,
+            "inbound_bytes": 5620,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "payment-receipt",
+          "operations": 10,
+          "elapsed_ms": 13.457049,
+          "totals": {
+            "outbound_bytes": 8950,
+            "inbound_bytes": 10860,
+            "cpu_ticks": 0,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "wallet-economy-proof",
+          "operations": 10,
+          "elapsed_ms": 31.206654,
+          "totals": {
+            "outbound_bytes": 110967,
+            "inbound_bytes": 8150,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "idempotent-submit",
+          "operations": 10,
+          "elapsed_ms": 13.59121,
+          "totals": {
+            "outbound_bytes": 8950,
+            "inbound_bytes": 10770,
+            "cpu_ticks": 1,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        },
+        {
+          "label": "idle_connected_after",
+          "operations": 0,
+          "elapsed_ms": 3000.107921,
+          "totals": {
+            "outbound_bytes": 200999,
+            "inbound_bytes": 201139,
+            "cpu_ticks": 27,
+            "sqlite_bytes": 0,
+            "node_db_bytes": 0
+          }
+        }
+      ],
+      "application_measurements": [
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 29.147345,
+          "request_bytes": {
+            "total": 6570,
+            "minimum": 219,
+            "median": 219,
+            "maximum": 219
+          },
+          "response_bytes": {
+            "total": 16770,
+            "minimum": 559,
+            "median": 559,
+            "maximum": 559
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 0.757337,
+            "median": 0.8862285000000001,
+            "maximum": 1.535303
+          },
+          "operation": "wallet-balance",
+          "variant": "balance"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 18.868289,
+          "request_bytes": {
+            "total": 6570,
+            "minimum": 219,
+            "median": 219,
+            "maximum": 219
+          },
+          "response_bytes": {
+            "total": 16770,
+            "minimum": 559,
+            "median": 559,
+            "maximum": 559
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 1.970146,
+            "median": 2.817297,
+            "maximum": 3.112114
+          },
+          "operation": "wallet-balance",
+          "variant": "balance"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 17.230895,
+          "request_bytes": {
+            "total": 6570,
+            "minimum": 219,
+            "median": 219,
+            "maximum": 219
+          },
+          "response_bytes": {
+            "total": 16770,
+            "minimum": 559,
+            "median": 559,
+            "maximum": 559
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 5.306581,
+            "median": 7.215508,
+            "maximum": 8.471473
+          },
+          "operation": "wallet-balance",
+          "variant": "balance"
+        },
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 31.045677,
+          "request_bytes": {
+            "total": 7110,
+            "minimum": 237,
+            "median": 237,
+            "maximum": 237
+          },
+          "response_bytes": {
+            "total": 32640,
+            "minimum": 1088,
+            "median": 1088,
+            "maximum": 1088
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 0.905565,
+            "median": 0.9473225,
+            "maximum": 1.600916
+          },
+          "operation": "incoming-transfers",
+          "variant": "incoming-page1"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 20.467412,
+          "request_bytes": {
+            "total": 7110,
+            "minimum": 237,
+            "median": 237,
+            "maximum": 237
+          },
+          "response_bytes": {
+            "total": 32640,
+            "minimum": 1088,
+            "median": 1088,
+            "maximum": 1088
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 2.239571,
+            "median": 2.9852819999999998,
+            "maximum": 3.422515
+          },
+          "operation": "incoming-transfers",
+          "variant": "incoming-page1"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 18.442483,
+          "request_bytes": {
+            "total": 7110,
+            "minimum": 237,
+            "median": 237,
+            "maximum": 237
+          },
+          "response_bytes": {
+            "total": 32640,
+            "minimum": 1088,
+            "median": 1088,
+            "maximum": 1088
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 5.156951,
+            "median": 7.701938,
+            "maximum": 9.191992
+          },
+          "operation": "incoming-transfers",
+          "variant": "incoming-page1"
+        },
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 37.07454,
+          "request_bytes": {
+            "total": 7140,
+            "minimum": 238,
+            "median": 238,
+            "maximum": 238
+          },
+          "response_bytes": {
+            "total": 44760,
+            "minimum": 1492,
+            "median": 1492,
+            "maximum": 1492
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 1.056747,
+            "median": 1.1675095,
+            "maximum": 1.639908
+          },
+          "operation": "incoming-transfers",
+          "variant": "incoming-page25"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 21.729574,
+          "request_bytes": {
+            "total": 7140,
+            "minimum": 238,
+            "median": 238,
+            "maximum": 238
+          },
+          "response_bytes": {
+            "total": 44760,
+            "minimum": 1492,
+            "median": 1492,
+            "maximum": 1492
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 1.946603,
+            "median": 3.2497464999999996,
+            "maximum": 3.669106
+          },
+          "operation": "incoming-transfers",
+          "variant": "incoming-page25"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 19.618113,
+          "request_bytes": {
+            "total": 7140,
+            "minimum": 238,
+            "median": 238,
+            "maximum": 238
+          },
+          "response_bytes": {
+            "total": 44760,
+            "minimum": 1492,
+            "median": 1492,
+            "maximum": 1492
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 3.915999,
+            "median": 7.348236,
+            "maximum": 14.459129
+          },
+          "operation": "incoming-transfers",
+          "variant": "incoming-page25"
+        },
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 32.232178,
+          "request_bytes": {
+            "total": 7020,
+            "minimum": 234,
+            "median": 234,
+            "maximum": 234
+          },
+          "response_bytes": {
+            "total": 32640,
+            "minimum": 1088,
+            "median": 1088,
+            "maximum": 1088
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 0.906416,
+            "median": 0.9638884999999999,
+            "maximum": 2.19104
+          },
+          "operation": "outgoing-transfers",
+          "variant": "outgoing-page1"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 20.276705,
+          "request_bytes": {
+            "total": 7020,
+            "minimum": 234,
+            "median": 234,
+            "maximum": 234
+          },
+          "response_bytes": {
+            "total": 32640,
+            "minimum": 1088,
+            "median": 1088,
+            "maximum": 1088
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 2.44747,
+            "median": 2.905172,
+            "maximum": 3.454215
+          },
+          "operation": "outgoing-transfers",
+          "variant": "outgoing-page1"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 18.721454,
+          "request_bytes": {
+            "total": 7020,
+            "minimum": 234,
+            "median": 234,
+            "maximum": 234
+          },
+          "response_bytes": {
+            "total": 32640,
+            "minimum": 1088,
+            "median": 1088,
+            "maximum": 1088
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 4.968427,
+            "median": 7.7371739999999996,
+            "maximum": 9.133993
+          },
+          "operation": "outgoing-transfers",
+          "variant": "outgoing-page1"
+        },
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 42.849437,
+          "request_bytes": {
+            "total": 7050,
+            "minimum": 235,
+            "median": 235,
+            "maximum": 235
+          },
+          "response_bytes": {
+            "total": 57180,
+            "minimum": 1906,
+            "median": 1906,
+            "maximum": 1906
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 1.200637,
+            "median": 1.344506,
+            "maximum": 1.885949
+          },
+          "operation": "outgoing-transfers",
+          "variant": "outgoing-page25"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 24.422401,
+          "request_bytes": {
+            "total": 7050,
+            "minimum": 235,
+            "median": 235,
+            "maximum": 235
+          },
+          "response_bytes": {
+            "total": 57180,
+            "minimum": 1906,
+            "median": 1906,
+            "maximum": 1906
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 2.403167,
+            "median": 3.389654,
+            "maximum": 5.741724
+          },
+          "operation": "outgoing-transfers",
+          "variant": "outgoing-page25"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 22.449761,
+          "request_bytes": {
+            "total": 7050,
+            "minimum": 235,
+            "median": 235,
+            "maximum": 235
+          },
+          "response_bytes": {
+            "total": 57180,
+            "minimum": 1906,
+            "median": 1906,
+            "maximum": 1906
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 5.708874,
+            "median": 8.532487,
+            "maximum": 12.943572
+          },
+          "operation": "outgoing-transfers",
+          "variant": "outgoing-page25"
+        },
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 36.017161,
+          "request_bytes": {
+            "total": 22440,
+            "minimum": 748,
+            "median": 748,
+            "maximum": 748
+          },
+          "response_bytes": {
+            "total": 16710,
+            "minimum": 557,
+            "median": 557,
+            "maximum": 557
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 1.076554,
+            "median": 1.1504785,
+            "maximum": 1.25562
+          },
+          "operation": "payment-receipt",
+          "variant": "receipt"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 22.962641,
+          "request_bytes": {
+            "total": 22440,
+            "minimum": 748,
+            "median": 748,
+            "maximum": 748
+          },
+          "response_bytes": {
+            "total": 16710,
+            "minimum": 557,
+            "median": 557,
+            "maximum": 557
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 2.00426,
+            "median": 3.2514655,
+            "maximum": 5.122115
+          },
+          "operation": "payment-receipt",
+          "variant": "receipt"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 20.025746,
+          "request_bytes": {
+            "total": 22440,
+            "minimum": 748,
+            "median": 748,
+            "maximum": 748
+          },
+          "response_bytes": {
+            "total": 16710,
+            "minimum": 557,
+            "median": 557,
+            "maximum": 557
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 4.556396,
+            "median": 8.049894,
+            "maximum": 10.464693
+          },
+          "operation": "payment-receipt",
+          "variant": "receipt"
+        },
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 38.872314,
+          "request_bytes": {
+            "total": 6570,
+            "minimum": 219,
+            "median": 219,
+            "maximum": 219
+          },
+          "response_bytes": {
+            "total": 314820,
+            "minimum": 10494,
+            "median": 10494,
+            "maximum": 10494
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 1.150823,
+            "median": 1.2490869999999998,
+            "maximum": 1.594864
+          },
+          "operation": "wallet-economy",
+          "variant": "economic-proof"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 24.946574,
+          "request_bytes": {
+            "total": 6570,
+            "minimum": 219,
+            "median": 219,
+            "maximum": 219
+          },
+          "response_bytes": {
+            "total": 314820,
+            "minimum": 10494,
+            "median": 10494,
+            "maximum": 10494
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 2.461987,
+            "median": 3.670319,
+            "maximum": 4.854295
+          },
+          "operation": "wallet-economy",
+          "variant": "economic-proof"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 22.620722,
+          "request_bytes": {
+            "total": 6570,
+            "minimum": 219,
+            "median": 219,
+            "maximum": 219
+          },
+          "response_bytes": {
+            "total": 314820,
+            "minimum": 10494,
+            "median": 10494,
+            "maximum": 10494
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 4.948561,
+            "median": 9.268555,
+            "maximum": 12.571235
+          },
+          "operation": "wallet-economy",
+          "variant": "economic-proof"
+        },
+        {
+          "count": 30,
+          "concurrency": 1,
+          "elapsed_ms": 38.072748,
+          "request_bytes": {
+            "total": 22170,
+            "minimum": 739,
+            "median": 739,
+            "maximum": 739
+          },
+          "response_bytes": {
+            "total": 16710,
+            "minimum": 557,
+            "median": 557,
+            "maximum": 557
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 1.078718,
+            "median": 1.187098,
+            "maximum": 2.108864
+          },
+          "operation": "submit",
+          "variant": "idempotent-submit"
+        },
+        {
+          "count": 30,
+          "concurrency": 5,
+          "elapsed_ms": 21.825032,
+          "request_bytes": {
+            "total": 22170,
+            "minimum": 739,
+            "median": 739,
+            "maximum": 739
+          },
+          "response_bytes": {
+            "total": 16710,
+            "minimum": 557,
+            "median": 557,
+            "maximum": 557
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 2.511009,
+            "median": 3.151728,
+            "maximum": 3.884319
+          },
+          "operation": "submit",
+          "variant": "idempotent-submit"
+        },
+        {
+          "count": 30,
+          "concurrency": 15,
+          "elapsed_ms": 20.553383,
+          "request_bytes": {
+            "total": 22170,
+            "minimum": 739,
+            "median": 739,
+            "maximum": 739
+          },
+          "response_bytes": {
+            "total": 16710,
+            "minimum": 557,
+            "median": 557,
+            "maximum": 557
+          },
+          "signed_roundtrip_ms": {
+            "minimum": 4.71876,
+            "median": 8.1209425,
+            "maximum": 10.23299
+          },
+          "operation": "submit",
+          "variant": "idempotent-submit"
+        }
+      ],
+      "result": {
+        "rotations": 3,
+        "final_height": 5,
+        "wallets": [
+          3945710,
+          1049290
+        ],
+        "isolated_seconds": 7.416113507000091,
+        "final_checkpoint": "03b3b41e9b3332b83685d0277f264805279507576e769db4f6f0a7a9b76045c6",
+        "original_processes_unchanged": true
+      }
+    }
+  ],
+  "source": "MEASURE, APP_MEASURE and RESULT JSON records in GitHub Actions job logs, not the complete artifacts.",
+  "scope": "Linux namespaces on one GitHub runner. Veth TX/RX totals include peer and client traffic, reported without double counting. APP_MEASURE counts canonical TCP newline messages, excluding transport headers and background traffic. Hardware energy and production TPS are not measured."
+}

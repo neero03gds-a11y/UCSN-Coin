@@ -33,3 +33,5 @@ python -B -m unittest -v test_shared_levy
 ```
 
 Local first run: seven tests passed (including 126 arithmetic cases, five separate subprocess interruptions and eight concurrent repeated submissions). The tests use generated disposable keys and value-less atom balances. [CI](../../.github/workflows/q69-shared-levy.yml).
+
+[GitHub Actions 50092819789](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50092819789): Linux, macOS és Windows mindegyikén hét teszt sikerült / seven tests passed on each OS.

@@ -76,7 +76,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q22"></a>Q22 | D | What roles, membership rules and thresholds apply? Which open-network trust model replaces the lab assumption of two agreeing replicas out of three? [The S05 certified split runoff and delayed first-round majority](S05_NODE.en.md#runoff) use three fixed voters. |
 | <a id="q23"></a>Q23 | M | How should discovery, reconnect, message authentication, versioning, clock sync and bootstrap work? Define endpoints and interfaces. [Standalone v2 TCP catch-up](S05_NODE.en.md) passed with configured peer endpoints. |
 | <a id="q24"></a>Q24 | M | What history must be retained for verified recovery? Test journals, snapshots, pruning, partial sync, storage migration and corruption. [Offline backup restoration between two published kits](SPRINTS.en.md#s06) passed on Linux; corruption, pruning and actual schema migration remain open. |
-| <a id="q25"></a>Q25 | D | Which API/SDK version, commands, events, proofs and errors should all three variants expose? Separate available, held, pending, credited, earned and paid amounts. When does a network quote expire? [The standalone v2 interface](S05_NODE.en.md#direct-payment) accepts owner-signed payments and returns repeatable financial receipts. [M01–M03 wallet economics](S05_NODE.en.md#wallet-economy) exposes 25 basis points and certified economic views on a separate test genesis; Cake verification and other variants remain open. |
+| <a id="q25"></a>Q25 | D | Which API/SDK version, commands, events, proofs and errors should all three variants expose? Separate available, held, pending, credited, earned and paid amounts. When does a network quote expire? [The standalone v2 interface](S05_NODE.en.md#direct-payment) accepts owner-signed payments and returns repeatable financial receipts. [M01–M03 wallet economics](S05_NODE.en.md#wallet-economy) exposes 25 basis points and certified economic views on a separate test genesis; Cake verification and other variants remain open. [Rotating endpoint client trial](S06_ROTATION.en.md) matched balance, history, receipts and proofs across available and recovered voters; Cake UI open. |
 | <a id="q65"></a>Q65 | M | W08.2. Can a pinned Cake Wallet release use the common API? Check licensing, dependencies, key format, addresses, signed sends, status and custom code. Measure fallback candidates where necessary. [W08.3 · First joint trial](SPRINTS.en.md#s05) requires external signing and reconnect checks. |
 | <a id="q66"></a>Q66 | D | W03.1–12 accepted: Info request button; signed, retrievable public profile as a transaction-like message in certified graph state, with publisher bearing publication/update data costs. Retrievable from graph state even when the recipient is offline. W03.12: publication messages target the genesis-bound logical system address; subject wallet is a separate field. Open: fields/size, address/revision and community tally proof, direct/graph route ordering, storage, revocation, fee formula and costs for R2-P9/DAG2. [Lab implementation and measured scope](GENESIS_SYSTEM_ADDRESS.md). Production parameters remain open. |
 
@@ -85,8 +85,8 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | ID | Type | Open item |
 |---|---|---|
 | <a id="q26"></a>Q26 | M | What configuration, isolated addressing and ports work on Windows, Lubuntu and MacBook? Rotate miner, full node and client roles. |
-| <a id="q27"></a>Q27 | M | What happens under link, host, regional and power loss or clock skew? Measure catch-up time and verify final state. |
-| <a id="q28"></a>Q28 | M | What soak duration, node count and geographic spread are needed next? Where do actual network bottlenecks appear? |
+| <a id="q27"></a>Q27 | M | What happens under link, host, regional and power loss or clock skew? Measure catch-up time and verify final state. [Three rotated and one full 1+1+1 partition](S06_ROTATION.en.md) passed twice in Linux namespaces without process restart. Physical machines, clock skew and permanent loss remain open. |
+| <a id="q28"></a>Q28 | M | What soak duration, node count and geographic spread are needed next? Where do actual network bottlenecks appear? [First short repeated-partition trial](S06_ROTATION.en.md) passed; long multi-host geographic trials remain open. |
 
 ## [S07 · Hardware and operating cost](SPRINTS.en.md#s07)
 
@@ -95,7 +95,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q29"></a>Q29 | M | What is idle and loaded power by role? Which machine and CPU/GPU settings sustain the most accepted work per Wh under thermal limits? |
 | <a id="q30"></a>Q30 | M | How much disk I/O, storage growth, RAM and billable traffic are required per node? Keep network-wide hop bytes separate. |
 | <a id="q31"></a>Q31 | D | Which energy, data, storage and equipment assumptions apply? Allocate shared costs and uncertainty per transfer, block and period. |
-| <a id="q67"></a>Q67 | M | M10/G12. Relative to empty blocks, what do an extra packet and a complete operation cost? Vary load and size, separating charged and free operations, message types, retries and recovery without counting shared costs twice. |
+| <a id="q67"></a>Q67 | M | M10/G12. Relative to empty blocks, what do an extra packet and a complete operation cost? Vary load and size, separating charged and free operations, message types, retries and recovery without counting shared costs twice. [Packaged node measurements](S06_ROTATION.en.md) include 720 signed requests at 1/5/15 concurrency, separate idle veth counters, CPU ticks, RSS and SQLite file sizes. Physical cost, larger datasets and payment saturation remain open. |
 
 ## [S08 · M01–M10 and economic sustainability](SPRINTS.en.md#s08)
 
@@ -116,7 +116,7 @@ Use the [decision record](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main
 | <a id="q44"></a>Q44 | D | M06. Define partial payments, backlog, order, newcomers, fixed wallet lists, missed blocks and deadlines. The payout deadline is separate from the accepted 30-day collection and release periods. The [S02.2 control](S02_2.md#english) preserves rotating opening dust and separate funding sources. |
 | <a id="q45"></a>Q45 | M | M10/G12, SIM-013. When do available revenues cover costs during the season, reward gaps and afterwards? Count the delayed 33% only on release. Calibrate wallet population, exchange rates, costs, historical and synthetic paths. Two P01 seeds did not establish convergence. |
 | <a id="q68"></a>Q68 | D | ECO-R004. Should the network support a shared levy? Define gross or net basis, ratio, rate, residual atom, payer of any U and M02–M05 effects for both parties. |
-| <a id="q69"></a>Q69 | M | ECO-R004. In an experiment, do both parties and the entire levy settle exactly once with both approvals? Test missing approval, expiry, insufficient funds, interruption and replay for partial postings. Preserve M01 controls. |
+| <a id="q69"></a>Q69 | M | ECO-R004. In an experiment, do both parties and the entire levy settle exactly once with both approvals? Test missing approval, expiry, insufficient funds, interruption and replay for partial postings. Preserve M01 controls. [Isolated SQLite laboratory](../../experiments/shared_levy/README.md): 126 configurations, seven tests and five process interruptions; local, Linux, macOS and Windows passed. Distributed atomic settlement is not established; Q68 remains open. |
 
 ## [S09 · Simplification and optimization](SPRINTS.en.md#s09)
 

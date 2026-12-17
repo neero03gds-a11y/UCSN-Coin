@@ -70,10 +70,17 @@ DAG-2     …
 Korlát, eltérés és következő ellenőrzés / Limit, gap and next check
 ```
 
+### 2026-12-17 · S06 Q27/Q28/Q25/Q67 és Q69 / Rotating partitions, costs and shared levy research
+
+- R2-P9 v2: [forgó szakadás és tárca](S06_ROTATION.md) · [rotating partitions and wallet](S06_ROTATION.en.md) · [első mérés / first run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50092155792) · [bővített mérés / expanded run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50093035381). Mindkettő sikeres / both passed. [Naplóösszesítés / log summary](../../experiments/testnet/evidence/s06-rotation-20261217.json). Három Linux-névtér, öt utalás, 720 aláírt alkalmazáskérés / three Linux namespaces, five payments, 720 signed application requests.
+- Q69: [külön gazdasági labor / isolated laboratory](../../experiments/shared_levy/README.md) · [kód / code](https://github.com/neero03gds-a11y/UCSN-Coin/commit/f215de34ed92620bab7f04e39c8aab8ca436855d) · [CI](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50092819789). Helyi/Linux/macOS/Windows sikeres / local/Linux/macOS/Windows passed. Kísérleti hipotézis, Q68 döntés és hálózati integráció nélkül / hypothesis, no Q68 decision or network integration.
+- R2-P9 v1, DAG-2: a fenti TCP-node próbák nem futottak ezeken; a Q69 csak elkülönített főkönyv / these TCP-node trials did not run on the other variants; Q69 is an isolated ledger.
+- Következő / Next: fizikai S06/S07, tartós terhelés, Cake közös próba, Q68 döntés / physical S06/S07, sustained load, Cake trial and Q68 decision.
+
 ### 2026-12-17 · S06 Q24/Q54 és S05 Q25 / Rolling upgrade and wallet economy
 
 - R2-P9 v2: [két közzétett csomag gördülő frissítése és offline mentés / published-kit rolling upgrade and offline backup](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50083791277), sikeres / passed Linux; [kód / code](https://github.com/neero03gds-a11y/UCSN-Coin/commit/33035f194611024aa7b7432f9cde284377367640).
-- R2-P9 v2: [gazdasági tárcafelület](S05_NODE.md#wallet-economy) · [wallet economy interface](S05_NODE.en.md#wallet-economy) · [kód / code](https://github.com/neero03gds-a11y/UCSN-Coin/commit/53cceef799664754956a10cda40e0ef9ff41d273). Külön tesztgenezis, 25 bázispont, igazolt állapotgyökér / Separate test genesis, 25 basis points and certified state root. [Kiadási futás / release run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50084706362): Linux, Windows sikeres / passed; macOS még várakozik / pending.
+- R2-P9 v2: [gazdasági tárcafelület](S05_NODE.md#wallet-economy) · [wallet economy interface](S05_NODE.en.md#wallet-economy) · [kód / code](https://github.com/neero03gds-a11y/UCSN-Coin/commit/53cceef799664754956a10cda40e0ef9ff41d273). Külön tesztgenezis, 25 bázispont, igazolt állapotgyökér / Separate test genesis, 25 basis points and certified state root. [Kiadási futás / release run](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50084706362): Linux, Windows, macOS sikeres / passed.
 - R2-P9 v1, DAG-2: a fenti önálló node próbák nem futottak ezeken / these standalone node trials were not run on these variants.
 - Következő / Next: fizikai teszt, Q27/Q28 forgó szakadás, Q25 Cake bizonyíték-ellenőrzés, Q67 mérés. ECO-R004 Q68/Q69 továbbra is külön, nem jóváhagyott integráció / still a separate, unapproved integration.
 
