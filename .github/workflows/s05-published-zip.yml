@@ -63,3 +63,42 @@ jobs:
           "$py" -m pip install -r simulations/computational/system_lab/requirements.txt
           cd simulations/computational/system_lab
           "$py" -B -m unittest -v test_v2_node.Standalone.test_three_host_kit_roundtrip_and_compare_after_seed_restart
+          "$py" -B - <<'PY'
+          import json, unittest
+          from test_v2_node import Standalone, command, v2
+
+          class Acceptance(Standalone):
+              def test_restart_after_both_final_receipts(self):
+                  keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+                  anna, bela = map(v2.public, keys)
+                  self.config = self.root / "kit.json"
+                  command("testnet", "config", "--config", self.config, "--voters", *self.voters,
+                          "--anna", anna, "--bela", bela)
+                  first, a, member = self.start(0, discover=True)
+                  _, b, _ = self.start(1, [a], discover=True)
+                  _, c, _ = self.start(2, [a], discover=True)
+                  ports = (a, b, c)
+                  order_args = []
+                  for height, (port, key, amount, src, dst) in enumerate(
+                          [(a, keys[0], 1000000, 3, 4), (b, keys[1], 250000, 4, 3)], 1):
+                      order = self.sign_payment(port, key, amount, source=src, destination=dst)
+                      self.call(port, "submit", payment=order)
+                      for peer in ports:
+                          self.wait(peer, height)
+                      path = self.root / f"order-{height}.json"
+                      path.write_text(json.dumps(order))
+                      order_args.extend(["--order", path])
+                  args = ["testnet", "compare", "--config", self.config, "--connect",
+                          *(f"127.0.0.1:{port}" for port in ports), *order_args]
+                  before = json.loads(command(*args))
+                  self.assertEqual(before["state"]["balances"][3:], [4244995, 748745])
+                  self.assertEqual([r["debit"] for r in before["receipts"]], [1005005, 251255])
+                  self.stop(first)
+                  _, _, restored_member = self.start(0, port=a)
+                  self.assertEqual(restored_member, member)
+                  self.wait(a, 2)
+                  after = json.loads(command(*args))
+                  self.assertEqual(after, before)
+                  print("Verified after restart:", json.dumps(after, sort_keys=True))
+          unittest.main(argv=["acceptance", "Acceptance.test_restart_after_both_final_receipts"], verbosity=2)
+          PY
