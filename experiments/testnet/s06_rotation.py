@@ -335,12 +335,69 @@ def main():
                 assert rpc(i%3, "submit", payment=pending_order) == receipt_history[-1]
         measure("idempotent-submit", 10, replay_batch)
         measure("idle_connected_after", 0, lambda: time.sleep(3), note="no client traffic")
+        # Exact application-level traffic, independent from background peer traffic.
+        # The same public wire protocol and nonce-bound response signature as node.call.
+        async def wire_call(i, op, data):
+            req = dict(network=network, nonce=node.secrets.token_hex(16), op=op, **data)
+            sent = node.encode(req)+b"\n"
+            start = time.monotonic_ns()
+            async with asyncio.timeout(8):
+                reader, writer = await asyncio.open_connection(IPS[i], PORT, limit=node.LIMIT)
+                try:
+                    writer.write(sent)
+                    await writer.drain()
+                    received = await reader.readline()
+                    reply = node.decode(received)
+                    assert "error" not in reply and reply["member"] == voters[i]
+                    node.verify(reply["member"],[node.VERSION,"reply",node.digest(req),node.digest(reply["data"])],reply["signature"])
+                finally:
+                    await node.close_writer(writer)
+            return len(sent), len(received), (time.monotonic_ns()-start)/1000000, reply["data"]
+
+        application = []
+        import statistics
+        async def wire_batch(op, data, count, concurrency):
+            semaphore = asyncio.Semaphore(concurrency)
+            async def one(i):
+                async with semaphore:
+                    return await wire_call(i%3,op,data)
+            start = time.monotonic_ns()
+            results = await asyncio.gather(*(one(i) for i in range(count)))
+            elapsed_ms = (time.monotonic_ns()-start)/1000000
+            reference = results[0][3]
+            for _,_,_,reply in results:
+                if op == "wallet-economy":
+                    # Quorum signer subsets may differ; the certified root and projection must not.
+                    assert {k:v for k,v in reply.items() if k!="certificate"} == {k:v for k,v in reference.items() if k!="certificate"}
+                else:
+                    assert reference == reply
+            req,resp,latency,_ = zip(*results)
+            return dict(count=count, concurrency=concurrency, elapsed_ms=elapsed_ms,
+                        request_bytes=dict(total=sum(req),minimum=min(req),median=statistics.median(req),maximum=max(req)),
+                        response_bytes=dict(total=sum(resp),minimum=min(resp),median=statistics.median(resp),maximum=max(resp)),
+                        signed_roundtrip_ms=dict(minimum=min(latency),median=statistics.median(latency),maximum=max(latency)))
+
+        for op, variant, data in [
+            ("wallet-balance","balance",dict(owner=owners[0])),
+            ("incoming-transfers","incoming-page1",dict(recipient=owners[0],limit=1)),
+            ("incoming-transfers","incoming-page25",dict(recipient=owners[0],limit=25)),
+            ("outgoing-transfers","outgoing-page1",dict(sender=owners[0],limit=1)),
+            ("outgoing-transfers","outgoing-page25",dict(sender=owners[0],limit=25)),
+            ("payment-receipt","receipt",dict(payment=pending_order)),
+            ("wallet-economy","economic-proof",dict(owner=owners[0])),
+            ("submit","idempotent-submit",dict(payment=pending_order)),
+        ]:
+            for concurrency in (1,5,15):
+                result=asyncio.run(wire_batch(op,data,30,concurrency))
+                result.update(operation=op,variant=variant)
+                application.append(result)
+                print("APP_MEASURE",json.dumps(result),flush=True)
         assert compare() == final
         assert [process_identity(pid) for pid in pids] == identities
         output=dict(network=network, voters=voters, initial=initial, rotating_partitions=events,
                     all_isolated=dict(before=before, pending=pending, seconds_without_quorum=stopped_seconds,
                                       resumed_pair=majority, final=final),
-                    process_identities=identities, final_wallet_balances=expected_balances, measurements=measures,
+                    process_identities=identities, final_wallet_balances=expected_balances, measurements=measures, application_measurements=application,
                     clock_ticks_per_second=os.sysconf("SC_CLK_TCK"), page_size=os.sysconf("SC_PAGE_SIZE"),
                     scope="Linux namespaces on one GitHub runner; veth RX=node outbound, TX=node inbound; no double-counted sum, no energy measurement")
         REPORT.write_text(json.dumps(output,indent=2)+"\n")
