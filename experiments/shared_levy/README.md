@@ -1,0 +1,35 @@
+# ECO-R004 / Q69 · Elkülönített, közös jutalékú fizetési kísérlet
+# Separate shared-levy payment experiment
+
+**Státusz: PROPOSED / RESEARCH ONLY.** Nem része az S05 node-nak, a főkönyvi konszenzusnak vagy a Cake Walletnek. Az M01 elfogadott szabály változatlan. Az [ECO-R004 felvetés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és [Q68–Q69](../../docs/prototype/QUESTIONS.md#q68) külön döntést igényel.
+
+**Status: research only.** Not part of S05, consensus or Cake Wallet. Approved M01 is unchanged; Q68 remains a decision.
+
+## Mért hipotézis / Hypothesis under test
+
+- T bruttó összeg, J = lefelé kerekített T × r; a normál vagy emelt r 50–10000 bázispont. Kedvezményes 25 bázispont és M02–M05 következmények nincsenek implementálva.
+- A küldő része p × J lefelé kerekítve, fogadóé a maradék. A fogadó része a kapott T-ből kerül levonásra, ezért a küldő T + küldői rész + U összeget, a fogadó T − fogadói rész összeget könyvel. A puffer J-t kap, U külön tétel.
+- Mindkét tulajdonos ugyanazon hálózathoz, felekhez, összeghez, kulcshoz, arányhoz, U-hoz, egyszeri nonce-hoz és lejárathoz kötött szándékot ír alá, külön szerepcímkével. A SQLite tranzakció egyetlen atomi művelet a terhelés, jóváírás, puffer, U és nyugta számára. A korábban lezárt azonos megbízás lejárat után is ugyanazt a nyugtát adja.
+- Nem végleges bruttó/nettó-, díjviselési-, kerekítési- vagy lejárati szabály. A SQLite előjeles 64 bites tartomány a labor korlátja, nem a pénznem készletkorlátja.
+
+English: T is gross, J = floor(T × r); rates 50–10000 basis points only. Sender share is floored, recipient receives the remainder of the levy, deducted from its gross credit. Sender pays U. Both owners sign the same domain-bound intent with role-specific signatures. Single SQLite transaction commits both balances, the levy pool, operating fees and receipt. No M02–M05 changes or discounted rate; the tested approach, rounding, expiry and gross/net choices are hypotheses, not decisions. SQLite signed-64-bit storage is a lab limit. Distributed finality, cancellation, holds, wallet UI, and recovery across peers remain open.
+
+| Teszt / Test | Várt hipotézis / Expected hypothesis |
+|---|---|
+| 10,000 atoms, 50 bps, 50/50, U=5 | Sender debit 10030; receiver credit 9975; pool 50; U 5 |
+| Same with 100% sender share | M01 arithmetic control: debit 10055; credit 10000; pool 50; U 5 |
+| 126 arithmetic configurations | No lost atom, exact conservation |
+| Missing/wrong approvals, expiry, insufficient funds | No partial state |
+| Eight concurrent repeats; two funded competitors | Exactly one posting for a repeated intent; only one competing debit can fit |
+| Process termination at five persistence boundaries | Four pre-commit rollbacks and one post-commit lost-response recovery |
+
+## Reproduction
+
+From this directory, Python 3.12:
+
+```sh
+python -m pip install cryptography==50.0.0
+python -B -m unittest -v test_shared_levy
+```
+
+Local first run: seven tests passed (including 126 arithmetic cases, five separate subprocess interruptions and eight concurrent repeated submissions). The tests use generated disposable keys and value-less atom balances. [CI](../../.github/workflows/q69-shared-levy.yml).
