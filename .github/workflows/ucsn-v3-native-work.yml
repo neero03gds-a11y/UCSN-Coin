@@ -1,0 +1,23 @@
+name: UCSN v3 native work
+on:
+  push:
+    branches: ['research/r2-p9-v3']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git clone https://github.com/tevador/RandomX /tmp/q15-randomx
+          git -C /tmp/q15-randomx checkout 102f8acf90a7649ada410de5499a7ec62e49e1da
+          git clone https://github.com/RavenProject/Ravencoin /tmp/q15-ravencoin
+          git -C /tmp/q15-ravencoin checkout 6d48ae0175b10283248146ae3080e2ba70966739
+          bash experiments/mining/q15_native/build.sh /tmp/q15-randomx /tmp/q15-ravencoin /tmp/q15-native
+      - run: UCSN_Q15_NATIVE=/tmp/q15-native PYTHONPATH="$PWD:$PWD/simulations/computational/system_lab" python -m unittest -v test_v3_native_work test_v3_real_aux
