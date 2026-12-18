@@ -1,0 +1,17 @@
+name: UCSN v3 mining adapter
+on:
+  push:
+    branches: ['research/r2-p9-v3']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_v3_parent_policy test_v3_cost_policy test_v3_parent_envelope test_v3_checkpoint_adapter test_v3_block test_v3_mining_adapter
+        working-directory: simulations/computational/system_lab
