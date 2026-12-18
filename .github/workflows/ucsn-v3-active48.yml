@@ -1,0 +1,21 @@
+name: UCSN v3 active48
+on:
+  push:
+    branches: ['research/r2-p9-v3']
+    paths:
+      - 'simulations/computational/system_lab/v3_*.py'
+      - 'simulations/computational/system_lab/test_v3_active48.py'
+      - '.github/workflows/ucsn-v3-active48.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  active48:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH="$PWD:$PWD/simulations/computational/system_lab" python -m unittest -v test_v3_active48
