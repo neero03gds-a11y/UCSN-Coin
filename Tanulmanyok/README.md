@@ -10,11 +10,11 @@ A tanulmányok a keltezésükig meghozott, dokumentált és továbbra is érvén
 
 | Tanulmány / Study | Magyar | English |
 |---|---|---|
-| Filozófiai koncepció / Philosophical concept v2.0 (2026-12-18) | [HU](../docs/hu/2026-12-18_FILOZOFIA_V2.md) | [EN](../docs/en/2026-12-18_PHILOSOPHY_V2.md) |
+| Filozófiai koncepció / Philosophical concept v2.0 (2026-12-18) | [HU](2026-12-18_FILOZOFIA_V2.md) | [EN](2026-12-18_PHILOSOPHY_V2.md) | 
+| Matematikai és gazdasági tanulmány / Mathematical and economic study (2026-12-18) | [HU](2026-12-18_MATEMATIKAI_GAZDASAGI_TANULMANY_HU.md) | Előkészítés alatt / In preparation |
 
 ## Előkészítés alatt / In preparation
 
-- Matematikai és gazdasági tanulmány / Mathematical and economic study
 - Technológiai tanulmány / Technology study
 - Fejlesztési és tesztelési jelentés / Development and testing report
 - Nyitott kutatási kérdések / Open research questions
