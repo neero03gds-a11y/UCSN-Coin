@@ -1,0 +1,16 @@
+name: UCSN v3 real AuxPoW
+on:
+  push:
+    branches: ['research/r2-p9-v3']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  aux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH="$PWD:$PWD/simulations/computational/system_lab" python -m unittest -v test_v3_real_aux
