@@ -1,5 +1,7 @@
 # S05 v2 · 1 000–100 000 aláíró olvasó
 
+[New York–Sydney távolságmodell · 1–64 UCSN-ugrás, a foglalás és a végleges jóváírás ideje](new-york-sydney.md)
+
 [Cake foglalási értesítés és szakadáspróba · egyszeri jóváírás](cake-foglalasi-ertesites-szakadasproba.md)
 
 [Igazolt gazdasági adatok a Cake-ben · két tárca, négy node, három lezárás](cake-gazdasagi-kimutatas.md)

@@ -1,0 +1,516 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "transfers_per_case": 24,
+  "cases": [
+    {
+      "hops": 1,
+      "full_nodes": 4,
+      "source_voters": 3,
+      "configured_total_rtt_ms": 188.0,
+      "link_one_way_ms": 94.0,
+      "finalized_height": 24,
+      "all_nodes_agreed": true,
+      "early_notifications": 4,
+      "median_proof_ms": 559.7055119997094,
+      "median_credit_ms": 564.6961719994579,
+      "max_credit_ms": 995.0436979997903,
+      "samples": [
+        {
+          "height": 1,
+          "first_hold_proof_ms": 628.9268180007639,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 630.9117850032635,
+          "verified_final_notice_ms": 635.144993000722,
+          "payment": "fc8ecae1b4311354cda5cd9f4b508d04bc2fc4e75ac3da01ff7b10945f11243e",
+          "checkpoint": "9dcfb7cf4eaee9ea787a3ede67660f8b91391cab87da27b716735ed96a953794"
+        },
+        {
+          "height": 2,
+          "first_hold_proof_ms": 564.2876260026242,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 565.6930069999362,
+          "verified_final_notice_ms": 571.2438810005551,
+          "payment": "810caf5da0cf1ffebc7d7b10ad28f8858d04b813251cc3a7026a58abe7f029af",
+          "checkpoint": "4ca6a404b46b62fbba508d7ebe94c390119dd7d2e4fb4c9c84ec92d19087f3fc"
+        },
+        {
+          "height": 3,
+          "first_hold_proof_ms": 165.64808299881406,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 169.561482998688,
+          "ledger_credit_ms": 571.2944059996516,
+          "verified_final_notice_ms": 582.2862850000092,
+          "payment": "984a0e466ea0a4249a996a0b666a5300a313465b43b2c2c35b446b8c474af1e9",
+          "checkpoint": "9bd1c5e95232bcb6f5e1b3a04065df3eb093d04bd9f3f9bdb4dcb80d0019fdd5"
+        },
+        {
+          "height": 4,
+          "first_hold_proof_ms": 552.4307890009368,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 553.5795920004603,
+          "verified_final_notice_ms": 556.7847810016247,
+          "payment": "442120fffa981114054a93c499c97425f86bead71b11b1487bd32b332c7c0fb8",
+          "checkpoint": "88fc0ec8027c16aec3e08eac4ef238e286a9cb993b774429036b222d2ba44ca2"
+        },
+        {
+          "height": 5,
+          "first_hold_proof_ms": 548.5730079999485,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 549.9882889998844,
+          "verified_final_notice_ms": 560.8849020027264,
+          "payment": "c432d9e9a689d5f1b0a2a5312c46884e5340e8f0593c0619eb57da69a884124a",
+          "checkpoint": "5e5f806f882ba7c70fd39e99e3ba52050255dede0ffa828d3df7019236053c18"
+        },
+        {
+          "height": 6,
+          "first_hold_proof_ms": 557.9952419975598,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 559.3196859990712,
+          "verified_final_notice_ms": 563.4277699973609,
+          "payment": "4473297e412255e1148e866c5c45b0983033c4032eb38d2376fbd528ff61018b",
+          "checkpoint": "e511c87b292b36aa5388527ff99c04d0bd6d8c315a6e110741d9229040a4604f"
+        },
+        {
+          "height": 7,
+          "first_hold_proof_ms": 166.18753600050695,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 168.8280689995736,
+          "ledger_credit_ms": 566.7271499987692,
+          "verified_final_notice_ms": 572.9677730014373,
+          "payment": "ef8ea5d94d6866257f45b51951dd438e91f0de01762d8905a11b80a0fa3ec947",
+          "checkpoint": "661f527995508d77c7b2e8b0486593b685e6eca7a176b807dc11744b5ee4daea"
+        },
+        {
+          "height": 8,
+          "first_hold_proof_ms": 568.5177140003361,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 569.8798070006887,
+          "verified_final_notice_ms": 578.3735629993316,
+          "payment": "c86212fa7bb783069a15ee12e09d5cc0c71982c4f0bf59f5f90e58c607c03f9d",
+          "checkpoint": "3a380955bb3ae537491c13ae89c247262e47b82ee8e963b104a39b1aac2153e8"
+        },
+        {
+          "height": 9,
+          "first_hold_proof_ms": 561.9721119983296,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 563.6993369989796,
+          "verified_final_notice_ms": 567.0111549989088,
+          "payment": "a03c16849174adc5cde41b82680eba43ceb369f37518e8fc8b0010cb46489a68",
+          "checkpoint": "8f381ae3c8774a4167cd81e94db6dafb78a7cba6005fd146e5200dbd35220aa8"
+        },
+        {
+          "height": 10,
+          "first_hold_proof_ms": 559.8057570023229,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 561.4024200003769,
+          "verified_final_notice_ms": 564.8189310013549,
+          "payment": "d39d8fe0e5303eca8add5a5d06b9baa9e6ad9bd499acbb338a923aa6b0c9b566",
+          "checkpoint": "c128026f6721631ad602e0827d0c28fa9ea6b8b0c2b3d7a7aee08f9069b883a6"
+        },
+        {
+          "height": 11,
+          "first_hold_proof_ms": 162.6913800027978,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 165.59170199980144,
+          "ledger_credit_ms": 569.1981820018555,
+          "verified_final_notice_ms": 588.5492410016013,
+          "payment": "f0f24b1045ba7c5b02cfbda622162f7f5219e20aec4ea7bf7ef77aeeea84d6db",
+          "checkpoint": "77d9246d357df8c142cff43ed715e57a8ece24269fd50ad5ce122670921b5ef9"
+        },
+        {
+          "height": 12,
+          "first_hold_proof_ms": 548.9292329984892,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 550.2937309975096,
+          "verified_final_notice_ms": 555.6440139989718,
+          "payment": "3cdcae0a2f8bd6a9a4ccb19e578dc7fc4167ba1a5274f8959416005ce263d67c",
+          "checkpoint": "4410e23491e1e932678e43f1f82297ddb14286552f5e48be8a69641baa22ddb6"
+        },
+        {
+          "height": 13,
+          "first_hold_proof_ms": 558.6862810014281,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 560.0430939994112,
+          "verified_final_notice_ms": 565.5232650024118,
+          "payment": "b26d1dac7e4af21e300abea2490f8f71022b44e8d9366d8262b59bb4ab6d36b5",
+          "checkpoint": "abcbebaeb6acddf891cd428c1aa8d48d88ac311ff7dfe56081f74e800bb0dc28"
+        },
+        {
+          "height": 14,
+          "first_hold_proof_ms": 559.6052669970959,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 560.8348669993575,
+          "verified_final_notice_ms": 566.9686719993479,
+          "payment": "28f7168bc9385826c2910b1f1bd7dd346995af752400fb016119efb1aa8f94f4",
+          "checkpoint": "ccb75b4d296c5d85e8826016c27391aa0081690a4ee8b27251e2bae81f5994da"
+        },
+        {
+          "height": 15,
+          "first_hold_proof_ms": 593.2016779988771,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 598.3613110001897,
+          "ledger_credit_ms": 995.0436979997903,
+          "verified_final_notice_ms": 1001.4563240001735,
+          "payment": "6dfb564b1fd95592f85e422eab83f76d33a76b9a98c2c6dc9b8c950b60e6c63d",
+          "checkpoint": "a67d79a5a09c7d58963c96dafd7271990388f6fca88e5674461272823b58101b"
+        },
+        {
+          "height": 16,
+          "first_hold_proof_ms": 555.7491470026434,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 558.023386001878,
+          "verified_final_notice_ms": 565.302735001751,
+          "payment": "40d86b16a1377d03e4869abb790f5452ad44cd04d748aa96c78ad0b30a31c974",
+          "checkpoint": "d2457acb2d17dca0ff5bde68f8e0cad3f4a5bd96b63dfb3a3809bcb486245f95"
+        },
+        {
+          "height": 17,
+          "first_hold_proof_ms": 556.2845450003806,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 557.9252889983763,
+          "verified_final_notice_ms": 562.8933449988835,
+          "payment": "c239310fd89be70b9977fbc5b1d843a69c9b352a2c9c684fb7b0de98b2a08930",
+          "checkpoint": "008fc846e5f8e186bf2cb7691b446a2ddde57b17887089ca90a322e9a832f4cb"
+        },
+        {
+          "height": 18,
+          "first_hold_proof_ms": 769.7786329990777,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 771.8661930011876,
+          "verified_final_notice_ms": 775.3370790014742,
+          "payment": "bd575ee770a2b11e812f2c5aebfb3ac12563de69e9f7cfad41ac6de54ac014c4",
+          "checkpoint": "bca1829413c22dde0ee37dc58e9c1414f5424689b6eec45e0aff49d8b6abd239"
+        },
+        {
+          "height": 19,
+          "first_hold_proof_ms": 567.1028249998926,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 568.9658949995646,
+          "verified_final_notice_ms": 574.1763330006506,
+          "payment": "2f540644327418faa64ac1a6523b619db8441606e6e6482cebe20d5ebef9eac4",
+          "checkpoint": "354da6d239afecc3cc99640d0de68401c9a7621b28e7009bd630c0c7f1d460a0"
+        },
+        {
+          "height": 20,
+          "first_hold_proof_ms": 567.8857589991821,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 571.0781210000277,
+          "verified_final_notice_ms": 575.132873000257,
+          "payment": "b6f24c1bbc45f4694ee03c3c684f50bc0bd1646a8a9e4bf5684900258cd77267",
+          "checkpoint": "49d9d448e499861d218f92f3ffce055a6b0e5212dc4b2436d7d168e1ce9dabb2"
+        },
+        {
+          "height": 21,
+          "first_hold_proof_ms": 576.6486920001626,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 578.9748860006512,
+          "verified_final_notice_ms": 583.5761740017915,
+          "payment": "f1ccfab0a179504949a5fd71300928271a9ec23605a72c70e0dcd1ded2f2d9dc",
+          "checkpoint": "b2738793bc5943138d990f629ac1dc06a2ca65381c3424e96f2b494dc8d8d411"
+        },
+        {
+          "height": 22,
+          "first_hold_proof_ms": 756.8553279998014,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 759.0530930028763,
+          "verified_final_notice_ms": 763.6500210028316,
+          "payment": "5ea84eec7f6a799336cb09c6ed327c44edb773e99edc48dd40f1055fa2e397f2",
+          "checkpoint": "7f23d2791ae3c61d9367e0f16a86a313db7a2ba94c04a400c1b5da1946e1d734"
+        },
+        {
+          "height": 23,
+          "first_hold_proof_ms": 557.0873870019568,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 559.2173610020836,
+          "verified_final_notice_ms": 562.2570660016208,
+          "payment": "8815aec01c119f5fa8ed8ab16acf409113865017fa6af0c0ca58d4ff976c9a11",
+          "checkpoint": "36a75636b3cb6c880e487f302a63200df9d849319149339ea7b546bd36295592"
+        },
+        {
+          "height": 24,
+          "first_hold_proof_ms": 560.605745002249,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 562.1693160028371,
+          "verified_final_notice_ms": 565.4462720012816,
+          "payment": "0d44bacb787d6ea0b4f2d195e8f9e7e273b2227be497cf5661392a61d1b3a05f",
+          "checkpoint": "9539c740e1f2c101b1e0151d38e824e2c4655a80ce8afde7a9ce0e66062c74fc"
+        }
+      ]
+    },
+    {
+      "hops": 64,
+      "full_nodes": 67,
+      "source_voters": 3,
+      "configured_total_rtt_ms": 188.0,
+      "link_one_way_ms": 1.46875,
+      "finalized_height": 24,
+      "all_nodes_agreed": true,
+      "early_notifications": 14,
+      "median_proof_ms": 8032.385095999416,
+      "median_credit_ms": 8433.49110049894,
+      "max_credit_ms": 10513.385437996476,
+      "samples": [
+        {
+          "height": 1,
+          "first_hold_proof_ms": 9208.869210000557,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 9212.040196001908,
+          "ledger_credit_ms": 9450.243422001222,
+          "verified_final_notice_ms": 9461.079767002957,
+          "payment": "cadad6397a4a002ee94f380a3ae06057be97ad852614642be43786a1b4b0628a",
+          "checkpoint": "189236e248f1be0c316274e05009e4806f632e351390121a857fb35863661457"
+        },
+        {
+          "height": 2,
+          "first_hold_proof_ms": 7774.077926998871,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 7776.136516997212,
+          "verified_final_notice_ms": 7783.697265997034,
+          "payment": "2a49fbcf850101f402bf807f00d535b7812182a9e32ec2266d0999d10f0d6cf8",
+          "checkpoint": "c482d4c4bb8336d6948fb8d0c88e77c60148c462eae32ae03da4db8930ce033d"
+        },
+        {
+          "height": 3,
+          "first_hold_proof_ms": 7876.981127999898,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 7884.759868000401,
+          "ledger_credit_ms": 8172.951731998182,
+          "verified_final_notice_ms": 8185.601231998589,
+          "payment": "b81b0d8255112a6e95f06065ca3ba1efd38c2a7a62d9082505ff1fcfcb2d90e5",
+          "checkpoint": "1f20c0f6e14ae63a52d7885ad20b8b7a6afd711beabb249f4a77104a06e9105e"
+        },
+        {
+          "height": 4,
+          "first_hold_proof_ms": 8663.095347001217,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 8667.311983001127,
+          "ledger_credit_ms": 8941.838315000496,
+          "verified_final_notice_ms": 8953.178009000112,
+          "payment": "44077c1c9d6a70eb6b4b192d5ad61f8fa7a4bae1e9806781f8adf88b3481569a",
+          "checkpoint": "fa59b7243ec1ae6d1934938eca568eccfa49d514b4002ec2323e1d1f1dc64b9c"
+        },
+        {
+          "height": 5,
+          "first_hold_proof_ms": 8371.448621001036,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 8380.142689999047,
+          "ledger_credit_ms": 9035.073131999525,
+          "verified_final_notice_ms": 9055.594739998924,
+          "payment": "5ecebe8662a3793e96408154b331061243fb1dc4d00ea71f2ce17ce2adf6056b",
+          "checkpoint": "0c7ed1381c2e3d5a8c2d6d6b0b7eaa6e4112a9eb44d09633b6543b1718eaa672"
+        },
+        {
+          "height": 6,
+          "first_hold_proof_ms": 7656.124562003242,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 7659.933427999931,
+          "verified_final_notice_ms": 7663.515446001838,
+          "payment": "a9e85364c6d2df0ac0ef6ce752c4bf72ed42f510e4c173edaadd20fc6128bb20",
+          "checkpoint": "4eb1413e33e2aeba18d27b5a76f585efc796d1328bc248208307394bdf6e45cf"
+        },
+        {
+          "height": 7,
+          "first_hold_proof_ms": 9411.625384000217,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 9420.336093000515,
+          "verified_final_notice_ms": 9435.62001799728,
+          "payment": "601951f6fd03741bced57d931e6c55d5066c86c8520857d4ced5f82c3d0ac73a",
+          "checkpoint": "95ae1386bece62d64d2f0e10ffcef3b21610d9f1e5c1e2595800564cd9efd94c"
+        },
+        {
+          "height": 8,
+          "first_hold_proof_ms": 8055.754771001375,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 8059.854080001969,
+          "ledger_credit_ms": 8492.725790001714,
+          "verified_final_notice_ms": 8502.062280000246,
+          "payment": "82b9aa52dff1b49ae7f36831c75a197f95e5493b9fd98582ae8f34f5bc9ea91d",
+          "checkpoint": "8edfdac671d46de21a91653d0ff9345bbfed9a662a65ead9c68693a56af74c40"
+        },
+        {
+          "height": 9,
+          "first_hold_proof_ms": 8009.015420997457,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 8034.38143999665,
+          "ledger_credit_ms": 8453.613416997541,
+          "verified_final_notice_ms": 8462.873506996402,
+          "payment": "69e8333eed532349208baa1dde582e4a7c115cd1eaa5a06697b4c2103b489b03",
+          "checkpoint": "55a8abd000825f8da9134a504bc437ebb600e3c593d212ab8db73748298ef85e"
+        },
+        {
+          "height": 10,
+          "first_hold_proof_ms": 7675.931346002471,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 7678.003005999926,
+          "ledger_credit_ms": 8380.067845002486,
+          "verified_final_notice_ms": 8400.016771000082,
+          "payment": "c8a6f4643f6b794eed9d3312c234c1389a45b9995b4a144d0614820c0812f2a0",
+          "checkpoint": "89e5d4b2575c771294187573e3bead0b073f51c7291271bfba61eabdc1ed463d"
+        },
+        {
+          "height": 11,
+          "first_hold_proof_ms": 7674.312600000121,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 7682.352013998752,
+          "ledger_credit_ms": 7909.225351999339,
+          "verified_final_notice_ms": 7916.151212000841,
+          "payment": "332698f5133d39aa28e953571d61eabaaf516fb74cbae10c1379e51210bc6e7d",
+          "checkpoint": "e46f41ef4c90fcc9db5750968881db596e6f86425273a056e401d724fd09b3aa"
+        },
+        {
+          "height": 12,
+          "first_hold_proof_ms": 7902.5930630014045,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 7904.541266001615,
+          "verified_final_notice_ms": 7915.559409000707,
+          "payment": "05096df274b64b9993f2bf174b04148ca295f11cb7ae6f94b7b8f3e8aa9aead8",
+          "checkpoint": "26af3be19809240fbcc2ee48118cca4143c7df5bd24f39a8ab669a26d55b3318"
+        },
+        {
+          "height": 13,
+          "first_hold_proof_ms": 8001.194669999677,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 8008.675797998876,
+          "ledger_credit_ms": 8222.595139999612,
+          "verified_final_notice_ms": 8232.46684699916,
+          "payment": "86e4c805b6d2f037b9a5e2ce5582d47ec5a4ccf54b4b06b2988d43e543df52fd",
+          "checkpoint": "9cec98491b991bc84d08db14541a61694ecc51df16d6cbd3a3850516e5320ad0"
+        },
+        {
+          "height": 14,
+          "first_hold_proof_ms": 8890.988586001185,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 8897.669791000226,
+          "verified_final_notice_ms": 8921.716167998966,
+          "payment": "b777a8439a1d09513876a5eb73144df626b82bfd4bcc5c0ff9237fa847ddb5a3",
+          "checkpoint": "07a596cbc8650ac3fa8e682e0da6386651ae7b07b7237432dc20ac8c55a53c82"
+        },
+        {
+          "height": 15,
+          "first_hold_proof_ms": 8003.237757999159,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 8026.0807199993,
+          "ledger_credit_ms": 8792.38246100067,
+          "verified_final_notice_ms": 8811.755815000652,
+          "payment": "c8cfe61d9c0a3df686b13ff80fefa256097d2f9457b5060a4f6a2d253dbd4943",
+          "checkpoint": "2a140783e811ad5530bc30fae3b37466565fd1cf5a8b68f0c5e6fe3b1201f3a5"
+        },
+        {
+          "height": 16,
+          "first_hold_proof_ms": 7470.07554800075,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 7474.438410001312,
+          "ledger_credit_ms": 7945.393951002188,
+          "verified_final_notice_ms": 7955.74726400082,
+          "payment": "1bd4a083a99b490400fdc81e08950f4d2395c4dce06609b36c504fe48f9cbdcd",
+          "checkpoint": "94991561a21241d2c65cc68234843dfa1827f4ffb14d55c222d47db8be5ab5c2"
+        },
+        {
+          "height": 17,
+          "first_hold_proof_ms": 9805.126113002189,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 9809.086422999826,
+          "verified_final_notice_ms": 9833.754740000586,
+          "payment": "97b1c1da42ab57f1468c80a4ae0911978ecc79caef70584d18765d91ddd00751",
+          "checkpoint": "c1c216d5e3646d7b59b07db27e7b0aa1b6112306642462a033fc68becb2f5be8"
+        },
+        {
+          "height": 18,
+          "first_hold_proof_ms": 9195.752480998635,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 9199.27607000136,
+          "verified_final_notice_ms": 9203.491711999959,
+          "payment": "b94dd0a423de0efa368ce2cef533ed9b503b4d0c45f65fb75395f07a0d3f0a42",
+          "checkpoint": "01d1025c9d1159726424ab3f0f95ffa6bd0f42a2fdd556d984a77e54399c5e3b"
+        },
+        {
+          "height": 19,
+          "first_hold_proof_ms": 8382.990334001079,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 8384.275307002099,
+          "verified_final_notice_ms": 8405.552988002455,
+          "payment": "7edb5773f6dc287dfb1d48c654c9263a805eaf393f1aa332abcb2e4f2c609c06",
+          "checkpoint": "26f36611cf375fce87f640d5c2806a3ae9b13efd827c1bada2b8efd4fec677eb"
+        },
+        {
+          "height": 20,
+          "first_hold_proof_ms": 7890.740560000268,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 7898.420826000802,
+          "ledger_credit_ms": 8413.36878400034,
+          "verified_final_notice_ms": 8430.050183000276,
+          "payment": "94964e0d25df732274a65801d94884a081457e8f43b84805aa32cce6993bce95",
+          "checkpoint": "663a1e7b197491e7881d46def800072873ca8a17d9985ac1dfe2ca449294f3cd"
+        },
+        {
+          "height": 21,
+          "first_hold_proof_ms": 8224.55023600196,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 8228.088383002614,
+          "verified_final_notice_ms": 8244.195892002608,
+          "payment": "1423e9bdffcda40309fdd7c517d9153dd9166a4fa04c1f884016a041cecf6536",
+          "checkpoint": "c961b7b9f66338e4ffd0238c4766ff519ec67c31e3de488eb555138042d44192"
+        },
+        {
+          "height": 22,
+          "first_hold_proof_ms": 8608.59770299794,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 8622.512150999682,
+          "ledger_credit_ms": 10513.385437996476,
+          "verified_final_notice_ms": 10566.651344997808,
+          "payment": "8d57eb5dd4bcba001686b00ea6c6074bdc9aeddb1cbaed2011a6937f6e540f8f",
+          "checkpoint": "c5ff025dda0e659c6327fcc14a8d7c0a4b69de4c7a9424fedac83c8848ae01d7"
+        },
+        {
+          "height": 23,
+          "first_hold_proof_ms": 9938.105846002145,
+          "held_phase_separate": false,
+          "verified_early_notice_ms": null,
+          "ledger_credit_ms": 9961.314995001885,
+          "verified_final_notice_ms": 9969.15240800081,
+          "payment": "b523ab293c908643364d65966c575296746d7ce0218b9b4bb8e4155a28ef1b8b",
+          "checkpoint": "91aad8df10222f51c3748d853538bc764b9613dead1b6713154d6a088ee94697"
+        },
+        {
+          "height": 24,
+          "first_hold_proof_ms": 7850.245456000266,
+          "held_phase_separate": true,
+          "verified_early_notice_ms": 7854.719278999255,
+          "ledger_credit_ms": 8287.113248999958,
+          "verified_final_notice_ms": 8302.657514999737,
+          "payment": "caf9add2de1b21509fa24284e3b0ff7a25287e5eda2215faed3ecb2002f3b245",
+          "checkpoint": "de675724df467dd9be67c89758ecb77ae7c5dc8230b0c37e263078abb2a17225"
+        }
+      ]
+    }
+  ]
+}
