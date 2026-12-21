@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UCSN · Möbius és v2 kommunikáció</title><style>
+*{box-sizing:border-box}body{margin:0;background:#09121c;color:#e3edf2;font:15px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:20px}h1{font-size:clamp(23px,4vw,36px);margin:0 0 8px}p{color:#a7bac8;line-height:1.55}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}label{display:flex;gap:8px;align-items:center}select,button{background:#152737;color:#e3edf2;border:1px solid #335168;padding:9px 13px;border-radius:8px;font:inherit}button{cursor:pointer}button:focus,select:focus{outline:2px solid #53d7dd}canvas{width:100%;height:clamp(380px,65vh,680px);background:#0b1722;border-radius:12px;border:1px solid #213b50;touch-action:none;display:block}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}.stat{background:#152432;padding:12px;border-radius:9px}.stat b{display:block;font-size:23px;margin-top:3px}.stat span{font-size:12px;color:#a7bac8}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#a7bac8;font-size:13px;margin:10px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.note{font-size:13px;color:#9eb2c0}.route{overflow-wrap:anywhere;line-height:1.5;color:#ffca91}
+</style></head><body><main>
+<h1>UCSN · A visszatérő térszerkezet</h1>
+<p>64 node, 268 kapcsolat. Az elfordított Möbius-ciklusok és az eredeti FCC v2 kommunikációs gráf összevetése.</p>
+<div class="controls"><label>Modell <select id="model"></select></label><button id="plus">Nagyítás +</button><button id="minus">Kicsinyítés −</button><button id="reset">Alaphelyzet</button><button id="play">Útvonal lejátszása</button></div>
+<div class="controls"><label><input id="cross" type="checkbox" checked> Ciklusok közti / gyors élek</label><label><input id="ring" type="checkbox" checked> Genezis-kör</label><label><input id="path" type="checkbox" checked> Leghosszabb legrövidebb út</label></div>
+<canvas id="canvas" tabindex="0" aria-label="Forgatható háromdimenziós csomópontgráf"></canvas>
+<div class="legend"><span><i class="dot" style="background:#51a9c5"></i>Szalag / FCC él</span><span><i class="dot" style="background:#db964e"></i>Átkötés</span><span><i class="dot" style="background:#c9a0ff"></i>Genezis-csatlakozás</span><span><i class="dot" style="background:#ffe27d"></i>Végponti út</span></div>
+<div class="stats" id="stats"></div><div class="route" id="route"></div>
+<p class="note">Forgatás: húzás vagy nyílbillentyűk; zoom: görgő, gombok, +/−. A pontok logikai kommunikációs node-ok, nem blokkok. A lejátszás ugrásonként szemléltet, nem valós időben. A P95 érték modellidő; a valós fizetés véglegesítésére nem következtethető.</p>
+</main><script>
+const data=DATA_PLACEHOLDER;
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d');
+const sel=$('model');for(const k of Object.keys(data)){let o=document.createElement('option');o.value=k;o.textContent=k==='v2'?'v2 FCC (referencia)':k[0]==='h'?'Hibrid · '+k.slice(1)+'°':'Möbius · '+k+'°';sel.append(o)}sel.value='v2';
+let yaw=-.55,pitch=.38,zoom=1,drag=null,step=-1,timer=null;
+function reset(){yaw=-.55;pitch=.38;zoom=1;draw()}
+function draw(){
+ const g=data[sel.value];let W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const c=[0,1,2].map(j=>g.coords.reduce((s,p)=>s+p[j],0)/g.coords.length);
+ const size=Math.max(...g.coords.map(p=>Math.hypot(...p.map((x,j)=>x-c[j]))));
+ const scale=Math.min(W,H)*.39*zoom/size;
+ function project(p){let [x,y,z]=p.map((v,j)=>v-c[j]);let xx=x*Math.cos(yaw)-y*Math.sin(yaw),yy=x*Math.sin(yaw)+y*Math.cos(yaw),zz=z*Math.cos(pitch)-yy*Math.sin(pitch),depth=z*Math.sin(pitch)+yy*Math.cos(pitch);return[W/2+scale*xx,H/2-scale*zz,depth]}
+ const pts=g.coords.map(project);
+ function line(a,b,color,width,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([])}
+ if(sel.value!=='v2'&&$('ring').checked){for(let j=0;j<90;j++){const a=j*Math.PI/45,b=(j+1)*Math.PI/45;line(project([3*Math.cos(a),3*Math.sin(a),0]),project([3*Math.cos(b),3*Math.sin(b),0]),'#a77be179',1.5,[4,4])}}
+ const sorted=g.edges.slice().sort((a,b)=>(pts[a[0]][2]+pts[a[1]][2])-(pts[b[0]][2]+pts[b[1]][2]));
+ for(const [a,b,k] of sorted){if(k===1&&!$('cross').checked||k===2&&!$('ring').checked)continue;line(pts[a],pts[b],k===1?'#e59a4c55':k===2?'#c9a0ffba':'#418aab83',k===2?2:1)}
+ const r=g.worst_path;if($('path').checked&&r){for(let i=0;i<r.length-1;i++)line(pts[r[i]],pts[r[i+1]],step<0||i<step?'#ffe27d':'#ffe27d50',step<0||i<step?3:1.5)}
+ for(const [i,p] of pts.map((p,i)=>[i,p]).sort((a,b)=>a[1][2]-b[1][2])){ctx.beginPath();ctx.arc(p[0],p[1],i===r?.[0]||i===r?.at(-1)?5:3.1,0,2*Math.PI);ctx.fillStyle=i===r?.[0]?'#72f1bc':i===r?.at(-1)?'#ff767b':'#95dce8';ctx.fill()}
+ if(step>=0&&r){let p=pts[r[Math.min(step,r.length-1)]];ctx.beginPath();ctx.arc(p[0],p[1],8,0,2*Math.PI);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
+ const metrics=[['Átlagos ugrás',g.path.mean_hops.toFixed(3)],['Átmérő',g.path.diameter],['P95 · terhelés',g.p95+' ms'],['P95 · 10% élszakadás',g.faultP95+' ms']];
+ $('stats').innerHTML=metrics.map(([a,b])=>'<div class="stat"><span>'+a+'</span><b>'+b+'</b></div>').join('');
+ $('route').textContent='Egy leghosszabb legrövidebb út: '+r.join(' → ');
+}
+function stop(){if(timer)clearInterval(timer);timer=null;step=-1;$('play').textContent='Útvonal lejátszása'}
+sel.onchange=()=>{stop();draw()};for(const id of ['cross','ring','path'])$(id).onchange=draw;
+$('plus').onclick=()=>{zoom=Math.min(3,zoom*1.15);draw()};$('minus').onclick=()=>{zoom=Math.max(.35,zoom/1.15);draw()};$('reset').onclick=reset;
+$('play').onclick=()=>{if(timer){stop();draw();return}step=0;$('play').textContent='Leállítás';draw();timer=setInterval(()=>{if(++step>=data[sel.value].worst_path.length){stop();draw();return}draw()},350)};
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});
+canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')yaw-=.12;else if(e.key==='ArrowRight')yaw+=.12;else if(e.key==='ArrowUp')pitch-=.12;else if(e.key==='ArrowDown')pitch+=.12;else if(e.key==='+')zoom=Math.min(3,zoom*1.15);else if(e.key==='-')zoom=Math.max(.35,zoom/1.15);else return;e.preventDefault();draw()})
+window.addEventListener('resize',draw);draw();
+</script></body></html>

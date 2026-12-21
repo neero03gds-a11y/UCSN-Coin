@@ -16,3 +16,7 @@ Kilenc teljes node-on mértük az utalások véglegesítését és a tanúsítv�
 Az ötugrásos útvonalon 1, 5 és 15 másodpercre leválasztottuk a címzettet. A 18 értékelt utalás mindegyike automatikusan megjelent nála a kapcsolat helyreállása után. A kilenc szigorúan időzített esetben a szakítás minden szavazó véglegesítése előtt megtörtént.
 
 [Jegyzőkönyv és foglalási idők](2026-12-21-v2/szakadas-foglalas-utan.md) · [Nyers adatok, egyenlegek és nyugták](2026-12-21-v2/szakadas-foglalas-utan.json).
+
+## 2026. december 21. · Elforduló Möbius-kommunikációs szerkezet
+
+63 topológiai konfiguráció, 159 forgalmi futás és 3 780 véletlen kiesésminta az FCC v2 kontrollal. Külön tiszta és hibrid Möbius-modellek, azonos él- és továbbítási kapacitással. [Kutatási jegyzőkönyv és nyers eredmények](2026-12-21-mobius/README.md) · [Forgatható offline nézet (ZIP)](2026-12-21-mobius/ucsn-mobius-3d.zip?raw=1).
