@@ -1,0 +1,12 @@
+{
+  "delivery": "local payload capture",
+  "recipient_process_closed": true,
+  "alert_count": 1,
+  "payment": "6c3453005316f425b09f42b6f9ade5aceda9271268dcff957e4302c6ff268593",
+  "replay_same_receipt": true,
+  "reopened": {
+    "confirmed_atoms": 1000000,
+    "incoming_rows": 1,
+    "height": 1
+  }
+}
