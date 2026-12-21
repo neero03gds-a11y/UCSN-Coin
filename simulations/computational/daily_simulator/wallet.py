@@ -91,14 +91,16 @@ class Transfer:
     fulfilled: bool
 
 
-def transfer(wallets, sender_id, recipient_id, operator_id, now, amount, bps, operations=0):
+def transfer(wallets, sender_id, recipient_id, operator_id, now, amount, bps, operations=0, *, recipient_fee=0):
     """Charge the complete transfer. With operator_id=None the caller settles operations separately."""
     if amount <= 0 or operations < 0 or sender_id == recipient_id:
         raise ValueError("Invalid transfer")
     sender, recipient = wallets[sender_id], wallets[recipient_id]
     operator = wallets[operator_id] if operations and operator_id is not None else None
     commission = fee(amount, bps)
-    debit = amount + commission + operations
+    if not 0 <= recipient_fee <= commission:
+        raise ValueError("Invalid recipient levy")
+    debit = amount + commission - recipient_fee + operations
     fulfilled = sender.balance >= debit
     if fulfilled:
         sender.balance -= debit
@@ -106,7 +108,7 @@ def transfer(wallets, sender_id, recipient_id, operator_id, now, amount, bps, op
         sender.last_owner_activity = now
         if bps == 25:
             sender.discount(now, amount)
-        recipient.receive(now, amount, "transfer")
+        recipient.receive(now, amount - recipient_fee, "transfer")
         if operator is not None:
             operator.receive(now, operations, "operations")
     return Transfer(sender_id, recipient_id, now, amount, bps, commission,

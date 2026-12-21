@@ -1,6 +1,8 @@
 # ECO-R004 / Q69 · Elkülönített, közös jutalékú fizetési kísérlet
 # Separate shared-levy payment experiment
 
+**2026-12-21 · S05:** A fix 0,5%-os, 50/50-es megbízás a külön bekapcsolható [S05 teszthálózati profilban](../../docs/prototype/S05_NODE.md) is elérhető. The [S05 node and CLI](../../docs/prototype/S05_NODE.en.md) now support dual approval, gross outgoing and net incoming reference flow. The notes below describe the historical isolated experiment.
+
 **Státusz: PROPOSED / RESEARCH ONLY.** Nem része az S05 node-nak, a főkönyvi konszenzusnak vagy a Cake Walletnek. Az M01 elfogadott szabály változatlan. Az [ECO-R004 felvetés](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) és [Q68–Q69](../../docs/prototype/QUESTIONS.md#q68) külön döntést igényel.
 
 **Status: research only.** Not part of S05, consensus or Cake Wallet. Approved M01 is unchanged; Q68 remains a decision.

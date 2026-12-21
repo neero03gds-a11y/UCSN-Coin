@@ -97,6 +97,7 @@ class Node:
         profile = self.policy.get("settlement") if self.policy else None
         self.network_settlement = profile in (settlement.LEGACY, settlement.NATIVE)
         self.native_proposals = profile == settlement.NATIVE
+        self.notice_changed = asyncio.Event()
         self.submission = asyncio.Lock()
         self.peer_book = None
         self.pool_db = None
@@ -228,10 +229,13 @@ class Node:
             self.next_vote_time = engine.seconds(payment.next_tick(engine.last, engine.unit))
         self.cache_economy()
         self.staged = None
+        self.signal_notice()
 
     def cache_economy(self):
         if self.policy and self.policy.get("wallet_economy") == payment.WALLET_ECONOMY:
             self.committed_economy = economic.views(self.replay.engine, self.policy["owners"])
+            self.economic_tree = economic.ProofTree(self.committed_economy)
+            self.economic_accounts = {row["owner"]: row["account"] for row in self.committed_economy}
 
     def packet(self, height):
         require(type(height) is int and 0 < height < 2**63, "invalid height")
@@ -306,10 +310,18 @@ class Node:
         self.stage(chosen["body"], root)
         self.persist_vote(chosen["body"], chosen["source_votes"], split)
 
+    def signal_notice(self):
+        changed = self.notice_changed
+        self.notice_changed = asyncio.Event()
+        changed.set()
+
     def save_settlement(self, packet):
         with self.log.db:
             self.log.db.execute("INSERT OR REPLACE INTO settling VALUES(?,?)",
                                 (packet["body"]["height"], encode(packet)))
+
+        if len(packet["settlement"].get("hold", {})) >= 2:
+            self.signal_notice()
 
     def settle(self, packet, pending, evidence, root):
         messages = settlement.statements(self.network, packet["body"], root)
@@ -483,8 +495,37 @@ class Node:
         amounts = [0] * len(self.balances)
         r = self.held_payment()
         if r:
-            amounts[r["source"]] = r["amount"] + r["fee"] + r["ops"]
+            amounts[r["source"]] = settlement.debit_amount(r)
         return amounts
+
+    async def incoming_notice(self, request):
+        require(request.get("network") == self.network and self.native_proposals, "wrong notice network")
+        owner = request.get("owner")
+        keys = self.policy["owners"]
+        require(type(owner) is str and keys.count(owner) == 1, "unknown or ambiguous wallet owner")
+        account = keys.index(owner)
+        after = request.get("after", 0)
+        require(type(after) is int and 0 <= after <= self.height, "invalid finalized cursor")
+        wait_ms = request.get("wait_ms", 0)
+        require(type(wait_ms) is int and 0 <= wait_ms <= 5000, "invalid notice wait")
+        deadline = asyncio.get_running_loop().time() + wait_ms / 1000
+        while True:
+            changed = self.notice_changed
+            heights = self.incoming_heights.get(account, ())
+            pos = bisect_right(heights, after)
+            if pos < len(heights):
+                height = heights[pos]
+                return dict(status="finalized", height=height, packet=self.packet(height))
+            held = self.held_payment()
+            if held and held["destination"] == account:
+                return dict(status="held", height=self.height + 1, packet=self.packet(self.height + 1))
+            remaining = deadline - asyncio.get_running_loop().time()
+            if remaining <= 0:
+                return dict(status="idle", height=self.height, packet=None)
+            try:
+                await asyncio.wait_for(changed.wait(), remaining)
+            except TimeoutError:
+                return dict(status="idle", height=self.height, packet=None)
 
     def wallet_balance(self, owner):
         require(self.native_proposals, "network-v2 required")
@@ -495,9 +536,9 @@ class Node:
         held = self.held_payment()
         reserved = incoming = 0
         if held and held["source"] == account:
-            reserved = held["amount"] + held["fee"] + held["ops"]
+            reserved = settlement.debit_amount(held)
         if held and held["destination"] == account:
-            incoming = held["amount"]
+            incoming = settlement.credit_amount(held)
         return dict(version=1, network=self.network, owner=owner, height=self.height, checkpoint=self.tip,
                     confirmed=confirmed, reserved=reserved, available=confirmed-reserved, pending_incoming=incoming)
 
@@ -510,7 +551,7 @@ class Node:
             if self.network_settlement and intent["height"] == self.height + 1:
                 reserved = self.reserved()[r["source"]]
                 if reserved and self.packet(intent["height"])["body"]["input"]["external_payment"]["intent"] != intent:
-                    require(r["amount"] + r["fee"] + r["ops"] <= self.balances[r["source"]] - reserved,
+                    require(settlement.debit_amount(r) <= self.balances[r["source"]] - reserved,
                             "insufficient available funds after reservation")
             prior = self.previous_receipt(witness)
             if prior:
@@ -518,7 +559,7 @@ class Node:
             require(self.member == self.voters[intent["producer"]], "submit to the signed producer")
             require(intent["prev"] == self.tip and intent["height"] == self.height + 1, "stale payment anchor")
             check_commission_rate(r["bps"], self.commission_exempt(self.policy["owners"][r["source"]]))
-            require(r["amount"] + r["fee"] + r["ops"] <= self.balances[r["source"]], "insufficient funds")
+            require(settlement.debit_amount(r) <= self.balances[r["source"]], "insufficient funds")
             build = proposal.build if self.native_proposals else payment.build
             options = {"pool_db": self.pool_db} if self.native_proposals else {}
             body = await asyncio.to_thread(build, self.scenario, self.owners, self.log.records(), witness, **options)
@@ -594,9 +635,9 @@ class Node:
         if op == "wallet-economy":
             require(self.committed_economy is not None, "wallet economy proof not enabled")
             owner = request["owner"]
-            require(type(owner) is str and owner in self.policy["owners"], "unknown wallet owner")
-            account = self.policy["owners"].index(owner)
-            proof = economic.proof(self.committed_economy, account)
+            require(type(owner) is str and owner in self.economic_accounts, "unknown wallet owner")
+            account = self.economic_accounts[owner]
+            proof = self.economic_tree.proof(account)
             packet = self.packet(self.height) if self.height else None
             if packet:
                 require(packet["body"]["economic_root"] == proof["root"], "economic view differs from checkpoint")
@@ -666,8 +707,16 @@ class Node:
                 quote["commission_rates"] = {"discount": None if exempt else 25,
                                              "normal": 0 if exempt else 50,
                                              "custom_max": None if exempt else 10000}
-            commission = payment.terms(quote)["fee"]
-            total = amount + commission + quote["ops"]
+            if "levy_split" in request:
+                require(self.policy.get("shared_levy") == payment.SHARED_LEVY == request["levy_split"]
+                        and bps == 50, "shared levy disabled or invalid terms")
+                quote["levy_split"] = payment.SHARED_LEVY
+            order = payment.terms(quote)
+            commission = order["fee"]
+            total = settlement.debit_amount(order)
+            if "recipient_fee" in order:
+                quote.update(sender_levy=commission-order["recipient_fee"], recipient_levy=order["recipient_fee"],
+                             credit=settlement.credit_amount(order))
             require(total <= self.balances[source] - self.reserved()[source], "insufficient available funds")
             return dict(quote, commission=commission, debit=total)
         if op == "payment-info":
@@ -747,7 +796,9 @@ async def serve(node, listen, peers, *, discover=False, advertise=None):
             async with asyncio.timeout(120):
                 try:
                     request = decode(await asyncio.wait_for(reader.readline(), timeout=8))
-                    if request["op"] == "community-submit":
+                    if request["op"] == "incoming-notice":
+                        data = await node.incoming_notice(request)
+                    elif request["op"] == "community-submit":
                         data = await node.submit_community(request)
                     elif request["op"] == "submit":
                         data = await node.submit(request)
@@ -873,12 +924,29 @@ def main(argv=None):
     for field in ("source", "destination", "amount"):
         sign.add_argument("--" + field, type=int, required=True)
     sign.add_argument("--bps", type=int, default=50)
-    for action in ("status", "wallet-balance", "wallet-economy", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
+    for name in ("request-shared", "approve-shared"):
+        action = sub.add_parser(name, help="offline recipient request or sender approval")
+        action.add_argument("--key", type=Path, required=True)
+        action.add_argument("--input", type=Path, required=True)
+        action.add_argument("--network", required=True)
+        action.add_argument("--counterparty", required=True, help="expected other owner public key")
+        action.add_argument("--amount", type=int, required=True, help="gross amount in atoms")
+        action.add_argument("--ops", type=int, required=True, help="approved operating fee in atoms")
+    for action in ("status", "wallet-quote", "incoming-notice", "wallet-balance", "wallet-economy", "offer", "payment-info", "submit", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--connect", type=endpoint, required=True)
         cmd.add_argument("--network", required=True)
-        if action in ("wallet-balance", "wallet-economy"):
+        if action in ("incoming-notice", "wallet-balance", "wallet-economy"):
             cmd.add_argument("--owner", required=True, help="registered wallet public key")
+        if action == "wallet-quote":
+            cmd.add_argument("--sender", required=True)
+            cmd.add_argument("--recipient", required=True)
+            cmd.add_argument("--amount", type=int, required=True)
+            cmd.add_argument("--shared", action="store_true")
+            cmd.add_argument("--node-key", required=True)
+        if action == "incoming-notice":
+            cmd.add_argument("--after", type=int, default=0)
+            cmd.add_argument("--wait-ms", type=int, default=0)
         if action == "prior-transfer":
             cmd.add_argument("--first", required=True, help="first registered owner public key")
             cmd.add_argument("--second", required=True, help="second registered owner public key")
@@ -887,7 +955,7 @@ def main(argv=None):
             cmd.add_argument("--" + role, required=True, help=f"registered {role} public key")
             cmd.add_argument("--cursor", type=Path, help="JSON cursor from the preceding response")
             cmd.add_argument("--limit", type=int, default=25)
-        if action in ("wallet-balance", "wallet-economy", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
+        if action in ("incoming-notice", "wallet-balance", "wallet-economy", "prior-transfer", "incoming-transfers", "outgoing-transfers"):
             cmd.add_argument("--node-key", help="expected responding node public key")
         if action == "offer":
             cmd.add_argument("--dir", type=Path, required=True)
@@ -897,8 +965,33 @@ def main(argv=None):
     args = cli.parse_args(argv)
     if args.action == "key":
         print(public(local_key(args.dir)))
+    elif args.action in ("request-shared", "approve-shared"):
+        raw = decode(args.input.read_bytes())
+        key = Ed25519PrivateKey.from_private_bytes(args.key.read_bytes())
+        recipient = args.action == "request-shared"
+        if recipient:
+            intent = {k: raw[k] for k in payment.FIELDS - {"nonce"}}
+            intent.update(source_key=raw["sender"], destination_key=raw["recipient"],
+                          levy_split=raw["levy_split"], nonce=secrets.token_hex(16))
+        else:
+            require(set(raw) == {"intent", "recipient_sig"}, "invalid shared request")
+            intent = raw["intent"]
+        require(set(intent) == payment.FIELDS | {"source_key", "destination_key", "levy_split"}
+                and intent["levy_split"] == payment.SHARED_LEVY and intent["bps"] == 50
+                and (intent["network"], intent["amount"], intent["ops"]) == (args.network, args.amount, args.ops)
+                and intent["source_key"] == (args.counterparty if recipient else public(key))
+                and intent["destination_key"] == (public(key) if recipient else args.counterparty)
+                and intent["source_key"] != intent["destination_key"], "shared request terms differ")
+        approval = [payment.SHARED_LEVY, "recipient", intent]
+        if recipient:
+            result = dict(intent=intent, recipient_sig=signature(key, approval))
+        else:
+            verify(intent["destination_key"], approval, raw["recipient_sig"])
+            result = dict(raw, sig=signature(key, [payment.DOMAIN, intent]))
+        print(encode(result).decode())
     elif args.action == "sign-payment":
         quote = decode(args.quote.read_bytes())
+        require("levy_split" not in quote, "use the shared payment approval commands")
         intent = {k: quote[k] for k in ("network", "height", "prev", "ops", "producer")}
         intent.update(source=args.source, destination=args.destination, amount=args.amount,
                       bps=args.bps, nonce=secrets.token_hex(16))
@@ -917,8 +1010,14 @@ def main(argv=None):
                               discover=args.discover, advertise=args.advertise))
     else:
         fields = {}
-        if args.action in ("wallet-balance", "wallet-economy"):
+        if args.action in ("incoming-notice", "wallet-balance", "wallet-economy"):
             fields["owner"] = args.owner
+        if args.action == "wallet-quote":
+            fields.update(sender=args.sender, recipient=args.recipient, amount=args.amount)
+            if args.shared:
+                fields["levy_split"] = payment.SHARED_LEVY
+        if args.action == "incoming-notice":
+            fields.update(after=args.after, wait_ms=args.wait_ms)
         if args.action == "prior-transfer":
             fields.update(first=args.first, second=args.second)
         if args.action in ("incoming-transfers", "outgoing-transfers"):
@@ -933,6 +1032,6 @@ def main(argv=None):
             key = local_key(args.dir)
             fields = dict(record=record, signature=signature(key, [VERSION, "offer", args.network, digest(record)]))
         member, data = asyncio.run(call(args.connect, args.network, args.action, **fields))
-        if args.action in ("wallet-balance", "wallet-economy", "prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
+        if args.action in ("wallet-quote", "incoming-notice", "wallet-balance", "wallet-economy", "prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
             require(member == args.node_key, "unexpected responding node")
         print(json.dumps(dict(node=member, **data)))

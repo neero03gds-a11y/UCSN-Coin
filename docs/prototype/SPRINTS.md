@@ -1,5 +1,7 @@
 # UCSN-Coin · Fejlesztési terv a nyilvános teszthálózatig
 
+**2026-12-21 · S05.** A 0,5%-os, megosztott jutalék és a foglalási értesítés elérhető az [S05 node-ban](S05_NODE.md). A fennmaradó feladatok közé tartozik a Cake bekötése, a natív testvérblokkok együttes befogadása, az M04 adatvédelem és az M10 fizikai költségmérés.
+
 **Tárcafrissítés · 2026. december 15.** [W ↔ S ↔ Q](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/hu/10_WALLET_KAPCSOLAT.md) · [W03.7](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w03-7) · [W04.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-3) · [W04.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-4) · [W08.2](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w08-2) · [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/hu/2026-12-05_kozos_jutalek.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/hu/2026-12-05_GAZDASAGI_KONSZENZUSOK.md#m10-testnet-miner-cost)
 
 2026. december 15. · [English](SPRINTS.en.md) · [Nyitott kérdések](QUESTIONS.md) · [Rendszerleírás](README.md) · [Forráságak](SOURCES.md)

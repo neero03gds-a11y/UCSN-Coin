@@ -958,6 +958,68 @@ v.main()
         self.wait(port, 1)
         self.assertEqual(self.call(peer, "payment-receipt", payment=witness), dict(pending, status="finalized"))
 
+    def test_shared_payment_and_reference(self):
+        self.check_shared_reference(1000200, 5000000, 2500, 2501)
+
+    def test_shared_thousand_ucsn_reference(self):
+        atom = 100_000_000
+        self.check_shared_reference(1000 * atom, 2000 * atom, 250_000_000, 250_000_000)
+
+    def check_shared_reference(self, amount, opening, sender_fee, recipient_fee):
+        keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+        anna, bela = map(v2.public, keys)
+        self.config = self.root / "shared.json"
+        command("testnet", "config", "--voters", *self.voters, "--anna", anna, "--bela", bela,
+                "--config", self.config, "--shared-levy", *getattr(self, "geometry_flags", ()))
+        config = json.loads(self.config.read_text())
+        config["genesis"]["opening"][3][1] = opening
+        self.config.write_text(json.dumps(config))
+        debit, credit = amount + sender_fee + 5, amount - recipient_fee
+        _, port, member = self.start(0)
+        quote = json.loads(command("node", "wallet-quote", "--connect", f"127.0.0.1:{port}",
+                                   "--node-key", member, "--network", self.network, "--sender", anna,
+                                   "--recipient", bela, "--shared", "--amount", amount))
+        self.assertEqual((quote["commission"], quote["sender_levy"], quote["recipient_levy"],
+                          quote["debit"], quote["credit"]), (sender_fee + recipient_fee, sender_fee, recipient_fee, debit, credit))
+        params = ["--network", self.network, "--amount", amount, "--ops", 5]
+        for n, label in enumerate(("anna", "bela")):
+            (self.root / label).write_bytes(keys[n].private_bytes_raw())
+        source = self.root / "review.json"
+        source.write_text(json.dumps(quote))
+        request = json.loads(command("node", "request-shared", "--key", self.root / "bela", "--input", source,
+                                     "--counterparty", anna, *params))
+        with self.assertRaises(ValueError):
+            self.call(port, "submit", payment=request)
+        self.assertEqual(self.call(port)["reserved"][3:], [0, 0])
+        source.write_text(json.dumps(request))
+        witness = json.loads(command("node", "approve-shared", "--key", self.root / "anna", "--input", source,
+                                     "--counterparty", bela, *params))
+        for changed in (dict(bps=25), dict(bps=125), dict(amount=amount+1)):
+            altered = deepcopy(witness)
+            altered["intent"].update(changed)
+            with self.assertRaises(ValueError):
+                self.call(port, "submit", payment=altered)
+        self.call(port, "submit", payment=witness)
+        _, peer, _ = self.start(1, [port])
+        final = self.wait(peer, 1)
+        self.assertEqual(self.wait(port, 1), final)
+        self.assertEqual(final["balances"][3:], [opening - quote["debit"], quote["credit"]])
+        _, reader, _ = self.start("shared-reader", [peer])
+        self.assertEqual(self.wait(reader, 1), final)
+        packet = self.call(reader, "get", requester=keys[0], height=1)
+        body = packet["body"]
+        phases = v2.settlement.statements(self.network, body, digest(body))
+        self.assertEqual(phases["hold"][-1], [3, debit])
+        self.assertEqual(phases["debit"][-1], [3, debit])
+        self.assertEqual(phases["credit"][-1], [4, credit])
+        self.assertTrue(v2.settlement.checked(packet["settlement"], phases, self.voters))
+        for address in (port, peer, reader):
+            receipt = self.call(address, "submit", payment=witness)
+            self.assertEqual((receipt["status"], receipt["sender_levy"], receipt["recipient_levy"],
+                              receipt["credit"], receipt["debit"]), ("finalized", sender_fee, recipient_fee, credit, debit))
+            self.assertEqual(self.call(address, "wallet-economy", owner=anna)["view"]["reference_outgoing_atoms"], amount)
+            self.assertEqual(self.call(address, "wallet-economy", owner=bela)["view"]["reference_incoming_atoms"], credit)
+
     def test_wallet_economy_discount_and_finalized_proof(self):
         from fractions import Fraction
         from v2_economic_view import DOMAIN
@@ -1110,6 +1172,12 @@ v.main()
         # Recover the stopped process without a network or a new client instruction.
         receiver, _, _ = self.start(1, port=pb)
         self.assertEqual(self.call(pb), held)
+        owner = v2.public(keys[4])
+        notice = self.call(pb, "incoming-notice", owner=owner, after=0)
+        self.assertEqual(notice["status"], "held")
+        self.assertEqual(notice["packet"]["body"]["input"]["external_payment"], w)
+        self.assertEqual(len(notice["packet"]["settlement"]["hold"]), 2)
+        self.assertEqual(self.call(pb, "incoming-notice", owner=v2.public(keys[3]), wait_ms=5)["status"], "idle")
         proof = self.call(pb, "get", requester=keys[4], height=1)["settlement"]
         self.assertEqual([len(proof[k]) for k in v2.settlement.PHASES], [2, 0, 0])
         self.assertEqual(self.call(pb, "submit", payment=w), pending)
@@ -1134,6 +1202,9 @@ v.main()
         self.stop(reader)
         _, pr, _ = self.start("fresh-phases", port=pr)
         for port in (pa, pb, pc, pr):
+            notice = self.call(port, "incoming-notice", owner=owner, after=0)
+            self.assertEqual((notice["status"], notice["packet"]), ("finalized", packet))
+            self.assertEqual(self.call(port, "incoming-notice", owner=owner, after=1)["status"], "idle")
             for _ in range(2):
                 self.assertEqual(self.call(port, "submit", payment=w), dict(pending, status="finalized"))
             self.assertEqual(self.call(port, "submit", payment=competing)["status"], "not-included")

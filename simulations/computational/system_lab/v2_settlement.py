@@ -10,14 +10,22 @@ DOMAIN = "UCSN-S05-network-settlement-v1"
 PHASES = ("hold", "debit", "credit")
 
 
+def credit_amount(order):
+    return order["amount"] - order.get("recipient_fee", 0)
+
+
+def debit_amount(order):
+    return credit_amount(order) + order["fee"] + order["ops"]
+
+
 def statements(network, body, root):
     if body.get("profile") == NATIVE:
         # The proposal contains proposed terms only. Each statement commits to the actual
         # operation and its predecessor, independently of which two voters signed it.
         order = body["payload"]["payment"]
-        total = order["amount"] + order["fee"] + order["ops"]
+        total = debit_amount(order)
         commands = {"hold": [order["source"], total], "debit": [order["source"], total],
-                    "credit": [order["destination"], order["amount"]]}
+                    "credit": [order["destination"], credit_amount(order)]}
     else:
         proof, = body["payload"]["proofs"]
         commands = {phase: proof[phase]["command"] for phase in PHASES}

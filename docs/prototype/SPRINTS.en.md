@@ -1,5 +1,7 @@
 # UCSN-Coin · Development plan through public testnet preparation
 
+**2026-12-21 · S05.** The [S05 node](S05_NODE.en.md) supports the 0.5% shared levy and incoming hold notice. Remaining work includes Cake integration, native sibling block admission, M04 reporting privacy and physical M10 cost measurements.
+
 **Wallet update · 15 December 2026.** [W ↔ S ↔ Q](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [W03.7](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w03-7) · [W04.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-3) · [W04.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-4) · [W08.2](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w08-2) · [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost)
 
 15 December 2026 · [Magyar](SPRINTS.md) · [Open questions](QUESTIONS.en.md) · [System guide](README.en.md) · [Source branches](SOURCES.md)
