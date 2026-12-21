@@ -1,5 +1,7 @@
 # S05 v2 · 1 000–100 000 aláíró olvasó
 
+[Késői Q18-testvérblokk befogadása a következő natív lezárásban · két négynode-os próba](q18-kesoi-testverblokk.md)
+
 [Natív Q18 blokkpár · négy külön node-on ellenőrzött jutalmak és egyszeri utalás](q18-nativ-blokkpar.md)
 
 [Új Cake 50/50-es próba és a v2 nyitott integrációi](cake-50-50-es-v2-integracio.md)

@@ -29,7 +29,7 @@ Az első lezárás két külön blokkot és egy közös tranzakcióazonosítót 
 
 Mind a négy node-on egy bejövő és egy kimenő előzménytétel tartozott a megfelelő tárcához. Az ismételt beadás mindegyik node-on az eredeti nyugtát adta. Az elsődleges termelő folyamatának leállítása és saját naplójából való újraindítása után ugyanazt a két blokkot olvastuk vissza. Egy új visszautalás a következő magasságon véglegesült. Ekkor a tesztben a kért második termelő egy olvasó volt, ezért az elsődleges termelő önálló blokkot zárt. Mind a négy node ugyanarra az állapotra jutott. A közzétett blokkcsomagot a teszt után egy üres adatkönyvtárú olvasóval is ellenőriztük: a végleges lezárás azonosítója és mind az öt egyenleg egyezett.
 
-**Regressziók.** 4/4 célzott natív node-teszt és 10/10 eredeti Q18 díj- és véglegesítési laborteszt sikeres. A négy célzott eset a natív blokkpár, a hagyományos hálózat újraindítása és a két megosztott jutalékos kontroll volt. Az azonos koordinátájú pár külön megismételt próbája is sikerült. A lezárást követően beérkező testvérblokk egy későbbi natív lezárásba emelése továbbra is nyitott. A Q18 laborban e késői esetű kifizetés külön tesztelt.
+**Regressziók.** 4/4 célzott natív node-teszt és 10/10 eredeti Q18 díj- és véglegesítési laborteszt sikeres. A négy célzott eset a natív blokkpár, a hagyományos hálózat újraindítása és a két megosztott jutalékos kontroll volt. Az azonos koordinátájú pár külön megismételt próbája is sikerült. Az ezt követő [két natív próbában](q18-kesoi-testverblokk.md) a későn érkező blokk az eredeti fizetés utáni lezárásban kapott jutalmat. A Q18 laborban e késői esetű kifizetés külön tesztelt.
 
 ### Megismétlés
 
