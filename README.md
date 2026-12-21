@@ -28,6 +28,8 @@ python ucsn.py verify ucsn-run/fault/dag8/33 --control ucsn-run/clean/dag8/33
 
 ## Magyar
 
+[Az UCSN hálózat és a kutatási rendszer funkciói](docs/prototype/FUNKCIOK.md)
+
 Autonóm, decentralizált digitális fizetőeszköz és segélyezési hálózat kutatási projektje. A projekt dokumentációt, kutatási kódot és kísérleti szimulációkat tartalmaz; éles fizetési hálózat még nem működik.
 
 [Magyar dokumentáció](docs/hu/README.md) · [Döntési napló](docs/hu/08_DONTESI_NAPLO.md)
