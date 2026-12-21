@@ -290,3 +290,16 @@ Create a fresh network with `testnet config --shared-levy`. This also enables ce
 The receiving CLI authenticates the voter roster against its pinned network ID, checks the signed payment and recipient, and requires two hold attestations for a reservation or two attestations for each of the three settlement phases for final credit.
 
 Request the discounted quote with `wallet-quote --bps 25`. The `wallet-economy` CLI checks the network-bound roster, the payment certificate and the wallet inclusion path. It returns `verified-checkpoint` for a certified block and `genesis-node-report` before the first block. In a local synthetic test, all 10,000 account paths reconstructed the same root in 14 steps each.
+
+<a id="q18-native"></a>
+## Same-coordinate blocks in native S05 · 21 December 2026
+
+Add `--q18-siblings` to the usual `testnet config` command for a new network. Start one configured voter with `node serve --mine-siblings` and give the quoting voter `node serve --q18-peer HOST:PORT` pointing to the other miner. Use the regular `--peer` connections for voting and synchronization. Wallets continue to use `submit`. The Q18 option binds the rules to genesis. Existing networks can replay their original journals.
+
+Two processes independently mine the same signed payment against the same prefix at the same site, with separate producer-bound work. Voters validate the group before voting. Both blocks survive in the graph. Their shared slot and distinct hashes determine Q18 ledger order. A single sequence of hold, debit and credit attestations settles the payment. If the optional miner is unavailable or declines the job, the primary can finalize by itself. Admitting a sibling in a later checkpoint after voting has started is outside this native mode.
+
+The integration test starts three voting processes and a late reader with separate keys and directories. It checks miner balances, wallet histories and complete block membership, then restarts the primary and finalizes another payment. From `simulations/computational/system_lab` run the command below. Set `UCSN_Q18_REPORT` to an output path to save the public evidence.
+
+```sh
+python -m unittest -v test_v2_node.Standalone.test_native_q18_independent_sibling_miners
+```

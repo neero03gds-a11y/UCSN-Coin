@@ -295,3 +295,16 @@ A helyi TCP-tesztben 1 000 200 atom bruttó összegből 5001 atom jutalék adód
 A fogadó CLI a saját hálózatazonosítójához köti a szavazókulcsokat, ellenőrzi a címzettet és az aláírt összegeket. Foglalás kijelzéséhez két foglalási szavazat, végleges jóváíráshoz mindhárom lépéshez külön két szavazat szükséges.
 
 A kedvezményes ajánlat parancssori kapcsolója `wallet-quote --bps 25`. A `wallet-economy` kliens ellenőrzi a hálózathoz kötött szavazókat, a fizetési tanúsítványt és a tárca adatainak bizonyítási útját. Lezárt blokk esetén `verified-checkpoint`, a még blokk nélküli induló nézetnél `genesis-node-report` az eredmény. A 10 000 szintetikus rekordos helyi próbában mind a 10 000 bizonyítási út 14 lépésben visszaadta a közös gyökeret.
+
+<a id="q18-native"></a>
+## Azonos koordinátájú blokkok a natív S05-ben · 2026. december 21.
+
+Új teszthálózathoz add meg a `testnet config --q18-siblings` kapcsolót a szokásos genezisparaméterekkel. Az egyik beállított szavazót indítsd `node serve --mine-siblings` opcióval. Az ajánlatot kiadó másik szavazónál a `node serve --q18-peer HOST:PORT` ennek a bányásznak a címére mutasson. A szokásos `--peer` kapcsolatok hordozzák a szavazatokat, a lezárást és a felzárkózást. A tárca a megszokott `submit` műveletet hívja. A Q18 opció a genezishez kötött, a korábbi konfigurációkkal a korábbi naplók visszajátszhatók.
+
+A két külön folyamat a tárca azonos aláírt megbízásából, ugyanarról az előzményről és koordinátáról dolgozik. Mindkét bányász saját azonosítójához kötött munkabizonyítékot ad. A szavazók a szavazás előtt ellenőrzik a blokkcsoportot. A gráf mindkét blokkot megőrzi. Az azonos sorszámú blokkokat a lenyomat rendezi a Q18 főkönyvéhez. Az eredeti fizetéshez egyetlen foglalási, terhelési és jóváírási igazolássorozat tartozik. A konfigurált második bányász elérhetetlensége vagy visszautasítása esetén az első blokk önállóan zárható. A szavazás után érkező blokkok átvétele későbbi lezárásba külön natív feladat.
+
+A próba három szavazót és egy később indított olvasó node-ot használ, külön kulcsokkal és adatkönyvtárakkal. Összeveti a két bányász tényleges egyenlegét, a felek előzményeit és a teljes blokkcsoportot, majd a termelő újraindítása után új utalást véglegesít. A `simulations/computational/system_lab` könyvtárból futtatható. A `UCSN_Q18_REPORT` opcionális fájlútvonalra a futás nyilvános bizonyítékait menti.
+
+```sh
+python -m unittest -v test_v2_node.Standalone.test_native_q18_independent_sibling_miners
+```

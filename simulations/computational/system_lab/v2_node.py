@@ -66,6 +66,8 @@ def load_config(path):
     if "payments" in config:
         policy = config["payments"]
         payment.check_policy(policy, genesis)
+        if policy.get("q18"):
+            require(policy["owners"][:3] == sorted(voters), "Q18 miner accounts must match voter keys")
         if policy.get("community") == "ws06-v2":
             # Consensus changes get a distinct genesis binding. An explicitly legacy
             # configuration reconstructs the exact policy hashed by older journals.
@@ -163,6 +165,10 @@ class Node:
         self.submission = asyncio.Lock()
         self.peer_book = None
         self.pool_db = None
+        self.q18_peer = None
+        self.mine_siblings = False
+        self.sibling_work = asyncio.Lock()
+        self.last_sibling = None
         if not self.native_proposals:
             stack.enter_context(payment_network(manifest))
         lock = stack.enter_context(closing(sqlite3.connect(directory / "running.lock", timeout=0)))
@@ -257,7 +263,7 @@ class Node:
                     "expected network payment proposal")
             is_system = "system_message" in body["input"]
             expected = self.replay.derive(body["input"]["system_message" if is_system else "external_payment"],
-                                          payload=body["payload"], system=is_system)
+                                          payload=body["payload"], system=is_system, siblings=proposal.saved_siblings(body))
             require(encode(expected) == encode(body) and self.replay.prev == root, "invalid network checkpoint")
             return
         if self.owners is not None:
@@ -604,6 +610,63 @@ class Node:
         return dict(version=1, network=self.network, owner=owner, height=self.height, checkpoint=self.tip,
                     confirmed=confirmed, reserved=reserved, available=confirmed-reserved, pending_incoming=incoming)
 
+    async def sibling_job(self, request):
+        require(self.mine_siblings and self.policy.get("q18") == payment.Q18
+                and request["network"] == self.network, "sibling production disabled")
+        witness = request["payment"]
+        order = self.authorize(witness)
+        intent = witness["intent"]
+        leader = self.voters[intent["producer"]]
+        job = digest(witness)
+        require(leader != self.member, "primary cannot claim a sibling")
+        verify(leader, [payment.Q18, "job", self.network, job], request["authorization"])
+        async with self.sibling_work:
+            require(intent["prev"] == self.tip and intent["height"] == self.height + 1, "stale sibling job")
+            check_commission_rate(order["bps"], self.commission_exempt(self.policy["owners"][order["source"]]))
+            require(settlement.debit_amount(order) <= self.balances[order["source"]], "insufficient funds")
+            if self.last_sibling and self.last_sibling[0] == job:
+                return self.last_sibling[1]
+            _, block = await asyncio.to_thread(proposal.prepare_mined_payment, self.scenario, self.owners,
+                                               self.log.records(), witness, self.voters.index(self.member), self.pool_db)
+            require(self.tip == intent["prev"], "sibling job expired while mining")
+            reply = dict(block=block, signature=signature(self.key, proposal.sibling_message(witness, block)))
+            self.last_sibling = (job, reply)
+            return reply
+
+    async def collect_sibling(self, witness):
+        if not self.q18_peer:
+            return []
+        authorization = signature(self.key, [payment.Q18, "job", self.network, digest(witness)])
+        try:
+            member, entry = await call(self.q18_peer, self.network, "sibling-job",
+                                       payment=witness, authorization=authorization)
+            require(member in self.voters and member != self.member
+                    and entry["block"]["root"] == self.voters.index(member), "unexpected sibling miner")
+            verify(member, proposal.sibling_message(witness, entry["block"]), entry["signature"])
+            return [entry]
+        except (OSError, EOFError, *INVALID) as exc:
+            logging.info("No sibling for this checkpoint: %s", exc)
+            return []
+
+    async def build_payment(self, witness):
+        rows = self.log.records()
+        if not self.native_proposals:
+            return await asyncio.to_thread(payment.build, self.scenario, self.owners, rows, witness)
+        if not self.q18_peer:
+            return await asyncio.to_thread(proposal.build, self.scenario, self.owners, rows, witness, pool_db=self.pool_db)
+        # Mine independently against one committed prefix, before casting any ballot.
+        (replay, primary), siblings = await asyncio.gather(
+            asyncio.to_thread(proposal.prepare_mined_payment, self.scenario, self.owners, rows,
+                              witness, self.voters.index(self.member), self.pool_db),
+            self.collect_sibling(witness))
+        try:
+            return await asyncio.to_thread(replay.derive, witness, payload=primary, siblings=siblings)
+        except INVALID:
+            if not siblings:
+                raise
+            logging.warning("Rejected optional sibling; using verified primary", exc_info=True)
+            return await asyncio.to_thread(proposal.build, self.scenario, self.owners, rows, witness, payload=primary)
+
     async def submit(self, request):
         require(request["network"] == self.network, "foreign network")
         witness = request["payment"]
@@ -622,9 +685,7 @@ class Node:
             require(intent["prev"] == self.tip and intent["height"] == self.height + 1, "stale payment anchor")
             check_commission_rate(r["bps"], self.commission_exempt(self.policy["owners"][r["source"]]))
             require(settlement.debit_amount(r) <= self.balances[r["source"]], "insufficient funds")
-            build = proposal.build if self.native_proposals else payment.build
-            options = {"pool_db": self.pool_db} if self.native_proposals else {}
-            body = await asyncio.to_thread(build, self.scenario, self.owners, self.log.records(), witness, **options)
+            body = await self.build_payment(witness)
             # Other peers can finalize while work is in progress.
             prior = self.previous_receipt(witness)
             if prior:
@@ -862,6 +923,8 @@ async def serve(node, listen, peers, *, discover=False, advertise=None):
                         data = await node.incoming_notice(request)
                     elif request["op"] == "community-submit":
                         data = await node.submit_community(request)
+                    elif request["op"] == "sibling-job":
+                        data = await node.sibling_job(request)
                     elif request["op"] == "submit":
                         data = await node.submit(request)
                     else:
@@ -978,6 +1041,8 @@ def main(argv=None):
     start.add_argument("--listen", type=endpoint, default=("127.0.0.1", 0))
     start.add_argument("--peer", type=endpoint, action="append", default=[])
     start.add_argument("--pool-db", type=Path, help="Q19 local pool database for this network-v2 producer")
+    start.add_argument("--q18-peer", type=endpoint, help="ask this independent miner for work on the same payment before voting")
+    start.add_argument("--mine-siblings", action="store_true", help="mine authenticated sibling jobs on a Q18 network")
     start.add_argument("--discover", action="store_true", help="enable and remember signed voter discovery")
     start.add_argument("--advertise", type=endpoint, help="reachable numeric IP:PORT for this discovery voter")
     sign = sub.add_parser("sign-payment", help="sign the producer quote offline using a raw Ed25519 seed file")
@@ -1063,6 +1128,10 @@ def main(argv=None):
     elif args.action == "serve":
         with ExitStack() as stack:
             node = Node(args.dir, args.config, stack)
+            if args.mine_siblings or args.q18_peer:
+                require(node.native_proposals and node.policy.get("q18") == payment.Q18 and node.member in node.voters,
+                        "sibling mining requires a configured Q18 voter")
+            node.mine_siblings, node.q18_peer = args.mine_siblings, args.q18_peer
             node.pool_db = args.pool_db
             if node.pool_db:
                 require(node.native_proposals and node.member in node.voters,

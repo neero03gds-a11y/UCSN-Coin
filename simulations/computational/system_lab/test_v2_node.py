@@ -4,6 +4,7 @@ import base64
 from contextlib import ExitStack
 from copy import deepcopy
 import json
+import os
 import shutil
 import socket
 from pathlib import Path
@@ -50,10 +51,12 @@ class Standalone(unittest.TestCase):
         genesis = {k: v for k, v in self.scenario.items() if k != "blocks"}
         self.config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=self.voters)))
 
-    def start(self, name, peers=(), port=0, *, runner=None, discover=False, pool_db=None):
+    def start(self, name, peers=(), port=0, *, runner=None, discover=False, pool_db=None, q18_peer=None, mine_siblings=False):
         entry = runner or [*CLI, "node"]
         proc = subprocess.Popen([*entry, "serve", "--dir", str(self.root / str(name)),
                                  "--config", str(self.config), "--listen", f"127.0.0.1:{port}",
+                                 *(["--q18-peer", f"127.0.0.1:{q18_peer}"] if q18_peer else []),
+                                 *(["--mine-siblings"] if mine_siblings else []),
                                  *(["--discover"] if discover else []),
                                  *(["--pool-db", str(pool_db)] if pool_db else []),
                                  *[arg for p in peers for arg in ("--peer", f"127.0.0.1:{p}")]],
@@ -104,11 +107,90 @@ class Standalone(unittest.TestCase):
         self.run_pool_trial(False)
 
     def test_pool_regtest_kawpow_randomx_and_replay(self):
-        import os
         if not (os.environ.get("UCSN_Q15_NATIVE") and shutil.which(os.environ.get("BITCOIND", "bitcoind"))
                 and shutil.which(os.environ.get("BITCOIN_CLI", "bitcoin-cli"))):
             self.skipTest("requires Bitcoin Core and native Q15 libraries")
         self.run_pool_trial(True)
+
+    def test_native_q18_independent_sibling_miners(self):
+        keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+        anna, bela = map(v2.public, keys)
+        self.config = self.root / "q18.json"
+        command("testnet", "config", "--config", self.config, "--voters", *self.voters,
+                "--anna", anna, "--bela", bela, "--q18-siblings")
+        miner, b, b_key = self.start(1, mine_siblings=True)
+        leader, a, a_key = self.start(0, [b], q18_peer=b)
+        third, c, _ = self.start(2, [a, b])
+        opening = self.call(a)["balances"]
+        witness = self.sign_payment(a, keys[0], 1000)
+        self.call(a, "submit", payment=witness)
+        end = self.wait(a, 1)
+        reader, d, _ = self.start("q18-reader", [c])
+        ports = (a, b, c, d)
+        self.assertEqual(len({p.pid for p in (miner, leader, third, reader)}), 4)
+        for port in ports:
+            self.assertEqual(self.wait(port, 1), end)
+        packets = [self.call(port, "get", height=1, requester=keys[0]) for port in ports]
+        body = packets[0]["body"]
+        self.assertTrue(all(p["body"] == body for p in packets))
+        first = body["payload"]
+        second, = body["siblings"]
+        self.assertEqual(first["coord"], second["coord"])
+        self.assertEqual(first["k"], second["k"])
+        self.assertNotEqual(first["h"], second["h"])
+        roster = sorted(self.voters)
+        self.assertEqual([roster[x["root"]] for x in (first, second)], [a_key, b_key])
+        self.assertEqual(first["tx"], second["tx"])
+        self.assertEqual(first["payment"], second["payment"])
+        self.assertEqual(len(first["tx"]), 1)
+        self.assertEqual(body["q17"]["height"], 2)
+        v2.verify(b_key, v2.proposal.sibling_message(witness, second), body["q18_approvals"][second["h"]])
+        result = body["result"]
+        ordered = sorted((first, second), key=lambda x: (x["k"], x["h"]))
+        expected_keys = [(x["h"], x["root"]) for x in ordered]
+        rewards, payouts = result["block_rewards"], result["operations_payouts"]
+        self.assertEqual([(r["hash"], r["miner"]) for r in rewards], expected_keys)
+        self.assertEqual([(r["block"], r["miner"]) for r in payouts], expected_keys)
+        self.assertEqual([p["amount"] for p in payouts], [3, 2])
+        self.assertEqual((result["charged"], result["operations_charged"], result["operations_reserved"]), (5, 5, 0))
+        expected = opening.copy()
+        expected[3] -= 1010
+        expected[4] += 1000
+        for reward, payout in zip(rewards, payouts):
+            self.assertGreater(reward["normal"], 0)
+            expected[reward["miner"]] += sum(reward[k] for k in ("normal", "activity", "remint")) + payout["amount"]
+        self.assertEqual(end["balances"], expected)
+        original = self.call(a, "payment-receipt", payment=witness)
+        self.assertEqual(original["status"], "finalized")
+        for port in ports:
+            self.assertEqual(self.call(port, "submit", payment=witness), original)
+            for op, role, owner in (("incoming-transfers", "recipient", bela), ("outgoing-transfers", "sender", anna)):
+                row, = self.call(port, op, **{role: owner})["receipts"]
+                self.assertEqual(row["payment"], original["payment"])
+                self.assertEqual((row["amount"], row["commission"], row["operations"], row["debit"]), (1000, 5, 5, 1010))
+            self.assertEqual(self.call(port), end)
+        # Reopen the primary's own journal without mining support and create a
+        # subsequent single-block checkpoint on top of the two graph members.
+        self.stop(leader)
+        _, a, _ = self.start(0, [b, c], port=a, q18_peer=d)
+        self.assertEqual(self.call(a), end)
+        self.assertEqual(self.call(a, "get", height=1, requester=keys[0])["body"], body)
+        follow = self.sign_payment(a, keys[1], 500, source=4, destination=3)
+        self.call(a, "submit", payment=follow)
+        final = self.wait(a, 2)
+        for port in ports:
+            self.assertEqual(self.wait(port, 2), final)
+            self.assertEqual(self.call(port, "submit", payment=witness), original)
+        next_body = self.call(a, "get", height=2, requester=keys[0])["body"]
+        self.assertEqual(next_body["payload"]["k"], first["k"] + 2)
+        self.assertEqual(next_body["q17"]["height"], 3)
+        self.assertFalse(next_body.get("siblings"))
+        if report := os.environ.get("UCSN_Q18_REPORT"):
+            Path(report).write_text(json.dumps(dict(processes=4, network=self.network, height=1, checkpoint=end["checkpoint"],
+                opening=opening, balances=end["balances"], config=json.loads(self.config.read_bytes()),
+                blocks=[{k: blk[k] for k in ("h", "coord", "k", "root", "tx")} for blk in ordered],
+                rewards=rewards, payouts=payouts, receipt=original, next_checkpoint=final["checkpoint"],
+                finalized_packet=packets[0]), indent=2) + "\n")
 
     def test_three_host_kit_roundtrip_and_compare_after_seed_restart(self):
         keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
