@@ -1,5 +1,7 @@
 # S05 v2 · 1 000–100 000 aláíró olvasó
 
+[Új Cake 50/50-es próba és a v2 nyitott integrációi](cake-50-50-es-v2-integracio.md)
+
 A megismétléshez szükséges forrás és a parancsok munkakönyvtára a [mért prototípus repójában](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1d683806c664a55cc3d996c8b7e7b8e14b4f8689) található.
 
 ## 2026. december 21. · Forgatható 3D ábra és végleges nyugtaidők
