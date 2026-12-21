@@ -296,10 +296,23 @@ Request the discounted quote with `wallet-quote --bps 25`. The `wallet-economy` 
 
 Add `--q18-siblings` to the usual `testnet config` command for a new network. Start one configured voter with `node serve --mine-siblings` and give the quoting voter `node serve --q18-peer HOST:PORT` pointing to the other miner. Use the regular `--peer` connections for voting and synchronization. Wallets continue to use `submit`. The Q18 option binds the rules to genesis. Existing networks can replay their original journals.
 
-Two processes independently mine the same signed payment against the same prefix at the same site, with separate producer-bound work. Voters validate the group before voting. Both blocks survive in the graph. Their shared slot and distinct hashes determine Q18 ledger order. A single sequence of hold, debit and credit attestations settles the payment. If the optional miner is unavailable or declines the job, the primary can finalize by itself. Admitting a sibling in a later checkpoint after voting has started is outside this native mode.
+Two processes independently mine the same signed payment against the same prefix at the same site, with separate producer-bound work. Voters validate the group before voting. Both blocks survive in the graph. Their shared slot and distinct hashes determine Q18 ledger order. A single sequence of hold, debit and credit attestations settles the payment. If the optional miner is unavailable or declines the job, the primary can finalize by itself. The [next-checkpoint profile](#q18-late) also supports arrivals after voting has started.
 
 The integration test starts three voting processes and a late reader with separate keys and directories. It checks miner balances, wallet histories and complete block membership, then restarts the primary and finalizes another payment. From `simulations/computational/system_lab` run the command below. Set `UCSN_Q18_REPORT` to an output path to save the public evidence.
 
 ```sh
 python -m unittest -v test_v2_node.Standalone.test_native_q18_independent_sibling_miners
+```
+
+<a id="q18-late"></a>
+## Late sibling in the following checkpoint · 21 December 2026
+
+Use `testnet config --q18-late` on a fresh network to enable both same-checkpoint and next-checkpoint settlement. The participating miner uses `--mine-siblings` and the quoting voter uses `--q18-peer HOST:PORT`. The voter's local `--q18-wait-ms` setting controls the first-ballot wait (1–8000 ms, default 8000). The work request can finish after voting has started. The miner and the voter receiving the reply independently journal it in SQLite. The next producer looks for work for the previous confirmed payment in its journal and on its configured or discovered peers.
+
+Voters check the previous payment, original anchor, site, parents, historical work target and miner signature. A producer already rewarded for that job is ineligible for another reward on it. The Q18 ledger pays the reserved fee share to the late miner. The original payment receipt remains tied to the first checkpoint.
+
+Admission lasts one checkpoint. Work must be available to the next proposer during assembly. If none qualifies, Q18 releases the reserved amount to the first miner. A new payment or a system message can carry the block; a late reply alone does not trigger a new checkpoint. Existing networks retain their genesis-bound rules.
+
+```sh
+python -m unittest -v test_v2_node.Standalone.test_native_late_q18_after_first_ballot test_v2_node.Standalone.test_native_late_q18_with_new_transfer
 ```

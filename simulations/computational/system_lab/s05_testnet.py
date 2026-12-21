@@ -28,7 +28,9 @@ def configure(args):
     if getattr(args, "shared_levy", False):
         policy["wallet_economy"] = node.payment.WALLET_ECONOMY
         policy["shared_levy"] = node.payment.SHARED_LEVY
-    if getattr(args, "q18_siblings", False):
+    if getattr(args, "q18_late", False):
+        policy["q18_late"] = node.payment.Q18_LATE
+    if getattr(args, "q18_siblings", False) or "q18_late" in policy:
         policy["q18"] = node.payment.Q18
     node.payment.check_policy(policy, scenario)
     config = dict(version=node.VERSION, genesis=scenario, voters=voters, payments=policy)
@@ -84,6 +86,7 @@ def main(argv=None):
     config.add_argument("--wallet-economy", action="store_true", help="enable M02/M03 discount and certified economic view on a new network")
     config.add_argument("--shared-levy", action="store_true", help="enable dual-approved 50/50 payments and economic views")
     config.add_argument("--q18-siblings", action="store_true", help="enable co-mined sibling groups in native checkpoints")
+    config.add_argument("--q18-late", action="store_true", help="enable same-checkpoint and next-checkpoint sibling admission")
     check = sub.add_parser("compare")
     check.add_argument("--config", type=Path, required=True)
     check.add_argument("--connect", nargs=3, type=node.endpoint, required=True)

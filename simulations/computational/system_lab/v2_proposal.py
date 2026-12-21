@@ -31,6 +31,7 @@ class Replay:
         self.rules = work_profile(scenario, "r2_v2").Rules(identity(scenario, "r2_v2"), encode)
         self.blocks = list(initial_blocks("3D"))
         self.height = 0
+        self.previous_payment = None
         self.initial = len(self.blocks)
         self.masks = init_masks(self.blocks)
         self.known = set(range(self.initial))
@@ -73,7 +74,42 @@ class Replay:
             miners.add(miner)
         return sorted(blocks, key=lambda b: b["h"]), approvals
 
-    def derive(self, witness, *, payload=None, system=False, pool_db=None, siblings=()):
+    def late_member(self, entry):
+        require(self.policy.get("q18_late") == payment.Q18_LATE and self.previous_payment is not None,
+                "no eligible previous payment")
+        witness, primary, rewarded = self.previous_payment
+        block = entry["block"]
+        miner = block["root"]
+        require(type(miner) is int and miner in range(3) and miner not in rewarded, "sibling already rewarded or unknown")
+        # Reconstruct the original job from the finalized primary and its actual
+        # parents. The original wire slot is retained even though the graph grew.
+        instruction = digest([payment.Q18, primary["instruction"], miner])
+        graph = make_block(self.blocks, primary["t"], tuple(primary["coord"]), primary["parents"],
+                           tuple(primary["tx"]), int(instruction, 16))
+        template = dict(primary, **as_parent(graph))
+        template.update(k=primary["k"], root=miner, instruction=instruction)
+        del template["work"]
+        require(encode({k: v for k, v in block.items() if k != "work"}) == encode(template)
+                and block["work"]["anchor"] == primary["work"]["anchor"]
+                and self.rules.check(template, block["work"]), "invalid historical sibling work")
+        verify(self.policy["owners"][miner], sibling_message(witness, block), entry["signature"])
+        return block
+
+    def choose_late(self, offers):
+        # A bad optional peer reply cannot invalidate the other miner's work.
+        chosen = {}
+        for entry in offers:
+            try:
+                block = self.late_member(entry)
+                candidate = dict(block=block, signature=entry["signature"])
+                key = block["root"]
+                if key not in chosen or encode(candidate) < encode(chosen[key]):
+                    chosen[key] = candidate
+            except (ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError):
+                continue
+        return sorted(chosen.values(), key=lambda e: e["block"]["h"])
+
+    def derive(self, witness, *, payload=None, system=False, pool_db=None, siblings=(), late=()):
         intent = witness["intent"]
 
         height = self.height + 1
@@ -117,12 +153,20 @@ class Replay:
         if siblings:
             require(not system, "unexpected system siblings")
             additional, approvals = self.verify_siblings(siblings, witness, transactions, content, timestamp)
-        members = sorted([payload, *additional], key=lambda b: (b["k"], b["h"]))
+        previous = []
+        if late:
+            require(type(late) is list and 1 <= len(late) <= 2, "invalid late group size")
+            previous = [self.late_member(e) for e in late]
+            require(len({b["root"] for b in previous}) == len(previous)
+                    and previous == sorted(previous, key=lambda b: b["h"]), "duplicate or unordered late sibling")
+        members = sorted([payload, *additional, *previous], key=lambda b: (b["k"], b["h"]))
         change = self.rules.transition(members, payload, now_ms)
         result = self.engine.apply_step(block, {} if system else dict.fromkeys(transactions, True),
                                         True, members=members, profile_charge=charge)
         body = dict(profile=settlement.NATIVE, height=height, prev=self.prev, input=block,
                     payload=payload, q17=change, result=result)
+        if previous:
+            body["q18_late"] = [dict(block=b, signature=e["signature"]) for b, e in zip(previous, late)]
         if additional:
             body.update(siblings=additional, q18_approvals=approvals)
         if self.community is not None:
@@ -139,6 +183,9 @@ class Replay:
                 self.first_transfers = {**self.first_transfers, pair: evidence}
         self.rules.commit(body, self.prev)
         self.height = height
+        self.previous_payment = None
+        if not system and self.policy.get("q18_late") == payment.Q18_LATE:
+            self.previous_payment = witness, payload, {miner, *(b["root"] for b in additional)}
         # Parallel blocks can share a wire slot k. The full hash distinguishes
         # them; assign consecutive graph positions in finalized Q18 order.
         for member in members:
@@ -164,7 +211,7 @@ def committed_replay(scenario, owners, rows):
         prior = decode(raw)["body"]
         is_system = "system_message" in prior["input"]
         replay.derive(prior["input"]["system_message" if is_system else "external_payment"],
-                      payload=prior["payload"], system=is_system, siblings=saved_siblings(prior))
+                      payload=prior["payload"], system=is_system, siblings=saved_siblings(prior), late=prior.get("q18_late", []))
         require(replay.prev == root, "local producer history mismatch")
     return replay
 
@@ -180,6 +227,6 @@ def prepare_mined_payment(scenario, owners, rows, witness, miner, pool_db):
     return replay, decode(raw)
 
 
-def build(scenario, owners, rows, witness, *, system=False, pool_db=None, payload=None):
+def build(scenario, owners, rows, witness, *, system=False, pool_db=None, payload=None, offers=()):
     replay = committed_replay(scenario, owners, rows)
-    return replay.derive(witness, system=system, pool_db=pool_db, payload=payload)
+    return replay.derive(witness, system=system, pool_db=pool_db, payload=payload, late=replay.choose_late(offers))

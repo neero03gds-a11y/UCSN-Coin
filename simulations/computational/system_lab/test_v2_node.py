@@ -51,10 +51,11 @@ class Standalone(unittest.TestCase):
         genesis = {k: v for k, v in self.scenario.items() if k != "blocks"}
         self.config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=self.voters)))
 
-    def start(self, name, peers=(), port=0, *, runner=None, discover=False, pool_db=None, q18_peer=None, mine_siblings=False):
+    def start(self, name, peers=(), port=0, *, runner=None, discover=False, pool_db=None, q18_peer=None, mine_siblings=False, wait_ms=8000):
         entry = runner or [*CLI, "node"]
         proc = subprocess.Popen([*entry, "serve", "--dir", str(self.root / str(name)),
                                  "--config", str(self.config), "--listen", f"127.0.0.1:{port}",
+                                 *(["--q18-wait-ms", str(wait_ms)] if wait_ms != 8000 else []),
                                  *(["--q18-peer", f"127.0.0.1:{q18_peer}"] if q18_peer else []),
                                  *(["--mine-siblings"] if mine_siblings else []),
                                  *(["--discover"] if discover else []),
@@ -191,6 +192,137 @@ class Standalone(unittest.TestCase):
                 blocks=[{k: blk[k] for k in ("h", "coord", "k", "root", "tx")} for blk in ordered],
                 rewards=rewards, payouts=payouts, receipt=original, next_checkpoint=final["checkpoint"],
                 finalized_packet=packets[0]), indent=2) + "\n")
+
+    def test_native_late_q18_after_first_ballot(self):
+        self.check_late_q18(next_payment=False)
+
+    def test_native_late_q18_with_new_transfer(self):
+        self.check_late_q18(next_payment=True)
+
+    def check_late_q18(self, *, next_payment):
+        payer, payee = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+        anna, bela = map(v2.public, (payer, payee))
+        self.config = self.root / "late.json"
+        command("testnet", "config", "--config", self.config, "--voters", *self.voters,
+                "--anna", anna, "--bela", bela, "--q18-late")
+        miner, b, b_key = self.start(1, mine_siblings=True)
+        # Hold the real producer's TCP job at a one-shot gate until its own first
+        # vote is observable. No other voter can form a quorum during this step.
+        third = None
+        with socket.socket() as gate:
+            gate.bind(("127.0.0.1", 0))
+            gate.listen(1)
+            gate.settimeout(8)
+            leader, a, a_key = self.start(0, q18_peer=gate.getsockname()[1], wait_ms=250)
+            opening = self.call(a)["balances"]
+            witness = self.sign_payment(a, payer, 1000)
+            self.assertEqual(self.call(a, "submit", payment=witness)["status"], "pending")
+            ballot = self.call(a, "get", height=1, requester=payer)
+            self.assertEqual([v["member"] for v in ballot["votes"]], [a_key])
+            self.assertNotIn("siblings", ballot["body"])
+            client, _ = gate.accept()
+            with client, client.makefile("rb") as held:
+                job = held.readline()
+                self.assertEqual(json.loads(job)["payment"], witness)
+                with socket.create_connection(("127.0.0.1", b), timeout=12) as target, target.makefile("rb") as reply:
+                    target.sendall(job)
+                    response = reply.readline()
+                if next_payment:
+                    # In this variant withhold the mined block until the primary
+                    # has committed the first checkpoint and charged the sender.
+                    third, c, _ = self.start(2, [a])
+                    self.wait(a, 1)
+                at_delivery = self.call(a)
+                self.assertEqual(at_delivery["height"], int(next_payment))
+                client.sendall(response)
+                entry = json.loads(response)["data"]
+            deadline = time.monotonic() + 8
+            while self.call(a, "q18-mined", height=1, job=digest(witness))["entries"] != [entry]:
+                self.assertLess(time.monotonic(), deadline, "late reply did not reach the voting node")
+                time.sleep(.025)
+        primary = ballot["body"]["payload"]
+        late = entry["block"]
+        self.assertNotEqual(primary["h"], late["h"])
+        self.assertEqual((primary["k"], primary["coord"], primary["tx"]), (late["k"], late["coord"], late["tx"]))
+        v2.verify(b_key, v2.proposal.sibling_message(witness, late), entry["signature"])
+        if third is None:
+            third, c, _ = self.start(2, [a])
+        self.stop(miner)
+        miner, b, _ = self.start(1, [c], port=b)
+        state1 = self.wait(c, 1)
+        reader, d, _ = self.start("late-reader", [c])
+        ports = (a, b, c, d)
+        self.assertEqual(len({p.pid for p in (miner, leader, third, reader)}), 4)
+        for port in ports:
+            self.assertEqual(self.wait(port, 1), state1)
+        packet1 = self.call(c, "get", height=1, requester=payer)
+        self.assertEqual(packet1["body"], ballot["body"])
+        result1 = packet1["body"]["result"]
+        self.assertEqual((result1["charged"], result1["operations_charged"], result1["operations_reserved"]), (5, 5, 2))
+        paid1, = result1["operations_payouts"]
+        self.assertEqual((paid1["miner"], paid1["amount"]), (primary["root"], 3))
+        self.assertEqual(state1["balances"][late["root"]], opening[late["root"]])
+        self.assertEqual(state1["balances"][3:], [opening[3]-1010, opening[4]+1000])
+        original = self.call(c, "payment-receipt", payment=witness)
+        self.assertEqual(self.call(b, "q18-mined", height=1, job=digest(witness))["entries"], [entry])
+
+        def participation(value):
+            q = self.call(c, "community-info", target=bela, viewer=bela)
+            intent = {k: q[k] for k in ("network", "system", "prev", "height", "producer", "target")}
+            intent.update(sender=bela, version=q["profile"]["version"], kind="participation", value=value, fee_atoms=0)
+            self.call(c, "community-submit", message=dict(intent=intent, sig=v2.signature(payee, [v2.community.DOMAIN, intent])))
+
+        # A different proposer learns the stored proof through A, with no direct
+        # connection to the sibling miner. Exercise both native checkpoint types.
+        if next_payment:
+            back = self.sign_payment(c, payee, 400, source=4, destination=3)
+            self.call(c, "submit", payment=back)
+        else:
+            participation(False)
+        state2 = self.wait(c, 2)
+        packet2 = self.call(c, "get", height=2, requester=payer)
+        body2 = packet2["body"]
+        self.assertEqual(body2["q18_late"], [entry])
+        result2 = body2["result"]
+        self.assertEqual((result2["charged"], result2["operations_charged"], result2["operations_reserved"]), (2, 5, 2) if next_payment else (0, 0, 0))
+        pay, = [p for p in result2["operations_payouts"] if p["tx"] == late["tx"][0]]
+        self.assertEqual((pay["reason"], pay["tx"], pay["block"], pay["miner"], pay["amount"]),
+                         ("sibling", late["tx"][0], late["h"], late["root"], 2))
+        reward, = [r for r in result2["block_rewards"] if r["hash"] == late["h"]]
+        self.assertEqual(reward["miner"], late["root"])
+        self.assertGreater(reward["normal"], 0)
+        self.assertNotEqual(body2["payload"]["root"], late["root"])
+        self.assertEqual(state2["balances"][late["root"]] - state1["balances"][late["root"]],
+                         sum(reward[k] for k in ("normal", "activity", "remint")) + 2)
+        self.assertEqual(state2["balances"][primary["root"]], state1["balances"][primary["root"]])
+        customers = state1["balances"][3:]
+        if next_payment:
+            customers = [customers[0]+400, customers[1]-407]
+        self.assertEqual(state2["balances"][3:], customers)
+        for port in ports:
+            self.assertEqual(self.wait(port, 2), state2)
+            self.assertEqual(self.call(port, "get", height=2, requester=payer)["body"], body2)
+            self.assertEqual(self.call(port, "submit", payment=witness), original)
+            for op, role, owner in (("incoming-transfers", "recipient", bela), ("outgoing-transfers", "sender", anna)):
+                row, = self.call(port, op, **{role: owner})["receipts"]
+                self.assertEqual(row["payment"], original["payment"])
+        self.stop(third)
+        self.start(2, [a, b], port=c)
+        self.assertEqual(self.call(c), state2)
+        participation(not next_payment)
+        state3 = self.wait(c, 3)
+        body3 = self.call(c, "get", height=3, requester=payer)["body"]
+        self.assertNotIn("q18_late", body3)
+        self.assertEqual(body3["q17"]["height"], 4)
+        self.assertEqual(state3["balances"][late["root"]], state2["balances"][late["root"]])
+        for port in ports:
+            self.assertEqual(self.wait(port, 3), state3)
+        report_variable = "UCSN_Q18_LATE_PAYMENT_REPORT" if next_payment else "UCSN_Q18_LATE_REPORT"
+        if path := os.environ.get(report_variable):
+            Path(path).write_text(json.dumps(dict(processes=4, config=json.loads(self.config.read_bytes()),
+                network=self.network, opening=opening, first_vote=ballot, state_before_delivery=at_delivery, late_entry=entry,
+                packets=[packet1, packet2, self.call(c, "get", height=3, requester=payer)],
+                states=[state1, state2, state3], receipt=original), indent=2) + "\n")
 
     def test_three_host_kit_roundtrip_and_compare_after_seed_restart(self):
         keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]

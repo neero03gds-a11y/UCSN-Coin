@@ -167,6 +167,10 @@ class Node:
         self.pool_db = None
         self.q18_peer = None
         self.mine_siblings = False
+        self.late_q18 = bool(self.policy and self.policy.get("q18_late") == payment.Q18_LATE)
+        self.static_peers = ()
+        self.sibling_wait = 8.0
+        self.sibling_requests = set()
         self.sibling_work = asyncio.Lock()
         self.last_sibling = None
         if not self.native_proposals:
@@ -180,6 +184,9 @@ class Node:
             db.execute("INSERT OR IGNORE INTO binding VALUES(1,?,?)", (self.network, self.member))
             require(db.execute("SELECT network,owner FROM binding").fetchone() == (self.network, self.member),
                     "journal belongs to a different network or key")
+            if self.late_q18:
+                db.execute("""CREATE TABLE IF NOT EXISTS mined_siblings(
+                    height INTEGER, job TEXT, miner INTEGER, entry BLOB NOT NULL, PRIMARY KEY(height, job, miner))""")
             db.execute("CREATE TABLE IF NOT EXISTS settling(height INTEGER PRIMARY KEY, packet BLOB NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS own_vote(height INTEGER PRIMARY KEY, packet BLOB NOT NULL)")
             db.execute("""CREATE TABLE IF NOT EXISTS first_ballots(
@@ -263,7 +270,8 @@ class Node:
                     "expected network payment proposal")
             is_system = "system_message" in body["input"]
             expected = self.replay.derive(body["input"]["system_message" if is_system else "external_payment"],
-                                          payload=body["payload"], system=is_system, siblings=proposal.saved_siblings(body))
+                                          payload=body["payload"], system=is_system, siblings=proposal.saved_siblings(body),
+                                          late=body.get("q18_late", []))
             require(encode(expected) == encode(body) and self.replay.prev == root, "invalid network checkpoint")
             return
         if self.owners is not None:
@@ -461,6 +469,8 @@ class Node:
                 self.log.commit(packet, self.replay.engine.snapshot())
                 self.advance(body, root)
                 with self.log.db:
+                    if self.late_q18:
+                        self.log.db.execute("DELETE FROM mined_siblings WHERE height<?", (self.height,))
                     self.log.db.execute("DELETE FROM settling WHERE height<=?", (self.height,))
                     self.log.db.execute("DELETE FROM own_vote WHERE height<=?", (self.height,))
                     self.log.db.execute("DELETE FROM first_ballots WHERE height<=?", (self.height,))
@@ -610,6 +620,18 @@ class Node:
         return dict(version=1, network=self.network, owner=owner, height=self.height, checkpoint=self.tip,
                     confirmed=confirmed, reserved=reserved, available=confirmed-reserved, pending_incoming=incoming)
 
+    def remember_sibling(self, witness, entry):
+        intent = witness["intent"]
+        height = intent["height"]
+        if height == self.height:
+            if self.packet(height)["body"]["input"].get("external_payment") != witness:
+                return
+        elif height != self.height + 1 or intent["prev"] != self.tip:
+            return
+        with self.log.db:
+            self.log.db.execute("INSERT OR IGNORE INTO mined_siblings VALUES(?,?,?,?)",
+                                (height, digest(witness), entry["block"]["root"], encode(entry)))
+
     async def sibling_job(self, request):
         require(self.mine_siblings and self.policy.get("q18") == payment.Q18
                 and request["network"] == self.network, "sibling production disabled")
@@ -628,14 +650,18 @@ class Node:
                 return self.last_sibling[1]
             _, block = await asyncio.to_thread(proposal.prepare_mined_payment, self.scenario, self.owners,
                                                self.log.records(), witness, self.voters.index(self.member), self.pool_db)
-            require(self.tip == intent["prev"], "sibling job expired while mining")
+            moved = self.tip != intent["prev"]
+            if moved:
+                require(self.late_q18 and self.height == intent["height"] and
+                        self.packet(self.height)["body"]["input"].get("external_payment") == witness,
+                        "sibling job expired while mining")
             reply = dict(block=block, signature=signature(self.key, proposal.sibling_message(witness, block)))
+            if self.late_q18:
+                self.remember_sibling(witness, reply)
             self.last_sibling = (job, reply)
             return reply
 
-    async def collect_sibling(self, witness):
-        if not self.q18_peer:
-            return []
+    async def request_sibling(self, witness):
         authorization = signature(self.key, [payment.Q18, "job", self.network, digest(witness)])
         try:
             member, entry = await call(self.q18_peer, self.network, "sibling-job",
@@ -643,29 +669,78 @@ class Node:
             require(member in self.voters and member != self.member
                     and entry["block"]["root"] == self.voters.index(member), "unexpected sibling miner")
             verify(member, proposal.sibling_message(witness, entry["block"]), entry["signature"])
+            if self.late_q18:
+                self.remember_sibling(witness, entry)
             return [entry]
         except (OSError, EOFError, *INVALID) as exc:
             logging.info("No sibling for this checkpoint: %s", exc)
             return []
+
+    async def collect_sibling(self, witness):
+        task = asyncio.create_task(self.request_sibling(witness))
+        self.sibling_requests.add(task)
+        task.add_done_callback(self.sibling_requests.discard)
+        try:
+            # The first ballot has a deadline. An eligible reply can still be
+            # journaled afterwards without changing that ballot or its receipt.
+            return await asyncio.wait_for(asyncio.shield(task) if self.late_q18 else task, self.sibling_wait)
+        except TimeoutError:
+            return []
+
+    def mined_offers(self, height, job):
+        require(self.late_q18 and type(height) is int and 0 < height < 2**63 and
+                isinstance(job, str) and len(job) == 64, "invalid late sibling query")
+        rows = self.log.db.execute("SELECT entry FROM mined_siblings WHERE height=? AND job=? ORDER BY miner", (height, job))
+        return [decode(raw) for raw, in rows]
+
+    async def collect_late(self, rows):
+        if not self.late_q18 or not rows:
+            return []
+        height, _, raw = rows[-1]
+        previous = decode(raw)["body"]["input"].get("external_payment")
+        if previous is None:
+            return []
+        job = digest(previous)
+        offers = self.mined_offers(height, job)
+        peers = set(self.static_peers)
+        if self.q18_peer:
+            peers.add(self.q18_peer)
+        if self.peer_book:
+            peers.update(addr for k in self.voters if k != self.member and (addr := self.peer_book.address(k)))
+
+        async def fetch(addr):
+            try:
+                _, data = await call(addr, self.network, "q18-mined", height=height, job=job)
+                entries = data["entries"]
+                require(type(entries) is list and len(entries) <= 2, "invalid sibling inventory")
+                return entries
+            except (OSError, EOFError, *INVALID):
+                return []
+        for batch in await asyncio.gather(*(fetch(addr) for addr in peers)):
+            offers.extend(batch)
+        return offers
 
     async def build_payment(self, witness):
         rows = self.log.records()
         if not self.native_proposals:
             return await asyncio.to_thread(payment.build, self.scenario, self.owners, rows, witness)
         if not self.q18_peer:
-            return await asyncio.to_thread(proposal.build, self.scenario, self.owners, rows, witness, pool_db=self.pool_db)
+            offers = await self.collect_late(rows)
+            return await asyncio.to_thread(proposal.build, self.scenario, self.owners, rows, witness,
+                                           pool_db=self.pool_db, offers=offers)
         # Mine independently against one committed prefix, before casting any ballot.
-        (replay, primary), siblings = await asyncio.gather(
+        (replay, primary), siblings, offers = await asyncio.gather(
             asyncio.to_thread(proposal.prepare_mined_payment, self.scenario, self.owners, rows,
                               witness, self.voters.index(self.member), self.pool_db),
-            self.collect_sibling(witness))
+            self.collect_sibling(witness), self.collect_late(rows))
+        late = replay.choose_late(offers)
         try:
-            return await asyncio.to_thread(replay.derive, witness, payload=primary, siblings=siblings)
+            return await asyncio.to_thread(replay.derive, witness, payload=primary, siblings=siblings, late=late)
         except INVALID:
             if not siblings:
                 raise
             logging.warning("Rejected optional sibling; using verified primary", exc_info=True)
-            return await asyncio.to_thread(proposal.build, self.scenario, self.owners, rows, witness, payload=primary)
+            return await asyncio.to_thread(proposal.build, self.scenario, self.owners, rows, witness, payload=primary, offers=offers)
 
     async def submit(self, request):
         require(request["network"] == self.network, "foreign network")
@@ -716,8 +791,10 @@ class Node:
                 return receipt
             require(self.member == self.voters[event["producer"]] and
                     (event["prev"], event["height"]) == (self.tip, self.height+1), "stale system quote")
-            body = await asyncio.to_thread(proposal.build, self.scenario, self.owners, self.log.records(), witness,
-                                           system=True, pool_db=self.pool_db)
+            rows = self.log.records()
+            offers = await self.collect_late(rows)
+            body = await asyncio.to_thread(proposal.build, self.scenario, self.owners, rows, witness,
+                                           system=True, pool_db=self.pool_db, offers=offers)
             receipt = self.community_receipt(witness)
             if receipt["status"] == "unknown":
                 proof = signature(self.key, [community.DOMAIN, "candidate", self.network, digest(body)])
@@ -727,6 +804,8 @@ class Node:
     def handle(self, request):
         require(request["network"] == self.network, "foreign network")
         op = request["op"]
+        if op == "q18-mined":
+            return dict(entries=self.mined_offers(request["height"], request["job"]))
         if op == "peer-exchange":
             require(self.peer_book is not None, "peer discovery disabled")
             self.peer_book.accept(request["contacts"])
@@ -897,7 +976,7 @@ async def call(address, network, op, *, requester=None, expected_member=None, **
         if op == "get-first":
             message.append(args["slot"])
         request.update(requester=public(requester), signature=signature(requester, message))
-    async with asyncio.timeout(120 if op in ("submit", "community-submit") else 8):
+    async with asyncio.timeout(120 if op in ("submit", "community-submit", "sibling-job") else 8):
         reader, writer = await asyncio.open_connection(*address, limit=LIMIT)
         try:
             writer.write(encode(request) + b"\n")
@@ -914,6 +993,8 @@ async def call(address, network, op, *, requester=None, expected_member=None, **
 
 
 async def serve(node, listen, peers, *, discover=False, advertise=None):
+    node.static_peers = tuple(peers)
+
     async def connected(reader, writer):
         try:
             async with asyncio.timeout(120):
@@ -1042,6 +1123,7 @@ def main(argv=None):
     start.add_argument("--peer", type=endpoint, action="append", default=[])
     start.add_argument("--pool-db", type=Path, help="Q19 local pool database for this network-v2 producer")
     start.add_argument("--q18-peer", type=endpoint, help="ask this independent miner for work on the same payment before voting")
+    start.add_argument("--q18-wait-ms", type=int, default=8000, help="first-ballot wait for optional sibling work (1–8000 ms)")
     start.add_argument("--mine-siblings", action="store_true", help="mine authenticated sibling jobs on a Q18 network")
     start.add_argument("--discover", action="store_true", help="enable and remember signed voter discovery")
     start.add_argument("--advertise", type=endpoint, help="reachable numeric IP:PORT for this discovery voter")
@@ -1131,6 +1213,8 @@ def main(argv=None):
             if args.mine_siblings or args.q18_peer:
                 require(node.native_proposals and node.policy.get("q18") == payment.Q18 and node.member in node.voters,
                         "sibling mining requires a configured Q18 voter")
+            require(1 <= args.q18_wait_ms <= 8000, "Q18 wait must be 1..8000 ms")
+            node.sibling_wait = args.q18_wait_ms / 1000
             node.mine_siblings, node.q18_peer = args.mine_siblings, args.q18_peer
             node.pool_db = args.pool_db
             if node.pool_db:

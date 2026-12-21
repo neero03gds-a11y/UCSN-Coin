@@ -301,10 +301,23 @@ A kedvezményes ajánlat parancssori kapcsolója `wallet-quote --bps 25`. A `wal
 
 Új teszthálózathoz add meg a `testnet config --q18-siblings` kapcsolót a szokásos genezisparaméterekkel. Az egyik beállított szavazót indítsd `node serve --mine-siblings` opcióval. Az ajánlatot kiadó másik szavazónál a `node serve --q18-peer HOST:PORT` ennek a bányásznak a címére mutasson. A szokásos `--peer` kapcsolatok hordozzák a szavazatokat, a lezárást és a felzárkózást. A tárca a megszokott `submit` műveletet hívja. A Q18 opció a genezishez kötött, a korábbi konfigurációkkal a korábbi naplók visszajátszhatók.
 
-A két külön folyamat a tárca azonos aláírt megbízásából, ugyanarról az előzményről és koordinátáról dolgozik. Mindkét bányász saját azonosítójához kötött munkabizonyítékot ad. A szavazók a szavazás előtt ellenőrzik a blokkcsoportot. A gráf mindkét blokkot megőrzi. Az azonos sorszámú blokkokat a lenyomat rendezi a Q18 főkönyvéhez. Az eredeti fizetéshez egyetlen foglalási, terhelési és jóváírási igazolássorozat tartozik. A konfigurált második bányász elérhetetlensége vagy visszautasítása esetén az első blokk önállóan zárható. A szavazás után érkező blokkok átvétele későbbi lezárásba külön natív feladat.
+A két külön folyamat a tárca azonos aláírt megbízásából, ugyanarról az előzményről és koordinátáról dolgozik. Mindkét bányász saját azonosítójához kötött munkabizonyítékot ad. A szavazók a szavazás előtt ellenőrzik a blokkcsoportot. A gráf mindkét blokkot megőrzi. Az azonos sorszámú blokkokat a lenyomat rendezi a Q18 főkönyvéhez. Az eredeti fizetéshez egyetlen foglalási, terhelési és jóváírási igazolássorozat tartozik. A konfigurált második bányász elérhetetlensége vagy visszautasítása esetén az első blokk önállóan zárható. A szavazás után beérkező blokkokhoz a [következő lezárási mód](#q18-late) is elérhető.
 
 A próba három szavazót és egy később indított olvasó node-ot használ, külön kulcsokkal és adatkönyvtárakkal. Összeveti a két bányász tényleges egyenlegét, a felek előzményeit és a teljes blokkcsoportot, majd a termelő újraindítása után új utalást véglegesít. A `simulations/computational/system_lab` könyvtárból futtatható. A `UCSN_Q18_REPORT` opcionális fájlútvonalra a futás nyilvános bizonyítékait menti.
 
 ```sh
 python -m unittest -v test_v2_node.Standalone.test_native_q18_independent_sibling_miners
+```
+
+<a id="q18-late"></a>
+## Késői testvérblokk a következő lezárásban · 2026. december 21.
+
+Új teszthálózaton a `testnet config --q18-late` bekapcsolja az azonos lezárású és a következő lezárású esetet. A bányásznál a `--mine-siblings`, az ajánlatot kiadó szavazónál a `--q18-peer HOST:PORT` kapcsoló használható. A `--q18-wait-ms` az első szavazatra váró termelő helyi várakozási ideje (1–8000 ms, alapérték 8000). A még futó munkakérés a szavazás után is befejeződhet. A bányász és a választ átvevő termelő külön SQLite-adatbázisba menti az aláírt blokkot. A következő termelő a saját tárolójából és a beállított vagy felfedezett társain keresztül keresi az előző végleges megbízáshoz tartozó blokkokat.
+
+A következő lezárás szavazói ellenőrzik az eredeti utalást, az előzményt, a koordinátát, a szülőket, az eredeti célértékhez tartozó munkabizonyítékot és a második bányász aláírását. A korábban megjutalmazott termelő ugyanarra a feladatra újabb jutalmat nem kaphat. A Q18 főkönyv a még foglalt díjrészt a késői blokk bányászának írja jóvá. Az eredeti fizetés nyugtája az első lezáráshoz tartozik.
+
+A befogadási ablak egy lezárás. A blokknak a következő javaslat összeállításakor elérhetőnek kell lennie. Ha az ablak eredménytelenül zárul, a Q18 szabálya a félretett részt az első bányásznak fizeti. A késői blokk önmagában nem indít új lezárást. Egy új fizetés vagy rendszerüzenet lezárása fogadhatja be. A korábbi teszthálózatok megőrzik a genezisükben rögzített szabályt.
+
+```sh
+python -m unittest -v test_v2_node.Standalone.test_native_late_q18_after_first_ballot test_v2_node.Standalone.test_native_late_q18_with_new_transfer
 ```
