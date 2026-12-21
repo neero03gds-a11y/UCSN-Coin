@@ -26,6 +26,10 @@ Research project for an autonomous, decentralized digital currency and humanitar
 
 Hungarian is the primary working language; English mirrors the approved Hungarian documentation. Proposals remain separate from approved decisions. Project-owned code and associated documentation are licensed under MIT.
 
+## Tesztek / Tests
+
+[Hálózati tesztek és mérési eredmények](tests/README.md) · [2026. december 21. – v2 utalások, foglalási értesítések és interaktív 3D ábra](tests/2026-12-21-v2/2026-12-21-meres.md)
+
 ## Kutatási folyamat / Research workflow
 
 [Kutatás / Research](research/README.md) · [Szimulációk / Simulations](simulations/README.md) · [Döntések / Decisions](decisions/README.md)

@@ -1,0 +1,643 @@
+{
+  "bootstrap_graph_blocks": 80,
+  "revision": "fbb1ecef6ac47855f469be2dae627572f395dea7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "full_nodes": 9,
+  "voters": 3,
+  "workers": 4,
+  "lanes_per_worker": 4,
+  "stages": [
+    {
+      "readers": 30000,
+      "height_served": 1,
+      "start_finalized_height": 1,
+      "end_finalized_height": 25,
+      "verified": 30000,
+      "errors": {},
+      "extra_requests": 0,
+      "sweep_seconds": 109.75203117900037,
+      "checked_messages_per_s": 273.34346050572333,
+      "certificate_bytes": 6331,
+      "message_p50_ms": 40.84127299984175,
+      "message_p95_ms": 97.80682699965837,
+      "tx_count": 24,
+      "tx_seconds": 19.55225047100066,
+      "tx_per_s": 1.227480183705508,
+      "voter_ms": [
+        433.3132960000512,
+        359.298071000012,
+        518.9355229995272,
+        381.74809100019047,
+        391.17653499943117,
+        438.9598299994759,
+        339.21538300000975,
+        323.0689860001803,
+        367.9259580003418,
+        577.742120000039,
+        449.775471999601,
+        495.64920800003165,
+        484.93310200046835,
+        569.063047999407,
+        408.47129599933396,
+        401.2428429996362,
+        625.9856039996521,
+        592.2175959995002,
+        531.2127320003128,
+        377.0686810003099,
+        314.76742699942406,
+        943.0852120003692,
+        451.23426000009204,
+        472.9535280002892
+      ],
+      "all_replicas_ms": [
+        680.6927719999294,
+        801.366596000662,
+        765.0474729998678,
+        788.9315540005555,
+        639.1945649993431,
+        801.3317519998964,
+        624.5853270002044,
+        586.3574269997116,
+        607.4126399998931,
+        811.6599830000268,
+        810.9893149994605,
+        851.3811859993439,
+        758.5341660005724,
+        810.3168779998668,
+        611.030373000176,
+        593.3132569998634,
+        870.0514429992836,
+        772.3751209996408,
+        855.1243070005512,
+        832.8451480001604,
+        974.7886830000425,
+        943.0876490005176,
+        793.698790000235,
+        962.6736810005241
+      ],
+      "all_receipts_ms": [
+        688.7501620003604,
+        820.8025310004814,
+        772.0666340001117,
+        797.1804060007344,
+        648.8621009993949,
+        811.2450869994063,
+        634.004886999719,
+        598.8600659993608,
+        615.2616070003205,
+        817.6253999999972,
+        822.0077859996309,
+        862.2285459996419,
+        778.7646360002327,
+        828.2702879996577,
+        619.8073639998256,
+        610.2778399999806,
+        880.5802379993111,
+        786.8207219999022,
+        878.6385020002854,
+        850.0771899998654,
+        1040.428399999655,
+        964.0849470006287,
+        820.2809300000808,
+        1009.6258690000468
+      ],
+      "final_balances": [
+        4594763,
+        401588
+      ],
+      "full_nodes_cpu_s": 98.25,
+      "client_cpu_s": 350.601307293,
+      "nodes_rss_bytes_at_start": 396398592,
+      "nodes_rss_bytes_at_end": 398364672,
+      "arrivals": [
+        {
+          "height": 2,
+          "hold_proof_at_node_ms": 412.91673200066725,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 623.5223419998874,
+          "held_notice_verified_ms": 421.8042450002031,
+          "final_notice_verified_ms": 636.7275720003818
+        },
+        {
+          "height": 3,
+          "hold_proof_at_node_ms": 540.2489040006913,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 758.0348530000265,
+          "held_notice_verified_ms": 544.9087340002734,
+          "final_notice_verified_ms": 766.5280850005729
+        },
+        {
+          "height": 4,
+          "hold_proof_at_node_ms": 532.6170600001205,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 745.6705100003092,
+          "held_notice_verified_ms": 534.7401629996966,
+          "final_notice_verified_ms": 753.6205309997968
+        },
+        {
+          "height": 5,
+          "hold_proof_at_node_ms": 571.887443000378,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 778.4942740008773,
+          "held_notice_verified_ms": 574.6955930007971,
+          "final_notice_verified_ms": 784.8928920002436
+        },
+        {
+          "height": 6,
+          "hold_proof_at_node_ms": 379.0314909992958,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 585.796057999687,
+          "held_notice_verified_ms": 381.46807399971294,
+          "final_notice_verified_ms": 590.0280749992817
+        },
+        {
+          "height": 7,
+          "hold_proof_at_node_ms": 546.7860489998202,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 766.066213999693,
+          "held_notice_verified_ms": 548.887578999711,
+          "final_notice_verified_ms": 776.2670120000621
+        },
+        {
+          "height": 8,
+          "hold_proof_at_node_ms": 577.4851480000507,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 586.3586189998387,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 591.8557529994359
+        },
+        {
+          "height": 9,
+          "hold_proof_at_node_ms": 575.8293760000015,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 580.4904019996684,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 585.7579379999152
+        },
+        {
+          "height": 10,
+          "hold_proof_at_node_ms": 582.6107120001325,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 583.9068790000965,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 607.2535100001915
+        },
+        {
+          "height": 11,
+          "hold_proof_at_node_ms": 587.8273459993579,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 796.7692199999874,
+          "held_notice_verified_ms": 591.4850290000686,
+          "final_notice_verified_ms": 799.3884259994957
+        },
+        {
+          "height": 12,
+          "hold_proof_at_node_ms": 573.8014039998234,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 781.125073000112,
+          "held_notice_verified_ms": 576.9605030000093,
+          "final_notice_verified_ms": 787.000137999712
+        },
+        {
+          "height": 13,
+          "hold_proof_at_node_ms": 601.4668580000944,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 809.1192319998299,
+          "held_notice_verified_ms": 611.3244909993227,
+          "final_notice_verified_ms": 813.4254659998987
+        },
+        {
+          "height": 14,
+          "hold_proof_at_node_ms": 541.454848000285,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 750.8861599999364,
+          "held_notice_verified_ms": 546.2901610007975,
+          "final_notice_verified_ms": 756.549226000061
+        },
+        {
+          "height": 15,
+          "hold_proof_at_node_ms": 571.2095069993666,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 785.7191089997286,
+          "held_notice_verified_ms": 573.9236409999648,
+          "final_notice_verified_ms": 789.6939489992292
+        },
+        {
+          "height": 16,
+          "hold_proof_at_node_ms": 354.1845319996355,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 576.8287889995918,
+          "held_notice_verified_ms": 356.5964489998805,
+          "final_notice_verified_ms": 610.1246170001104
+        },
+        {
+          "height": 17,
+          "hold_proof_at_node_ms": 362.03837799985195,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 578.2349629998862,
+          "held_notice_verified_ms": 365.8294509996267,
+          "final_notice_verified_ms": 589.7921149999092
+        },
+        {
+          "height": 18,
+          "hold_proof_at_node_ms": 384.76181799978804,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 820.8660020000025,
+          "held_notice_verified_ms": 388.5385289995611,
+          "final_notice_verified_ms": 830.1324089998161
+        },
+        {
+          "height": 19,
+          "hold_proof_at_node_ms": 547.5232609996965,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 756.2589350000053,
+          "held_notice_verified_ms": 549.3817719998333,
+          "final_notice_verified_ms": 771.9488529992304
+        },
+        {
+          "height": 20,
+          "hold_proof_at_node_ms": 813.7745260000884,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 817.2553340000377,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 840.0968610003474
+        },
+        {
+          "height": 21,
+          "hold_proof_at_node_ms": 593.6016919995382,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 812.6065280002877,
+          "held_notice_verified_ms": 629.1078459998971,
+          "final_notice_verified_ms": 818.6824750000596
+        },
+        {
+          "height": 22,
+          "hold_proof_at_node_ms": 389.815028999692,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 840.2298579994749,
+          "held_notice_verified_ms": 392.24848699996073,
+          "final_notice_verified_ms": 851.113138999608
+        },
+        {
+          "height": 23,
+          "hold_proof_at_node_ms": 592.9281170001559,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 801.2006700000711,
+          "held_notice_verified_ms": 618.6509970002589,
+          "final_notice_verified_ms": 822.1463720001339
+        },
+        {
+          "height": 24,
+          "hold_proof_at_node_ms": 470.3970330001539,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 742.2307730003013,
+          "held_notice_verified_ms": 478.2544270001381,
+          "final_notice_verified_ms": 773.2977430005121
+        },
+        {
+          "height": 25,
+          "hold_proof_at_node_ms": 637.2438140006125,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 893.7006209998799,
+          "held_notice_verified_ms": 661.6422759998386,
+          "final_notice_verified_ms": 950.1243049999175
+        }
+      ]
+    },
+    {
+      "readers": 100000,
+      "height_served": 25,
+      "start_finalized_height": 25,
+      "end_finalized_height": 49,
+      "verified": 100000,
+      "errors": {},
+      "extra_requests": 0,
+      "sweep_seconds": 439.4596469340004,
+      "checked_messages_per_s": 227.55217844840794,
+      "certificate_bytes": 6543,
+      "message_p50_ms": 57.44632099958835,
+      "message_p95_ms": 118.14899199998763,
+      "tx_count": 24,
+      "tx_seconds": 24.268570395000097,
+      "tx_per_s": 0.9889334068456118,
+      "voter_ms": [
+        1117.2660550000728,
+        435.1683819995742,
+        767.8403769996294,
+        471.3711849999527,
+        395.60645900019153,
+        362.6284880001549,
+        415.71675699924526,
+        717.0305449999432,
+        591.3002500001312,
+        497.52594900019176,
+        616.0163939994163,
+        490.9002610002062,
+        536.3867679998293,
+        391.57897800032515,
+        1075.255491000462,
+        832.5400730000183,
+        830.558493999888,
+        789.7258599996348,
+        1270.0765380004668,
+        940.9897529994851,
+        672.8127549995406,
+        1044.760810000298,
+        955.9395189999123,
+        1099.6855860003052
+      ],
+      "all_replicas_ms": [
+        1117.268261999925,
+        760.1111209996816,
+        1069.1278240001338,
+        760.079788999974,
+        903.5905199998524,
+        1017.1421989998635,
+        556.2447729998894,
+        846.5813129996604,
+        1045.175876999565,
+        1025.1608710004803,
+        785.015927999666,
+        774.7982000000775,
+        886.5754710004694,
+        903.4557889999633,
+        1075.25761099987,
+        832.5417629994263,
+        830.5603529997825,
+        1067.5305699996898,
+        1270.0783380005305,
+        1013.0662639994625,
+        996.4515709998523,
+        1237.8633139996964,
+        1281.7877069992392,
+        1099.687055000686
+      ],
+      "all_receipts_ms": [
+        1125.9822689999055,
+        770.8934149995912,
+        1109.580172999813,
+        795.1665939999657,
+        926.721906000239,
+        1042.6779440003884,
+        581.7394709993096,
+        859.7500939995371,
+        1057.0007659998737,
+        1036.2222869998732,
+        793.3967729995857,
+        790.8119129997431,
+        903.7716240000009,
+        922.1974510001019,
+        1092.949146999672,
+        852.6199079997241,
+        859.4506579993322,
+        1114.542884999537,
+        1289.1649700004564,
+        1046.2577680000322,
+        1012.4387810001281,
+        1246.9045979996736,
+        1291.7686249993494,
+        1110.3686470005414
+      ],
+      "final_balances": [
+        4591243,
+        402888
+      ],
+      "full_nodes_cpu_s": 390.71000000000004,
+      "client_cpu_s": 1538.616580097,
+      "nodes_rss_bytes_at_start": 398364672,
+      "nodes_rss_bytes_at_end": 402821120,
+      "arrivals": [
+        {
+          "height": 26,
+          "hold_proof_at_node_ms": 754.7496059996774,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 974.8637610000515,
+          "held_notice_verified_ms": 760.0750740002695,
+          "final_notice_verified_ms": 979.7587709999789
+        },
+        {
+          "height": 27,
+          "hold_proof_at_node_ms": 480.34524000013334,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 712.9634709999664,
+          "held_notice_verified_ms": 489.4758689997616,
+          "final_notice_verified_ms": 734.3968369996219
+        },
+        {
+          "height": 28,
+          "hold_proof_at_node_ms": 692.6664120001078,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 1000.7833839999876,
+          "held_notice_verified_ms": 706.1076950003553,
+          "final_notice_verified_ms": 1038.5561459997916
+        },
+        {
+          "height": 29,
+          "hold_proof_at_node_ms": 402.3961720004081,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 729.2386219996843,
+          "held_notice_verified_ms": 425.2978880003866,
+          "final_notice_verified_ms": 749.9614429998473
+        },
+        {
+          "height": 30,
+          "hold_proof_at_node_ms": 416.3222710003538,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 854.4976100001804,
+          "held_notice_verified_ms": 422.66292900058033,
+          "final_notice_verified_ms": 865.549129000101
+        },
+        {
+          "height": 31,
+          "hold_proof_at_node_ms": 952.7172950001841,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 960.5956030000016,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 970.176593999895
+        },
+        {
+          "height": 32,
+          "hold_proof_at_node_ms": 528.947234000043,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 536.577404000127,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 545.9014109992495
+        },
+        {
+          "height": 33,
+          "hold_proof_at_node_ms": 792.9070459995273,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 799.7856309993949,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 805.5688009999358
+        },
+        {
+          "height": 34,
+          "hold_proof_at_node_ms": 788.8032089995249,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 1019.2750779997368,
+          "held_notice_verified_ms": 790.6583569993018,
+          "final_notice_verified_ms": 1045.0607309994666
+        },
+        {
+          "height": 35,
+          "hold_proof_at_node_ms": 777.0888980003292,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 991.376601000411,
+          "held_notice_verified_ms": 780.8030510004755,
+          "final_notice_verified_ms": 1001.4248289999159
+        },
+        {
+          "height": 36,
+          "hold_proof_at_node_ms": 755.7410929994148,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 762.5750009992771,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 766.2062839999635
+        },
+        {
+          "height": 37,
+          "hold_proof_at_node_ms": 738.2565520001663,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 741.535233999457,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 759.6329199996035
+        },
+        {
+          "height": 38,
+          "hold_proof_at_node_ms": 602.422251000462,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 857.9918340001313,
+          "held_notice_verified_ms": 612.0991150000918,
+          "final_notice_verified_ms": 869.0447409999251
+        },
+        {
+          "height": 39,
+          "hold_proof_at_node_ms": 629.2926570004056,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 840.4805359996317,
+          "held_notice_verified_ms": 631.6049659999408,
+          "final_notice_verified_ms": 844.6605420003834
+        },
+        {
+          "height": 40,
+          "hold_proof_at_node_ms": 536.0429829997884,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 761.5551480002978,
+          "held_notice_verified_ms": 549.0162650003185,
+          "final_notice_verified_ms": 779.2793019998498
+        },
+        {
+          "height": 41,
+          "hold_proof_at_node_ms": 702.6414649999424,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 712.2875159993782,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 736.0803729998224
+        },
+        {
+          "height": 42,
+          "hold_proof_at_node_ms": 700.4562399997667,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 708.405866999783,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 715.597689999413
+        },
+        {
+          "height": 43,
+          "hold_proof_at_node_ms": 991.8619620002573,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 1012.8319039995404,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 1035.6495039995934
+        },
+        {
+          "height": 44,
+          "hold_proof_at_node_ms": 890.6743240004289,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 901.9006309999895,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 915.0013520002176
+        },
+        {
+          "height": 45,
+          "hold_proof_at_node_ms": 947.7711339995949,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 952.987115999349,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 970.6525530000363
+        },
+        {
+          "height": 46,
+          "hold_proof_at_node_ms": 779.4715429999997,
+          "first_hold_bundled": false,
+          "credited_at_node_ms": 993.6570970003231,
+          "held_notice_verified_ms": 782.5658199999452,
+          "final_notice_verified_ms": 1000.0585790003242
+        },
+        {
+          "height": 47,
+          "hold_proof_at_node_ms": 1218.3342910002466,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 1225.1424719997885,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 1232.8779259996736
+        },
+        {
+          "height": 48,
+          "hold_proof_at_node_ms": 1234.5891209997717,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 1242.3121479996553,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 1248.4843049996925
+        },
+        {
+          "height": 49,
+          "hold_proof_at_node_ms": 966.3036680003643,
+          "first_hold_bundled": true,
+          "credited_at_node_ms": 968.4406330006823,
+          "held_notice_verified_ms": null,
+          "final_notice_verified_ms": 972.3385759998564
+        }
+      ]
+    }
+  ],
+  "peer_lists": [
+    [],
+    [
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "diameter_hops": 5,
+  "measured_path": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+  ]
+}

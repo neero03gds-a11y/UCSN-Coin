@@ -1,0 +1,217 @@
+{
+  "revision": "fbb1ecef6ac47855f469be2dae627572f395dea7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "full_nodes": 9,
+  "voters": 3,
+  "workers": 4,
+  "lanes_per_worker": 4,
+  "stages": [
+    {
+      "readers": 1000,
+      "height_served": 1,
+      "verified": 1000,
+      "errors": {},
+      "extra_requests": 250,
+      "sweep_seconds": 5.097985534000145,
+      "checked_messages_per_s": 196.1559116499391,
+      "certificate_bytes": 6329,
+      "message_p50_ms": 72.6594235002267,
+      "message_p95_ms": 101.04854100063676,
+      "tx_count": 6,
+      "tx_seconds": 5.0532715769995775,
+      "tx_per_s": 1.1873496028413637,
+      "voter_ms": [
+        615.0230260000171,
+        408.6977469996782,
+        512.75786899987,
+        630.638987000566,
+        525.2227620003396,
+        437.6504619995103
+      ],
+      "all_replicas_ms": [
+        967.2608150003725,
+        801.9135269996696,
+        730.3312419999202,
+        976.8193220006651,
+        833.0310259998441,
+        633.5507349995169
+      ],
+      "final_balances": [
+        4597214,
+        400424
+      ],
+      "full_nodes_cpu_s": 7.070000000000002,
+      "client_cpu_s": 20.267464838000002,
+      "nodes_rss_bytes_at_start": 395943936,
+      "nodes_rss_bytes_at_end": 396206080,
+      "start_finalized_height": 1,
+      "end_finalized_height": 7
+    },
+    {
+      "readers": 3000,
+      "height_served": 7,
+      "verified": 3000,
+      "errors": {},
+      "extra_requests": 0,
+      "sweep_seconds": 11.98076450499957,
+      "checked_messages_per_s": 250.4013828790392,
+      "certificate_bytes": 6056,
+      "message_p50_ms": 54.27171149995047,
+      "message_p95_ms": 92.46205399995233,
+      "tx_count": 6,
+      "tx_seconds": 5.140735336999569,
+      "tx_per_s": 1.1671482009229341,
+      "voter_ms": [
+        508.34629500059236,
+        792.9176670004381,
+        613.193716000751,
+        402.6926749993436,
+        793.6161059997175,
+        717.8167370002484
+      ],
+      "all_replicas_ms": [
+        634.5926080002755,
+        1041.1585230003766,
+        823.8266630005455,
+        661.6418769999655,
+        986.8727129996842,
+        854.4733190001352
+      ],
+      "final_balances": [
+        4596415,
+        400830
+      ],
+      "full_nodes_cpu_s": 11.399999999999999,
+      "client_cpu_s": 41.543199419,
+      "nodes_rss_bytes_at_start": 396206080,
+      "nodes_rss_bytes_at_end": 396599296,
+      "start_finalized_height": 7,
+      "end_finalized_height": 13
+    },
+    {
+      "readers": 10000,
+      "height_served": 13,
+      "verified": 10000,
+      "errors": {},
+      "extra_requests": 0,
+      "sweep_seconds": 37.37366260900035,
+      "checked_messages_per_s": 267.56810282735825,
+      "certificate_bytes": 6465,
+      "message_p50_ms": 40.765085999737494,
+      "message_p95_ms": 97.6708520001921,
+      "tx_count": 6,
+      "tx_seconds": 5.37526450400037,
+      "tx_per_s": 1.1162241403255022,
+      "voter_ms": [
+        757.032975000584,
+        432.280351999907,
+        446.9861730003686,
+        596.5323000000353,
+        875.9324640004706,
+        323.02371799960383
+      ],
+      "all_replicas_ms": [
+        1054.1934050006603,
+        839.709404000132,
+        747.262996000245,
+        949.06741000068,
+        933.5964410001907,
+        591.4861940000264
+      ],
+      "final_balances": [
+        4595598,
+        401218
+      ],
+      "full_nodes_cpu_s": 33.59,
+      "client_cpu_s": 124.569868889,
+      "nodes_rss_bytes_at_start": 396599296,
+      "nodes_rss_bytes_at_end": 397254656,
+      "start_finalized_height": 13,
+      "end_finalized_height": 19
+    },
+    {
+      "readers": 30000,
+      "height_served": 19,
+      "verified": 30000,
+      "errors": {},
+      "extra_requests": 0,
+      "sweep_seconds": 90.22805236799923,
+      "checked_messages_per_s": 332.49082976593166,
+      "certificate_bytes": 6142,
+      "message_p50_ms": 36.169541000617755,
+      "message_p95_ms": 70.24505600020348,
+      "tx_count": 6,
+      "tx_seconds": 4.934581075999631,
+      "tx_per_s": 1.2159086876051661,
+      "voter_ms": [
+        508.1564319998506,
+        441.4446089995181,
+        508.27957300043636,
+        584.1892509997706,
+        487.3265469996113,
+        395.9895090001737
+      ],
+      "all_replicas_ms": [
+        924.4812400002047,
+        770.5563299996356,
+        655.3541920002317,
+        937.0428709999032,
+        725.8504880001055,
+        709.2348520000087
+      ],
+      "final_balances": [
+        4594763,
+        401588
+      ],
+      "full_nodes_cpu_s": 86.94,
+      "client_cpu_s": 296.283292521,
+      "nodes_rss_bytes_at_start": 397254656,
+      "nodes_rss_bytes_at_end": 398172160,
+      "start_finalized_height": 19,
+      "end_finalized_height": 25
+    },
+    {
+      "readers": 100000,
+      "height_served": 25,
+      "verified": 100000,
+      "errors": {},
+      "extra_requests": 0,
+      "sweep_seconds": 337.0773441759993,
+      "checked_messages_per_s": 296.6678174246759,
+      "certificate_bytes": 6148,
+      "message_p50_ms": 43.30844500009334,
+      "message_p95_ms": 79.64143299977877,
+      "tx_count": 6,
+      "tx_seconds": 4.963039268999637,
+      "tx_per_s": 1.2089366363626164,
+      "voter_ms": [
+        629.0771859994493,
+        514.345012999911,
+        520.1620389998425,
+        636.3244020003549,
+        766.0960920002253,
+        493.2813780005745
+      ],
+      "all_replicas_ms": [
+        894.0393519997087,
+        922.7298850000807,
+        678.407641999911,
+        781.3420610000321,
+        766.0984900003314,
+        760.1095890004217
+      ],
+      "final_balances": [
+        4593910,
+        401940
+      ],
+      "full_nodes_cpu_s": 340.17,
+      "client_cpu_s": 1147.8894326939999,
+      "nodes_rss_bytes_at_start": 398172160,
+      "nodes_rss_bytes_at_end": 399482880,
+      "start_finalized_height": 25,
+      "end_finalized_height": 31
+    }
+  ],
+  "bootstrap_graph_blocks": 80
+}
