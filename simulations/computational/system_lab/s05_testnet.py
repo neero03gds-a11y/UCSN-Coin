@@ -25,6 +25,11 @@ def configure(args):
                   community="ws06-v2", profile_rates=[[1, 17]], exit_commission=node.payment.EXIT_COMMISSION)
     if getattr(args, "wallet_economy", False):
         policy["wallet_economy"] = node.payment.WALLET_ECONOMY
+    if getattr(args, "free_build", False):
+        policy["block_structure"] = node.payment.FREE_BUILD
+    if getattr(args, "shared_levy", False):
+        policy["wallet_economy"] = node.payment.WALLET_ECONOMY
+        policy["shared_levy"] = node.payment.SHARED_LEVY
     node.payment.check_policy(policy, scenario)
     config = dict(version=node.VERSION, genesis=scenario, voters=voters, payments=policy)
     with args.config.open("x", encoding="utf-8") as output:
@@ -53,7 +58,7 @@ async def compare(args):
             node.require(receipt["status"] == "finalized" and receipt["payment"] == expected
                          and receipt["height"] == witness["intent"]["height"] <= state["height"]
                          and (receipt["amount"], receipt["commission"], receipt["operations"], receipt["debit"])
-                         == (terms["amount"], terms["fee"], terms["ops"], terms["amount"]+terms["fee"]+terms["ops"]),
+                         == (terms["amount"], terms["fee"], terms["ops"], node.settlement.debit_amount(terms)),
                          "expected payment has no matching final receipt")
             receipts.append(receipt)
         _, end = await node.call(address, network, "status", expected_member=member)
@@ -77,6 +82,8 @@ def main(argv=None):
     config.add_argument("--anna", required=True)
     config.add_argument("--bela", required=True)
     config.add_argument("--wallet-economy", action="store_true", help="enable M02/M03 discount and certified economic view on a new network")
+    config.add_argument("--free-build", action="store_true", help="enable v3 adaptive block construction at genesis")
+    config.add_argument("--shared-levy", action="store_true", help="enable dual-approved 50/50 payments and economic views")
     check = sub.add_parser("compare")
     check.add_argument("--config", type=Path, required=True)
     check.add_argument("--connect", nargs=3, type=node.endpoint, required=True)

@@ -80,6 +80,7 @@ class EconomyState:
         self.buffer = 0
         self.seen = set()
         self.exited = set()
+        self.shared_levy = False
         self.sender_exit_commission = False
         self.rewards = None
         if indexed:
@@ -136,6 +137,12 @@ class EconomyState:
             require(miner < 3 and n % 3 == miner, "producer mismatch")
             result[n] = dict(tx=n, source=s, destination=d, amount=amount,
                              bps=bps, fee=fee(amount, bps), ops=ops)
+        intent = block.get("external_payment", {}).get("intent", {})
+        if "levy_split" in intent:
+            require(self.shared_levy and len(result) == 1, "shared payment requires enabled network")
+            order = next(iter(result.values()))
+            require(order["bps"] == 50, "invalid shared levy rate")
+            order["recipient_fee"] = order["fee"] - order["fee"] // 2
         return result
 
     def apply_step(self, block, outcomes, published, *, producers=None, members=(), profile_charge=None):
@@ -191,14 +198,15 @@ class EconomyState:
             if self.rewards:
                 self.rewards.settle(s)
                 self.rewards.settle(d)
-            event = transfer(self.wallets, s, d, None, now, a, r["bps"], r["ops"])
+            recipient_fee = r.get("recipient_fee", 0)
+            event = transfer(self.wallets, s, d, None, now, a, r["bps"], r["ops"], recipient_fee=recipient_fee)
             require(event.fulfilled is outcomes[n] and event.commission == r["fee"],
                     "certified result disagrees with economy")
             if event.fulfilled:
                 if self.rewards:
                     self.rewards.refresh(s, now)
                 delta[s] -= event.debit
-                delta[d] += a
+                delta[d] += a - recipient_fee
                 charged += event.commission
                 if event.operations:
                     funded_operations[n] = event.operations

@@ -10,7 +10,7 @@ class Active48Tests(unittest.TestCase):
         rows=[dict(hash="a",coord=[1,0,0],time_ms=1,parents=[]),dict(hash="b",coord=[0,1,0],time_ms=2,parents=[])]
         manifest={"network":"ucsn-v3-active48-research","genesis":"genesis"}
         producer=Rules(manifest,canonical); receiver=Rules(manifest,canonical)
-        for k,t in enumerate((1000,2000,3000),1):
+        for k,t in enumerate((1000,2000,3500),1):
             delays={r["hash"]:0 for r in rows}
             anchor=producer.tip
             block=build_block(anchor,rows,(0,0,0),t,delays,["tx-"+str(k)],k)
@@ -25,5 +25,5 @@ class Active48Tests(unittest.TestCase):
             self.assertEqual(producer.state.height,k)
             with self.assertRaises(ValueError):receiver.transition([payload],payload,t)
             rows.append(record(block))
-        self.assertNotEqual(producer.state.lanes["aux"].error_ticks,0)
+        self.assertEqual(producer.state.lanes["aux"].error_ticks, 3000)  # 500 ms late, six ticks/ms
 if __name__=="__main__": unittest.main()

@@ -23,10 +23,15 @@ class Replay:
         self.system = identity(scenario, "r2_v2")["system_address"]
         self.community = community.Registry() if "community" in self.policy else None
         self.engine = opening(scenario, variant="r2_v2")
+        self.engine.shared_levy = self.policy.get("shared_levy") == payment.SHARED_LEVY
         self.engine.sender_exit_commission = self.policy.get("exit_commission") == payment.EXIT_COMMISSION
         self.prev = anchor(scenario, "r2_v2")
         self.rules = work_profile(scenario, "r2_v2").Rules(identity(scenario, "r2_v2"), encode)
         self.blocks = list(initial_blocks("3D"))
+        self.free_builder = None
+        if self.policy.get("block_structure") == payment.FREE_BUILD:
+            from v3_native_geometry import FreeBuilder
+            self.free_builder = FreeBuilder(self.blocks)
         self.initial = len(self.blocks)
         self.masks = init_masks(self.blocks)
         self.known = set(range(self.initial))
@@ -34,7 +39,7 @@ class Replay:
         self.accepted = {n: self.known for n in range(3)}
         self.rng = {}
 
-    def derive(self, witness, *, payload=None, system=False, pool_db=None):
+    def derive(self, witness, *, payload=None, system=False, pool_db=None, build_at=None, build_mode=None):
         intent = witness["intent"]
 
         height = len(self.blocks) - self.initial + 1
@@ -66,10 +71,24 @@ class Replay:
         tick = now_ms // TICK_MS
         # The same committed prefix and signed instruction select the same R2-P9 parents on every peer.
         instruction = digest([settlement.NATIVE, self.prev, witness])
-        self.rng[miner] = Random(int(digest([settlement.NATIVE, self.prev, miner]), 16))
-        selection = select_light(self, miner, tick, self.index)
-        require(selection is not None, "no eligible R2 parents")
-        coord, parents, geometric, temporal = selection
+        if self.free_builder is None:
+            self.rng[miner] = Random(int(digest([settlement.NATIVE, self.prev, miner]), 16))
+            selection = select_light(self, miner, tick, self.index)
+            require(selection is not None, "no eligible R2 parents")
+            coord, parents, geometric, temporal = selection
+        else:
+            if payload is not None:
+                require(isinstance(payload, dict) and isinstance(payload.get("coord"), list),
+                        "missing v3 block coordinate")
+                build_at = payload["coord"]
+                build_mode = payload.get("requested_parent_mode")
+            coord, parents, geometric, temporal, mode = self.free_builder.select(
+                self.blocks, now_ms, instruction, build_at, build_mode)
+            if build_mode is not None:
+                content["requested_parent_mode"] = build_mode
+            content["parent_mode"] = mode
+            instruction = digest([payment.FREE_BUILD, instruction, mode, coord, now_ms,
+                                  [self.blocks[p].h.hex() for p in parents]])
         graph_block = make_block(self.blocks, now_ms / 1000, coord, parents, transactions, int(instruction, 16))
         candidate = dict(as_parent(graph_block), root=miner, geom=list(geometric), temp=list(temporal),
                          parent_hashes=[self.blocks[p].h.hex() for p in parents],
@@ -103,12 +122,14 @@ class Replay:
                 self.first_transfers = {**self.first_transfers, pair: evidence}
         self.rules.commit(body, self.prev)
         new_mask(self.blocks, self.masks, parents, graph_block.id)
+        if self.free_builder is not None:
+            self.free_builder.append(graph_block, now_ms)
         self.blocks.append(graph_block)
         self.known.add(graph_block.id)
         return body
 
 
-def build(scenario, owners, rows, witness, *, system=False, pool_db=None):
+def build(scenario, owners, rows, witness, *, system=False, pool_db=None, build_at=None, build_mode=None):
     # Rebuild from immutable committed rows in the mining thread. Never share a speculative replay.
     replay = Replay(scenario, owners)
     for _, root, raw in rows:
@@ -117,4 +138,4 @@ def build(scenario, owners, rows, witness, *, system=False, pool_db=None):
         replay.derive(prior["input"]["system_message" if is_system else "external_payment"],
                       payload=prior["payload"], system=is_system)
         require(replay.prev == root, "local producer history mismatch")
-    return replay.derive(witness, system=system, pool_db=pool_db)
+    return replay.derive(witness, system=system, pool_db=pool_db, build_at=build_at, build_mode=build_mode)

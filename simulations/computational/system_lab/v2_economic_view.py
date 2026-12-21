@@ -40,14 +40,29 @@ def views(engine, owners):
     return rows
 
 
+class ProofTree:
+    """Merkle levels for one immutable committed economic projection."""
+
+    def __init__(self, rows):
+        level = [digest([DOMAIN, "leaf", row]) for row in rows]
+        if not level:
+            raise ValueError("empty economic projection")
+        self.levels = [level]
+        while len(level) > 1:
+            level = [digest([DOMAIN, "branch", level[i], level[min(i + 1, len(level) - 1)]])
+                     for i in range(0, len(level), 2)]
+            self.levels.append(level)
+
+    def proof(self, index):
+        if not 0 <= index < len(self.levels[0]):
+            raise ValueError("unknown account")
+        path = []
+        for level in self.levels[:-1]:
+            sibling = min(index ^ 1, len(level) - 1)
+            path.append(["left" if sibling < index else "right", level[sibling]])
+            index //= 2
+        return dict(root=self.levels[-1][0], path=path)
+
+
 def proof(rows, index=0):
-    level = [digest([DOMAIN, "leaf", row]) for row in rows]
-    path = []
-    while len(level) > 1:
-        if len(level) % 2:
-            level = [*level, level[-1]]
-        sibling = index ^ 1
-        path.append(["left" if sibling < index else "right", level[sibling]])
-        level = [digest([DOMAIN, "branch", level[i], level[i+1]]) for i in range(0, len(level), 2)]
-        index //= 2
-    return dict(root=level[0], path=path)
+    return ProofTree(rows).proof(index)

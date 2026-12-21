@@ -50,10 +50,12 @@ class Standalone(unittest.TestCase):
         genesis = {k: v for k, v in self.scenario.items() if k != "blocks"}
         self.config.write_text(json.dumps(dict(version=v2.VERSION, genesis=genesis, voters=self.voters)))
 
-    def start(self, name, peers=(), port=0, *, runner=None, discover=False, pool_db=None):
+    def start(self, name, peers=(), port=0, *, runner=None, discover=False, pool_db=None, build_at=None, build_mode=None):
         entry = runner or [*CLI, "node"]
         proc = subprocess.Popen([*entry, "serve", "--dir", str(self.root / str(name)),
                                  "--config", str(self.config), "--listen", f"127.0.0.1:{port}",
+                                 *(["--build-mode", build_mode] if build_mode else []),
+                                 *(["--build-at", *map(str, build_at)] if build_at else []),
                                  *(["--discover"] if discover else []),
                                  *(["--pool-db", str(pool_db)] if pool_db else []),
                                  *[arg for p in peers for arg in ("--peer", f"127.0.0.1:{p}")]],
@@ -111,19 +113,57 @@ class Standalone(unittest.TestCase):
         self.run_pool_trial(True)
 
     def test_three_host_kit_roundtrip_and_compare_after_seed_restart(self):
+        self.kit_roundtrip()
+
+    def test_free_build_kit_roundtrip_and_compare_after_seed_restart(self):
+        self.kit_roundtrip("--free-build")
+
+    def test_free_build_explicit_modes_across_restarts(self):
+        keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+        anna, bela = map(v2.public, keys)
+        self.config = self.root / "geometry.json"
+        command("testnet", "config", "--config", self.config, "--voters", *self.voters,
+                "--anna", anna, "--bela", bela, "--free-build")
+        _, peer, _ = self.start(1)
+        for height, mode in enumerate(("2d", "3d", "4d", "free"), 1):
+            with self.subTest(mode=mode):
+                producer, port, _ = self.start(0, [peer], build_at=(0, 0, 0), build_mode=mode)
+                self.wait(port, height - 1)
+                witness = self.sign_payment(port, keys[0], 10000)
+                self.call(port, "submit", payment=witness)
+                state = self.wait(peer, height)
+                self.assertEqual(self.wait(port, height), state)
+                packet = self.call(peer, "get", requester=keys[0], height=height)
+                block = packet["body"]["payload"]
+                self.assertEqual(block["coord"], [0, 0, 0])
+                self.assertEqual(block["parent_mode"], mode)
+                self.assertEqual(block["requested_parent_mode"], mode)
+                self.assertEqual(len(set(block["parent_hashes"])), 2)
+                self.assertEqual(len(block["temp"]), int(mode == "4d"))
+                self.stop(producer)
+        _, reader, _ = self.start("mode-reader", [peer])
+        self.assertEqual(self.wait(reader, 4), state)
+
+    def kit_roundtrip(self, *geometry):
         keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
         anna, bela = map(v2.public, keys)
         self.config = self.root / "kit.json"
         setup = json.loads(command("testnet", "config", "--config", self.config, "--voters", *self.voters,
-                                   "--anna", anna, "--bela", bela))
-        seed, a, _ = self.start(0, discover=True)
-        _, b, _ = self.start(1, [a], discover=True)
+                                   "--anna", anna, "--bela", bela, *geometry))
+        position = (1000, -180, 400) if geometry else None
+        seed, a, _ = self.start(0, discover=True, build_at=position)
+        _, b, _ = self.start(1, [a], discover=True, build_at=position, build_mode="free" if geometry else None)
         _, c, _ = self.start(2, [a], discover=True)
         self.assertEqual(self.network, setup["network"])
         first = self.sign_payment(a, keys[0], 1000000)
         self.call(a, "submit", payment=first)
         for port in (a, b, c):
             self.wait(port, 1)
+        if geometry:
+            payload = self.call(a, "get", requester=keys[0], height=1)["body"]["payload"]
+            self.assertEqual(payload["parent_mode"], "free")
+            self.assertEqual(payload["coord"], list(position))
+            self.assertEqual(len(set(payload["parent_hashes"])), 2)
         self.stop(seed)
         back = self.sign_payment(b, keys[1], 250000, source=4, destination=3)
         self.call(b, "submit", payment=back)
@@ -131,6 +171,11 @@ class Standalone(unittest.TestCase):
         self.assertEqual(self.wait(b, 2), final)
         self.start(0, port=a)
         self.assertEqual(self.wait(a, 2), final)
+        if geometry:
+            second = self.call(a, "get", requester=keys[0], height=2)["body"]["payload"]
+            self.assertEqual(second["coord"], list(position))
+            self.assertEqual(second["requested_parent_mode"], "free")
+            self.assertNotEqual(second["h"], payload["h"])
         self.assertEqual(final["balances"][3:], [4244995, 748745])
         flags = []
         for n, order in enumerate((first, back)):
@@ -958,6 +1003,72 @@ v.main()
         self.wait(port, 1)
         self.assertEqual(self.call(peer, "payment-receipt", payment=witness), dict(pending, status="finalized"))
 
+    def test_shared_payment_and_reference(self):
+        self.check_shared_reference(1000200, 5000000, 2500, 2501)
+
+    def test_shared_thousand_ucsn_reference(self):
+        atom = 100_000_000
+        self.check_shared_reference(1000 * atom, 2000 * atom, 250_000_000, 250_000_000)
+
+    def check_shared_reference(self, amount, opening, sender_fee, recipient_fee):
+        keys = [v2.Ed25519PrivateKey.generate() for _ in range(2)]
+        anna, bela = map(v2.public, keys)
+        self.config = self.root / "shared.json"
+        command("testnet", "config", "--voters", *self.voters, "--anna", anna, "--bela", bela,
+                "--config", self.config, "--shared-levy", *getattr(self, "geometry_flags", ()))
+        config = json.loads(self.config.read_text())
+        config["genesis"]["opening"][3][1] = opening
+        self.config.write_text(json.dumps(config))
+        debit, credit = amount + sender_fee + 5, amount - recipient_fee
+        _, port, member = self.start(0)
+        quote = json.loads(command("node", "wallet-quote", "--connect", f"127.0.0.1:{port}",
+                                   "--node-key", member, "--network", self.network, "--sender", anna,
+                                   "--recipient", bela, "--shared", "--amount", amount))
+        self.assertEqual((quote["commission"], quote["sender_levy"], quote["recipient_levy"],
+                          quote["debit"], quote["credit"]), (sender_fee + recipient_fee, sender_fee, recipient_fee, debit, credit))
+        params = ["--network", self.network, "--amount", amount, "--ops", 5]
+        for n, label in enumerate(("anna", "bela")):
+            (self.root / label).write_bytes(keys[n].private_bytes_raw())
+        source = self.root / "review.json"
+        source.write_text(json.dumps(quote))
+        request = json.loads(command("node", "request-shared", "--key", self.root / "bela", "--input", source,
+                                     "--counterparty", anna, *params))
+        with self.assertRaises(ValueError):
+            self.call(port, "submit", payment=request)
+        self.assertEqual(self.call(port)["reserved"][3:], [0, 0])
+        source.write_text(json.dumps(request))
+        witness = json.loads(command("node", "approve-shared", "--key", self.root / "anna", "--input", source,
+                                     "--counterparty", bela, *params))
+        for changed in (dict(bps=25), dict(bps=125), dict(amount=amount+1)):
+            altered = deepcopy(witness)
+            altered["intent"].update(changed)
+            with self.assertRaises(ValueError):
+                self.call(port, "submit", payment=altered)
+        self.call(port, "submit", payment=witness)
+        _, peer, _ = self.start(1, [port])
+        final = self.wait(peer, 1)
+        self.assertEqual(self.wait(port, 1), final)
+        self.assertEqual(final["balances"][3:], [opening - quote["debit"], quote["credit"]])
+        _, reader, _ = self.start("shared-reader", [peer])
+        self.assertEqual(self.wait(reader, 1), final)
+        packet = self.call(reader, "get", requester=keys[0], height=1)
+        body = packet["body"]
+        phases = v2.settlement.statements(self.network, body, digest(body))
+        self.assertEqual(phases["hold"][-1], [3, debit])
+        self.assertEqual(phases["debit"][-1], [3, debit])
+        self.assertEqual(phases["credit"][-1], [4, credit])
+        self.assertTrue(v2.settlement.checked(packet["settlement"], phases, self.voters))
+        for address in (port, peer, reader):
+            receipt = self.call(address, "submit", payment=witness)
+            self.assertEqual((receipt["status"], receipt["sender_levy"], receipt["recipient_levy"],
+                              receipt["credit"], receipt["debit"]), ("finalized", sender_fee, recipient_fee, credit, debit))
+            self.assertEqual(self.call(address, "wallet-economy", owner=anna)["view"]["reference_outgoing_atoms"], amount)
+            self.assertEqual(self.call(address, "wallet-economy", owner=bela)["view"]["reference_incoming_atoms"], credit)
+
+    def test_free_build_shared_payment_and_reference(self):
+        self.geometry_flags = ("--free-build",)
+        self.test_shared_payment_and_reference()
+
     def test_wallet_economy_discount_and_finalized_proof(self):
         from fractions import Fraction
         from v2_economic_view import DOMAIN
@@ -1019,6 +1130,10 @@ v.main()
 
         genesis = check(pa, anna)
         self.assertFalse(genesis["eligible"])
+        quote_cli = json.loads(command("node", "wallet-quote", "--connect", f"127.0.0.1:{pa}",
+                                       "--network", self.network, "--node-key", self.voters[0],
+                                       "--sender", anna, "--recipient", bela, "--amount", 1000000, "--bps", 25))
+        self.assertEqual((quote_cli["bps"], quote_cli["commission"]), (25, 2500))
         self.assertEqual(genesis["reference_atoms"], 0)
         for bps in (0, 24, 26, 49, 10001, True):
             with self.assertRaises(ValueError):
@@ -1034,6 +1149,13 @@ v.main()
         for port in (pa, pb, pc):
             self.wait(port, 1)
         first = check(pa, anna)
+        checked = json.loads(command("node", "wallet-economy", "--connect", f"127.0.0.1:{pa}",
+                                     "--network", self.network, "--owner", anna, "--node-key", self.voters[0]))
+        self.assertEqual(checked["verification"], "verified-checkpoint")
+        changed = deepcopy(checked)
+        changed["view"]["reference_atoms"] += 1
+        with self.assertRaisesRegex(ValueError, "economy proof"):
+            v2.check_wallet_economy(changed, self.network, anna)
         self.assertEqual(first["reference_source"], "outgoing")
         self.assertEqual(first["reference_atoms"], 1000000)
         self.assertEqual(Fraction(*first["remaining_exclusion_seconds"]), 86400)
@@ -1110,6 +1232,21 @@ v.main()
         # Recover the stopped process without a network or a new client instruction.
         receiver, _, _ = self.start(1, port=pb)
         self.assertEqual(self.call(pb), held)
+        owner = v2.public(keys[4])
+        notice = self.call(pb, "incoming-notice", owner=owner, after=0)
+        self.assertEqual(notice["status"], "held")
+        self.assertEqual(notice["packet"]["body"]["input"]["external_payment"], w)
+        self.assertEqual(len(notice["packet"]["settlement"]["hold"]), 2)
+        self.assertEqual(self.call(pb, "incoming-notice", owner=v2.public(keys[3]), wait_ms=5)["status"], "idle")
+        v2.check_incoming_notice(notice, self.network, owner, 0)
+        with self.assertRaisesRegex(ValueError, "quorum"):
+            v2.check_incoming_notice(dict(notice, status="finalized"), self.network, owner, 0)
+        with self.assertRaisesRegex(ValueError, "recipient mismatch"):
+            v2.check_incoming_notice(notice, self.network, v2.public(keys[3]), 0)
+        incomplete = deepcopy(notice)
+        incomplete["packet"]["settlement"]["hold"].popitem()
+        with self.assertRaisesRegex(ValueError, "quorum"):
+            v2.check_incoming_notice(incomplete, self.network, owner, 0)
         proof = self.call(pb, "get", requester=keys[4], height=1)["settlement"]
         self.assertEqual([len(proof[k]) for k in v2.settlement.PHASES], [2, 0, 0])
         self.assertEqual(self.call(pb, "submit", payment=w), pending)
@@ -1134,6 +1271,10 @@ v.main()
         self.stop(reader)
         _, pr, _ = self.start("fresh-phases", port=pr)
         for port in (pa, pb, pc, pr):
+            notice = self.call(port, "incoming-notice", owner=owner, after=0)
+            self.assertEqual((notice["status"], notice["packet"]), ("finalized", packet))
+            v2.check_incoming_notice(notice, self.network, owner, 0)
+            self.assertEqual(self.call(port, "incoming-notice", owner=owner, after=1)["status"], "idle")
             for _ in range(2):
                 self.assertEqual(self.call(port, "submit", payment=w), dict(pending, status="finalized"))
             self.assertEqual(self.call(port, "submit", payment=competing)["status"], "not-included")

@@ -15,6 +15,12 @@ class CostTests(unittest.TestCase):
         p=select_cost(self.c,100,self.ps,self.d,time_weight=Fraction(1,2))
         self.assertTrue(validate_cost(self.c,100,list(reversed(self.ps)),self.d,p))
         self.assertFalse(validate_cost(self.c,100,self.ps,self.d,("free","a","b")))
+    def test_explicit_mode_must_have_eligible_parents(self):
+        self.assertIsNone(select_cost((100, 100, 100), 100, self.ps, self.d, required_mode="2d"))
+        self.assertIsNone(select_cost(self.c, 40000, self.ps, self.d, required_mode="4d"))
+        with self.assertRaisesRegex(ValueError, "unknown construction mode"):
+            select_cost(self.c, 100, self.ps, self.d, required_mode="unknown")
+
     def test_invalid_snapshot(self):
         with self.assertRaises(ValueError): select_cost(self.c,100,self.ps,{"a":0})
         with self.assertRaises(ValueError): select_cost(self.c,100,self.ps,self.d,time_weight=2)
