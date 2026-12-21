@@ -1,0 +1,234 @@
+{
+  "node_processes": 4,
+  "network": "7fa37a26217987b87ffc56d17bfb24ba90702ee584b1d7106bb2e75cb645b484",
+  "statements": [
+    {
+      "height": 1,
+      "checkpoint": "a9bb06e2e9ef38cfd4d31448144c612f96ad0833fdd9f6cb38e880a772fc341f",
+      "sender": {
+        "account": 3,
+        "as_of_seconds": [
+          1,
+          1
+        ],
+        "earned_atoms": 21558531,
+        "eligible": true,
+        "excluded_until_seconds": [
+          0,
+          1
+        ],
+        "fee_earned_atoms": 0,
+        "fee_paid_atoms": 0,
+        "fee_pending_atoms": 0,
+        "next_distribution_seconds": [
+          2592000,
+          1
+        ],
+        "owner": "0af714733e9ba70b4e10f67285483564b59573ba30a41f7486b2bd783e769d62",
+        "paid_atoms": 0,
+        "participating": true,
+        "pending_atoms": 21558531,
+        "reference_atoms": 1000,
+        "reference_incoming_atoms": 0,
+        "reference_outgoing_atoms": 1000,
+        "reference_period_seconds": [
+          86400,
+          1
+        ],
+        "reference_source": "outgoing",
+        "remaining_exclusion_seconds": [
+          0,
+          1
+        ]
+      },
+      "recipient": {
+        "account": 4,
+        "as_of_seconds": [
+          1,
+          1
+        ],
+        "earned_atoms": 21558531,
+        "eligible": false,
+        "excluded_until_seconds": [
+          0,
+          1
+        ],
+        "fee_earned_atoms": 0,
+        "fee_paid_atoms": 0,
+        "fee_pending_atoms": 0,
+        "next_distribution_seconds": [
+          2592000,
+          1
+        ],
+        "owner": "2f188d54a6f0e880dc91f41b769311008aa84aa1776980783b45141509650e39",
+        "paid_atoms": 0,
+        "participating": true,
+        "pending_atoms": 21558531,
+        "reference_atoms": 1000,
+        "reference_incoming_atoms": 1000,
+        "reference_outgoing_atoms": 0,
+        "reference_period_seconds": [
+          86400,
+          1
+        ],
+        "reference_source": "incoming",
+        "remaining_exclusion_seconds": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "height": 2,
+      "checkpoint": "c6addd818a0de920bd3796765a31b6b0f544bb4e6974ad0d58fa970d81c6ecb7",
+      "sender": {
+        "account": 3,
+        "as_of_seconds": [
+          2,
+          1
+        ],
+        "earned_atoms": 43117063,
+        "eligible": true,
+        "excluded_until_seconds": [
+          0,
+          1
+        ],
+        "fee_earned_atoms": 0,
+        "fee_paid_atoms": 0,
+        "fee_pending_atoms": 0,
+        "next_distribution_seconds": [
+          2592000,
+          1
+        ],
+        "owner": "0af714733e9ba70b4e10f67285483564b59573ba30a41f7486b2bd783e769d62",
+        "paid_atoms": 0,
+        "participating": true,
+        "pending_atoms": 43117063,
+        "reference_atoms": 2000,
+        "reference_incoming_atoms": 0,
+        "reference_outgoing_atoms": 2000,
+        "reference_period_seconds": [
+          86400,
+          1
+        ],
+        "reference_source": "outgoing",
+        "remaining_exclusion_seconds": [
+          0,
+          1
+        ]
+      },
+      "recipient": {
+        "account": 4,
+        "as_of_seconds": [
+          2,
+          1
+        ],
+        "earned_atoms": 43117063,
+        "eligible": false,
+        "excluded_until_seconds": [
+          0,
+          1
+        ],
+        "fee_earned_atoms": 0,
+        "fee_paid_atoms": 0,
+        "fee_pending_atoms": 0,
+        "next_distribution_seconds": [
+          2592000,
+          1
+        ],
+        "owner": "2f188d54a6f0e880dc91f41b769311008aa84aa1776980783b45141509650e39",
+        "paid_atoms": 0,
+        "participating": true,
+        "pending_atoms": 43117063,
+        "reference_atoms": 1997,
+        "reference_incoming_atoms": 1997,
+        "reference_outgoing_atoms": 0,
+        "reference_period_seconds": [
+          86400,
+          1
+        ],
+        "reference_source": "incoming",
+        "remaining_exclusion_seconds": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "height": 3,
+      "checkpoint": "f420e184ad43d9644e85313e43d7a148cfc7a67739d632f05b2359a517c0e12a",
+      "sender": {
+        "account": 3,
+        "as_of_seconds": [
+          3,
+          1
+        ],
+        "earned_atoms": 64675595,
+        "eligible": false,
+        "excluded_until_seconds": [
+          28803,
+          1
+        ],
+        "fee_earned_atoms": 0,
+        "fee_paid_atoms": 0,
+        "fee_pending_atoms": 0,
+        "next_distribution_seconds": [
+          2592000,
+          1
+        ],
+        "owner": "0af714733e9ba70b4e10f67285483564b59573ba30a41f7486b2bd783e769d62",
+        "paid_atoms": 0,
+        "participating": true,
+        "pending_atoms": 64675595,
+        "reference_atoms": 3000,
+        "reference_incoming_atoms": 0,
+        "reference_outgoing_atoms": 3000,
+        "reference_period_seconds": [
+          86400,
+          1
+        ],
+        "reference_source": "outgoing",
+        "remaining_exclusion_seconds": [
+          28800,
+          1
+        ]
+      },
+      "recipient": {
+        "account": 4,
+        "as_of_seconds": [
+          3,
+          1
+        ],
+        "earned_atoms": 64675595,
+        "eligible": false,
+        "excluded_until_seconds": [
+          0,
+          1
+        ],
+        "fee_earned_atoms": 0,
+        "fee_paid_atoms": 0,
+        "fee_pending_atoms": 0,
+        "next_distribution_seconds": [
+          2592000,
+          1
+        ],
+        "owner": "2f188d54a6f0e880dc91f41b769311008aa84aa1776980783b45141509650e39",
+        "paid_atoms": 0,
+        "participating": true,
+        "pending_atoms": 64675595,
+        "reference_atoms": 2997,
+        "reference_incoming_atoms": 2997,
+        "reference_outgoing_atoms": 0,
+        "reference_period_seconds": [
+          86400,
+          1
+        ],
+        "reference_source": "incoming",
+        "remaining_exclusion_seconds": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

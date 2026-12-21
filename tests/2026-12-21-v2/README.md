@@ -1,5 +1,7 @@
 # S05 v2 · 1 000–100 000 aláíró olvasó
 
+[Igazolt gazdasági adatok a Cake-ben · két tárca, négy node, három lezárás](cake-gazdasagi-kimutatas.md)
+
 [Késői Q18-testvérblokk befogadása a következő natív lezárásban · két négynode-os próba](q18-kesoi-testverblokk.md)
 
 [Natív Q18 blokkpár · négy külön node-on ellenőrzött jutalmak és egyszeri utalás](q18-nativ-blokkpar.md)

@@ -24,7 +24,7 @@ A hiányzó és az érvénytelen fogadói aláírást a tárca elutasította. A 
 
 | Terület | Igazolt rész | Fennmaradó feladat |
 |---|---|---|
-| Cake gazdasági adatok | V2 gazdasági igazolás és CLI-ellenőrzés. A Cake lekéri a részvételt. | A referenciaforgalom, a kizárási idő, a jogosultság, valamint a megszerzett, kifizetett és függő járandóságok igazolásának ellenőrzése és kijelzése a tárcában. |
+| Cake gazdasági adatok | [Cake-ben ellenőrzött referenciaforgalom, jogosultság, kizárás és járandóságok](cake-gazdasagi-kimutatas.md). | Teljes 30 napos kifizetési ciklus és natív csomagpróba. |
 | Cake üzenetek, QR, időzítés | Foglalási és végleges jóváírási bizonyíték a node-ban. Végleges nyugta és egyenleg a Cake-ben. | Címzetti foglalási értesítés a Cake-ben, QR-beolvasás a küldéshez, időzített megbízás és visszavonás. |
 | V2 blokképítés | Két külön bányász azonos koordinátájú blokkjának együttes befogadása, mindkét alapjutalom és az átfedő utalás egyszeri könyvelése igazolt az önálló v2 node-on. [Négyfolyamatos próba](q18-nativ-blokkpar.md) | A szavazás után érkező testvérblokkot a következő lezárásban [külön négy node-on ellenőriztük](q18-kesoi-testverblokk.md). Az ablak egy lezárás. A szabad blokképítés a v3 feladata. |
 | Útvonal és szakadás | Kilenc helyi node, ötugrásos út. A fogadóoldali leválasztás 18 esetében helyreállás után az utalás teljesült. A 100 000-es próbában az olvasói identitások száma volt 100 000. | Adaptív útvonal és gyorskapcsolatok tényleges építése és bontása terhelt, külön gépeken futó node-ok között. Ötugrásos végponti mérés, amikor a foglalás után a szavazói többség is megszűnik. |
