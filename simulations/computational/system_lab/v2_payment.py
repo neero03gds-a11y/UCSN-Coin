@@ -18,6 +18,7 @@ DOMAIN = "UCSN-S05-external-payment-v1"
 FIELDS = {"network", "prev", "height", "producer", "source", "destination", "amount", "bps", "ops", "nonce"}
 PROFILE = "q15-active48-v2-lab-v1"
 EXIT_COMMISSION = "sender-participation-v1"
+RECEIVER_REQUESTS = "until-held-v2"
 Q18 = "q18-same-checkpoint-v1"
 Q18_LATE = "q18-next-checkpoint-v1"
 SHARED_LEVY = "gross-half-50bps-v1"
@@ -25,9 +26,12 @@ WALLET_ECONOMY = "m02-m03-proof-v1"
 
 
 def check_policy(policy, scenario):
-    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community", "profile_rates", "exit_commission", "wallet_economy", "shared_levy", "q18", "q18_late"}
+    require(isinstance(policy, dict) and {"owners", "ops"} <= set(policy) <= {"owners", "ops", "settlement", "community", "profile_rates", "exit_commission", "wallet_economy", "shared_levy", "q18", "q18_late", "receiver_requests"}
             and policy.get("settlement", settlement.LEGACY) in (settlement.LEGACY, settlement.NATIVE)
             and uint(policy["ops"]) and policy["ops"] < 2**64, "invalid payment policy")
+    if "receiver_requests" in policy:
+        require(policy.get("settlement") == settlement.NATIVE and policy["receiver_requests"] == RECEIVER_REQUESTS,
+                "invalid receiver request policy")
     if "q18_late" in policy:
         require(policy.get("q18") == Q18 and policy["q18_late"] == Q18_LATE, "invalid late Q18 policy")
     if "q18" in policy:
@@ -88,6 +92,10 @@ class Owner:
             require(self.policy.get("shared_levy") == SHARED_LEVY == i["levy_split"] and i["bps"] == 50,
                     "shared levy disabled or invalid terms")
         shape = FIELDS | ({"levy_split"} if shared else set())
+        if "receiver_request" in i:
+            require(not shared and self.policy.get("receiver_requests") == RECEIVER_REQUESTS
+                    and i["receiver_request"] == i["nonce"], "invalid receiver request")
+            shape.add("receiver_request")
         keyed = set(i) == shape | {"source_key", "destination_key"}
         require((not shared and set(i) == FIELDS) or (keyed and self.policy.get("settlement") == settlement.NATIVE),
                 "invalid signed payment fields")
