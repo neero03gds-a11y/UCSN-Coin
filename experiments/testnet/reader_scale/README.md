@@ -1,5 +1,15 @@
 # S05 v2 · 1 000–100 000 aláíró olvasó
 
+## 2026. december 21. · Forgatható 3D ábra és végleges nyugtaidők
+
+[A térbeli ábra megnyitása böngészőben a letöltés után](ucsn-v2-3d-2026-12-21.html?raw=1) · [Dátumozott mérési jegyzőkönyv és az egyes utalások teljesítési ideje](2026-12-21-meres.md).
+
+[![A v2 blokkgráfja és a külön útvonalpróba](terkep-elozetes.webp)](ucsn-v2-3d-2026-12-21.html?raw=1)
+
+A végponti próbában külön mérjük, hogy a két legtávolabbi pont között mikor kap a címzett foglalási üzenetet és végleges jóváírást. [Ötugrásos próba, 48 utalás egyedi időadataival](diameter-results.json).
+
+## Első olvasóterhelési alapmérés
+
 A mérésben kilenc önálló S05 v2 folyamat futott ugyanazon a Linux-gépen. A három szavazó kapcsolódott egymáshoz. Mindhárom szavazóhoz egy tartós adatbázisú olvasó node, majd mindegyik ilyen node-hoz egy további olvasó node csatlakozott. A hat teljes olvasó node saját maga ellenőrizte és naplózta a blokkokat. A v2 forrása [fbb1ece](https://github.com/neero03gds-a11y/UCSN-Coin/commit/fbb1ecef6ac47855f469be2dae627572f395dea7).
 
 | Külön olvasók | Teljes node | Lezárt magasság (eleje → vége) | Gráfblokkok a végén | Utalás/mp | Ellenőrzött üzenet/mp | Üzenet p95 | Teljes kör | Utalás a 9 node-ig, medián |

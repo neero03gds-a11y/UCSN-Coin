@@ -109,7 +109,49 @@ def client(pipe, done, leaves, network, binding, voters):
         pipe.send(dict(fatal=repr(exc)))
 
 
-async def main(output, sizes):
+async def export_graph(path, endpoints, network, requester, height, bootstrap):
+    blocks = [dict(id=b.id, coord=list(b.coord), parents=list(b.parents), hash=b.h.hex())
+              for b in bootstrap]
+    for h in range(1, height + 1):
+        packets = await asyncio.gather(*(rpc(ep, network, "get", requester=requester, height=h)
+                                         for ep in endpoints))
+        body = packets[0]["body"]
+        assert body["height"] == h and all(p["body"] == body for p in packets)
+        payload = body["payload"]
+        assert payload["k"] == len(blocks)
+        assert [blocks[i]["hash"] for i in payload["parents"]] == payload["parent_hashes"]
+        blocks.append(dict(id=payload["k"], coord=payload["coord"], parents=payload["parents"],
+                           geom=payload["geom"], temp=payload["temp"], hash=payload["h"]))
+    path.write_text(json.dumps(dict(checked_nodes=len(endpoints), bootstrap=len(bootstrap),
+                                    height=height, blocks=blocks), separators=(",", ":")) + "\n")
+
+
+async def watch_recipient(endpoint, network, owner, height, witness):
+    held_at = None
+    async with asyncio.timeout(60):
+        while True:
+            notice = await rpc(endpoint, network, "incoming-notice", owner=owner, after=height-1, wait_ms=5000)
+            v2.check_incoming_notice(notice, network, owner, height-1)
+            if notice["status"] != "idle":
+                assert notice["packet"]["body"]["input"]["external_payment"] == witness
+                timestamp = monotonic()
+                if notice["status"] == "finalized":
+                    return held_at, timestamp
+                if held_at is None:
+                    held_at = timestamp
+                await asyncio.sleep(.01)
+
+
+def diameter_topology():
+    import networkx as nx
+    peers = [[], [0], [0, 1], [1], [3], [4], [5], [1], [1]]
+    graph = nx.Graph((a, b) for a, origins in enumerate(peers) for b in origins)
+    path = nx.shortest_path(graph, 0, 6)
+    assert len(path) - 1 == nx.diameter(graph) == 5
+    return peers, path
+
+
+async def main(output, sizes, graph_output=None, diameter=False):
     procs, endpoints = [], []
     clients, pipes = [], []
     ctx = mp.get_context("spawn")
@@ -129,6 +171,12 @@ async def main(output, sizes):
         network = v2.digest(binding)
         expected = [5000000, 0]
         polls = .05
+        trace = base / "arrival.jsonl"
+        parent_lists = [list(range(i)) if i < 3 else [i-3] for i in range(9)]
+        if diameter:
+            parent_lists, path = diameter_topology()
+        samples = []
+        tx_count = 24 if diameter else 6
 
         async def transfer(height):
             who = (height + 1) % 2
@@ -144,6 +192,10 @@ async def main(output, sizes):
                 intent["levy_split"] = v2.payment.SHARED_LEVY
                 witness["recipient_sig"] = v2.signature(owners[1-who], [v2.payment.SHARED_LEVY,"recipient",intent])
             witness["sig"] = v2.signature(owners[who], [v2.payment.DOMAIN, intent])
+            if diameter:
+                watcher = asyncio.create_task(watch_recipient(endpoints[6], network, dst, height, witness))
+                # Begin the receiver's long poll before releasing the signed transaction.
+                await asyncio.sleep(.02)
             started = monotonic()
             await rpc(endpoints[0], network, "submit", payment=witness)
             voter_at = None
@@ -166,13 +218,27 @@ async def main(output, sizes):
             receipts = await asyncio.gather(*(rpc(ep, network, "payment-receipt", payment=witness) for ep in endpoints))
             assert receipts.count(receipts[0]) == len(receipts) and receipts[0]["status"] == "finalized"
             assert receipts[0]["debit"] == amount + fee - share + 5 and receipts[0]["checkpoint"] == states[0]["checkpoint"]
-            return (height, states[0]["checkpoint"], dst), (voter_at-started)*1000, (end-started)*1000
+            receipts_at = monotonic()
+            if diameter:
+                held, final = await watcher
+                events = [json.loads(line) for line in trace.read_text().splitlines()]
+                ms = {kind: (stamp-started)*1000 for h, kind, stamp in events if h == height}
+                proof = min(ms[k] for k in ("separate", "bundled") if k in ms)
+                assert 0 < proof <= ms["credited"] <= (final-started)*1000
+                samples.append(dict(height=height, hold_proof_at_node_ms=proof,
+                                    first_hold_bundled="separate" not in ms, credited_at_node_ms=ms["credited"],
+                                    held_notice_verified_ms=None if held is None else (held-started)*1000,
+                                    final_notice_verified_ms=(final-started)*1000))
+            return (height, states[0]["checkpoint"], dst), (voter_at-started)*1000, (end-started)*1000, (receipts_at-started)*1000
 
         try:
-            # Three voters connected in a triangle, then two tiers of three persistent read replicas.
+            # Start configured peers before the nodes that follow them.
             for i in range(9):
-                peers = list(range(i)) if i < 3 else [i-3]
-                process = await asyncio.create_subprocess_exec(*cli, "node", "serve", "--dir", str(base/str(i)),
+                peers = parent_lists[i]
+                server = [*cli, "node", "serve"]
+                if diameter and i == 6:
+                    server = [sys.executable, "-B", str(Path(__file__).with_name("arrival_probe.py")), str(trace)]
+                process = await asyncio.create_subprocess_exec(*server, "--dir", str(base/str(i)),
                                     "--config", str(config), "--listen", "127.0.0.1:0",
                                     *(arg for j in peers for arg in ("--peer", f"127.0.0.1:{endpoints[j][0]}")),
                                     stdout=asyncio.subprocess.PIPE)
@@ -187,12 +253,15 @@ async def main(output, sizes):
                 child.close()
                 clients.append(p)
                 pipes.append(parent)
-            info, _, _ = await transfer(1)
+            info, _, _, _ = await transfer(1)
             from adaptive_sim import initial_blocks
             report = dict(bootstrap_graph_blocks=len(initial_blocks("3D")), revision=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip(),
                           platform=platform.platform(), python=sys.version.split()[0], full_nodes=len(procs),
                           voters=3, workers=WORKERS, lanes_per_worker=LANES, stages=[])
+            if diameter:
+                report.update(peer_lists=parent_lists, diameter_hops=len(path)-1, measured_path=path)
             for size in sizes:
+                samples.clear()
                 done.clear()
                 for i, pipe in enumerate(pipes):
                     pipe.send(((size + WORKERS - 1 - i)//WORKERS, info))
@@ -204,12 +273,13 @@ async def main(output, sizes):
                 started = monotonic()
                 for pipe in pipes:
                     pipe.send("go")
-                tx_voter, tx_replica = [], []
+                tx_voter, tx_replica, tx_receipts = [], [], []
                 start_height = info[0]
-                for height in range(start_height+1, start_height+7):
-                    info, v, r = await transfer(height)
+                for height in range(start_height+1, start_height+tx_count+1):
+                    info, v, r, receipt_ms = await transfer(height)
                     tx_voter.append(v)
                     tx_replica.append(r)
+                    tx_receipts.append(receipt_ms)
                 tx_time = monotonic()-started
                 done.set()
                 results = await asyncio.gather(*(asyncio.to_thread(pipe.recv) for pipe in pipes))
@@ -223,15 +293,19 @@ async def main(output, sizes):
                            extra_requests=sum(r["extra"] for r in results), sweep_seconds=coverage,
                            checked_messages_per_s=len(latency)/coverage, certificate_bytes=cert_bytes,
                            message_p50_ms=statistics.median(latency), message_p95_ms=percentile(latency,.95),
-                           tx_count=6, tx_seconds=tx_time, tx_per_s=6/tx_time,
-                           voter_ms=tx_voter, all_replicas_ms=tx_replica, final_balances=list(expected),
+                           tx_count=tx_count, tx_seconds=tx_time, tx_per_s=tx_count/tx_time,
+                           voter_ms=tx_voter, all_replicas_ms=tx_replica, all_receipts_ms=tx_receipts, final_balances=list(expected),
                            full_nodes_cpu_s=cpu1-cpu0, client_cpu_s=sum(r["cpu"] for r in results),
                            nodes_rss_bytes_at_start=rss0,nodes_rss_bytes_at_end=rss1)
+                if diameter:
+                    row["arrivals"] = list(samples)
                 report["stages"].append(row)
                 output.write_text(json.dumps(report,indent=2)+"\n")
                 print(json.dumps({k:row[k] for k in ("readers","verified","errors","sweep_seconds","tx_per_s","message_p95_ms")}),flush=True)
                 if errors or len(latency) != size:
                     raise RuntimeError("incomplete or invalid delivery")
+            if graph_output:
+                await export_graph(graph_output, endpoints, network, owners[0], info[0], initial_blocks("3D"))
         finally:
             done.set()
             for p in clients:
@@ -250,5 +324,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--graph-output", type=Path, help="Export matching finalized geometry after timing")
+    parser.add_argument("--diameter", action="store_true", help="Measure the farthest sender and recipient under load")
     args = parser.parse_args()
-    asyncio.run(main(args.output, (100,) if args.smoke else SIZES))
+    sizes = (100,) if args.smoke else ((30000, 100000) if args.diameter else SIZES)
+    asyncio.run(main(args.output, sizes, args.graph_output, args.diameter))
