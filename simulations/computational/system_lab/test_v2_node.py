@@ -1081,6 +1081,10 @@ v.main()
 
         genesis = check(pa, anna)
         self.assertFalse(genesis["eligible"])
+        quote_cli = json.loads(command("node", "wallet-quote", "--connect", f"127.0.0.1:{pa}",
+                                       "--network", self.network, "--node-key", self.voters[0],
+                                       "--sender", anna, "--recipient", bela, "--amount", 1000000, "--bps", 25))
+        self.assertEqual((quote_cli["bps"], quote_cli["commission"]), (25, 2500))
         self.assertEqual(genesis["reference_atoms"], 0)
         for bps in (0, 24, 26, 49, 10001, True):
             with self.assertRaises(ValueError):
@@ -1096,6 +1100,13 @@ v.main()
         for port in (pa, pb, pc):
             self.wait(port, 1)
         first = check(pa, anna)
+        checked = json.loads(command("node", "wallet-economy", "--connect", f"127.0.0.1:{pa}",
+                                     "--network", self.network, "--owner", anna, "--node-key", self.voters[0]))
+        self.assertEqual(checked["verification"], "verified-checkpoint")
+        changed = deepcopy(checked)
+        changed["view"]["reference_atoms"] += 1
+        with self.assertRaisesRegex(ValueError, "economy proof"):
+            v2.check_wallet_economy(changed, self.network, anna)
         self.assertEqual(first["reference_source"], "outgoing")
         self.assertEqual(first["reference_atoms"], 1000000)
         self.assertEqual(Fraction(*first["remaining_exclusion_seconds"]), 86400)
@@ -1178,6 +1189,15 @@ v.main()
         self.assertEqual(notice["packet"]["body"]["input"]["external_payment"], w)
         self.assertEqual(len(notice["packet"]["settlement"]["hold"]), 2)
         self.assertEqual(self.call(pb, "incoming-notice", owner=v2.public(keys[3]), wait_ms=5)["status"], "idle")
+        v2.check_incoming_notice(notice, self.network, owner, 0)
+        with self.assertRaisesRegex(ValueError, "quorum"):
+            v2.check_incoming_notice(dict(notice, status="finalized"), self.network, owner, 0)
+        with self.assertRaisesRegex(ValueError, "recipient mismatch"):
+            v2.check_incoming_notice(notice, self.network, v2.public(keys[3]), 0)
+        incomplete = deepcopy(notice)
+        incomplete["packet"]["settlement"]["hold"].popitem()
+        with self.assertRaisesRegex(ValueError, "quorum"):
+            v2.check_incoming_notice(incomplete, self.network, owner, 0)
         proof = self.call(pb, "get", requester=keys[4], height=1)["settlement"]
         self.assertEqual([len(proof[k]) for k in v2.settlement.PHASES], [2, 0, 0])
         self.assertEqual(self.call(pb, "submit", payment=w), pending)
@@ -1204,6 +1224,7 @@ v.main()
         for port in (pa, pb, pc, pr):
             notice = self.call(port, "incoming-notice", owner=owner, after=0)
             self.assertEqual((notice["status"], notice["packet"]), ("finalized", packet))
+            v2.check_incoming_notice(notice, self.network, owner, 0)
             self.assertEqual(self.call(port, "incoming-notice", owner=owner, after=1)["status"], "idle")
             for _ in range(2):
                 self.assertEqual(self.call(port, "submit", payment=w), dict(pending, status="finalized"))

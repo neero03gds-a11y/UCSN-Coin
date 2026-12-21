@@ -291,3 +291,7 @@ A `testnet config --shared-levy` új tesztgenezist hoz létre, amely a hiteles g
 4. A címzett az elszámolással párhuzamosan hívhatja a `node incoming-notice --owner B --after H --wait-ms 5000 --connect HOST:PORT --network ID --node-key NODE` parancsot. A `held` tétel igazolt foglalás. A kurzor csak `finalized` esetén lép az adott magasságra. Visszacsatlakozáskor ugyanaz a kurzor használható. A válasz az ellenőrizhető szavazatokat, a blokkot és az elszámolási bizonyítékot tartalmazza.
 
 A helyi TCP-tesztben 1 000 200 atom bruttó összegből 5001 atom jutalék adódik, ebből 2500 a küldőé és 2501 a fogadóé. Öt atom U-val a terhelés 1 002 705, a jóváírás 997 699. A két referencia 1 000 200 és 997 699. Ez csomóponti és parancssori támogatás; a Cake alkalmazás képernyői külön integrációt igényelnek.
+
+A fogadó CLI a saját hálózatazonosítójához köti a szavazókulcsokat, ellenőrzi a címzettet és az aláírt összegeket. Foglalás kijelzéséhez két foglalási szavazat, végleges jóváíráshoz mindhárom lépéshez külön két szavazat szükséges.
+
+A kedvezményes ajánlat parancssori kapcsolója `wallet-quote --bps 25`. A `wallet-economy` kliens ellenőrzi a hálózathoz kötött szavazókat, a fizetési tanúsítványt és a tárca adatainak bizonyítási útját. Lezárt blokk esetén `verified-checkpoint`, a még blokk nélküli induló nézetnél `genesis-node-report` az eredmény. A 10 000 szintetikus rekordos helyi próbában mind a 10 000 bizonyítási út 14 lépésben visszaadta a közös gyökeret.

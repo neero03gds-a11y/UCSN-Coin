@@ -83,6 +83,68 @@ def network_binding(scenario, voters, policy):
     return binding
 
 
+def check_incoming_notice(reply, network, owner, after):
+    """Check settlement attestations against the wallet's pinned network and intended account."""
+    status, packet, height = reply["status"], reply["packet"], reply["height"]
+    require(type(height) is int and height >= after, "invalid notice height")
+    if status == "idle":
+        require(packet is None, "unexpected idle notice packet")
+        return
+    binding = reply["binding"]
+    require(digest(binding) == network and len(binding) == 5 and binding[0] == VERSION
+            and binding[3] == payment.DOMAIN, "wrong notice network binding")
+    voters, policy = binding[2], binding[4]
+    require(status in ("held", "finalized") and height > after and policy["settlement"] == settlement.NATIVE,
+            "invalid notice state")
+    body = packet["body"]
+    require(body["height"] == height and body["profile"] == settlement.NATIVE, "wrong notice block")
+    witness = body["input"]["external_payment"]
+    source = witness["intent"]["source"]
+    signed = payment.Owner(policy["owners"][source], network, policy, source).check(witness)
+    require(signed == body["payload"]["payment"] and policy["owners"][signed["destination"]] == owner,
+            "notice payment or recipient mismatch")
+    messages = settlement.statements(network, body, digest(body))
+    evidence = packet["settlement"]
+    final = settlement.checked(evidence, messages, voters)
+    require(len(evidence.get("hold", {})) >= 2 and final == (status == "finalized"),
+            "notice lacks the claimed settlement quorum")
+
+
+def check_wallet_economy(reply, network, owner):
+    binding, view = reply["binding"], reply["view"]
+    require(reply["network"] == network == digest(binding) and binding[4].get("wallet_economy") == payment.WALLET_ECONOMY,
+            "wrong wallet economy network")
+    owners = binding[4]["owners"]
+    require(view["owner"] == owner and view["account"] == owners.index(owner), "wrong wallet economy owner")
+    height, certificate = reply["height"], reply["certificate"]
+    require(type(height) is int and height >= 0, "invalid wallet economy height")
+    if height == 0:
+        require(certificate is None, "unexpected genesis certificate")
+        return "genesis-node-report"
+    packet = decode(base64.b64decode(certificate, validate=True))
+    body, votes = packet["body"], packet["votes"]
+    root = digest(body)
+    require(root == reply["checkpoint"] and height == body["height"]
+            and body["profile"] == settlement.NATIVE, "wrong wallet economy checkpoint")
+    roster = binding[2]
+    require(2 <= len(votes) <= 3 and len({v["member"] for v in votes}) == len(votes),
+            "missing wallet economy voting quorum")
+    for vote in votes:
+        rounds.check(vote, roster, network, root, body)
+        require(vote["round"] == votes[0]["round"] and vote.get("split") == votes[0].get("split"),
+                "inconsistent wallet economy ballots")
+    if "external_payment" in body["input"]:
+        require(settlement.checked(packet["settlement"], settlement.statements(network, body, root), roster),
+                "incomplete payment certificate")
+    leaf = digest([economic.DOMAIN, "leaf", view])
+    for side, other in reply["proof"]["path"]:
+        require(side in ("left", "right"), "invalid economy proof direction")
+        pair = (other, leaf) if side == "left" else (leaf, other)
+        leaf = digest([economic.DOMAIN, "branch", *pair])
+    require(leaf == reply["proof"]["root"] == body["economic_root"], "invalid wallet economy proof")
+    return "verified-checkpoint"
+
+
 class Node:
     def __init__(self, directory, config, stack):
         self.key = local_key(directory)
@@ -515,10 +577,10 @@ class Node:
             pos = bisect_right(heights, after)
             if pos < len(heights):
                 height = heights[pos]
-                return dict(status="finalized", height=height, packet=self.packet(height))
+                return dict(status="finalized", height=height, packet=self.packet(height), binding=self.binding)
             held = self.held_payment()
             if held and held["destination"] == account:
-                return dict(status="held", height=self.height + 1, packet=self.packet(self.height + 1))
+                return dict(status="held", height=self.height + 1, packet=self.packet(self.height + 1), binding=self.binding)
             remaining = deadline - asyncio.get_running_loop().time()
             if remaining <= 0:
                 return dict(status="idle", height=self.height, packet=None)
@@ -943,6 +1005,7 @@ def main(argv=None):
             cmd.add_argument("--recipient", required=True)
             cmd.add_argument("--amount", type=int, required=True)
             cmd.add_argument("--shared", action="store_true")
+            cmd.add_argument("--bps", type=int, help="community levy in basis points (25 for a discounted transfer)")
             cmd.add_argument("--node-key", required=True)
         if action == "incoming-notice":
             cmd.add_argument("--after", type=int, default=0)
@@ -1014,6 +1077,8 @@ def main(argv=None):
             fields["owner"] = args.owner
         if args.action == "wallet-quote":
             fields.update(sender=args.sender, recipient=args.recipient, amount=args.amount)
+            if args.bps is not None:
+                fields["bps"] = args.bps
             if args.shared:
                 fields["levy_split"] = payment.SHARED_LEVY
         if args.action == "incoming-notice":
@@ -1034,4 +1099,8 @@ def main(argv=None):
         member, data = asyncio.run(call(args.connect, args.network, args.action, **fields))
         if args.action in ("wallet-quote", "incoming-notice", "wallet-balance", "wallet-economy", "prior-transfer", "incoming-transfers", "outgoing-transfers") and args.node_key:
             require(member == args.node_key, "unexpected responding node")
+        if args.action == "incoming-notice":
+            check_incoming_notice(data, args.network, args.owner, args.after)
+        if args.action == "wallet-economy":
+            data["verification"] = check_wallet_economy(data, args.network, args.owner)
         print(json.dumps(dict(node=member, **data)))

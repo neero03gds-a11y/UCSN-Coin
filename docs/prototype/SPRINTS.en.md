@@ -2,6 +2,8 @@
 
 **2026-12-21 · S05.** The [S05 node](S05_NODE.en.md) supports the 0.5% shared levy and incoming hold notice. Remaining work includes Cake integration, native sibling block admission, M04 reporting privacy and physical M10 cost measurements.
 
+**December 21 verification.** Three local S05 nodes agreed on receipts, debits and credits for dual-approved payments in the 0.5% example and with an odd levy atom. The receiving CLI verifies hold and credit attestations. The discounted payment, exclusion and wallet economy evidence passed the restart scenario. All ten Q18 fee and recovery lab cases passed. Same-height sibling admission in the standalone node, adaptive routing under load, M04 reporting privacy, physical M10/S07 costs and the complete Cake trial remain open. [Commands and examples](S05_NODE.en.md)
+
 **Wallet update · 15 December 2026.** [W ↔ S ↔ Q](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/docs/en/10_WALLET_INTEGRATION.md) · [W03.7](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w03-7) · [W04.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-3) · [W04.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-4) · [W08.2](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w08-2) · [ECO-R004](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/research/en/2026-12-05_joint_levy.md) · [M10/G12](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/decisions/en/2026-12-05_ECONOMIC_CONSENSUS.md#m10-testnet-miner-cost)
 
 15 December 2026 · [Magyar](SPRINTS.md) · [Open questions](QUESTIONS.en.md) · [System guide](README.en.md) · [Source branches](SOURCES.md)
