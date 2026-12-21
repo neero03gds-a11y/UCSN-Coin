@@ -23,6 +23,8 @@ def configure(args):
     scenario["opening"][3:] = [[0, 5000000], [0, 0]]
     policy = dict(owners=owners, ops=5, settlement=node.settlement.NATIVE,
                   community="ws06-v2", profile_rates=[[1, 17]], exit_commission=node.payment.EXIT_COMMISSION)
+    if getattr(args, "receiver_requests", False):
+        policy["receiver_requests"] = node.payment.RECEIVER_REQUESTS
     if getattr(args, "wallet_economy", False):
         policy["wallet_economy"] = node.payment.WALLET_ECONOMY
     if getattr(args, "shared_levy", False):
@@ -85,6 +87,7 @@ def main(argv=None):
     config.add_argument("--bela", required=True)
     config.add_argument("--wallet-economy", action="store_true", help="enable M02/M03 discount and certified economic view on a new network")
     config.add_argument("--shared-levy", action="store_true", help="enable dual-approved 50/50 payments and economic views")
+    config.add_argument("--receiver-requests", action="store_true", help="enforce once-only durable QR payment requests")
     config.add_argument("--q18-siblings", action="store_true", help="enable co-mined sibling groups in native checkpoints")
     config.add_argument("--q18-late", action="store_true", help="enable same-checkpoint and next-checkpoint sibling admission")
     check = sub.add_parser("compare")
