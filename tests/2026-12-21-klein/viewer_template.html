@@ -1,0 +1,50 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UCSN · Adaptív tömör Klein-palack</title><style>
+*{box-sizing:border-box}body{margin:0;background:#09121c;color:#e3edf2;font:15px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:20px}h1{font-size:clamp(23px,4vw,36px);margin:0 0 8px}p{color:#a7bac8;line-height:1.55}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:15px 0}label{display:flex;gap:8px;align-items:center}select,button{background:#152737;color:#e3edf2;border:1px solid #335168;padding:9px 13px;border-radius:8px;font:inherit}button{cursor:pointer}button:focus,select:focus{outline:2px solid #53d7dd}input[type=range]{accent-color:#68dce5;max-width:150px}canvas{width:100%;height:clamp(380px,65vh,680px);background:#0b1722;border-radius:12px;border:1px solid #213b50;touch-action:none;display:block}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}.stat{background:#152432;padding:12px;border-radius:9px}.stat b{display:block;font-size:23px;margin-top:3px}.stat span{font-size:12px;color:#a7bac8}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#a7bac8;font-size:13px;margin:10px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.note{font-size:13px;color:#9eb2c0}.route{overflow-wrap:anywhere;line-height:1.5;color:#ffca91}
+</style></head><body><main>
+<h1>UCSN · Térfogati Klein-ciklusok</h1><p>Tetraéderes térfogat, tükrözött záróvarrat és ciklusonként választott szög. A nézet négydimenziós koordináták háromdimenziós vetülete; nem fizikai önmetszésmentes 3D test.</p>
+<div class="controls"><label>Modell <select id="model"></select></label><button id="plus">Nagyítás +</button><button id="minus">Kicsinyítés −</button><button id="reset">Alaphelyzet</button></div>
+<div class="controls"><label>Növekedési ciklus <input id="stage" type="range" min="1" max="4" value="4"><span id="stageText"></span></label><label>4D vetület <input id="wangle" type="range" min="-90" max="90" value="30"><span id="wtext">30°</span></label><label><input id="cross" type="checkbox" checked> Átkötések</label><label><input id="path" type="checkbox" checked> Végponti út</label></div>
+<canvas id="canvas" tabindex="0" aria-label="Forgatható tetraéderes csomópontgráf"></canvas>
+<div class="legend"><span><i class="dot" style="background:#51a9c5"></i>Tetraéder/FCC él</span><span><i class="dot" style="background:#db964e"></i>Geometriai átkötés</span><span><i class="dot" style="background:#c9a0ff"></i>Varratkapcsolat</span><span><i class="dot" style="background:#60e6a1"></i>Távoli gyorsél</span><span><i class="dot" style="background:#ffe27d"></i>Végponti út</span></div>
+<div class="stats" id="stats"></div><div class="route" id="route"></div>
+<p class="note">Forgatás: húzás, nyílbillentyűk; zoom: görgő vagy +/−. A 4D vetület csúszka a z–w sík forgatása; a pozíciók illusztrálják a logikai koordinátát. A korábbi élek nem változnak növekedéskor. Az összesített mérőszámok a teljes gráfra vonatkoznak; a milliszekundumok szimulációs csomagtovábbítási idők.</p>
+</main><script>
+const data=DATA_PLACEHOLDER;
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),sel=$('model');
+for(const [k,g] of Object.entries(data)){let o=document.createElement('option');o.value=k;o.textContent=g.label;sel.append(o)}sel.value='216:adaptive_hybrid';
+let yaw=-.55,pitch=.38,zoom=1,drag=null;
+function reset(){yaw=-.55;pitch=.38;zoom=1;draw()}
+function selected(){return data[sel.value]}
+function syncStage(){const g=selected();$('stage').max=g.angles.length||1;$('stage').value=$('stage').max;$('stage').disabled=!g.angles.length;draw()}
+function draw(){
+ const g=selected(),stage=Number($('stage').value),visible=g.angles.length?stage*g.coords.length/g.angles.length:g.coords.length;
+ $('stageText').textContent=g.angles.length?stage+'/'+g.angles.length:'—';
+ const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const wa=Number($('wangle').value)*Math.PI/180;$('wtext').textContent=$('wangle').value+'°';
+ const points=g.coords.map(p=>[p[0],p[1],p[2]*Math.cos(wa)+(p[3]||0)*Math.sin(wa)]);
+ const c=[0,1,2].map(j=>points.reduce((s,p)=>s+p[j],0)/points.length);
+ const size=Math.max(...points.map(p=>Math.hypot(...p.map((x,j)=>x-c[j]))));
+ const scale=Math.min(W,H)*.39*zoom/size;
+ function project(p){let [x,y,z]=p.map((v,j)=>v-c[j]);let xx=x*Math.cos(yaw)-y*Math.sin(yaw),yy=x*Math.sin(yaw)+y*Math.cos(yaw),zz=z*Math.cos(pitch)-yy*Math.sin(pitch),depth=z*Math.sin(pitch)+yy*Math.cos(pitch);return[W/2+scale*xx,H/2-scale*zz,depth]}
+ const pts=points.map(project);
+ function line(a,b,color,width,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([])}
+ if(g.angles.length){for(let j=0;j<90;j++){const a=j*Math.PI/45,b=(j+1)*Math.PI/45;line(project([3*Math.cos(a),3*Math.sin(a),0]),project([3*Math.cos(b),3*Math.sin(b),0]),'#a77be179',1.5,[4,4])}}
+ const sorted=g.edges.filter(([a,b])=>a<visible&&b<visible).sort((a,b)=>(pts[a[0]][2]+pts[a[1]][2])-(pts[b[0]][2]+pts[b[1]][2]));
+ for(const [a,b,k] of sorted){if(k&&!$('cross').checked)continue;line(pts[a],pts[b],k===3?'#5cdb9f9e':k===2?'#c9a0ffba':k===1?'#e59a4c80':'#418aab83',k===3?1.7:k===2?2:1)}
+ const r=g.worst_path;if($('path').checked&&visible===g.coords.length){for(let i=0;i<r.length-1;i++)line(pts[r[i]],pts[r[i+1]],'#ffe27d',3)}
+ for(const [i,p] of pts.map((p,i)=>[i,p]).filter(([i])=>i<visible).sort((a,b)=>a[1][2]-b[1][2])){ctx.beginPath();ctx.arc(p[0],p[1],g.coords.length>216?1.8:3.1,0,2*Math.PI);ctx.fillStyle=i===r[0]?'#72f1bc':i===r.at(-1)?'#ff767b':'#95dce8';ctx.fill()}
+ const metrics=[['Átlagos ugrás',g.path.mean_hops.toFixed(3)],['Átmérő',g.path.diameter],['Tetraéder',g.tets.length||'—'],['P95 · 64 node',g.p95?g.p95+' ms':'—']];
+ $('stats').innerHTML=metrics.map(([a,b])=>'<div class="stat"><span>'+a+'</span><b>'+b+'</b></div>').join('');
+ $('route').textContent=g.deltas.length?'Választott relatív szögek: '+g.deltas.slice(0,stage-1).map(a=>a+'°').join(' → '):'Referencia gráf';
+}
+sel.onchange=syncStage;$('stage').oninput=draw;$('wangle').oninput=draw;for(const id of ['cross','path'])$(id).onchange=draw;
+$('plus').onclick=()=>{zoom=Math.min(3,zoom*1.15);draw()};$('minus').onclick=()=>{zoom=Math.max(.35,zoom/1.15);draw()};$('reset').onclick=reset;
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});
+canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')yaw-=.12;else if(e.key==='ArrowRight')yaw+=.12;else if(e.key==='ArrowUp')pitch-=.12;else if(e.key==='ArrowDown')pitch+=.12;else if(e.key==='+')zoom=Math.min(3,zoom*1.15);else if(e.key==='-')zoom=Math.max(.35,zoom/1.15);else return;e.preventDefault();draw()});
+window.addEventListener('resize',draw);syncStage();
+</script></body></html>

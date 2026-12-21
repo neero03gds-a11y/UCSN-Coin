@@ -20,3 +20,7 @@ Az ötugrásos útvonalon 1, 5 és 15 másodpercre leválasztottuk a címzettet.
 ## 2026. december 21. · Elforduló Möbius-kommunikációs szerkezet
 
 63 topológiai konfiguráció, 159 forgalmi futás és 3 780 véletlen kiesésminta az FCC v2 kontrollal. Külön tiszta és hibrid Möbius-modellek, azonos él- és továbbítási kapacitással. [Kutatási jegyzőkönyv és nyers eredmények](2026-12-21-mobius/README.md) · [Forgatható offline nézet (ZIP)](2026-12-21-mobius/ucsn-mobius-3d.zip?raw=1).
+
+## 2026. december 21. · Tömör Klein-palack adaptív térfogati hálózata
+
+48 topológia-konfiguráció, 2 880 véletlen kiesésminta és 104 csomagforgalmi futás a v2 és a Möbius hibrid kontrollal. Tetraéderes térfogat, tükröző varrat és ciklusonkénti adaptív szögválasztás. [Kutatási jegyzőkönyv és nyers adatok](2026-12-21-klein/README.md) · [Forgatható 3D/4D vetület (ZIP)](2026-12-21-klein/ucsn-klein-3d.zip?raw=1).
