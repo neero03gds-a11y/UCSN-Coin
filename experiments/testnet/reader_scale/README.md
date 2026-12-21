@@ -41,3 +41,7 @@ python -B experiments/testnet/reader_scale/measure.py --output /tmp/s05-reader-s
 ```
 
 [Raw measurements](results.json) · [Test driver](measure.py)
+
+## 2026. december 21. · Szakadás a foglalás után
+
+Az ötugrásos végponti próbában 1, 5 és 15 másodperces megszakítással mérhető a küldő foglalása és a cél-node felzárkózása. [Futtatható szakadáspróba](partition_after_hold.py) · [Mérési jegyzőkönyv a Tesztek részben](https://github.com/neero03gds-a11y/UCSN-Coin/blob/main/tests/2026-12-21-v2/szakadas-foglalas-utan.md).
