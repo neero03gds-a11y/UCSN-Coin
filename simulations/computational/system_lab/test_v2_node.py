@@ -335,6 +335,14 @@ class Standalone(unittest.TestCase):
         _, c, _ = self.start(2, [a], discover=True)
         self.assertEqual(self.network, setup["network"])
         first = self.sign_payment(a, keys[0], 1000000)
+        intent = first["intent"]
+        intent.update(source_key=anna, destination_key=bela, receiver_request=intent["nonce"])
+        first["sig"] = v2.signature(keys[0], [v2.payment.DOMAIN, intent])
+        lookup = dict(owner=bela, amount=intent["amount"], receiver_request=intent["nonce"])
+        for port in (a, b, c):
+            notice = self.call(port, "incoming-notice", **lookup)
+            self.assertEqual(notice["status"], "idle")
+            self.assertEqual(notice["receiver_requests"], v2.payment.RECEIVER_REQUESTS)
         self.call(a, "submit", payment=first)
         for port in (a, b, c):
             self.wait(port, 1)
@@ -346,6 +354,10 @@ class Standalone(unittest.TestCase):
         self.start(0, port=a)
         self.assertEqual(self.wait(a, 2), final)
         self.assertEqual(final["balances"][3:], [4244995, 748745])
+        for port in (a, b, c):
+            notice = self.call(port, "incoming-notice", **lookup)
+            self.assertEqual(notice["status"], "finalized")
+            self.assertEqual(notice["packet"]["body"]["input"]["external_payment"], first)
         flags = []
         for n, order in enumerate((first, back)):
             path = self.root / f"order-{n}.json"
@@ -1377,6 +1389,42 @@ v.main()
         self.assertEqual(state["balances"][3:], [100000, 250000])
         _, reader, _ = self.start("ws03-reader", [pb])
         self.assertEqual(self.wait(reader, 2), state)
+
+    def test_durable_request_recovery_at_hold_and_after_credit(self):
+        keys = self.enable_payments(settlement=True)
+        config = json.loads(self.config.read_text())
+        config["payments"]["receiver_requests"] = v2.payment.RECEIVER_REQUESTS
+        self.config.write_text(json.dumps(config))
+        leader, pa, _ = self.start(0)
+        owner = v2.public(keys[4])
+        lookup = dict(owner=owner, amount=1000, receiver_request="ab" * 16)
+
+        def order(port):
+            i = self.sign_payment(port, keys[3], 1000)["intent"]
+            i.update(source_key=v2.public(keys[3]), destination_key=owner,
+                     nonce=lookup["receiver_request"], receiver_request=lookup["receiver_request"])
+            return dict(intent=i, sig=v2.signature(keys[3], [v2.payment.DOMAIN, i]))
+
+        first = order(pa)
+        self.assertEqual(self.call(pa, "incoming-notice", **lookup)["status"], "idle")
+        self.call(pa, "submit", payment=first)
+        pb = self.stop_receiver_after_hold(pa)
+        receiver, _, _ = self.start(1, port=pb)
+        held = self.call(pb, "incoming-notice", **lookup)
+        self.assertEqual(held["status"], "held")
+        v2.check_incoming_notice(held, self.network, owner, 0)
+        self.stop(leader)
+        leader, _, _ = self.start(0, [pb], pa)
+        self.wait(pa, 1)
+        self.stop(leader)
+        _, _, _ = self.start(0, port=pa)
+        final = self.call(pa, "incoming-notice", **lookup)
+        self.assertEqual(final["status"], "finalized")
+        self.assertEqual(final["packet"]["body"]["input"]["external_payment"], first)
+        self.assertEqual(self.call(pa, "submit", payment=first)["status"], "finalized")
+        with self.assertRaisesRegex(ValueError, "already paid"):
+            self.call(pa, "submit", payment=order(pa))
+        self.assertEqual(self.call(pa)["balances"][4], 1000)
 
     def test_network_reservation_restart_and_exactly_once(self):
         keys = self.enable_payments(settlement=True)
