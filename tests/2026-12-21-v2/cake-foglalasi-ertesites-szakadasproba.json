@@ -1,0 +1,72 @@
+{
+  "outage": {
+    "elapsed_s": 4.097151072000997,
+    "balances": [
+      {
+        "available": 0,
+        "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+        "confirmed": 0,
+        "height": 0,
+        "network": "0970c9e3edfbd622d96c647e4936c81c0b103de6afa0cd3d3046f9852d5528b6",
+        "owner": "708d106c2522d421273259600dc2de38625e232a32f91303f365ed47bbdeecce",
+        "pending_incoming": 1000000,
+        "reserved": 0,
+        "version": 1
+      },
+      {
+        "available": 0,
+        "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+        "confirmed": 0,
+        "height": 0,
+        "network": "0970c9e3edfbd622d96c647e4936c81c0b103de6afa0cd3d3046f9852d5528b6",
+        "owner": "708d106c2522d421273259600dc2de38625e232a32f91303f365ed47bbdeecce",
+        "pending_incoming": 1000000,
+        "reserved": 0,
+        "version": 1
+      }
+    ],
+    "wallet_refused": 4,
+    "peer_refused": 19
+  },
+  "final_state": {
+    "nodes": 4,
+    "height": 1,
+    "balances": [
+      3994995,
+      1000000
+    ],
+    "receipt": {
+      "amount": 1000000,
+      "block": "9297d271e381d28032156110157fc04d4ddc1af474acc7680be5799c788d3578",
+      "checkpoint": "b0a764cc9c7d97c5c876192f71cc0ac2a8709971065f3415382bd238d13fc6e6",
+      "commission": 5000,
+      "debit": 1005005,
+      "height": 1,
+      "operations": 5,
+      "payment": "9636ffd1c9f07981407f292742b83a619f2f8a5792ccc48dba6964cb1456728f",
+      "sender": "b827c2c395964d1430a8761d38f313c4914ccb4ca5f1f585fc57d4f4db4deefd",
+      "status": "finalized"
+    },
+    "history_rows": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "replayed_receipt": {
+    "amount": 1000000,
+    "block": "9297d271e381d28032156110157fc04d4ddc1af474acc7680be5799c788d3578",
+    "checkpoint": "b0a764cc9c7d97c5c876192f71cc0ac2a8709971065f3415382bd238d13fc6e6",
+    "commission": 5000,
+    "debit": 1005005,
+    "height": 1,
+    "operations": 5,
+    "payment": "9636ffd1c9f07981407f292742b83a619f2f8a5792ccc48dba6964cb1456728f",
+    "status": "finalized"
+  },
+  "held_visible_before_cut": true,
+  "held_visible_offline": true,
+  "offline_confirmed_atoms": 0,
+  "final_recipient_atoms": 1000000
+}
