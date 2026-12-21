@@ -1378,6 +1378,42 @@ v.main()
         _, reader, _ = self.start("ws03-reader", [pb])
         self.assertEqual(self.wait(reader, 2), state)
 
+    def test_durable_request_recovery_at_hold_and_after_credit(self):
+        keys = self.enable_payments(settlement=True)
+        config = json.loads(self.config.read_text())
+        config["payments"]["receiver_requests"] = v2.payment.RECEIVER_REQUESTS
+        self.config.write_text(json.dumps(config))
+        leader, pa, _ = self.start(0)
+        owner = v2.public(keys[4])
+        lookup = dict(owner=owner, amount=1000, receiver_request="ab" * 16)
+
+        def order(port):
+            i = self.sign_payment(port, keys[3], 1000)["intent"]
+            i.update(source_key=v2.public(keys[3]), destination_key=owner,
+                     nonce=lookup["receiver_request"], receiver_request=lookup["receiver_request"])
+            return dict(intent=i, sig=v2.signature(keys[3], [v2.payment.DOMAIN, i]))
+
+        first = order(pa)
+        self.assertEqual(self.call(pa, "incoming-notice", **lookup)["status"], "idle")
+        self.call(pa, "submit", payment=first)
+        pb = self.stop_receiver_after_hold(pa)
+        receiver, _, _ = self.start(1, port=pb)
+        held = self.call(pb, "incoming-notice", **lookup)
+        self.assertEqual(held["status"], "held")
+        v2.check_incoming_notice(held, self.network, owner, 0)
+        self.stop(leader)
+        leader, _, _ = self.start(0, [pb], pa)
+        self.wait(pa, 1)
+        self.stop(leader)
+        _, _, _ = self.start(0, port=pa)
+        final = self.call(pa, "incoming-notice", **lookup)
+        self.assertEqual(final["status"], "finalized")
+        self.assertEqual(final["packet"]["body"]["input"]["external_payment"], first)
+        self.assertEqual(self.call(pa, "submit", payment=first)["status"], "finalized")
+        with self.assertRaisesRegex(ValueError, "already paid"):
+            self.call(pa, "submit", payment=order(pa))
+        self.assertEqual(self.call(pa)["balances"][4], 1000)
+
     def test_network_reservation_restart_and_exactly_once(self):
         keys = self.enable_payments(settlement=True)
         a, pa, _ = self.start(0)
