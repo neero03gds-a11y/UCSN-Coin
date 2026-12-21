@@ -260,3 +260,9 @@ Projektgazdai döntés: „Le vonható az utalásból az osztott jutalék.” A 
 ## 2026-12-17 – ECO-R004/Q68: rögzített 50/50 jutalékmegosztás (ACCEPTED, részleges)
 
 Projektgazdai döntés: „Rögzített 50/50.” A megosztott közösségi jutaléknál a küldő és a fogadó egyenlő hányadot, 50–50%-ot vállal; a megosztási arány nem választható. Mindkét fél előzetes jóváhagyása szükséges. A fogadói saját rész a beérkező összegből levonható. A páratlan egész atom maradékának kezelése külön döntést igényel. A díjkulcs, az üzemeltetési díj U viselője, az ajánlat bruttó/nettó jelentése, M02–M05, lejárat, visszavonás és hálózati atomi elszámolás továbbra is nyitott. A szokásos M01 fizetésben a küldő állja a teljes díjat, változatlanul. ACCEPTED a megosztási arányra; PARTIAL ECO-R004, nem INTEGRATED.
+
+<a id="eco-r004-settlement"></a>
+
+## 2026-12-21 – ECO-R004/Q68: a megosztott utalás elszámolása (ACCEPTED)
+
+A kérelem bruttó összege T. A közösségi jutalék kulcsa 0,5%, megosztása fix 50/50. Az egész atomokban kifejezett J jutalékból a küldő lefelé kerekített felet fizet; a fogadó viseli az esetleges páratlan maradék atomot is. A fogadó része levonható a beérkezésből. A külön U üzemeltetési díjat a küldő fizeti. A küldő kimenő referenciaforgalma T, a fogadó bejövő referenciaforgalma a tényleges nettó jóváírás. 1000 UCSN kérelemnél a küldő terhelése 1002,50 + U, a fogadó jóváírása 997,50, a közösségi jutalék 5 UCSN. A referenciák 1000 és 997,50 UCSN. A kérelmet mindkét fél jóváhagyja.

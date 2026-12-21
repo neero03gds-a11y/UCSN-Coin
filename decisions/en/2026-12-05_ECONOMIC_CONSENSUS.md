@@ -260,3 +260,9 @@ Project owner decision: the shared levy may be deducted from the transfer. Under
 ## 2026-12-17 – ECO-R004/Q68: fixed 50/50 levy split (ACCEPTED, partial)
 
 Project owner decision: fixed 50/50. In joint community-levy payments, the sender and recipient each accept a 50% share; the split is not configurable. Both parties must approve beforehand. The recipient contribution may be deducted from the incoming amount. Handling an odd indivisible atom requires a separate decision. Levy rate, operating fee U payer, gross/net offer semantics, M02–M05, expiry, cancellation and distributed atomic settlement remain open. Standard M01 sender-paid fees remain unchanged. ACCEPTED for the split; PARTIAL ECO-R004, not INTEGRATED.
+
+<a id="eco-r004-settlement"></a>
+
+## 2026-12-21 – ECO-R004/Q68: shared payment settlement (ACCEPTED)
+
+T is the gross requested amount. The community levy rate is 0.5%, shared equally. From the levy J in whole atoms the sender pays the rounded-down half and the recipient pays the balance including any odd atom. The recipient's portion may be deducted from the incoming transfer. The sender pays the separate operating fee U. Outgoing reference flow records T and incoming reference flow records the actual net credit. For a request of 1000 UCSN the sender pays 1002.50 + U, the recipient receives 997.50, the community receives 5, and reference flows are 1000 and 997.50 UCSN. Both owners approve the request.
