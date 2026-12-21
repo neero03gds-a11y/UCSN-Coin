@@ -13,11 +13,11 @@ import sys
 import tempfile
 from time import monotonic
 
-from measure import ROOT, percentile, rpc, v2
+from measure import ROOT, rpc, v2
 from partition_after_hold import TestLink
 
 
-async def run(hops, rtt, count):
+async def run(hops, rtt, count, voter_rtt):
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         local = [v2.public(v2.local_key(base / str(i))) for i in range(3)]
@@ -35,8 +35,11 @@ async def run(hops, rtt, count):
         async with AsyncExitStack() as stack:
             for i in range(3 + hops):
                 ports = [] if not i else [endpoints[0 if i <= 3 else i-1][0]]
-                if i >= 3:
-                    link = TestLink(ports[0], rtt/(2*hops))
+                remote_voter = i in (1, 2) and voter_rtt > 0
+                if i >= 3 or remote_voter:
+                    # Each remote voter has one independent transoceanic link to the source.
+                    delay = voter_rtt / 2 if remote_voter else rtt / (2 * hops)
+                    link = TestLink(ports[0], delay)
                     server = await asyncio.start_server(link.forward, "127.0.0.1", 0, limit=v2.LIMIT)
                     await stack.enter_async_context(server)
                     ports = [server.sockets[0].getsockname()[1]]
@@ -91,7 +94,8 @@ async def run(hops, rtt, count):
                                  payment=receipt["payment"],checkpoint=receipt["checkpoint"]))
             states=await asyncio.gather(*(rpc(ep,network,"status") for ep in endpoints))
             assert all(s==states[0] for s in states) and states[0]["height"]==count
-            return dict(hops=hops,full_nodes=len(states),source_voters=3,configured_total_rtt_ms=rtt,
+            return dict(hops=hops,full_nodes=len(states),source_voters=1 if voter_rtt else 3,remote_voters=2 if voter_rtt else 0,
+                        remote_voter_rtt_ms=voter_rtt,configured_total_rtt_ms=rtt,
                         link_one_way_ms=rtt/(2*hops),finalized_height=count,all_nodes_agreed=True,
                         early_notifications=sum(r["verified_early_notice_ms"] is not None for r in rows),
                         median_proof_ms=statistics.median(r["first_hold_proof_ms"] for r in rows),
@@ -102,8 +106,8 @@ async def run(hops, rtt, count):
 async def main(args):
     result=dict(platform=platform.platform(),transfers_per_case=args.count,cases=[])
     for hops,rtt in (map(float,case.split(":")) for case in args.cases):
-        assert hops.is_integer() and hops>=1 and rtt>=0 and args.count>0
-        row=await run(int(hops),rtt,args.count)
+        assert hops.is_integer() and hops>=1 and rtt>=0 and args.count>0 and args.remote_voter_rtt>=0
+        row=await run(int(hops),rtt,args.count,args.remote_voter_rtt)
         result["cases"].append(row)
         args.out.write_text(json.dumps(result,indent=2)+"\n")
         print(int(hops),rtt,row["early_notifications"],round(row["median_credit_ms"]),flush=True)
@@ -113,5 +117,7 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cases",nargs="+",default=["4:0","4:188","16:188","32:188","64:188"])
     p.add_argument("--count",type=int,default=5)
+    p.add_argument("--remote-voter-rtt", type=float, default=0,
+                   help="RTT on EACH of two remote voter links; the local voter cannot form quorum alone")
     p.add_argument("--out",type=Path,required=True)
     asyncio.run(main(p.parse_args()))
