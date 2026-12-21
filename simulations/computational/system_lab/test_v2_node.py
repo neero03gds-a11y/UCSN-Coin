@@ -335,6 +335,14 @@ class Standalone(unittest.TestCase):
         _, c, _ = self.start(2, [a], discover=True)
         self.assertEqual(self.network, setup["network"])
         first = self.sign_payment(a, keys[0], 1000000)
+        intent = first["intent"]
+        intent.update(source_key=anna, destination_key=bela, receiver_request=intent["nonce"])
+        first["sig"] = v2.signature(keys[0], [v2.payment.DOMAIN, intent])
+        lookup = dict(owner=bela, amount=intent["amount"], receiver_request=intent["nonce"])
+        for port in (a, b, c):
+            notice = self.call(port, "incoming-notice", **lookup)
+            self.assertEqual(notice["status"], "idle")
+            self.assertEqual(notice["receiver_requests"], v2.payment.RECEIVER_REQUESTS)
         self.call(a, "submit", payment=first)
         for port in (a, b, c):
             self.wait(port, 1)
@@ -346,6 +354,10 @@ class Standalone(unittest.TestCase):
         self.start(0, port=a)
         self.assertEqual(self.wait(a, 2), final)
         self.assertEqual(final["balances"][3:], [4244995, 748745])
+        for port in (a, b, c):
+            notice = self.call(port, "incoming-notice", **lookup)
+            self.assertEqual(notice["status"], "finalized")
+            self.assertEqual(notice["packet"]["body"]["input"]["external_payment"], first)
         flags = []
         for n, order in enumerate((first, back)):
             path = self.root / f"order-{n}.json"
