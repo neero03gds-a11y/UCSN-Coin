@@ -1,0 +1,457 @@
+{
+  "processes": 4,
+  "network": "7e229bd54794d1267955be568c11755933dba5a5e436321d10168912a244e085",
+  "height": 1,
+  "checkpoint": "991d8fbd6ade0e6d86e17f562ef96aeac179a1502b5e6539c1ed047ce596782b",
+  "opening": [
+    90000000,
+    90000000,
+    90000000,
+    5000000,
+    0
+  ],
+  "balances": [
+    5143091909,
+    5143091909,
+    90000000,
+    4998990,
+    1000
+  ],
+  "config": {
+    "version": "ucsn-s05-r2_v2-1",
+    "genesis": {
+      "policy": {
+        "miner_percent": 33,
+        "normal_percent": 70,
+        "activity_ratio": "1.33",
+        "activity_steps": 8,
+        "block_cycle": 210000,
+        "total_atoms": 3000000000000000
+      },
+      "opening": [
+        [
+          0,
+          90000000
+        ],
+        [
+          0,
+          90000000
+        ],
+        [
+          0,
+          90000000
+        ],
+        [
+          0,
+          5000000
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "work_profile": "q15-active48-v2-lab-v1"
+    },
+    "voters": [
+      "7bc463aad3725684f6ba8d1690e2ec45d36e8f085573e5becdab3beea508aa1c",
+      "acc4a490e7debfd9e3173034abad10cc40de46100fcbc6e1cffa475088ca4e10",
+      "ee4c75b4f7fa367c319fc38333cba534d051bbb1742d3b3f421caa5fce2929ce"
+    ],
+    "payments": {
+      "owners": [
+        "7bc463aad3725684f6ba8d1690e2ec45d36e8f085573e5becdab3beea508aa1c",
+        "acc4a490e7debfd9e3173034abad10cc40de46100fcbc6e1cffa475088ca4e10",
+        "ee4c75b4f7fa367c319fc38333cba534d051bbb1742d3b3f421caa5fce2929ce",
+        "d0ec6b6bc726e48c1a23aafc1a26154fc15dab3331f5e4f166fe08ad4ba49dce",
+        "b45e597661b53f530746f93f8c7950531be7958e03b214601108fed076ffc574"
+      ],
+      "ops": 5,
+      "settlement": "network-v2",
+      "community": "ws06-v2",
+      "profile_rates": [
+        [
+          1,
+          17
+        ]
+      ],
+      "exit_commission": "sender-participation-v1",
+      "q18": "q18-same-checkpoint-v1"
+    }
+  },
+  "blocks": [
+    {
+      "h": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+      "coord": [
+        -1,
+        -3,
+        -2
+      ],
+      "k": 80,
+      "root": 0,
+      "tx": [
+        3
+      ]
+    },
+    {
+      "h": "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4",
+      "coord": [
+        -1,
+        -3,
+        -2
+      ],
+      "k": 80,
+      "root": 1,
+      "tx": [
+        3
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "activity": 53091906,
+      "hash": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+      "miner": 0,
+      "normal": 5000000000,
+      "remint": 0
+    },
+    {
+      "activity": 53091907,
+      "hash": "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4",
+      "miner": 1,
+      "normal": 5000000000,
+      "remint": 0
+    }
+  ],
+  "payouts": [
+    {
+      "amount": 3,
+      "block": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+      "miner": 0,
+      "reason": "first",
+      "tx": 3
+    },
+    {
+      "amount": 2,
+      "block": "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4",
+      "miner": 1,
+      "reason": "sibling",
+      "tx": 3
+    }
+  ],
+  "receipt": {
+    "amount": 1000,
+    "block": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+    "checkpoint": "991d8fbd6ade0e6d86e17f562ef96aeac179a1502b5e6539c1ed047ce596782b",
+    "commission": 5,
+    "debit": 1010,
+    "height": 1,
+    "operations": 5,
+    "payment": "cc93c5748e1ae4bbd43a27cfd50f86284cfab39c3755e258e8cb665a43d6ed3f",
+    "status": "finalized"
+  },
+  "next_checkpoint": "d9c9c13538fe7a9068694779355f4189ef4bed7fc0eaa23630a57bb9cb605461",
+  "finalized_packet": {
+    "body": {
+      "community_root": "6d54fe56ceb94d779a10fc1302e16aa6784d4d323df5b5be884c67cb9f60690e",
+      "exited": [],
+      "height": 1,
+      "input": {
+        "clock": [
+          1,
+          1,
+          1
+        ],
+        "external_payment": {
+          "intent": {
+            "amount": 1000,
+            "bps": 50,
+            "destination": 4,
+            "height": 1,
+            "network": "7e229bd54794d1267955be568c11755933dba5a5e436321d10168912a244e085",
+            "nonce": "ebefa197a8d6f8bc6b675cc8bb1175ea",
+            "ops": 5,
+            "prev": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "producer": 0,
+            "source": 3
+          },
+          "sig": "f9b8f794ad0e5febbfe215ff1cdd5e4a934780818178bfc393ab7f635537a6e862dedd9cc3ee1531092bde1d795499ec0d0f20d033de4e88351627f935d50a05"
+        },
+        "miner": 0,
+        "payments": [
+          [
+            3,
+            3,
+            4,
+            1000,
+            50,
+            5
+          ]
+        ],
+        "work_mode": "aux"
+      },
+      "payload": {
+        "coord": [
+          -1,
+          -3,
+          -2
+        ],
+        "depth": 11,
+        "geom": [
+          71,
+          65
+        ],
+        "h": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+        "instruction": "3c2961e95a35a3d2a1fe134f19836e42723a8f8f1cc863df4b9774846892dafe",
+        "k": 80,
+        "parent_hashes": [
+          "d2bc9ba01077314a8c8771fa98f5a8487568fc910753a478178c915a0be56021",
+          "e9e0959aa72f12fc89773521ad746ae37249d70a3f4936929a2bab1fa012284d"
+        ],
+        "parents": [
+          65,
+          71
+        ],
+        "payment": {
+          "amount": 1000,
+          "bps": 50,
+          "destination": 4,
+          "fee": 5,
+          "ops": 5,
+          "source": 3,
+          "tx": 3
+        },
+        "root": 0,
+        "size": 386,
+        "t": 1.0,
+        "temp": [],
+        "tx": [
+          3
+        ],
+        "work": {
+          "anchor": "a012b4b47cbcebe73b23049ff3a3c9a71b5fde0993a6530239dc1de94fb058ac",
+          "mode": "aux",
+          "proof": {
+            "branch": [
+              "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+            ],
+            "chain": [
+              "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+            ],
+            "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6d729863b7d52d6fb5d5f4be5cf05a88c1fed8992352fe849a585c07678373c3500200000007000000ffffffff010000000000000000016a00000000",
+            "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bf329489e4687dfac6512ed02e4448384cc04127f34df83c372e07c6537fc880ab80e14e68ffff001d77000000",
+            "kind": "aux"
+          }
+        }
+      },
+      "prev": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+      "profile": "network-v2",
+      "q17": {
+        "blocks": [
+          {
+            "hash": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+            "mode": "aux",
+            "target": 452312848583266388373324160190187140051835877600158453279131187530910662655
+          },
+          {
+            "hash": "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4",
+            "mode": "aux",
+            "target": 452312848583266388373324160190187140051835877600158453279131187530910662655
+          }
+        ],
+        "height": 2,
+        "lanes": {
+          "aux": {
+            "error_ticks": -6000,
+            "height": 2,
+            "target": 414772710944277528137313602734757860352724963362966805568698827313152405895,
+            "time_ms": 1000
+          },
+          "kawpow": {
+            "error_ticks": 0,
+            "height": 0,
+            "target": 452312848583266388373324160190187140051835877600158453279131187530910662655,
+            "time_ms": null
+          },
+          "randomx": {
+            "error_ticks": 0,
+            "height": 0,
+            "target": 452312848583266388373324160190187140051835877600158453279131187530910662655,
+            "time_ms": null
+          }
+        }
+      },
+      "q18_approvals": {
+        "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4": "1867eb4c0fc098a909efe0355cc107e5e6c2c84d468188695dc5a1a618b3a56b72629e6924a8c6c3b115334d544a5f7cd0712a5257a5836ce335088fb54ce307"
+      },
+      "result": {
+        "activity": [
+          106183813,
+          215585317
+        ],
+        "block_rewards": [
+          {
+            "activity": 53091906,
+            "hash": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+            "miner": 0,
+            "normal": 5000000000,
+            "remint": 0
+          },
+          {
+            "activity": 53091907,
+            "hash": "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4",
+            "miner": 1,
+            "normal": 5000000000,
+            "remint": 0
+          }
+        ],
+        "charged": 5,
+        "circulating": 10381183808,
+        "closed": [],
+        "coverage": null,
+        "credited": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "eligible": [
+          3
+        ],
+        "fee_carry": 0,
+        "height": 2,
+        "index": null,
+        "net": {
+          "3": -1010,
+          "4": 1000
+        },
+        "normal": 10000000000,
+        "operations_charged": 5,
+        "operations_payouts": [
+          {
+            "amount": 3,
+            "block": "1090e0feaa8dbefa05e6f90c54629127397b95d70ec8979f37b4ca760884e5f7",
+            "miner": 0,
+            "reason": "first",
+            "tx": 3
+          },
+          {
+            "amount": 2,
+            "block": "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4",
+            "miner": 1,
+            "reason": "sibling",
+            "tx": 3
+          }
+        ],
+        "operations_reserved": 0,
+        "paid": {},
+        "paid_fees": {},
+        "pending": 215585317,
+        "remint": [
+          0,
+          0
+        ],
+        "renewable": 5,
+        "season_over": false,
+        "state": "5b27cfe7f4508468fe02fc57a5f785ca5c6b91794b9baf350aec9ed5235241d8",
+        "time": 1
+      },
+      "siblings": [
+        {
+          "coord": [
+            -1,
+            -3,
+            -2
+          ],
+          "depth": 11,
+          "geom": [
+            71,
+            65
+          ],
+          "h": "55628f8c7aab2e42de89cd9b131fee0f5654d3cb55b38d9f21065292706ee3d4",
+          "instruction": "0f9808bd878c44f0021a7da543dd3b62de969b87e91d63cef1e34e07cc9ccbe8",
+          "k": 80,
+          "parent_hashes": [
+            "d2bc9ba01077314a8c8771fa98f5a8487568fc910753a478178c915a0be56021",
+            "e9e0959aa72f12fc89773521ad746ae37249d70a3f4936929a2bab1fa012284d"
+          ],
+          "parents": [
+            65,
+            71
+          ],
+          "payment": {
+            "amount": 1000,
+            "bps": 50,
+            "destination": 4,
+            "fee": 5,
+            "ops": 5,
+            "source": 3,
+            "tx": 3
+          },
+          "root": 1,
+          "size": 386,
+          "t": 1.0,
+          "temp": [],
+          "tx": [
+            3
+          ],
+          "work": {
+            "anchor": "a012b4b47cbcebe73b23049ff3a3c9a71b5fde0993a6530239dc1de94fb058ac",
+            "mode": "aux",
+            "proof": {
+              "branch": [
+                "c79e95a47ae9e527b5dbba6607a5366d4ee1efcec93b32e83d19553482cb91df"
+              ],
+              "chain": [
+                "97410958b50a0a79d586c8db9db7fe1be175d93f46a535aa526110eb0bb72cd8"
+              ],
+              "coinbase": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff3103a0bb0d2cfabe6d6db53d90b8002e83f1f580a4f31920271d00df31edcf201e82f2117d5f6a8213860200000007000000ffffffff010000000000000000016a00000000",
+              "header": "00000020e5679a024580a06c15980fac397f77932e48cf5176b5f4cfa33a034924fbf6bfc527f4a078a1054b0e61c3f46304d43b5e582ae3c1005a3793ab7b378a95eeea80e14e68ffff001d2e000000",
+              "kind": "aux"
+            }
+          }
+        }
+      ]
+    },
+    "settlement": {
+      "credit": {
+        "7bc463aad3725684f6ba8d1690e2ec45d36e8f085573e5becdab3beea508aa1c": "72ebd20bb5100f3ed12d178c750965a3e5fb0c21475f4e84dfd608f957502638da6054d58e32cb5cf4affa09f377a348fba0c91b947c4586e82643463371b40c",
+        "acc4a490e7debfd9e3173034abad10cc40de46100fcbc6e1cffa475088ca4e10": "261ce5810e2ecfb335dc28e8fe0d562278cceb18ce1ed080e4c0b1ae373b57e2323e4a48510136cfee3abf8b7287549594581543408f2bfe126473d703a7db01",
+        "ee4c75b4f7fa367c319fc38333cba534d051bbb1742d3b3f421caa5fce2929ce": "6d457cc0a45f61468990fb8ffcc56fec6c812d27be23d74112f5482db6f1dbc735a97c08fdb7df2f4f1ce83151ee9d7327c92ad26e48177f514727bfbaf2d40b"
+      },
+      "debit": {
+        "7bc463aad3725684f6ba8d1690e2ec45d36e8f085573e5becdab3beea508aa1c": "b6d5a94f214ad1e3b8521e2e3b9dc6b973184b54065dc99d908f5d89998ee47a408121b81518cee8f5a8351727d5abe37e3fc272b899ba8e76802dbfb1290504",
+        "acc4a490e7debfd9e3173034abad10cc40de46100fcbc6e1cffa475088ca4e10": "011ecc4b539af5815b8b4d331f1d73b44fd781dc8748c4df521aa96171ade765dfbb690edec73b58c771a90e42a10f7aea314ef3d0a893374d32fccd5f9dd00c",
+        "ee4c75b4f7fa367c319fc38333cba534d051bbb1742d3b3f421caa5fce2929ce": "29b056ef3fab43b80459d5d120d0a079db6a6451444dc5f271326924c9dd2fc3498239beaf9581f1e19d082f16678ce2ca31953e6deb1fc3c1dffa66c5c7510f"
+      },
+      "hold": {
+        "7bc463aad3725684f6ba8d1690e2ec45d36e8f085573e5becdab3beea508aa1c": "3c51ff3d47a86793bad93efd7e0392d572506af9182eb1345715602901dc4e8b16e4710c4080bf10b845522bf4b333e7dfc92f515f9f098c597b11d6286c6806",
+        "acc4a490e7debfd9e3173034abad10cc40de46100fcbc6e1cffa475088ca4e10": "68ceaeedd7f1131813258f83163331ecdbff3116c978aad7f9c1b6ec00786b172f5c2be4df6a20fcb4cd29b27eb5403bfeeeff78e4402cbdf90d14a2999a4300",
+        "ee4c75b4f7fa367c319fc38333cba534d051bbb1742d3b3f421caa5fce2929ce": "5281a7a0a9d950aa7bcc5f7012f87b546589e30c0f14a517c0f3b29d2cbbb33dfad059dfea4dc7b5452a9b2c1921beaa8d0d0f19a35a4061809247a0a673500b"
+      }
+    },
+    "source_votes": "e349ca6161b407584b1c26cc37e99355dcb02b298954bc2fbb1ab89bc3896d2182e3b99bdd79741934564f30b89a57b69d7d29ba6a65ea8a38817e8a9833b501",
+    "votes": [
+      {
+        "context_signature": "c1ad49d86c3f3808c4e6ca7d4fc119e2fd4d27f0bed6c08647eb9171cf94ce3cb7c6a37bfec216973cf1a5cac8e52f1d4c7f135eb94d99f7e2706b1a099bbf06",
+        "height": 1,
+        "member": "7bc463aad3725684f6ba8d1690e2ec45d36e8f085573e5becdab3beea508aa1c",
+        "prev": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+        "producer": 0,
+        "root": "991d8fbd6ade0e6d86e17f562ef96aeac179a1502b5e6539c1ed047ce596782b",
+        "round": 1,
+        "signature": "cf2e5f838d022f0f22b4d40254aa91c2982e75d2e60ca157b447f82880d2b78022abce66a558f3884d8e32d458687ee5bd5bf66ceb3d234fdbe86421ef113e0b"
+      },
+      {
+        "context_signature": "5511e9d3231f363c5e75ba4cdd24e797390b82813878b79562e29e10a07c1cd535c4161c3456b3412a9136775e9d60179fef72b9bec07ef6332b2f9cf1cc3903",
+        "height": 1,
+        "member": "acc4a490e7debfd9e3173034abad10cc40de46100fcbc6e1cffa475088ca4e10",
+        "prev": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+        "producer": 0,
+        "root": "991d8fbd6ade0e6d86e17f562ef96aeac179a1502b5e6539c1ed047ce596782b",
+        "round": 1,
+        "signature": "5459149957c7d1669e5cd70ac2e2b2a44fced5315a3bff73e3bbcf25d8b2261389458f6951f9de28f9085c0ff8dd47500f6c832e0780c8002c377154d8af4c0e"
+      }
+    ]
+  }
+}

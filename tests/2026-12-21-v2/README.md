@@ -1,5 +1,7 @@
 # S05 v2 · 1 000–100 000 aláíró olvasó
 
+[Natív Q18 blokkpár · négy külön node-on ellenőrzött jutalmak és egyszeri utalás](q18-nativ-blokkpar.md)
+
 [Új Cake 50/50-es próba és a v2 nyitott integrációi](cake-50-50-es-v2-integracio.md)
 
 A megismétléshez szükséges forrás és a parancsok munkakönyvtára a [mért prototípus repójában](https://github.com/neero03gds-a11y/UCSN-Coin/tree/1d683806c664a55cc3d996c8b7e7b8e14b4f8689) található.
