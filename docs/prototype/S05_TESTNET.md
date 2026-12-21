@@ -14,6 +14,8 @@ python ucsn.py testnet config --config network.json --voters KEY_A KEY_B KEY_C -
 
 A parancs kiírja a hálózatazonosítót, és kizárólag új fájlt hoz létre. A három szavazó termelői sorrendjét a kulcsok rendezése adja. Az induló gazdasági beállítások a rendszerlabor forgatókönyvéből származnak. A három termelő nyitóegyenlege fejenként 90 000 000 atom, Anna és Béla számlája rendre 5 000 000 és 0 atommal indul. A próba az aktív 48 blokkos célállítást, a `network-v2` elszámolást és a `ws06-v2` közösségi szabályokat használja. Az üzemeltetési díj 5 atom. Másold át az azonos `network.json` fájlt a többi gépre.
 
+Az új S05-hálózatokon a tartós fogadási QR alapértelmezésben engedélyezett (`receiver_requests: until-held-v2`). A fizetési kérés az első igazolt foglalásig nyitott. A hálózatazonosító a fizetési szabályokat is tartalmazza. A korábban indított hálózatot a saját változatlan konfigurációjával kell újraindítani. Régi szabályokkal végzett összehasonlító próbához az új konfiguráció létrehozásakor használható a `--no-receiver-requests` kapcsoló.
+
 ## Indítás, kiesés és összehasonlítás
 
 Az első szavazót indítsd a saját elérhető helyi IP-címén. A második és a harmadik szavazón a saját IP-címet és az első társ címét add meg. A példában mindegyik külön gép ugyanazt a portszámot használja. Egygépes próbánál használj eltérő portokat és adatkönyvtárakat.
