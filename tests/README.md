@@ -7,7 +7,7 @@ Kilenc teljes node-on mértük az utalások véglegesítését és a tanúsítv�
 | Anyag | Elérés |
 |---|---|
 | Mérési módszer és eredménytáblázatok | [Dátumozott jegyzőkönyv](2026-12-21-v2/2026-12-21-meres.md) |
-| Interaktív 3D ábra | [HTML letöltése, böngészőben nyitható](2026-12-21-v2/ucsn-v2-3d-2026-12-21.html?raw=1) |
+| Interaktív 3D ábra | [A forgatható 3D modell megnyitása (tulajdonosi nézet)](https://ucsn-v2-3d-20261221.gabor02.chatgpt.site) · [Offline változat letöltése (ZIP)](2026-12-21-v2/ucsn-v2-3d-offline.zip?raw=1) |
 | Nyers mérési adatok | [Első alapmérés](2026-12-21-v2/results.json) · [Végleges nyugtaidők](2026-12-21-v2/receipt-results.json) · [48 végponti utalás](2026-12-21-v2/diameter-results.json) |
 | Gráfok és útvonalesemények | [111 blokk](2026-12-21-v2/receipt-blocks.json) · [129 blokk](2026-12-21-v2/diameter-blocks.json) · [Gyorskapcsolat építése és bontása](2026-12-21-v2/route-events.json) |
 

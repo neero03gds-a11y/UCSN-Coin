@@ -4,9 +4,9 @@ A megismétléshez szükséges forrás és a parancsok munkakönyvtára a [mért
 
 ## 2026. december 21. · Forgatható 3D ábra és végleges nyugtaidők
 
-[A térbeli ábra megnyitása böngészőben a letöltés után](ucsn-v2-3d-2026-12-21.html?raw=1) · [Dátumozott mérési jegyzőkönyv és az egyes utalások teljesítési ideje](2026-12-21-meres.md).
+[A forgatható 3D modell megnyitása (tulajdonosi nézet)](https://ucsn-v2-3d-20261221.gabor02.chatgpt.site) · [Offline változat letöltése (ZIP)](ucsn-v2-3d-offline.zip?raw=1) · [Dátumozott mérési jegyzőkönyv és az egyes utalások teljesítési ideje](2026-12-21-meres.md).
 
-[![A v2 blokkgráfja és a külön útvonalpróba](terkep-elozetes.webp)](ucsn-v2-3d-2026-12-21.html?raw=1)
+[![A v2 blokkgráfja és a külön útvonalpróba](terkep-elozetes.webp)](https://ucsn-v2-3d-20261221.gabor02.chatgpt.site)
 
 A végponti próbában külön mérjük, hogy a két legtávolabbi pont között mikor kap a címzett foglalási üzenetet és végleges jóváírást. [Ötugrásos próba, 48 utalás egyedi időadataival](diameter-results.json).
 
