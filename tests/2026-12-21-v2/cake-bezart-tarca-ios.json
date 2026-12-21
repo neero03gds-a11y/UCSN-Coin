@@ -1,0 +1,14 @@
+{
+  "delivery": "iOS Simulator",
+  "recipient_process_closed": true,
+  "alert_count": 1,
+  "payment": "6654b761b2e6da03b0cf3d0cd89d88149f0fd75920f412c640809281cee6817d",
+  "replay_same_receipt": true,
+  "reopened": {
+    "ui_incoming_rows": 1,
+    "confirmed_atoms": 1000000,
+    "delivered_ids": [
+      "6654b761b2e6da03b0cf3d0cd89d88149f0fd75920f412c640809281cee6817d"
+    ]
+  }
+}
