@@ -1,0 +1,2036 @@
+{
+  "date": "2026-12-21",
+  "unit": "ms relative to submit start",
+  "node_revision": "fbb1ecef6ac47855f469be2dae627572f395dea7",
+  "harness_revision": "6a205030d58deb860788861e227d00566a3257b0",
+  "baseline": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "full_nodes": 9,
+    "voters": 3,
+    "reader_load": 0,
+    "path": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cut_edge": [
+      5,
+      6
+    ],
+    "peer_lists": [
+      [],
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "amount_atoms": 10000,
+    "debit_atoms": 10055,
+    "requested_outages_s": [
+      1,
+      5,
+      15,
+      1,
+      5,
+      15,
+      1,
+      5,
+      15
+    ],
+    "trials": [
+      {
+        "height": 1,
+        "requested_s": 1,
+        "hold_notice_ms": 620.936,
+        "cut_ms": 620.941,
+        "restore_ms": 1629.189,
+        "source_hold_ms": 154.137,
+        "source_debited_ms": 406.852,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 221.429,
+        "target_held_ms": 617.12,
+        "target_credited_ms": 1674.981,
+        "final_notice_ms": 1680.265,
+        "blocked_connections": 4,
+        "before": [
+          {
+            "available": 5000000,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 5000000,
+            "height": 0,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4989945,
+            "checkpoint": "e10a5ac7079e09347cc0f6b1e5986f022a7b2d477230f7d95b297f2a4ec81555",
+            "confirmed": 4989945,
+            "height": 1,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4989945,
+            "checkpoint": "e10a5ac7079e09347cc0f6b1e5986f022a7b2d477230f7d95b297f2a4ec81555",
+            "confirmed": 4989945,
+            "height": 1,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "35f7db1a1b7c27bce221902d57a4e9e15f72088665e3f6238256ec7f772d8f0f",
+          "checkpoint": "e10a5ac7079e09347cc0f6b1e5986f022a7b2d477230f7d95b297f2a4ec81555",
+          "commission": 50,
+          "debit": 10055,
+          "height": 1,
+          "operations": 5,
+          "payment": "2c730e13773bef4670be38c1616668289e2ed0093c6eec7a8fcd4fef9ff28432",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 2,
+        "requested_s": 5,
+        "hold_notice_ms": 631.466,
+        "cut_ms": 631.474,
+        "restore_ms": 5641.155,
+        "source_hold_ms": 120.408,
+        "source_debited_ms": 393.387,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 183.05,
+        "target_held_ms": 621.344,
+        "target_credited_ms": 5699.112,
+        "final_notice_ms": 5702.151,
+        "blocked_connections": 24,
+        "before": [
+          {
+            "available": 4989945,
+            "checkpoint": "e10a5ac7079e09347cc0f6b1e5986f022a7b2d477230f7d95b297f2a4ec81555",
+            "confirmed": 4989945,
+            "height": 1,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 10000,
+            "checkpoint": "e10a5ac7079e09347cc0f6b1e5986f022a7b2d477230f7d95b297f2a4ec81555",
+            "confirmed": 10000,
+            "height": 1,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4979890,
+            "checkpoint": "8887146cdcd86ca999f16592be4c1522af0692908d3f51c352e78dee49c81545",
+            "confirmed": 4979890,
+            "height": 2,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 10000,
+            "checkpoint": "e10a5ac7079e09347cc0f6b1e5986f022a7b2d477230f7d95b297f2a4ec81555",
+            "confirmed": 10000,
+            "height": 1,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4979890,
+            "checkpoint": "8887146cdcd86ca999f16592be4c1522af0692908d3f51c352e78dee49c81545",
+            "confirmed": 4979890,
+            "height": 2,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 10000,
+            "checkpoint": "e10a5ac7079e09347cc0f6b1e5986f022a7b2d477230f7d95b297f2a4ec81555",
+            "confirmed": 10000,
+            "height": 1,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "ff6f862a8a48002fc7b9a37af0ec0261c70ae2597ee90e3fbfbb248efca8b9c4",
+          "checkpoint": "8887146cdcd86ca999f16592be4c1522af0692908d3f51c352e78dee49c81545",
+          "commission": 50,
+          "debit": 10055,
+          "height": 2,
+          "operations": 5,
+          "payment": "c1ff0b3ec98407d96774465cf283c3fba82aaacf3165e087a4985b3ad8df52fc",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 3,
+        "requested_s": 15,
+        "hold_notice_ms": 594.269,
+        "cut_ms": 594.272,
+        "restore_ms": 15598.278,
+        "source_hold_ms": 172.763,
+        "source_debited_ms": 201.793,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 201.793,
+        "target_held_ms": 588.93,
+        "target_credited_ms": 15787.77,
+        "final_notice_ms": 15791.973,
+        "blocked_connections": 74,
+        "before": [
+          {
+            "available": 4979890,
+            "checkpoint": "8887146cdcd86ca999f16592be4c1522af0692908d3f51c352e78dee49c81545",
+            "confirmed": 4979890,
+            "height": 2,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 20000,
+            "checkpoint": "8887146cdcd86ca999f16592be4c1522af0692908d3f51c352e78dee49c81545",
+            "confirmed": 20000,
+            "height": 2,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4969835,
+            "checkpoint": "a4b3b5fc47054db477dfe0ed81b96c85c4af287f908fc14dc166708e7f17002f",
+            "confirmed": 4969835,
+            "height": 3,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 20000,
+            "checkpoint": "8887146cdcd86ca999f16592be4c1522af0692908d3f51c352e78dee49c81545",
+            "confirmed": 20000,
+            "height": 2,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4969835,
+            "checkpoint": "a4b3b5fc47054db477dfe0ed81b96c85c4af287f908fc14dc166708e7f17002f",
+            "confirmed": 4969835,
+            "height": 3,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 20000,
+            "checkpoint": "8887146cdcd86ca999f16592be4c1522af0692908d3f51c352e78dee49c81545",
+            "confirmed": 20000,
+            "height": 2,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "ac0d505dab899c4083d616a8b41989efc262d966667305605018757c3018d7fe",
+          "checkpoint": "a4b3b5fc47054db477dfe0ed81b96c85c4af287f908fc14dc166708e7f17002f",
+          "commission": 50,
+          "debit": 10055,
+          "height": 3,
+          "operations": 5,
+          "payment": "dbab7341d34dee3a74ec49642d7131e9fd2b4787fd4a83db0b7fd4c94f1e5940",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 4,
+        "requested_s": 1,
+        "hold_notice_ms": 576.287,
+        "cut_ms": 576.289,
+        "restore_ms": 1581.755,
+        "source_hold_ms": 97.507,
+        "source_debited_ms": 318.819,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 318.819,
+        "target_held_ms": 573.591,
+        "target_credited_ms": 1593.741,
+        "final_notice_ms": 1602.081,
+        "blocked_connections": 4,
+        "before": [
+          {
+            "available": 4969835,
+            "checkpoint": "a4b3b5fc47054db477dfe0ed81b96c85c4af287f908fc14dc166708e7f17002f",
+            "confirmed": 4969835,
+            "height": 3,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 30000,
+            "checkpoint": "a4b3b5fc47054db477dfe0ed81b96c85c4af287f908fc14dc166708e7f17002f",
+            "confirmed": 30000,
+            "height": 3,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4959780,
+            "checkpoint": "26f1dfc1807946f8f1a7c0c05b5391d68026a0ba1ddde844adc9091f96bd205b",
+            "confirmed": 4959780,
+            "height": 4,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 30000,
+            "checkpoint": "a4b3b5fc47054db477dfe0ed81b96c85c4af287f908fc14dc166708e7f17002f",
+            "confirmed": 30000,
+            "height": 3,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4959780,
+            "checkpoint": "26f1dfc1807946f8f1a7c0c05b5391d68026a0ba1ddde844adc9091f96bd205b",
+            "confirmed": 4959780,
+            "height": 4,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 30000,
+            "checkpoint": "a4b3b5fc47054db477dfe0ed81b96c85c4af287f908fc14dc166708e7f17002f",
+            "confirmed": 30000,
+            "height": 3,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "55fca89c7ba7834906d111ea921222d2d43e559af38a503f4c5feb1137b57ddb",
+          "checkpoint": "26f1dfc1807946f8f1a7c0c05b5391d68026a0ba1ddde844adc9091f96bd205b",
+          "commission": 50,
+          "debit": 10055,
+          "height": 4,
+          "operations": 5,
+          "payment": "7c82e407a96c6f5012d722e7c5e8a6c4d098dbd649f194bc326a96668b2af7de",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 5,
+        "requested_s": 5,
+        "hold_notice_ms": 564.877,
+        "cut_ms": 564.88,
+        "restore_ms": 5570.305,
+        "source_hold_ms": 151.609,
+        "source_debited_ms": 527.809,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 326.687,
+        "target_held_ms": 560.075,
+        "target_credited_ms": 5719.324,
+        "final_notice_ms": 5727.397,
+        "blocked_connections": 24,
+        "before": [
+          {
+            "available": 4959780,
+            "checkpoint": "26f1dfc1807946f8f1a7c0c05b5391d68026a0ba1ddde844adc9091f96bd205b",
+            "confirmed": 4959780,
+            "height": 4,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 40000,
+            "checkpoint": "26f1dfc1807946f8f1a7c0c05b5391d68026a0ba1ddde844adc9091f96bd205b",
+            "confirmed": 40000,
+            "height": 4,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4949725,
+            "checkpoint": "2eedd85610cd7ca011f4ec9cb844e0cd795abf03b95021d2714cd97778e81aa1",
+            "confirmed": 4949725,
+            "height": 5,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 40000,
+            "checkpoint": "26f1dfc1807946f8f1a7c0c05b5391d68026a0ba1ddde844adc9091f96bd205b",
+            "confirmed": 40000,
+            "height": 4,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4949725,
+            "checkpoint": "2eedd85610cd7ca011f4ec9cb844e0cd795abf03b95021d2714cd97778e81aa1",
+            "confirmed": 4949725,
+            "height": 5,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 40000,
+            "checkpoint": "26f1dfc1807946f8f1a7c0c05b5391d68026a0ba1ddde844adc9091f96bd205b",
+            "confirmed": 40000,
+            "height": 4,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "30882ba6d0977d371d25797a2a107a3cd587eff7f518872be2fefa8568b529ea",
+          "checkpoint": "2eedd85610cd7ca011f4ec9cb844e0cd795abf03b95021d2714cd97778e81aa1",
+          "commission": 50,
+          "debit": 10055,
+          "height": 5,
+          "operations": 5,
+          "payment": "355c2e8ab98c745adf1027618c76bbe107f2f4166ae9d2807e24561090c34b30",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 6,
+        "requested_s": 15,
+        "hold_notice_ms": 568.126,
+        "cut_ms": 568.13,
+        "restore_ms": 15571.825,
+        "source_hold_ms": 112.579,
+        "source_debited_ms": 363.594,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 145.571,
+        "target_held_ms": 564.458,
+        "target_credited_ms": 15623.731,
+        "final_notice_ms": 15630.473,
+        "blocked_connections": 73,
+        "before": [
+          {
+            "available": 4949725,
+            "checkpoint": "2eedd85610cd7ca011f4ec9cb844e0cd795abf03b95021d2714cd97778e81aa1",
+            "confirmed": 4949725,
+            "height": 5,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 50000,
+            "checkpoint": "2eedd85610cd7ca011f4ec9cb844e0cd795abf03b95021d2714cd97778e81aa1",
+            "confirmed": 50000,
+            "height": 5,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4939670,
+            "checkpoint": "d8675ae0ec531346326cdce6c4dfd4e27b52bf9fd70fd3a34813de38859d9475",
+            "confirmed": 4939670,
+            "height": 6,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 50000,
+            "checkpoint": "2eedd85610cd7ca011f4ec9cb844e0cd795abf03b95021d2714cd97778e81aa1",
+            "confirmed": 50000,
+            "height": 5,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4939670,
+            "checkpoint": "d8675ae0ec531346326cdce6c4dfd4e27b52bf9fd70fd3a34813de38859d9475",
+            "confirmed": 4939670,
+            "height": 6,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 50000,
+            "checkpoint": "2eedd85610cd7ca011f4ec9cb844e0cd795abf03b95021d2714cd97778e81aa1",
+            "confirmed": 50000,
+            "height": 5,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "89a6c2994a0f08a72c8a673d7c55721fc08d0cd97f1728f41c4e813d04dc83e3",
+          "checkpoint": "d8675ae0ec531346326cdce6c4dfd4e27b52bf9fd70fd3a34813de38859d9475",
+          "commission": 50,
+          "debit": 10055,
+          "height": 6,
+          "operations": 5,
+          "payment": "f93924e1e68cafd6ce0ae6be120b05172a5dccc7f6d1e832750f959e9ee980a5",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 7,
+        "requested_s": 1,
+        "hold_notice_ms": 771.859,
+        "cut_ms": 771.86,
+        "restore_ms": 1776.496,
+        "source_hold_ms": 143.14,
+        "source_debited_ms": 385.221,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 228.674,
+        "target_held_ms": 769.467,
+        "target_credited_ms": 1808.335,
+        "final_notice_ms": 1813.935,
+        "blocked_connections": 4,
+        "before": [
+          {
+            "available": 4939670,
+            "checkpoint": "d8675ae0ec531346326cdce6c4dfd4e27b52bf9fd70fd3a34813de38859d9475",
+            "confirmed": 4939670,
+            "height": 6,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 60000,
+            "checkpoint": "d8675ae0ec531346326cdce6c4dfd4e27b52bf9fd70fd3a34813de38859d9475",
+            "confirmed": 60000,
+            "height": 6,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4929615,
+            "checkpoint": "0a9c3d16f1ef558650347d31ead525915d06c7409de1022d0c7edddfeae62c35",
+            "confirmed": 4929615,
+            "height": 7,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 60000,
+            "checkpoint": "d8675ae0ec531346326cdce6c4dfd4e27b52bf9fd70fd3a34813de38859d9475",
+            "confirmed": 60000,
+            "height": 6,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4929615,
+            "checkpoint": "0a9c3d16f1ef558650347d31ead525915d06c7409de1022d0c7edddfeae62c35",
+            "confirmed": 4929615,
+            "height": 7,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 60000,
+            "checkpoint": "d8675ae0ec531346326cdce6c4dfd4e27b52bf9fd70fd3a34813de38859d9475",
+            "confirmed": 60000,
+            "height": 6,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "c6844ae0303b44754d1cf63568e297f0a457bcc2a2916dfa01c3ec9ff8dd8585",
+          "checkpoint": "0a9c3d16f1ef558650347d31ead525915d06c7409de1022d0c7edddfeae62c35",
+          "commission": 50,
+          "debit": 10055,
+          "height": 7,
+          "operations": 5,
+          "payment": "9ed893a839610730991bbee29fa01b2a763bf003e410c8279e95cb5c4a591292",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 8,
+        "requested_s": 5,
+        "hold_notice_ms": 563.697,
+        "cut_ms": 563.7,
+        "restore_ms": 5566.132,
+        "source_hold_ms": 181.573,
+        "source_debited_ms": 459.02,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 240.938,
+        "target_held_ms": 560.128,
+        "target_credited_ms": 5670.438,
+        "final_notice_ms": 5675.031,
+        "blocked_connections": 24,
+        "before": [
+          {
+            "available": 4929615,
+            "checkpoint": "0a9c3d16f1ef558650347d31ead525915d06c7409de1022d0c7edddfeae62c35",
+            "confirmed": 4929615,
+            "height": 7,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 70000,
+            "checkpoint": "0a9c3d16f1ef558650347d31ead525915d06c7409de1022d0c7edddfeae62c35",
+            "confirmed": 70000,
+            "height": 7,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4919560,
+            "checkpoint": "07102e52bf8d002eeecd102d728d98dfa1a752754c978c68ad26feddfd30339c",
+            "confirmed": 4919560,
+            "height": 8,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 70000,
+            "checkpoint": "0a9c3d16f1ef558650347d31ead525915d06c7409de1022d0c7edddfeae62c35",
+            "confirmed": 70000,
+            "height": 7,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4919560,
+            "checkpoint": "07102e52bf8d002eeecd102d728d98dfa1a752754c978c68ad26feddfd30339c",
+            "confirmed": 4919560,
+            "height": 8,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 70000,
+            "checkpoint": "0a9c3d16f1ef558650347d31ead525915d06c7409de1022d0c7edddfeae62c35",
+            "confirmed": 70000,
+            "height": 7,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "5b100540fd0ff36647776db58853ef7aebc43bb872a3fd464308939e12112416",
+          "checkpoint": "07102e52bf8d002eeecd102d728d98dfa1a752754c978c68ad26feddfd30339c",
+          "commission": 50,
+          "debit": 10055,
+          "height": 8,
+          "operations": 5,
+          "payment": "a395df7db3870938a29ee92da5689aa409677acdfb025a16064d53400ed21149",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 9,
+        "requested_s": 15,
+        "hold_notice_ms": 592.856,
+        "cut_ms": 592.859,
+        "restore_ms": 15596.143,
+        "source_hold_ms": 145.268,
+        "source_debited_ms": 374.826,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 345.762,
+        "target_held_ms": 586.589,
+        "target_credited_ms": 15651.967,
+        "final_notice_ms": 15655.538,
+        "blocked_connections": 73,
+        "before": [
+          {
+            "available": 4919560,
+            "checkpoint": "07102e52bf8d002eeecd102d728d98dfa1a752754c978c68ad26feddfd30339c",
+            "confirmed": 4919560,
+            "height": 8,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 80000,
+            "checkpoint": "07102e52bf8d002eeecd102d728d98dfa1a752754c978c68ad26feddfd30339c",
+            "confirmed": 80000,
+            "height": 8,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4909505,
+            "checkpoint": "75078bc3eb968bae9922affa9b85c9606a61d15b5f09350eedba8b42239f44f7",
+            "confirmed": 4909505,
+            "height": 9,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 80000,
+            "checkpoint": "07102e52bf8d002eeecd102d728d98dfa1a752754c978c68ad26feddfd30339c",
+            "confirmed": 80000,
+            "height": 8,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4909505,
+            "checkpoint": "75078bc3eb968bae9922affa9b85c9606a61d15b5f09350eedba8b42239f44f7",
+            "confirmed": 4909505,
+            "height": 9,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "28121605284b70c0f4ec839d02348ec2274377decab133f552d6644a2b500feb",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 80000,
+            "checkpoint": "07102e52bf8d002eeecd102d728d98dfa1a752754c978c68ad26feddfd30339c",
+            "confirmed": 80000,
+            "height": 8,
+            "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+            "owner": "31429c47a79a667791e9ab44d214adee7d8d261bdd236acfc49b0a09ca240a27",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "8c6f1cf35b52cc7bce3ef908644162fcb190cb0649565c9a65a3265344187b29",
+          "checkpoint": "75078bc3eb968bae9922affa9b85c9606a61d15b5f09350eedba8b42239f44f7",
+          "commission": 50,
+          "debit": 10055,
+          "height": 9,
+          "operations": 5,
+          "payment": "93d8535aa3c4a59ea6ad53e6bbe65487f208c255cb36ef612456bde7b96d8b91",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      }
+    ],
+    "skipped": [],
+    "network": "ed60afcc9e7e130a5e4afdb4e96f6ca77efbfbd8e96e0fbb3ffec01d9b897eab",
+    "voter_link_one_way_delay_ms": 0
+  },
+  "delayed": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "full_nodes": 9,
+    "voters": 3,
+    "reader_load": 0,
+    "path": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cut_edge": [
+      5,
+      6
+    ],
+    "peer_lists": [
+      [],
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "amount_atoms": 10000,
+    "debit_atoms": 10055,
+    "requested_outages_s": [
+      1,
+      5,
+      15,
+      1,
+      5,
+      15,
+      1,
+      5,
+      15
+    ],
+    "voter_link_one_way_delay_ms": 300,
+    "trials": [
+      {
+        "height": 1,
+        "requested_s": 1,
+        "hold_notice_ms": 1491.11,
+        "cut_ms": 1491.117,
+        "restore_ms": 2495.899,
+        "source_hold_ms": 674.486,
+        "source_debited_ms": 2196.719,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 2196.719,
+        "target_held_ms": 1479.145,
+        "target_credited_ms": 2925.476,
+        "final_notice_ms": 2930.629,
+        "blocked_connections": 5,
+        "before": [
+          {
+            "available": 5000000,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 5000000,
+            "height": 0,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4989945,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 5000000,
+            "height": 0,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4989945,
+            "checkpoint": "ef617f2fe106a8489170350e78e53d137ca8100f38cc02d54b154da874bce559",
+            "confirmed": 4989945,
+            "height": 1,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "7fb9937f5b05f9ecaeaee9cf30186aff13ec39527ecaef28a3d88d61bbc83c7d",
+          "checkpoint": "ef617f2fe106a8489170350e78e53d137ca8100f38cc02d54b154da874bce559",
+          "commission": 50,
+          "debit": 10055,
+          "height": 1,
+          "operations": 5,
+          "payment": "4e12a21d5a030733161693bd43b87d6bd99951288d946fc94acfe86ccc49a537",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 2,
+        "requested_s": 5,
+        "hold_notice_ms": 2711.828,
+        "cut_ms": 2711.837,
+        "restore_ms": 7715.972,
+        "source_hold_ms": 1436.148,
+        "source_debited_ms": 2870.157,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 2870.157,
+        "target_held_ms": 2699.36,
+        "target_credited_ms": 7775.103,
+        "final_notice_ms": 7782.512,
+        "blocked_connections": 24,
+        "before": [
+          {
+            "available": 4989945,
+            "checkpoint": "ef617f2fe106a8489170350e78e53d137ca8100f38cc02d54b154da874bce559",
+            "confirmed": 4989945,
+            "height": 1,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 10000,
+            "checkpoint": "ef617f2fe106a8489170350e78e53d137ca8100f38cc02d54b154da874bce559",
+            "confirmed": 10000,
+            "height": 1,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4979890,
+            "checkpoint": "ef617f2fe106a8489170350e78e53d137ca8100f38cc02d54b154da874bce559",
+            "confirmed": 4989945,
+            "height": 1,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 10000,
+            "checkpoint": "ef617f2fe106a8489170350e78e53d137ca8100f38cc02d54b154da874bce559",
+            "confirmed": 10000,
+            "height": 1,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4979890,
+            "checkpoint": "52106b9df802958c40eb60d7c324375b5bfdc805c967e7c0205a04f9a30d5c17",
+            "confirmed": 4979890,
+            "height": 2,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 10000,
+            "checkpoint": "ef617f2fe106a8489170350e78e53d137ca8100f38cc02d54b154da874bce559",
+            "confirmed": 10000,
+            "height": 1,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "be5bcdf553834b16eeecd08b67cb79dbb48d836b7ebe7adb00c5bd96c7661386",
+          "checkpoint": "52106b9df802958c40eb60d7c324375b5bfdc805c967e7c0205a04f9a30d5c17",
+          "commission": 50,
+          "debit": 10055,
+          "height": 2,
+          "operations": 5,
+          "payment": "4638ad1660f83b18494849028638437f3cd59e6f58cacb9c2a5151ad38dfe8b4",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 3,
+        "requested_s": 15,
+        "hold_notice_ms": 2034.798,
+        "cut_ms": 2034.835,
+        "restore_ms": 17039.086,
+        "source_hold_ms": 938.654,
+        "source_debited_ms": 2370.869,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 2370.869,
+        "target_held_ms": 2025.602,
+        "target_credited_ms": 17103.509,
+        "final_notice_ms": 17109.97,
+        "blocked_connections": 73,
+        "before": [
+          {
+            "available": 4979890,
+            "checkpoint": "52106b9df802958c40eb60d7c324375b5bfdc805c967e7c0205a04f9a30d5c17",
+            "confirmed": 4979890,
+            "height": 2,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 20000,
+            "checkpoint": "52106b9df802958c40eb60d7c324375b5bfdc805c967e7c0205a04f9a30d5c17",
+            "confirmed": 20000,
+            "height": 2,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4969835,
+            "checkpoint": "52106b9df802958c40eb60d7c324375b5bfdc805c967e7c0205a04f9a30d5c17",
+            "confirmed": 4979890,
+            "height": 2,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 20000,
+            "checkpoint": "52106b9df802958c40eb60d7c324375b5bfdc805c967e7c0205a04f9a30d5c17",
+            "confirmed": 20000,
+            "height": 2,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4969835,
+            "checkpoint": "dcd92d1cb8695db6d1f65d1fffa9e8e79b797a9201ef07f211c18420a3360f27",
+            "confirmed": 4969835,
+            "height": 3,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 20000,
+            "checkpoint": "52106b9df802958c40eb60d7c324375b5bfdc805c967e7c0205a04f9a30d5c17",
+            "confirmed": 20000,
+            "height": 2,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "9b97ad66a603918dfa65f5959b27f2eef727adc2fc37936b2da7f3b3eddf631b",
+          "checkpoint": "dcd92d1cb8695db6d1f65d1fffa9e8e79b797a9201ef07f211c18420a3360f27",
+          "commission": 50,
+          "debit": 10055,
+          "height": 3,
+          "operations": 5,
+          "payment": "2066c69eb74adfbd0491636928fea3dcf780dff65d52b605255b94af1de083d3",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 4,
+        "requested_s": 1,
+        "hold_notice_ms": 2223.076,
+        "cut_ms": 2223.079,
+        "restore_ms": 3233.102,
+        "source_hold_ms": 1372.978,
+        "source_debited_ms": 2810.077,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 2756.701,
+        "target_held_ms": 2219.243,
+        "target_credited_ms": 3668.298,
+        "final_notice_ms": 3672.634,
+        "blocked_connections": 4,
+        "before": [
+          {
+            "available": 4969835,
+            "checkpoint": "dcd92d1cb8695db6d1f65d1fffa9e8e79b797a9201ef07f211c18420a3360f27",
+            "confirmed": 4969835,
+            "height": 3,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 30000,
+            "checkpoint": "dcd92d1cb8695db6d1f65d1fffa9e8e79b797a9201ef07f211c18420a3360f27",
+            "confirmed": 30000,
+            "height": 3,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4959780,
+            "checkpoint": "dcd92d1cb8695db6d1f65d1fffa9e8e79b797a9201ef07f211c18420a3360f27",
+            "confirmed": 4969835,
+            "height": 3,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 30000,
+            "checkpoint": "dcd92d1cb8695db6d1f65d1fffa9e8e79b797a9201ef07f211c18420a3360f27",
+            "confirmed": 30000,
+            "height": 3,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4959780,
+            "checkpoint": "acd74f10089e4bbb5c6260829a2d086170fc0f8f6df958ba6af70e6ff7f79f04",
+            "confirmed": 4959780,
+            "height": 4,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 30000,
+            "checkpoint": "dcd92d1cb8695db6d1f65d1fffa9e8e79b797a9201ef07f211c18420a3360f27",
+            "confirmed": 30000,
+            "height": 3,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "e3f32bf870ac38b7d0365bd24f05a4ec0ada3fd7f9d81e8f8adf214272ed0084",
+          "checkpoint": "acd74f10089e4bbb5c6260829a2d086170fc0f8f6df958ba6af70e6ff7f79f04",
+          "commission": 50,
+          "debit": 10055,
+          "height": 4,
+          "operations": 5,
+          "payment": "2a6bceecbff088ebcbfe32cfa39db7ee83d58121a31e011c993ab6a109ffa23b",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 5,
+        "requested_s": 5,
+        "hold_notice_ms": 1794.041,
+        "cut_ms": 1794.044,
+        "restore_ms": 6800.849,
+        "source_hold_ms": 746.044,
+        "source_debited_ms": 2170.98,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 1854.799,
+        "target_held_ms": 1790.791,
+        "target_credited_ms": 6896.553,
+        "final_notice_ms": 6907.032,
+        "blocked_connections": 24,
+        "before": [
+          {
+            "available": 4959780,
+            "checkpoint": "acd74f10089e4bbb5c6260829a2d086170fc0f8f6df958ba6af70e6ff7f79f04",
+            "confirmed": 4959780,
+            "height": 4,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 40000,
+            "checkpoint": "acd74f10089e4bbb5c6260829a2d086170fc0f8f6df958ba6af70e6ff7f79f04",
+            "confirmed": 40000,
+            "height": 4,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4949725,
+            "checkpoint": "acd74f10089e4bbb5c6260829a2d086170fc0f8f6df958ba6af70e6ff7f79f04",
+            "confirmed": 4959780,
+            "height": 4,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 40000,
+            "checkpoint": "acd74f10089e4bbb5c6260829a2d086170fc0f8f6df958ba6af70e6ff7f79f04",
+            "confirmed": 40000,
+            "height": 4,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4949725,
+            "checkpoint": "04cfa6e7c764a8035243c0efb6d2a8ba2717732b0052574451d84cbd3438edfa",
+            "confirmed": 4949725,
+            "height": 5,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 40000,
+            "checkpoint": "acd74f10089e4bbb5c6260829a2d086170fc0f8f6df958ba6af70e6ff7f79f04",
+            "confirmed": 40000,
+            "height": 4,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "381cdb22bfda6141eeadd515c816536ce424a51fac28712f53670cfd6a5aa8ec",
+          "checkpoint": "04cfa6e7c764a8035243c0efb6d2a8ba2717732b0052574451d84cbd3438edfa",
+          "commission": 50,
+          "debit": 10055,
+          "height": 5,
+          "operations": 5,
+          "payment": "e9be01426cef0dad8ad48fa707f4089d9ffb94e4c22082eaa9a9e28229457caf",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 6,
+        "requested_s": 15,
+        "hold_notice_ms": 1187.984,
+        "cut_ms": 1187.987,
+        "restore_ms": 16194.756,
+        "source_hold_ms": 668.051,
+        "source_debited_ms": 2120.755,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 1574.078,
+        "target_held_ms": 1178.497,
+        "target_credited_ms": 16367.538,
+        "final_notice_ms": 16373.631,
+        "blocked_connections": 74,
+        "before": [
+          {
+            "available": 4949725,
+            "checkpoint": "04cfa6e7c764a8035243c0efb6d2a8ba2717732b0052574451d84cbd3438edfa",
+            "confirmed": 4949725,
+            "height": 5,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 50000,
+            "checkpoint": "04cfa6e7c764a8035243c0efb6d2a8ba2717732b0052574451d84cbd3438edfa",
+            "confirmed": 50000,
+            "height": 5,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4939670,
+            "checkpoint": "04cfa6e7c764a8035243c0efb6d2a8ba2717732b0052574451d84cbd3438edfa",
+            "confirmed": 4949725,
+            "height": 5,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 50000,
+            "checkpoint": "04cfa6e7c764a8035243c0efb6d2a8ba2717732b0052574451d84cbd3438edfa",
+            "confirmed": 50000,
+            "height": 5,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4939670,
+            "checkpoint": "546e1f4b1e57518593461e62679783fa3010c4fa14a87fb7ce62ba7a41d23426",
+            "confirmed": 4939670,
+            "height": 6,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 50000,
+            "checkpoint": "04cfa6e7c764a8035243c0efb6d2a8ba2717732b0052574451d84cbd3438edfa",
+            "confirmed": 50000,
+            "height": 5,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "53b5b535aaed520a2adcd1c135a53f3575190ddb7f70bf630a31cab5b4c3a3a5",
+          "checkpoint": "546e1f4b1e57518593461e62679783fa3010c4fa14a87fb7ce62ba7a41d23426",
+          "commission": 50,
+          "debit": 10055,
+          "height": 6,
+          "operations": 5,
+          "payment": "ee4cabf92255fc32a1527a28fd2b6b3495502f1272421ef30f8ae69ea3484c55",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 7,
+        "requested_s": 1,
+        "hold_notice_ms": 1405.22,
+        "cut_ms": 1405.223,
+        "restore_ms": 2411.601,
+        "source_hold_ms": 638.97,
+        "source_debited_ms": 2080.361,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 1729.993,
+        "target_held_ms": 1400.356,
+        "target_credited_ms": 3050.42,
+        "final_notice_ms": 3055.936,
+        "blocked_connections": 4,
+        "before": [
+          {
+            "available": 4939670,
+            "checkpoint": "546e1f4b1e57518593461e62679783fa3010c4fa14a87fb7ce62ba7a41d23426",
+            "confirmed": 4939670,
+            "height": 6,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 60000,
+            "checkpoint": "546e1f4b1e57518593461e62679783fa3010c4fa14a87fb7ce62ba7a41d23426",
+            "confirmed": 60000,
+            "height": 6,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4929615,
+            "checkpoint": "546e1f4b1e57518593461e62679783fa3010c4fa14a87fb7ce62ba7a41d23426",
+            "confirmed": 4939670,
+            "height": 6,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 60000,
+            "checkpoint": "546e1f4b1e57518593461e62679783fa3010c4fa14a87fb7ce62ba7a41d23426",
+            "confirmed": 60000,
+            "height": 6,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4929615,
+            "checkpoint": "22d61eda953732c74d8d02eff5dc8ea85d589b1934c25de3b0627c24b6df2dc6",
+            "confirmed": 4929615,
+            "height": 7,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 60000,
+            "checkpoint": "546e1f4b1e57518593461e62679783fa3010c4fa14a87fb7ce62ba7a41d23426",
+            "confirmed": 60000,
+            "height": 6,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "f3acc067fd57dc06de03379898fdedf49ba810cf725b8c6bf5352b9c5c0c2e3f",
+          "checkpoint": "22d61eda953732c74d8d02eff5dc8ea85d589b1934c25de3b0627c24b6df2dc6",
+          "commission": 50,
+          "debit": 10055,
+          "height": 7,
+          "operations": 5,
+          "payment": "114ad1821825c2dd59eb36340629ec309c1657c724fa4bcfa20130316acc54b3",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 9,
+        "requested_s": 5,
+        "hold_notice_ms": 1694.7,
+        "cut_ms": 1694.703,
+        "restore_ms": 6699.264,
+        "source_hold_ms": 1084.542,
+        "source_debited_ms": 2525.039,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 2230.289,
+        "target_held_ms": 1686.433,
+        "target_credited_ms": 6772.491,
+        "final_notice_ms": 6778.59,
+        "blocked_connections": 24,
+        "before": [
+          {
+            "available": 4919560,
+            "checkpoint": "f0240c5df8cb727309594305e777a687e184edb4a94b83d65314b95551ab69f9",
+            "confirmed": 4919560,
+            "height": 8,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 80000,
+            "checkpoint": "f0240c5df8cb727309594305e777a687e184edb4a94b83d65314b95551ab69f9",
+            "confirmed": 80000,
+            "height": 8,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4909505,
+            "checkpoint": "f0240c5df8cb727309594305e777a687e184edb4a94b83d65314b95551ab69f9",
+            "confirmed": 4919560,
+            "height": 8,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 80000,
+            "checkpoint": "f0240c5df8cb727309594305e777a687e184edb4a94b83d65314b95551ab69f9",
+            "confirmed": 80000,
+            "height": 8,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4909505,
+            "checkpoint": "cdf16dfee6756822d3d961a08a5a9aa0fce3024cc497d8ac229b99762eedc53e",
+            "confirmed": 4909505,
+            "height": 9,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 80000,
+            "checkpoint": "f0240c5df8cb727309594305e777a687e184edb4a94b83d65314b95551ab69f9",
+            "confirmed": 80000,
+            "height": 8,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "70f69b30f13d003b8c66f849c594b1b0ecd599f32487d2174ea9e88798c70a0f",
+          "checkpoint": "cdf16dfee6756822d3d961a08a5a9aa0fce3024cc497d8ac229b99762eedc53e",
+          "commission": 50,
+          "debit": 10055,
+          "height": 9,
+          "operations": 5,
+          "payment": "46f24c75cec23c331bc789abe0be0aff62ab6bb444c95afcb6f6009cf717c4ca",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      },
+      {
+        "height": 10,
+        "requested_s": 15,
+        "hold_notice_ms": 1190.335,
+        "cut_ms": 1190.338,
+        "restore_ms": 16195.048,
+        "source_hold_ms": 748.122,
+        "source_debited_ms": 2172.802,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 1887.182,
+        "target_held_ms": 1187.631,
+        "target_credited_ms": 16351.877,
+        "final_notice_ms": 16356.195,
+        "blocked_connections": 73,
+        "before": [
+          {
+            "available": 4909505,
+            "checkpoint": "cdf16dfee6756822d3d961a08a5a9aa0fce3024cc497d8ac229b99762eedc53e",
+            "confirmed": 4909505,
+            "height": 9,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 90000,
+            "checkpoint": "cdf16dfee6756822d3d961a08a5a9aa0fce3024cc497d8ac229b99762eedc53e",
+            "confirmed": 90000,
+            "height": 9,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4899450,
+            "checkpoint": "cdf16dfee6756822d3d961a08a5a9aa0fce3024cc497d8ac229b99762eedc53e",
+            "confirmed": 4909505,
+            "height": 9,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 90000,
+            "checkpoint": "cdf16dfee6756822d3d961a08a5a9aa0fce3024cc497d8ac229b99762eedc53e",
+            "confirmed": 90000,
+            "height": 9,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4899450,
+            "checkpoint": "1f448e189b84c806e17620b18fe96e1e5022f0d7dfb625bae6ed342d60ee1e48",
+            "confirmed": 4899450,
+            "height": 10,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 90000,
+            "checkpoint": "cdf16dfee6756822d3d961a08a5a9aa0fce3024cc497d8ac229b99762eedc53e",
+            "confirmed": 90000,
+            "height": 9,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "11b628fef4797fe9e0562e84a8a68ba3e13331d33b39477fa71babc7804f83c8",
+          "checkpoint": "1f448e189b84c806e17620b18fe96e1e5022f0d7dfb625bae6ed342d60ee1e48",
+          "commission": 50,
+          "debit": 10055,
+          "height": 10,
+          "operations": 5,
+          "payment": "863ce1a7571e417cabaf0776b835e7b5f8bbc6f24498cccd16dd7fab993cbe90",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true
+      }
+    ],
+    "skipped": [
+      {
+        "height": 8,
+        "requested_s": 5,
+        "hold_notice_ms": 2446.69,
+        "cut_ms": 2446.694,
+        "restore_ms": 7451.69,
+        "source_hold_ms": 1628.878,
+        "source_debited_ms": 3072.258,
+        "source_separate_hold": true,
+        "first_voter_final_ms": 2276.711,
+        "target_held_ms": 2443.082,
+        "target_credited_ms": 7511.121,
+        "final_notice_ms": 7518.462,
+        "blocked_connections": 24,
+        "before": [
+          {
+            "available": 4929615,
+            "checkpoint": "22d61eda953732c74d8d02eff5dc8ea85d589b1934c25de3b0627c24b6df2dc6",
+            "confirmed": 4929615,
+            "height": 7,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 70000,
+            "checkpoint": "22d61eda953732c74d8d02eff5dc8ea85d589b1934c25de3b0627c24b6df2dc6",
+            "confirmed": 70000,
+            "height": 7,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "after_cut": [
+          {
+            "available": 4919560,
+            "checkpoint": "22d61eda953732c74d8d02eff5dc8ea85d589b1934c25de3b0627c24b6df2dc6",
+            "confirmed": 4929615,
+            "height": 7,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 10055,
+            "version": 1
+          },
+          {
+            "available": 70000,
+            "checkpoint": "22d61eda953732c74d8d02eff5dc8ea85d589b1934c25de3b0627c24b6df2dc6",
+            "confirmed": 70000,
+            "height": 7,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "before_restore": [
+          {
+            "available": 4919560,
+            "checkpoint": "f0240c5df8cb727309594305e777a687e184edb4a94b83d65314b95551ab69f9",
+            "confirmed": 4919560,
+            "height": 8,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "2996c4170ad10a4376ddf6720b7a5615f5d5e04d4777fdb55f32756ed685a4b5",
+            "pending_incoming": 0,
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 70000,
+            "checkpoint": "22d61eda953732c74d8d02eff5dc8ea85d589b1934c25de3b0627c24b6df2dc6",
+            "confirmed": 70000,
+            "height": 7,
+            "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec",
+            "owner": "901d4285347d7324e220d15912c6659633d0e6d11edb153ac8c3ab5c58624376",
+            "pending_incoming": 10000,
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "receipt": {
+          "amount": 10000,
+          "block": "06733f0f8f8840e196968ce9567d2aacce02e7ef559c31d028acd63898ffcd6e",
+          "checkpoint": "f0240c5df8cb727309594305e777a687e184edb4a94b83d65314b95551ab69f9",
+          "commission": 50,
+          "debit": 10055,
+          "height": 8,
+          "operations": 5,
+          "payment": "8e5d135d40bcf5b2476aeb097db3a25639ee01625869370e505bf333b3a18eba",
+          "status": "finalized"
+        },
+        "identical_nodes": 9,
+        "replay_idempotent": true,
+        "reason": "voter finalized before cut"
+      }
+    ],
+    "network": "6143a880a593bbbb9d7f593583801872b5d656cc16e1bb1703a56d033b8312ec"
+  }
+}
