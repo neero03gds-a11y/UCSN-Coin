@@ -249,6 +249,7 @@ class Node:
         self.staged = None
         self.first_transfers = {}
         self.incoming_heights = {}
+        self.paid_requests = {}
         self.outgoing_heights = {}
         for height, root, raw in self.log.records():
             record = decode(raw)
@@ -262,6 +263,15 @@ class Node:
             self.advance(record["body"], root)
         require(not self.height or self.balances == self.log.balances(), "local balances differ from replay")
 
+    @staticmethod
+    def request_key(intent):
+        if "receiver_request" in intent:
+            return (intent["destination"], intent["amount"], intent["receiver_request"])
+        return None
+
+    def check_request_available(self, intent):
+        require(self.request_key(intent) not in self.paid_requests, "receiver request already paid")
+
     def derive(self, body, root):
         require(type(body["height"]) is int and body["height"] == self.height + 1 and body["prev"] == self.tip,
                 "disconnected checkpoint")
@@ -269,6 +279,8 @@ class Node:
             require(body.get("profile") == settlement.NATIVE and isinstance(body.get("payload"), dict),
                     "expected network payment proposal")
             is_system = "system_message" in body["input"]
+            if not is_system:
+                self.check_request_available(body["input"]["external_payment"]["intent"])
             expected = self.replay.derive(body["input"]["system_message" if is_system else "external_payment"],
                                           payload=body["payload"], system=is_system, siblings=proposal.saved_siblings(body),
                                           late=body.get("q18_late", []))
@@ -293,6 +305,9 @@ class Node:
             payment_order = body["input"].get("external_payment")
             if payment_order is not None:
                 intent = payment_order["intent"]
+                key = self.request_key(intent)
+                if key is not None:
+                    self.paid_requests[key] = self.height
                 self.incoming_heights.setdefault(intent["destination"], []).append(self.height)
                 self.outgoing_heights.setdefault(intent["source"], []).append(self.height)
         if body["payload"] is not None:
@@ -582,6 +597,20 @@ class Node:
         keys = self.policy["owners"]
         require(type(owner) is str and keys.count(owner) == 1, "unknown or ambiguous wallet owner")
         account = keys.index(owner)
+        if "receiver_request" in request:
+            require(self.policy.get("receiver_requests") == payment.RECEIVER_REQUESTS, "unsupported receiver request")
+            nonce, amount = request["receiver_request"], request.get("amount")
+            require(type(nonce) is str and len(nonce) == 32 and bytes.fromhex(nonce).hex() == nonce
+                    and type(amount) is int and 0 < amount < 2**64, "invalid receiver request lookup")
+            key = (account, amount, nonce)
+            height = self.paid_requests.get(key)
+            if height is not None:
+                return dict(status="finalized", height=height, packet=self.packet(height), binding=self.binding)
+            if self.held_payment():
+                packet = self.packet(self.height + 1)
+                if self.request_key(packet["body"]["input"]["external_payment"]["intent"]) == key:
+                    return dict(status="held", height=self.height + 1, packet=packet, binding=self.binding)
+            return dict(status="idle", height=self.height, packet=None, receiver_requests=payment.RECEIVER_REQUESTS)
         after = request.get("after", 0)
         require(type(after) is int and 0 <= after <= self.height, "invalid finalized cursor")
         wait_ms = request.get("wait_ms", 0)
@@ -617,7 +646,8 @@ class Node:
             reserved = settlement.debit_amount(held)
         if held and held["destination"] == account:
             incoming = settlement.credit_amount(held)
-        return dict(version=1, network=self.network, owner=owner, height=self.height, checkpoint=self.tip,
+        capabilities = {"receiver_requests": payment.RECEIVER_REQUESTS} if self.policy.get("receiver_requests") else {}
+        return dict(version=1, network=self.network, owner=owner, height=self.height, checkpoint=self.tip, **capabilities,
                     confirmed=confirmed, reserved=reserved, available=confirmed-reserved, pending_incoming=incoming)
 
     def remember_sibling(self, witness, entry):
@@ -756,6 +786,7 @@ class Node:
             prior = self.previous_receipt(witness)
             if prior:
                 return prior
+            self.check_request_available(intent)
             require(self.member == self.voters[intent["producer"]], "submit to the signed producer")
             require(intent["prev"] == self.tip and intent["height"] == self.height + 1, "stale payment anchor")
             check_commission_rate(r["bps"], self.commission_exempt(self.policy["owners"][r["source"]]))
