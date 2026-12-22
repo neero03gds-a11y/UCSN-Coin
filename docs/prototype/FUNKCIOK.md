@@ -1,8 +1,30 @@
 # UCSN rendszer – képességek a blokk terjesztésétől a fizetésig
 
-2026. december 21. · UCSN-Coin, `prototype` ág. Az **S05** az önálló folyamatokkal és saját adatbázisokkal működő zárt R2-P9 v2 teszthálózat. A **rendszerlabor** az R2-P9 v1, az R2-P9 v2 és a DAG-2 összehasonlítható futtatója. A **rétegpróba** egy megnevezett mechanizmust vizsgál meghatározott topológiával és terheléssel. A **v3** külön fejlesztési ágon követhető. A projekt jelenleg kutatási és teszthálózati szakaszban van. [A prototípusok áttekintése][overview] · [S05 hálózati útmutató][kit]
+2026. december 22. · UCSN-Coin, `prototype` ág. Az **S05** az önálló folyamatokkal és saját adatbázisokkal működő zárt R2-P9 v2 teszthálózat. A **rendszerlabor** az R2-P9 v1, az R2-P9 v2 és a DAG-2 összehasonlítható futtatója. A **rétegpróba** egy megnevezett mechanizmust vizsgál meghatározott topológiával és terheléssel. A **v3** külön fejlesztési ágon követhető. A projekt jelenleg kutatási és teszthálózati szakaszban van. [A prototípusok áttekintése][overview] · [S05 hálózati útmutató][kit]
 
-**Tartalom** · [Blokkgráf](#blokk) · [Blokkterjesztés](#terjesztes) · [Adaptív kommunikáció](#utkereses) · [Konszenzus és bányászat](#konszenzus) · [Fizetés](#fizetes) · [Gazdasági motor](#gazdasag) · [Közösségi funkciók](#kozosseg) · [Helyreállítás](#helyreallitas) · [Mérések](#meresek)
+**Tartalom** · [Védelem és a Wallet kapcsolata](#vedelem) · [Blokkgráf](#blokk) · [Blokkterjesztés](#terjesztes) · [Adaptív kommunikáció](#utkereses) · [Konszenzus és bányászat](#konszenzus) · [Fizetés](#fizetes) · [Gazdasági motor](#gazdasag) · [Közösségi funkciók](#kozosseg) · [Helyreállítás](#helyreallitas) · [Mérések](#meresek)
+
+<a id="vedelem"></a>
+
+## A Wallet és a Coin közös működése · 2026. december 22.
+
+**Mit garantál a vizsgált rendszer?** A lezárt fizetés azonosítója és a fogadó jóváírása összetartozik. A foglalás idején a címzett még nem költheti el az összeget. Megszakításkor a résztvevők az eredeti megbízás állapotát ellenőrzik. Az ismételt beadás után ugyanahhoz az azonosítóhoz egy jóváírás maradt mind a négy főkönyvben. A négy példány ugyanazt a könyvelési eseményt tárolja.
+
+| Védett adat vagy művelet | Milyen hibát előzünk meg? | Hogyan működik és hol ellenőrizhető? |
+|---|---|---|
+| A hálózat és a tag azonosítása | Más hálózat, téves csomópont vagy korábbi lekérdezés válasza ne igazoljon fizetést. | A hálózatazonosítót a közös induló állapothoz, a tagokhoz és a fizetési szabályokhoz kötjük. A tárca ellenőrzi a várt tagkulcsot és a kéréshez kötött Ed25519-aláírást. Az első profilt ellenőrzött csatornán kell átadni. [Coin-kiszolgáló][node-code] · [Tárcakliens][wallet-client] |
+| A gépek közötti forgalom | Az útvonalhoz hozzáférő fél ne tudja kiolvasni a fizetési adatokat vagy észrevétlenül átírni a szállított üzenetet. | Az S05 tesztátjáró és a Windows helyi közvetítője TLS 1.3-at használ. A kliens az előre átadott tanúsítványt ellenőrzi. Az alap Coin RPC a saját gép visszacsatolási címén maradt. A TLS a labor szállítási megoldása, a Coin közvetlen TCP-portjára nem terjed ki. [Átjáró][wallet-link] · [Indítás][wallet-nodes] |
+| Bolti QR és foglalás | Két fizető közül csak az lásson igazolt sikert, akinek a megbízása teljesült. | A fogadó aláírja a kérést. Az első igazolt foglalás lezárja a kérésazonosítót. A tárca a saját fizetésazonosítót egyezteti a fogadó végleges igazolásával. A másik vevő foglaltságot lát. Újrahasználható címre több külön fizetés továbbra is lehetséges. [Fizetési szabály][pr] · [Tárcaellenőrzés][wallet-proof] |
+| Elszámolás és helyreállítás | Egy megszakadt kapcsolatból ne keletkezzen új terhelés vagy korai jóváírás. | A foglalás, a terhelés és a jóváírás egymáshoz kötött igazolásokat kap. A három szavazóból kettő szükséges. A csomópont a tartós állapotból folytat, a végleges blokkot és az egyenleget együtt menti. Újraindítás előtt és után egyeztek a nyugták, az aláírók és az egyenlegek. [Elszámolás][settle] · [Helyreállítás][tests] |
+| Nyugta és egyenleg elérése | A tárca egyetlen lassú vagy kieső átjáró miatt ne mutasson téves meghiúsulást. | A tárca előre ismert, ellenőrzött taghoz csatlakozhat. Az eredeti fizetés nyugtáját kéri le. A már aláírt befogadót nem cseréli ki. A nyugta másodlagos olvasása nem pótolja a blokképítőt vagy a szavazati többséget. [Útvonalváltás][wallet-recovery] |
+| Kulcsok és újraindítás | A kulcs elvesztése ne tegye elérhetetlenné a függő fizetést. | A csomópont saját helyi azonosítót és adatbázist tart fenn. A fizető kulcsa a tárcában marad. A páros teszt a jelmondatos tár mellett külön titkosított naplóban őrzi a kérelmet és a nyugtát. Lezárásig megőrzendő a kulcs, a hozzáférés és a megbízás. Fennmaradó egyenlegnél továbbra is szükség van a kulcsra. [Tárcafunkciók][wallet-list] |
+| Blokképítők és tesztpool | Ugyanaz a munkafeladat vagy megismételt találat ne okozzon dupla elszámolást. | A Q18 próbában két külön blokkazonosító és egyetlen fizetési jóváírás keletkezett. A Q19-próba a találat tárolása után újraindította a helyi tesztpoolt. Az ismételt beadás azonos visszaigazolást adott. Mindkét ellenőrzés külön, egygépes laborban zajlott. [Poolprotokoll][pool] · [Q19-próba][pool-test] |
+
+**Mit mértünk?** A kétgépes hálózat három szavazóból és egy olvasóból állt. A Macen egy blokképítő működött. A tartós főkönyv két fizetése megmaradt az átállás után. A három külön TLS-mérési körben összesen 36 fizetés és 12 rendszerüzenet zárult le. A 33 mesterséges késleltetés nélküli fizetés mediánja 552,5 ms, a p95 827,9 ms volt a beadástól az ellenőrzött nyugtáig. A korábbi 165 helyett 68 nyugtalekérdezés kellett, miközben a medián 60,4 ms-mal nőtt. [Mérési feltételek és döntések][wallet-report] · [Mérési adatok][wallet-data]
+
+**Mi a következő próba?** A két gép most szándékos laborfeltétel. A Windows kiesése egyszerre két szavazót érinthet, a Mac kiesése az egyetlen aktív befogadót érinti. A későbbi háromgépes elrendezésben a Mac, a Windows és a Lubuntu egy-egy szavazót kapna. Két külön befogadóval, közvetlen kapcsolatban maradó szavazókkal és két tesztpoollal kell ellenőrizni az egygépes kiesést. A közös router kiesése ettől külön eset. A mobilinternet, a valós bányászati eloszlás és a tartós üzemi terhelés még nincs igazolva.
+
+A mérés Coin-verziója `841bc6f863d05e21760c95f4684ae94d307d0dbb`, a Wallet-verzió `7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2`. A Coin jelen frissítése a funkciólistát pontosítja. A tárca és a laborátjáró módosításait a Wallet repó tartalmazza.
 
 <a id="blokk"></a>
 
@@ -78,7 +100,7 @@ flowchart TD
 
 | Lépés | Mi történik a hálózaton? | Mit tekinthet igazoltnak a fogadó? |
 |---|---|---|
-| 1. Kérés | A tartós kérés azonosításához a hálózat, a fogadó, az összeg és a fizetésazonosító tartozik. A fogadó csomópontjának azonosítója a tárcának útvonalajánlást is adhat. A bolt a saját kéréséhez nem igényli előre a fizető címét. Az új S05 hálózatokon a szabály alapértelmezett, a vásárlásonként aláírt QR tárcaoldali fejlesztését külön PR követi. | A fizetési kérés még nyitott. [Hálózati szabály][pr] · [QR a tárcában][qr] |
+| 1. Kérés | A tartós kérés azonosításához a hálózat, a fogadó, az összeg és a kérésazonosító tartozik. A fizető megbízásának külön fizetésazonosítója van. A fogadó csomópontjának azonosítója a tárcának útvonalajánlást is adhat. A bolt a saját kéréséhez nem igényli előre a fizető címét. Az új S05 hálózatokon a szabály alapértelmezett, az összevont Wallet fejlesztői ágán a két vevő jóváhagyását is ellenőriztük. | A fizetési kérés még nyitott. [Hálózati szabály][pr] · [QR a tárcában][qr] |
 | 2. Ajánlat és aláírás | A befogadó ajánlatot ad. A küldő ellenőrzi az összeget, a fogadót, a díjakat és a teljes terhelést, majd saját kulcsával jóváhagyja. A csomópont az aláírást, a hálózati kötést, a megbízás feltételeit és a rendelkezésre álló fedezetet ellenőrzi. | Az aláírt megbízás beadható. A foglalási igazolás még külön lépés. [Fizetési szabályok][pay] · [Befogadás][s05] |
 | 3. Foglalás | A kiválasztott jelölthöz kapcsolt foglalás két szavazói igazolással csökkenti a küldő elkölthető fedezetét. Az első igazolt foglalás lezárja a fizetési kérést. Más, közben lezárt blokkok önmagukban nem járatják le. | **Ez a bolti gyors visszajelzés.** Ellenőrizhető, mely kéréshez mekkora összeget foglaltak. A fogadó oldalán az összeg még függő. [Értesítési igazolás][s05] · [Egyszeri teljesítés][pr] |
 | 4. Terhelés | A résztvevők az előző fázishoz és ugyanahhoz a blokkhoz kötött aláírásokkal igazolják a küldő terhelését. A napló rögzíti az elért fázist, így megszakítás után az eredeti megbízás folytatható. | Követhető az elszámolás állapota. [Elszámolási fázisok][settle] · [Megszakítási próba][tests] |
@@ -188,7 +210,7 @@ A készlet és a blokköz a mérési profil része. A rendszerlabor például 30
 [multiPool]: ../../experiments/mining/Q17_MULTIPOOL.md
 [pool]: ../../experiments/mining/Q19_POOL.md
 [pr]: https://github.com/neero03gds-a11y/UCSN-Coin/pull/1
-[qr]: https://github.com/neero03gds-a11y/UCSN-Wallet/pull/4
+[qr]: https://github.com/neero03gds-a11y/UCSN-Wallet/pull/5
 [pay]: ../../simulations/computational/system_lab/v2_payment.py
 [settle]: ../../simulations/computational/system_lab/v2_settlement.py
 [tests]: ../../simulations/computational/system_lab/test_v2_node.py
@@ -220,3 +242,13 @@ A készlet és a blokköz a mérési profil része. A rendszerlabor például 30
 [nref]: ../../simulations/computational/block_geometry/T05_integrated_scheduling/THREE_SYSTEM_PARITY.md
 [integr]: ../../simulations/computational/block_geometry/T05_integrated_scheduling/FULL_INTEGRATION_PLAN.md
 [sprints]: SPRINTS.md
+[node-code]: ../../simulations/computational/system_lab/v2_node.py
+[pool-test]: ../../experiments/mining/s05_pool_trial.py
+[wallet-client]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2/integration/cake/keys/lib/ucsn_lab/ws03/s05.dart
+[wallet-link]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2/integration/cake/checks/merchant_qr/network/secure_link.py
+[wallet-nodes]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2/integration/cake/checks/merchant_qr/network/nodes.py
+[wallet-proof]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2/integration/cake/keys/lib/ucsn_lab/ws03/economy.dart
+[wallet-recovery]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7b0ec78591f5493bd37c4fd2bac8a5282cf9f9c2/integration/cake/keys/lib/ucsn_lab/ws03/recovery.dart
+[wallet-list]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7bfeb9629da019fea2b5197cbf3a5118fd3ff95f/docs/hu/FUNKCIOK.md
+[wallet-report]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7bfeb9629da019fea2b5197cbf3a5118fd3ff95f/integration/cake/checks/merchant_qr/2026-12-22-halozat.md#javitasok
+[wallet-data]: https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7bfeb9629da019fea2b5197cbf3a5118fd3ff95f/integration/cake/checks/merchant_qr/2026-12-22-recovery-tls.json
