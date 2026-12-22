@@ -1,0 +1,244 @@
+{
+  "coin_sha": "d1b59c5f65c08ed9f0b9c5d4ad948ab6a414517e",
+  "wallet_sha": "5be6fdb32ec1c2e450f6847b602553e6a8cd9c5d",
+  "wallet_trial_coin_sha": "a714ccc4513651f18b3209df2d88a79b30eb7a14",
+  "platform": "Linux x86_64",
+  "bitcoin_core": "28.1",
+  "flutter": "3.41.9",
+  "mining": {
+    "blocks": [
+      {
+        "height": 1,
+        "mode": "aux",
+        "receipt": {
+          "block_target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "job": "b6777c172384aab34a59d71c2f7a74245b9fa068d1565315b52ce40714ca3386",
+          "miner": 0,
+          "mode": "aux",
+          "nonce": "00000000000005fd",
+          "share_target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+          "version": 2,
+          "winner": true,
+          "work": [
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+            "57896037716911750921221705069588091649609539881711309849342236841432341020673"
+          ]
+        },
+        "checkpoint": "39459b848318a8f511f7e81d87d38d54261b45bd74dcd21ea0127dca5de0adce",
+        "balances_atoms": [
+          90000000,
+          90000000,
+          5143091909,
+          4989945,
+          10000
+        ],
+        "base_reward_atoms": 5000000000
+      },
+      {
+        "height": 2,
+        "mode": "kawpow",
+        "receipt": {
+          "block_target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "job": "27b68edf495359f3d839707dc57a037d4128827e01fe8e469f61053c19e12b43",
+          "miner": 1,
+          "mode": "kawpow",
+          "nonce": "000000000000056b",
+          "share_target": "0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0",
+          "version": 2,
+          "winner": true,
+          "work": [
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+            "7237005577332262213973186563042994240829374041602535252466099000494570602481"
+          ]
+        },
+        "checkpoint": "3c3f288d5a814aebc2e0e8ebdd04819037caff1f4ed4bfaef0e5cebef9426c30",
+        "balances_atoms": [
+          90000000,
+          90000000,
+          10196183821,
+          4979890,
+          20000
+        ],
+        "base_reward_atoms": 5000000000
+      },
+      {
+        "height": 3,
+        "mode": "randomx",
+        "receipt": {
+          "block_target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "job": "022438aa6a723f5f830ec020b74a9c68d09e78fdba64563c3b14426a5a0f44a5",
+          "miner": 2,
+          "mode": "randomx",
+          "nonce": "000000000000038c",
+          "share_target": "0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0",
+          "version": 2,
+          "winner": true,
+          "work": [
+            "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+            "7237005577332262213973186563042994240829374041602535252466099000494570602481"
+          ]
+        },
+        "checkpoint": "e4729a30a65f60aa74c6984e7500978b307455f0ed15a645c2ddd1554beda944",
+        "balances_atoms": [
+          90000000,
+          90000000,
+          15249275732,
+          4969835,
+          30000
+        ],
+        "base_reward_atoms": 5000000000
+      }
+    ],
+    "bitcoin_regtest_block": "0059e02287e6b7dc6ab39d58ba2b45105a1bda04d640d80a4a1e32bf5a58f7f2",
+    "late_reader_checkpoint": "e4729a30a65f60aa74c6984e7500978b307455f0ed15a645c2ddd1554beda944",
+    "final_height": 3,
+    "verified_voters": 3
+  },
+  "merchant": {
+    "worker_receipt": {
+      "block_target": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "job": "36c8798dce091501fca069622544897a13dd8dd785cb5303319d7979c76fe46e",
+      "miner": 0,
+      "mode": "aux",
+      "nonce": "00000000000000bd",
+      "share_target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+      "version": 2,
+      "winner": true,
+      "work": [
+        "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "57896037716911750921221705069588091649609539881711309849342236841432341020673"
+      ]
+    },
+    "wallet": {
+      "qr": "ucsn:ws03-local-56U99qqfUAD8ke5bM83g9-p7E2QBgLoZ4OTqgbdEgBE=?network=ec9d785df08d7daec4c3d95ec6eadd7f115855b0675cecb0ba1ec6970ca5bc0f&node=12f534fd4b5a0491894faf7b233af5f90c38e12b10b8c0c5b97c48b6d33cfc60&atoms=1000000&payment=e880499621152755659c4b216907cc1a&v=2&height=1&prev=a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a&sig=ec198855fe9eabee86b8c88e07884fddb9dc8f92092401a7e386dd719a19a44c40e933901157abe796ff33ff4e51bb6bb20a94cb099fd2f2cc8d2f5ad6820c02",
+      "qr_request": "e880499621152755659c4b216907cc1a",
+      "approved_payment": "079f1d42735adda9b43df071df90bf0b25059d65ffac4b9c303e3e915dd14e9f",
+      "approved_via_payer_ui": true,
+      "outage": {
+        "elapsed_s": 3.5626360780006507,
+        "balances": [
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "ec9d785df08d7daec4c3d95ec6eadd7f115855b0675cecb0ba1ec6970ca5bc0f",
+            "owner": "e7a53df6aa9f5000fc91ee5b33cde0f7ea7b13640180ba19e0e4ea81b7448011",
+            "pending_incoming": 1000000,
+            "receiver_requests": "until-held-v2",
+            "reserved": 0,
+            "version": 1
+          },
+          {
+            "available": 0,
+            "checkpoint": "a3ad2428d4adc7b7138e0e04eb7b69c248e9fb944620fc4285e49764ba689c8a",
+            "confirmed": 0,
+            "height": 0,
+            "network": "ec9d785df08d7daec4c3d95ec6eadd7f115855b0675cecb0ba1ec6970ca5bc0f",
+            "owner": "e7a53df6aa9f5000fc91ee5b33cde0f7ea7b13640180ba19e0e4ea81b7448011",
+            "pending_incoming": 1000000,
+            "receiver_requests": "until-held-v2",
+            "reserved": 0,
+            "version": 1
+          }
+        ],
+        "wallet_refused": 4,
+        "peer_refused": 18
+      },
+      "final_state": {
+        "nodes": 4,
+        "height": 1,
+        "balances": [
+          3994995,
+          1000000
+        ],
+        "receipt": {
+          "amount": 1000000,
+          "block": "ce4d997fa91cc9c2ce75629141f4667e6b80975d6c2063fb76bbce9cf4fe0375",
+          "checkpoint": "bf6ac60b34a7972fb723ae003dbb5fdcc270d2d050fa22ca1552497253cc1d44",
+          "commission": 5000,
+          "debit": 1005005,
+          "height": 1,
+          "operations": 5,
+          "payment": "079f1d42735adda9b43df071df90bf0b25059d65ffac4b9c303e3e915dd14e9f",
+          "sender": "7efb970dad7511b2de08426a8e24655e4952cab83b876fbcf4ac70d4fc196d95",
+          "status": "finalized"
+        },
+        "history_rows": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "observations": [
+          {
+            "member": "7f8c715e65b4cde8590c9c3cd8103138bb59dc04dde7beca7a64cbdfb0dea950",
+            "payment": "079f1d42735adda9b43df071df90bf0b25059d65ffac4b9c303e3e915dd14e9f",
+            "credits": 1,
+            "confirmed": 1000000,
+            "pending": 0
+          },
+          {
+            "member": "12f534fd4b5a0491894faf7b233af5f90c38e12b10b8c0c5b97c48b6d33cfc60",
+            "payment": "079f1d42735adda9b43df071df90bf0b25059d65ffac4b9c303e3e915dd14e9f",
+            "credits": 1,
+            "confirmed": 1000000,
+            "pending": 0
+          },
+          {
+            "member": "33aad7a2ff5cdd617187ca73c21cd481d1296aa161a68486d075288fa0f505bc",
+            "payment": "079f1d42735adda9b43df071df90bf0b25059d65ffac4b9c303e3e915dd14e9f",
+            "credits": 1,
+            "confirmed": 1000000,
+            "pending": 0
+          },
+          {
+            "member": "91612ea066e1f2737558f75963c1f249d78db3a8aab5bb1baeaf7ee757d95373",
+            "payment": "079f1d42735adda9b43df071df90bf0b25059d65ffac4b9c303e3e915dd14e9f",
+            "credits": 1,
+            "confirmed": 1000000,
+            "pending": 0
+          }
+        ]
+      },
+      "replayed_receipt": {
+        "amount": 1000000,
+        "block": "ce4d997fa91cc9c2ce75629141f4667e6b80975d6c2063fb76bbce9cf4fe0375",
+        "checkpoint": "bf6ac60b34a7972fb723ae003dbb5fdcc270d2d050fa22ca1552497253cc1d44",
+        "commission": 5000,
+        "debit": 1005005,
+        "height": 1,
+        "operations": 5,
+        "payment": "079f1d42735adda9b43df071df90bf0b25059d65ffac4b9c303e3e915dd14e9f",
+        "status": "finalized"
+      },
+      "trace": "cut",
+      "probe_enabled": false,
+      "scan_to_approval_ready_us": 634570,
+      "approval_to_held_ui_us": 3731710,
+      "approval_to_credited_ui_us": 9782230,
+      "producer": "7f8c715e65b4cde8590c9c3cd8103138bb59dc04dde7beca7a64cbdfb0dea950",
+      "metrics": {
+        "node_cpu_s": 2.7899999999999996,
+        "wallet": {
+          "refused": 4,
+          "forwarded": 12,
+          "app_bytes": 27811,
+          "peak_connections": 2,
+          "probes": []
+        },
+        "backbone": {
+          "refused": 18,
+          "forwarded": 8,
+          "app_bytes": 23763,
+          "peak_connections": 1,
+          "probes": []
+        }
+      },
+      "held_visible_before_cut": true,
+      "held_visible_offline": true,
+      "offline_confirmed_atoms": 0,
+      "final_recipient_atoms": 1000000
+    }
+  }
+}
