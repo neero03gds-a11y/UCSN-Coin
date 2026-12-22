@@ -13,13 +13,20 @@ def main():
     if not __debug__:
         raise RuntimeError("Upstream checks require normal Python mode.")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["testnet", "node", "resume", "run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu", "q17_pools", "q17_payment"])
+    cli.add_argument("action", choices=["testnet", "node", "pool", "miner", "resume", "run", "verify", "suite", "historical", "test", "regression", "system_address", "q17_load", "q17_cpu", "q17_pools", "q17_payment"])
     cli.add_argument("options", nargs=argparse.REMAINDER)
     args = cli.parse_args()
     if args.action == "node":
         sys.path.insert(0, str(LAB))
         from v2_node import main as node_main
         node_main(args.options)
+    elif args.action in ("pool", "miner"):
+        sys.path.insert(0, str(ROOT.parents[1] / "experiments" / "mining"))
+        if args.action == "pool":
+            from q19_link import main as mining_main
+        else:
+            from q19_client import main as mining_main
+        mining_main(args.options)
     elif args.action == "testnet":
         sys.path.insert(0, str(LAB))
         from s05_testnet import main as testnet_main

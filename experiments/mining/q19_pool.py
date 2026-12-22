@@ -180,6 +180,15 @@ class Pool:
                 raise BitcoinUnavailable()
             return self._issue_lane(current[0], multi.unpack(header), terms)
 
+    def next_assignment(self, miner, mode):
+        if mode not in multi.MODES:
+            raise ValueError("unknown mining mode")
+        candidate = self._current_candidate()
+        if candidate is None or self.db.execute(
+                "SELECT 1 FROM selected_blocks WHERE template=?", candidate).fetchone():
+            return {"status": "idle"}
+        return self.assignment(miner, mode)
+
     def assignment(self, miner, mode):
         if type(miner) is not int or not 0 <= miner < multi.STRIDE:
             raise ValueError("unknown worker")

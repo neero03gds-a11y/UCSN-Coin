@@ -48,11 +48,11 @@ A `confirmed` a végleges egyenleg, a `reserved` az igazolt kimenő foglalás a 
 A termelő és a helyi Q19-poolszolgáltatás egy külön pool-adatbázison keresztül adja át a feladatot és a kiválasztott bizonyítékot. Egy ilyen adatbázis egy termelőhöz tartozik. A többi szavazó és az olvasó a hálózaton kapott blokkból ellenőriz. A bányász külön TCP-kliens. A termelő `serve` parancsához add hozzá a `--pool-db /absolute/path/pool.db` argumentumot. Indítsd el a poolszervert ugyanazzal a fájllal, majd a klienst:
 
 ```sh
-python experiments/mining/q19_link.py --db /absolute/path/pool.db --port 7419
-python experiments/mining/q19_client.py --state miner.db --port 7419 --miner 0
+python ucsn.py pool --db /absolute/path/pool.db --port 7419
+python ucsn.py miner --state miner.db --port 7419 --miner 0 --follow aux
 ```
 
-Egy erre a termelőre beküldött, aláírt utalás blokkfeladatot hoz létre. A kliens bemenetén a `block aux`, `block kawpow` vagy `block randomx` az adott ág bizonyítékát keresi. A nyertes a konkrét jelöltre kiadott feladatból kerül a `payload.work` mezőbe. A blokk `input.work_mode` mezője a helyi előállítás alapértelmezett módja. Az ellenőrzés és a célérték frissítése a ténylegesen kiválasztott bizonyíték ágát használja. Ha a termelő 100 másodpercig nem kap bizonyítékot, az eredeti aláírt megbízással lehet újrapróbálni. A pool megőrzi a korábban beküldött találatokat. Az S05 a blokkjutalmat a blokk termelői számlájára könyveli. A Q19 részteljesítmény-nyugtája és a poolon belüli díjazás külön elszámolás.
+A két parancs külön terminálban fut. A bányász vár az első jelöltre, és utána minden új jelöltre automatikusan munkát kér. Az ág az `aux`, `kawpow` vagy `randomx` lehet. Párhuzamos bányászoknak külön állományt és külön azonosítót adj (0, 1, 2). A program a nyugtázatlan találatot a következő kapcsolódáskor ismét beadja. Az aláírt utalás blokkfeladatot hoz létre a kijelölt termelőnél. Üresjáratban a bányász várakozik. Kézi vezérléshez hagyd el a `--follow` kapcsolót, és a kliens bemenetén add ki a `block aux`, `block kawpow` vagy `block randomx` parancsot. A nyertes a konkrét jelöltre kiadott feladatból kerül a `payload.work` mezőbe. A blokk `input.work_mode` mezője a helyi előállítás alapértelmezett módja. Az ellenőrzés és a célérték frissítése a ténylegesen kiválasztott bizonyíték ágát használja. Ha a termelő 100 másodpercig nem kap bizonyítékot, az eredeti aláírt megbízással lehet újrapróbálni. A pool megőrzi a korábban beküldött találatokat. Az S05 a blokkjutalmat a blokk termelői számlájára könyveli. A Q19 részteljesítmény-nyugtája és a poolon belüli díjazás külön elszámolás.
 
 A valódi Bitcoin Core 28.1 regtesthez a termelő és a pool környezetében is add meg az `UCSN_Q15_REGTEST_DIR` változót és a `bitcoin-cli` elérhetőségét. A KAWPOW és RandomX próbához a bányásznak, a poolnak és minden blokkellenőrzőnek a Q15 natív függvénykönyvtárai kellenek az `UCSN_Q15_NATIVE` könyvtárban. A rögzített verziók fordítását a [Q15 útmutató](../../experiments/mining/Q15_MULTI.md#reproduction) tartalmazza. A KAWPOW próba CPU-n futó referencia-megvalósítást használ.
 
@@ -71,3 +71,14 @@ Az utolsó próbához a natív könyvtárak mellett a `bitcoind` és a `bitcoin-
 ## Opcionális M01–M03 tesztgenezis a tárcához
 
 A `testnet config` parancshoz adott `--wallet-economy` külön hálózatazonosítót hoz létre. Új adatkönyvtár és mindhárom szavazón ezt a funkciót támogató csomag szükséges. A régi és az új hálózat nem keverhető. A [gazdasági tárca API magyar leírása](S05_NODE.md#wallet-economy) és [angol leírása](S05_NODE.en.md#wallet-economy) a díjválasztást és a hiteles kivonat ellenőrzését ismerteti.
+
+
+## Közös Wallet–Coin bányászati próba
+
+Az egységes Wallet `integration/cake/keys` könyvtárában futtasd a `flutter pub get` parancsot Flutter 3.41.9-cel. A Coin függőségeinek és a Bitcoin Core 28.1 programjainak telepítése után a Coin gyökeréből:
+
+```sh
+python -B experiments/mining/s05_wallet_mining.py --wallet /absolute/path/UCSN-Wallet --report wallet-mining.json
+```
+
+A próba saját regtestet, poolt és automatikus AuxPoW-bányászt indít. Egy termelő kap aláírt fizetést. A Wallet bolti felületén jóváhagyott fizetés a címzett kapcsolatának megszakítása után véglegesül. A JSON a bányász nyertes nyugtáját és a négy node tárcamegfigyelését tartalmazza. A háromágú Coin-próbánál az `UCSN_MINING_REPORT` változóban külön JSON-kimenetet adhatsz meg.

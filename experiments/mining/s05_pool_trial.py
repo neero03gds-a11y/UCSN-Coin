@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing
 import json
+import os
+from pathlib import Path
 import sqlite3
 import time
 
@@ -47,11 +49,16 @@ def run(test, full):
         _, b, _ = test.start(1, [a])
         _, c, _ = test.start(2, [a])
         bodies = []
+        records = []
         last_find = None
         for height, mode in enumerate(modes, 1):
             miner = multi.MODES.index(mode)
             # Ignore the prior candidate's job if this lane had one.
             prior = json.loads(request(address, "job", miner, mode=mode)).get("job")
+            workers = stack.enter_context(ExitStack())
+            if mode != "aux":
+                worker = Worker(workers, test.root, miner, address, follow=mode)
+                test.assertEqual(json.loads(request(address, "next-job", miner, mode=mode)), {"status": "idle"})
             order = test.sign_payment(a, keys[3], 10000)
             submit = threads.submit(test.call, a, "submit", payment=order)
             job = wait_job(address, miner, mode, prior)
@@ -79,17 +86,13 @@ def run(test, full):
                     test.assertEqual(daemon.wait(timeout=20), 0)
             else:
                 test.assertEqual(json.loads(request(address, "job", 0, mode="aux"))["status"], "unavailable")
-                with ExitStack() as worker_stack:
-                    worker = Worker(worker_stack, test.root, miner, address)
-                    test.assertEqual(json.loads(worker.reply()), {"replayed": 0})
-                    worker.command("block " + mode)
-                    ack = worker.reply(timeout=450)
-                    job_id, nonce, stored = worker.rows()[0]
-                    test.assertEqual(stored, ack)
-                    with closing(sqlite3.connect(worker.path)) as client_db:
-                        proof, = client_db.execute("SELECT proof FROM find_proofs WHERE job=? AND nonce=?",
-                                                   (job_id, nonce)).fetchone()
-                    find = dict(job=job_id.hex(), nonce=int.from_bytes(nonce, "big"), proof=json.loads(proof))
+                ack = worker.reply(timeout=450)
+                job_id, nonce, stored = worker.rows()[0]
+                test.assertEqual(stored, ack)
+                with closing(sqlite3.connect(worker.path)) as client_db:
+                    proof, = client_db.execute("SELECT proof FROM find_proofs WHERE job=? AND nonce=?",
+                                               (job_id, nonce)).fetchone()
+                find = dict(job=job_id.hex(), nonce=int.from_bytes(nonce, "big"), proof=json.loads(proof))
             test.assertTrue(json.loads(ack)["winner"])
             test.assertEqual(json.loads(ack)["job"], job["job"])
             try:
@@ -108,6 +111,11 @@ def run(test, full):
                 test.assertEqual(body["result"]["normal"], 50 * 100000000)
                 test.assertEqual(test.call(port, "submit", payment=order)["status"], "finalized")
                 test.assertEqual(test.call(port), final)
+            test.assertEqual(json.loads(request(address, "next-job", miner, mode=mode)), {"status": "idle"})
+            workers.close()
+            records.append(dict(height=height, mode=mode, receipt=json.loads(ack),
+                                checkpoint=final["checkpoint"], balances_atoms=final["balances"],
+                                base_reward_atoms=body["result"]["normal"]))
             bodies.append(body)
             test.assertEqual(request(address, "submit", miner, **find), ack)
             if last_find:
@@ -119,3 +127,8 @@ def run(test, full):
         for h, body in enumerate(bodies, 1):
             test.assertEqual(test.call(fresh, "get", requester=keys[4], height=h)["body"], body)
         test.assertEqual(final["balances"][3:], [5000000 - len(modes)*10055, len(modes)*10000])
+        if full and os.environ.get("UCSN_MINING_REPORT"):
+            report = dict(blocks=records, bitcoin_regtest_block=block_hash,
+                          late_reader_checkpoint=test.call(fresh)["checkpoint"],
+                          final_height=final["height"], verified_voters=3)
+            Path(os.environ["UCSN_MINING_REPORT"]).write_text(json.dumps(report, indent=2) + "\n")

@@ -23,6 +23,8 @@ class PoolLink(StreamRequestHandler):
             with closing(Pool(self.server.path, initialize=False)) as pool:
                 if request["op"] == "job":
                     result = multi.canonical(pool.assignment(miner, request.get("mode", "direct")))
+                elif request["op"] == "next-job":
+                    result = multi.canonical(pool.next_assignment(miner, request["mode"]))
                 elif request["op"] == "submit":
                     key = bytes.fromhex(request["job"])
                     with self.server.publication:
@@ -80,9 +82,13 @@ def serve(path, ready, before_ack=None, *, port=0):
         server.serve_forever(poll_interval=.1)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", required=True)
     parser.add_argument("--port", type=int, default=0)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     serve(args.db, lambda address: print(address[1], flush=True), port=args.port)
+
+
+if __name__ == "__main__":
+    main()

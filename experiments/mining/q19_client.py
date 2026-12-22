@@ -11,12 +11,19 @@ from q19_pool import multi, receipt
 from work import sha256d
 
 
+class PoolConnectionError(ConnectionError):
+    """The pool can be retried after a transport failure."""
+
+
 def request(address, op, miner, **fields):
-    with socket.create_connection(address, timeout=120) as conn, conn.makefile("rb") as stream:
-        conn.sendall(json.dumps(dict(op=op, miner=miner, **fields)).encode() + b"\n")
-        reply = stream.readline(4096)
+    try:
+        with socket.create_connection(address, timeout=120) as conn, conn.makefile("rb") as stream:
+            conn.sendall(json.dumps(dict(op=op, miner=miner, **fields)).encode() + b"\n")
+            reply = stream.readline(4096)
+    except OSError as error:
+        raise PoolConnectionError(str(error)) from error
     if not reply.endswith(b"\n"):
-        raise ConnectionError("incomplete pool reply")
+        raise PoolConnectionError("incomplete pool reply")
     return reply[:-1]
 
 
@@ -78,6 +85,24 @@ class Miner:
             if mode != "aux" or assignment != {"status": "unavailable", "mode": "aux"}:
                 break
             time.sleep(.5)
+        return self.work(assignment, mode, block_only, partial_only)
+
+    def follow(self, mode):
+        while True:
+            try:
+                replayed = self.retry_pending()
+                if replayed:
+                    print(json.dumps({"replayed": replayed}), flush=True)
+                offer = json.loads(request(self.address, "next-job", self.miner, mode=mode))
+                if offer.get("status") not in ("idle", "unavailable"):
+                    raw = self.work(offer, mode, block_only=True)
+                    print(raw.decode("ascii"), flush=True)
+            except PoolConnectionError:
+                # A find is durable before delivery. Replay it on reconnect.
+                pass
+            time.sleep(.5)
+
+    def work(self, assignment, mode, block_only=False, partial_only=False):
         job, header, block, share = (bytes.fromhex(assignment[k]) for k in
                                      ("job", "header", "block_target", "share_target"))
         terms = assignment.get("terms")
@@ -113,14 +138,18 @@ class Miner:
         raise ValueError("lab search range exhausted")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", required=True, help="SQLite file for this miner and pool")
     parser.add_argument("--miner", required=True, type=int, choices=range(multi.STRIDE))
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", required=True, type=int)
-    args = parser.parse_args()
+    parser.add_argument("--follow", choices=multi.MODES, help="mine new block candidates until interrupted")
+    args = parser.parse_args(argv)
     with closing(Miner(args.state, args.miner, (args.host, args.port))) as miner:
+        if args.follow:
+            miner.follow(args.follow)
+            return
         print(json.dumps({"replayed": miner.retry_pending()}), flush=True)
         for line in sys.stdin:
             parts = line.split()

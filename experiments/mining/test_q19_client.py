@@ -28,10 +28,11 @@ CLIENT = Path(__file__).with_name("q19_client.py")
 
 
 class Worker:
-    def __init__(self, stack, folder, miner, address):
+    def __init__(self, stack, folder, miner, address, follow=None):
         self.path = folder / f"worker-{miner}.db"
-        self.proc = subprocess.Popen([sys.executable, "-B", str(CLIENT), "--state", str(self.path),
-                                      "--miner", str(miner), "--port", str(address[1])],
+        self.proc = subprocess.Popen([sys.executable, "-B", str(CLIENT.parents[2] / "ucsn.py"), "miner", "--state", str(self.path),
+                                      "--miner", str(miner), "--port", str(address[1]),
+                                      *(["--follow", follow] if follow else [])],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.output = Queue()
         def read():
