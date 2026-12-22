@@ -1,0 +1,226 @@
+{
+  "source": "daafe70486b3ba4905dea80f838f1cdaae9fc6d6",
+  "seed": 20261222,
+  "policy": {
+    "miner_percent": 33,
+    "normal_percent": 70,
+    "activity_ratio": "1.33",
+    "activity_steps": 8,
+    "block_cycle": 210000,
+    "total_atoms": 3000000000000000
+  },
+  "atoms_per_coin": 100000000,
+  "months": 12,
+  "case_totals": [
+    {
+      "strategy": "split",
+      "wallets": 1,
+      "opening_atoms": 2286280004,
+      "fee_reward_atoms": 14144782,
+      "activity_atoms": 2286280004,
+      "reward_atoms": 2300424786,
+      "extra_cost_atoms": 0,
+      "net_gain_atoms": 0
+    },
+    {
+      "strategy": "split",
+      "wallets": 2,
+      "opening_atoms": 4572098226,
+      "fee_reward_atoms": 28286330,
+      "activity_atoms": 4572098226,
+      "reward_atoms": 4600384556,
+      "extra_cost_atoms": 0,
+      "net_gain_atoms": 2299959770
+    },
+    {
+      "strategy": "split",
+      "wallets": 5,
+      "opening_atoms": 11426783605,
+      "fee_reward_atoms": 70691575,
+      "activity_atoms": 11426783605,
+      "reward_atoms": 11497475180,
+      "extra_cost_atoms": 0,
+      "net_gain_atoms": 9197050394
+    },
+    {
+      "strategy": "split",
+      "wallets": 10,
+      "opening_atoms": 22842036650,
+      "fee_reward_atoms": 141302400,
+      "activity_atoms": 22842036650,
+      "reward_atoms": 22983339050,
+      "extra_cost_atoms": 0,
+      "net_gain_atoms": 20682914264
+    },
+    {
+      "strategy": "split",
+      "wallets": 100,
+      "opening_atoms": 226364583200,
+      "fee_reward_atoms": 1170076085,
+      "activity_atoms": 226364583200,
+      "reward_atoms": 227534659285,
+      "extra_cost_atoms": 0,
+      "net_gain_atoms": 225234234499
+    },
+    {
+      "strategy": "loop",
+      "wallets": 2,
+      "opening_atoms": 4572098226,
+      "fee_reward_atoms": 28286011,
+      "activity_atoms": 4572098226,
+      "reward_atoms": 4600384237,
+      "extra_cost_atoms": 120120,
+      "net_gain_atoms": 2299839331
+    },
+    {
+      "strategy": "loop",
+      "wallets": 5,
+      "opening_atoms": 11426783605,
+      "fee_reward_atoms": 70688867,
+      "activity_atoms": 11426783605,
+      "reward_atoms": 11497472472,
+      "extra_cost_atoms": 300300,
+      "net_gain_atoms": 9196747386
+    },
+    {
+      "strategy": "loop",
+      "wallets": 10,
+      "opening_atoms": 22842036650,
+      "fee_reward_atoms": 141294184,
+      "activity_atoms": 22842036650,
+      "reward_atoms": 22983330834,
+      "extra_cost_atoms": 600600,
+      "net_gain_atoms": 20682305448
+    },
+    {
+      "strategy": "loop",
+      "wallets": 100,
+      "opening_atoms": 226364583200,
+      "fee_reward_atoms": 1398477334,
+      "activity_atoms": 226364583200,
+      "reward_atoms": 227763060534,
+      "extra_cost_atoms": 6006000,
+      "net_gain_atoms": 225456629748
+    },
+    {
+      "strategy": "idle",
+      "wallets": 100,
+      "opening_atoms": 226364583200,
+      "fee_reward_atoms": 14144782,
+      "activity_atoms": 226364583200,
+      "reward_atoms": 226378727982,
+      "extra_cost_atoms": 0,
+      "net_gain_atoms": 224078303196
+    }
+  ],
+  "detector": {
+    "results": [
+      {
+        "seed": 20261222,
+        "months_required": 1,
+        "tp": 800,
+        "fp": 1342,
+        "tn": 6658,
+        "fn": 200,
+        "resident": 0,
+        "family": 874,
+        "legitimate_multi": 468,
+        "ring": 200,
+        "fan_out": 200,
+        "minimal": 200,
+        "coordinated": 200,
+        "imitated": 0
+      },
+      {
+        "seed": 20261222,
+        "months_required": 3,
+        "tp": 800,
+        "fp": 407,
+        "tn": 7593,
+        "fn": 200,
+        "resident": 0,
+        "family": 95,
+        "legitimate_multi": 312,
+        "ring": 200,
+        "fan_out": 200,
+        "minimal": 200,
+        "coordinated": 200,
+        "imitated": 0
+      },
+      {
+        "seed": 20261222,
+        "months_required": 6,
+        "tp": 800,
+        "fp": 107,
+        "tn": 7893,
+        "fn": 200,
+        "resident": 0,
+        "family": 0,
+        "legitimate_multi": 107,
+        "ring": 200,
+        "fan_out": 200,
+        "minimal": 200,
+        "coordinated": 200,
+        "imitated": 0
+      },
+      {
+        "seed": 20261222,
+        "months_required": 9,
+        "tp": 793,
+        "fp": 8,
+        "tn": 7992,
+        "fn": 207,
+        "resident": 0,
+        "family": 0,
+        "legitimate_multi": 8,
+        "ring": 200,
+        "fan_out": 200,
+        "minimal": 200,
+        "coordinated": 193,
+        "imitated": 0
+      },
+      {
+        "seed": 20261222,
+        "months_required": 12,
+        "tp": 652,
+        "fp": 0,
+        "tn": 8000,
+        "fn": 348,
+        "resident": 0,
+        "family": 0,
+        "legitimate_multi": 0,
+        "ring": 200,
+        "fan_out": 200,
+        "minimal": 200,
+        "coordinated": 52,
+        "imitated": 0
+      }
+    ],
+    "signal_months": {
+      "fast": 3456,
+      "hub": 2400,
+      "one_destination": 23471,
+      "return": 18201,
+      "synchronized": 2141,
+      "tiny": 2400
+    },
+    "identical_flows": {
+      "2001": [
+        "fast",
+        "one_destination",
+        "return"
+      ],
+      "2002": [
+        "fast",
+        "one_destination",
+        "return"
+      ],
+      "2003": [
+        "fast",
+        "one_destination",
+        "return"
+      ]
+    }
+  },
+  "transactions_10000": 389672
+}
