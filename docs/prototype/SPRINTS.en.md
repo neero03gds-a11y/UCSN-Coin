@@ -13,6 +13,18 @@
 <a id="sprint-status"></a>
 ## Current sprint · 17 December 2026
 
+### Wallet and Coin integration · 22 December
+
+| Sprint | Verified scope | Outstanding integration |
+|---|---|---|
+| S01/S05 · WS04/05/08 | Durable receiver QR is in Coin prototype ([Coin PR 1](https://github.com/neero03gds-a11y/UCSN-Coin/pull/1)). Wallet PR 5 records two payer approvals, a link cut after the hold, identical replay receipt and one credit on each of four nodes. | Wallet [PR 4](https://github.com/neero03gds-a11y/UCSN-Wallet/pull/4) and [PR 5](https://github.com/neero03gds-a11y/UCSN-Wallet/pull/5) are open. Validate the final merged revision when available. |
+| S05 · WS06/07 | Wallet CI runs the real Coin fixture with a pinned Coin revision. The Coin-side compatibility job exercises the same required cases against the proposed Coin change. | Passing integration cases cover only the operations named in the report. Full profile eligibility and a public rollout remain separate milestones. |
+| S06 · WS09 | The two-host Mac/Windows report includes four processes, TLS 1.3, loss and recovery. The native Cake QR report identifies its iOS simulator. | PING-01 needs a pre-approval round trip and an equal-load v2 comparison under partition. Three independently hosted voters, router failure and physical iPhone/APNs delivery remain open. |
+| S04/S07/S08 | Q18 block settlement and Q19 single-pool restart have lab evidence. | Two pools on separate machines and measured M10 hardware and electricity costs remain open. |
+| S02/S03/S09/S10 | Bounded processing and equal-resource controls have lab results. The v3 comparison is on a research branch. | Sustained load, production cost and public testnet acceptance remain open. |
+
+[Wallet reports and raw data](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/7bfeb9629da019fea2b5197cbf3a5118fd3ff95f/integration/cake/checks/merchant_qr) · [Coin compatibility workflow](../../.github/workflows/wallet-compatibility.yml)
+
 **[S03 laboratory trials](#s03) are complete. [Q14](QUESTIONS.en.md#q14) gives R2-P9 v2 development priority. The final choice follows S07 hardware measurements. [S04, mining and block eligibility](#s04) is under way. The [Q15](QUESTIONS.en.md#q15) trial is complete. [Q17](QUESTIONS.en.md#q17) now has lab results for sudden capacity changes and total mining pauses. Production parameters remain open.** [S01 payment notices](#s01) remains open. The Wallet already specifies [immediate reservation and concurrent launch](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-5) and [mandatory once-only settlement and its wallet display](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/en/01_IDEA_REGISTER.md#w04-6).
 
 | Sprint | Current position |
@@ -158,6 +170,8 @@ Two distinct valid accepted blocks at one coordinate each earn their scheduled b
 <a id="s05"></a>
 ### S05 · Standalone node
 
+The Coin candidate now runs against a pinned Wallet. Both Git revisions and the executed cases are recorded. [S05 CI](../../.github/workflows/wallet-compatibility.yml)
+
 [Implemented and tested in the shared runner: genesis identity, join, signed publications, block validation and replay.](GENESIS_SYSTEM_ADDRESS.md)
 
 **Status** – in progress. The [standalone v2 node](S05_NODE.en.md) caught up from an empty directory over TCP and matched the final block and balances after interruption. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20) · [Q65](QUESTIONS.en.md#q65) · [Q66](QUESTIONS.en.md#q66)
@@ -179,6 +193,8 @@ Provide a data directory, network ID, initial state, networking, peer discovery,
 
 <a id="ping-01"></a>
 **PING-01 · Proactive adaptive route discovery (2026-12-20).** Approved research plan linked to v2; not implemented or measured. Upon entry of a valid recipient address, before approval, send one round-trip discovery message using existing adaptive neighbour monitoring, without changing financial state. Participating nodes append latency, load and known alternative neighbour-link information; the sender can select a better route in advance. Existing in-flight adaptive correction and fast temporal links remain unchanged. The recipient wallet may be offline if the network destination can be resolved. This is separate from W03 profile retrieval and does not initiate a payment or reservation. First verify the actual v2 neighbour-monitoring and routing code. Compare unchanged v2 with the single round-trip probe variant using identical workload and failure traces, without capacity reservations. Measure approval-to-finality latency, congestion, route corrections, CPU and additional traffic; fall back to existing routing on stale or missing replies. Rate-limit probes and validate reported load against measured outcomes. Preserve financial and single-execution invariants. This plan does not change the physical trial sequence.
+
+**22 December code review.** [Coin](../../simulations/computational/system_lab/v2_node.py) exchanges contacts using `peer-exchange`. [Wallet](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7bfeb9629da019fea2b5197cbf3a5118fd3ff95f/integration/cake/keys/lib/ucsn_lab/ws03/payment_route.dart) measures candidate `payment-info` response time and height. The [partition-after-hold fixture](../../experiments/testnet/reader_scale/partition_after_hold.py) supplies a reproducible link failure. The PING-01 comparison requires identical topology, offered load and failure point. Record pre-approval probe time and bytes separately from approval-to-finality latency, congestion, reroutes, CPU and the single final credit.
 
 
 **S06 v2 published-kit trial.** Three Linux network namespaces ran release `12ec4d5`. All voters finalized Anna's transfer before the first voter's network interface was detached from the bridge. Heights reached 1/2/2 as the connected pair finalized Bela's return transfer. Restoring the link let the same process catch up automatically. All voters reported the same final block, balances and two receipts. Resubmitting Bela's signed order returned its original receipt. Anna and Bela finished with 4,244,995 and 748,745 spendable atoms, respectively, and zero reservations or pending incoming payments. [GitHub run and downloadable evidence](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50071928841)
