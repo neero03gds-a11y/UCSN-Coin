@@ -13,6 +13,18 @@
 <a id="sprint-status"></a>
 ## Hol tartunk? · 2026. december 17.
 
+### Wallet és Coin integráció · december 22.
+
+| Sprint | Igazolt rész | Még nyitott |
+|---|---|---|
+| S01/S05 · WS04/05/08 | A tartós fogadói QR a [Coin prototype ágában](https://github.com/neero03gds-a11y/UCSN-Coin/pull/1) van. A Wallet 5. PR-je két fizető jóváhagyását, foglalás utáni szakadást, ismételt beadásra egyező nyugtát és négy node-on egy-egy azonos jóváírást dokumentál. | A Wallet [4. PR-je](https://github.com/neero03gds-a11y/UCSN-Wallet/pull/4) és [5. PR-je](https://github.com/neero03gds-a11y/UCSN-Wallet/pull/5) nyitott. A végleges összevonási commit ellenőrzése hátravan. |
+| S05 · WS06/07 | A Wallet CI rögzített Coin-verzióval futtatja a kötelező eseteket. A Coin-oldali kompatibilitási próba ugyanezeket a jelölt Coin-módosításon futtatja. | A jegyzőkönyvben felsorolt műveletek ellenőrzöttek. A teljes profiljogosultsági mátrix és a nyilvános átvétel nyitott. |
+| S06 · WS09 | A kétgépes Mac–Windows jegyzőkönyv négy folyamatot, TLS 1.3 kapcsolatot, kiesést és helyreállást igazol. A natív Cake QR-próba iOS-szimulátoron futott. | PING-01: jóváhagyás előtti egyetlen oda-vissza felderítés, azonos terhelésű v2 kontroll és szakadáspróba. Hátravan a három külön gépen szavazás, a routerkiesés és a fizikai iPhone/APNs-kézbesítés. |
+| S04/S07/S08 | A Q18 blokkelszámoláshoz és a Q19 egypoolos újraindításhoz van laboreredmény. | Külön gépes kétpoolos próba, tényleges M10 hardver- és áramköltség. |
+| S02/S03/S09/S10 | A korlátos feldolgozás és az azonos erőforrású kontrollok laboreredményei elkészültek. A v3 összevetése kutatási ágon van. | Tartós terhelés, üzemi költség és nyilvános teszthálózati átvétel. |
+
+[Wallet-jegyzőkönyvek és nyers adatok](https://github.com/neero03gds-a11y/UCSN-Wallet/tree/7bfeb9629da019fea2b5197cbf3a5118fd3ff95f/integration/cake/checks/merchant_qr) · [Coin-oldali ellenőrzés](../../.github/workflows/wallet-compatibility.yml)
+
 **Az [S03 laborpróbái](#s03) elkészültek. A [Q14](QUESTIONS.md#q14) alapján az R2-P9 v2 az elsődleges fejlesztési jelölt. A végleges választás az S07 hardvermérései után következik. Az [S04, bányászat és blokkjogosultság](#s04) folyamatban van. A [Q15](QUESTIONS.md#q15) közös próbája elkészült. A [Q17](QUESTIONS.md#q17) laborpróbái már a hirtelen kapacitásváltozásra és a teljes bányászleállásra is kiterjednek. Az éles paraméterek nyitottak.** Az [S01 fizetési értesítés](#s01) még nyitott. A Walletben már elfogadtuk az [azonnali foglalást és a párhuzamos indítást](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-5), valamint a [kötelező, egyszeri teljesítést és annak tárcabeli megjelenítését](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/main/docs/hu/01_OTLETJEGYZEK.md#w04-6).
 
 | Sprint | Jelenlegi állás |
@@ -158,6 +170,8 @@ Két külön, érvényes és elfogadott blokk azonos koordinátán is külön-k�
 <a id="s05"></a>
 ### S05 · Önállóan indítható node
 
+A jelölt Coin-kód rögzített Wallet ellen fut. A jelentés mindkét Git-revíziót és a lefutott eseteket rögzíti. [S05 CI](../../.github/workflows/wallet-compatibility.yml)
+
 [A közös futtatóban igazolt részfeladat: genezisazonosítás, csatlakozás, aláírt közzététel, blokkellenőrzés és helyreállítás.](GENESIS_SYSTEM_ADDRESS.md)
 
 **Állapot** – folyamatban. A [külön kulcsú v2 csomópont](S05_NODE.md) TCP-n üres könyvtárból felzárkózott, majd megszakítás után egyező blokkot és egyenlegeket adott. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
@@ -179,6 +193,8 @@ Legyen saját adatkönyvtár, hálózatazonosító, induló állapot, valódi h�
 
 <a id="ping-01"></a>
 **PING-01 · Proaktív adaptív útvonalfelderítés (2026-12-20).** A v2-höz kapcsolt, jóváhagyott kutatási terv; még nincs implementálva vagy mérve. Érvényes címzett cím megadásakor, jóváhagyás előtt egyetlen oda-vissza, pénzügyi állapotot nem módosító felderítő üzenet indul a meglévő adaptív szomszédfigyelés alapján. Az érintett node-ok késleltetési, terhelési és ismert alternatív szomszédkapcsolati adatokat adnak hozzá; a feladó ezekből előzetesen kedvezőbb útvonalat választhat. A meglévő menet közbeni adaptív korrekció és az időbeli gyors kapcsolatok megmaradnak. A címzett tárca offline lehet, ha a hálózati cél feloldható. Ez nem a W03 névjegy-lekérdezés, és nem indít utalást vagy foglalást. Először ellenőrizni kell a v2 tényleges szomszédfigyelési és útvonalválasztási kódját. Azonos terhelési és kiesési mintával összevetendő a változatlan v2 és az egyetlen oda-vissza pinges változat, kapacitásfoglalás nélkül. Mérendő: jóváhagyástól véglegesítésig eltelt idő, torlódás, útvonalkorrekciók, CPU és többletforgalom; lejárt vagy hiányzó válasz esetén visszaesés a meglévő útvonalválasztásra. A felderítés gyakoriságát korlátozni kell, a jelentett terhelést mért eredményekkel ellenőrizni. A pénzügyi és egyszeri teljesítési invariánsok nem változhatnak. A fizikai próba sorrendjét ez a terv nem módosítja.
+
+**December 22-i kódellenőrzés.** A [Coin](../../simulations/computational/system_lab/v2_node.py) a `peer-exchange` művelettel cserél kapcsolatokat. A [Wallet](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/7bfeb9629da019fea2b5197cbf3a5118fd3ff95f/integration/cake/keys/lib/ucsn_lab/ws03/payment_route.dart) a jelöltek `payment-info` válaszidejét és magasságát vizsgálja. A PING-01 összevetéshez a [foglalás utáni szakadás](../../experiments/testnet/reader_scale/partition_after_hold.py) ad ismételhető hálózati hibát. Mindkét ág ugyanazt a topológiát, terhelési sorrendet és kiesési pontot kapja. Külön rögzítendő a jóváhagyás előtti felderítés ideje és forgalma, a jóváhagyástól véglegesítésig tartó idő, a torlódás, az útváltás, a CPU és az egyszeri végleges jóváírás.
 
 
 **S06 v2 · GitHub-próba a közzétett csomagból.** A `12ec4d5` kiadást három külön Linux hálózati névtérben indítottuk el. Anna utalása mindhárom szavazón véglegesült. Ezután az első szavazó hálózati csatolóját leválasztottuk a hídról. Béla visszautalása közben a blokkmagasságok 1/2/2-re váltottak. Visszakapcsolás után ugyanaz az első folyamat automatikusan felzárkózott. A három végleges blokkazonosító, az egyenlegek és mindkét nyugta egyezett. Béla aláírt megbízásának újrabeadása az eredeti nyugtát adta vissza. Anna 4 244 995, Béla 748 745 elkölthető atommal zárt, foglalás és függő bejövő tétel nélkül. [GitHub-futás és letölthető mérési jegyzőkönyv](https://github.com/neero03gds-a11y/UCSN-Coin/actions/runs/50071928841)

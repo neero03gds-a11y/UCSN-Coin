@@ -355,3 +355,9 @@ The goal at this revision was to preserve financial outcomes across routing and 
 [Q17 teljes leállás / Full mining pause](../../experiments/mining/Q17_RESTART.md) · [Results and controls](../../experiments/mining/q17_restart.json).
 
 [Q15/Q17 v2 · 48 bányászott blokkos aktivitási ablak / 48-block activity window](../../experiments/mining/Q15_WINDOWS.md#v2) · [Paired capacity measurements](../../experiments/mining/q15_active48_capacity.json).
+
+### 2026-12-22 · S05 · Wallet–Coin
+
+A [Coin-módosítások kompatibilitási próbája](../../.github/workflows/wallet-compatibility.yml) a Wallet 7bfeb962 verziójának kötelező S05 eseteit használja. Az eredményben mindkét forrásverzió szerepel. [Állapot és hiányzó integrációk](SPRINTS.md#sprint-status).
+
+The Coin candidate now runs against the Wallet S05 contract pinned to 7bfeb962. The report identifies both revisions. [Status and outstanding integrations](SPRINTS.en.md#sprint-status).
