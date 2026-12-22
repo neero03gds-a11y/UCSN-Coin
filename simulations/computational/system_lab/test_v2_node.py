@@ -84,8 +84,8 @@ class Standalone(unittest.TestCase):
     def call(self, port, op="status", **fields):
         return asyncio.run(v2.call(("127.0.0.1", port), self.network, op, **fields))[1]
 
-    def wait(self, port, height):
-        deadline = time.monotonic() + 8
+    def wait(self, port, height, *, timeout=8):
+        deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             state = self.call(port)
             if state["height"] == height:

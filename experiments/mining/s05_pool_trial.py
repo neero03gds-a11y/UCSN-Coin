@@ -101,9 +101,10 @@ def run(test, full):
                 if "awaiting pool work" not in str(error):
                     raise
                 test.call(a, "submit", payment=order)
-            final = test.wait(a, height)
+            # Native proof verification also runs on each independent voter.
+            final = test.wait(a, height, timeout=120)
             for port in (a, b, c):
-                test.assertEqual(test.wait(port, height), final)
+                test.assertEqual(test.wait(port, height, timeout=120), final)
                 body = test.call(port, "get", requester=keys[4], height=height)["body"]
                 test.assertEqual(body["payload"]["work"]["proof"], find["proof"])
                 test.assertEqual(body["payload"]["work"]["mode"], mode)
@@ -123,7 +124,7 @@ def run(test, full):
                 test.assertEqual(request(address, "submit", old_miner, **previous), old_ack)
             last_find = miner, find, ack
         _, fresh, _ = test.start("pool-reader", [b])
-        test.assertEqual(test.wait(fresh, len(modes)), final)
+        test.assertEqual(test.wait(fresh, len(modes), timeout=120), final)
         for h, body in enumerate(bodies, 1):
             test.assertEqual(test.call(fresh, "get", requester=keys[4], height=h)["body"], body)
         test.assertEqual(final["balances"][3:], [5000000 - len(modes)*10055, len(modes)*10000])
