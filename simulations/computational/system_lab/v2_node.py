@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import secrets
 import sqlite3
+import time
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -169,6 +170,9 @@ class Node:
         self.mine_siblings = False
         self.late_q18 = bool(self.policy and self.policy.get("q18_late") == payment.Q18_LATE)
         self.static_peers = ()
+        self.active_connections = 0
+        self.last_route_probe = float("-inf")
+        self.neighbour_samples = {}
         self.sibling_wait = 8.0
         self.sibling_requests = set()
         self.sibling_work = asyncio.Lock()
@@ -952,6 +956,16 @@ class Node:
                              credit=settlement.credit_amount(order))
             require(total <= self.balances[source] - self.reserved()[source], "insufficient available funds")
             return dict(quote, commission=commission, debit=total)
+        if op == "route-probe":
+            now = time.monotonic()
+            require(now - self.last_route_probe >= .25, "route probe rate limit")
+            self.last_route_probe = now
+            neighbours = [dict(member=k, rtt_us=rtt, age_ms=int((now-at)*1000))
+                          for k, (at, rtt) in self.neighbour_samples.items()
+                          if now-at <= 2 and k != self.member]
+            return dict(network=self.network, member=self.member, height=self.height,
+                        checkpoint=self.tip, active_other=max(0, self.active_connections-1),
+                        neighbours=neighbours)
         if op == "payment-info":
             require(self.policy is not None and self.member in self.voters, "no direct payment producer here")
             return dict(network=self.network, height=self.height + 1, prev=self.tip,
@@ -1027,6 +1041,7 @@ async def serve(node, listen, peers, *, discover=False, advertise=None):
     node.static_peers = tuple(peers)
 
     async def connected(reader, writer):
+        node.active_connections += 1
         try:
             async with asyncio.timeout(120):
                 try:
@@ -1050,6 +1065,7 @@ async def serve(node, listen, peers, *, discover=False, advertise=None):
         except (TimeoutError, OSError):
             pass
         finally:
+            node.active_connections -= 1
             await close_writer(writer)
 
     async def exchange(address, expected):
@@ -1087,8 +1103,12 @@ async def serve(node, listen, peers, *, discover=False, advertise=None):
                                                 (height,)).fetchone()[0] >= 2:
                     op, query = "get-first", {"slot": turn - 1}
                 turn = (turn + 1) % 4
+                started = time.monotonic()
                 peer, packet = await call(address, node.network, op, expected_member=member,
                                           requester=node.key, height=height, **query)
+                if peer in node.voters:
+                    now = time.monotonic()
+                    node.neighbour_samples[peer] = (now, round((now-started)*1e6))
                 if packet and node.height < height:
                     require(packet["body"]["height"] == height, "wrong response height")
                     node.receive(packet["body"], packet["votes"], packet["source_votes"], packet.get("settlement"))
