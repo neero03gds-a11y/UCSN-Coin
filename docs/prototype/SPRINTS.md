@@ -261,6 +261,21 @@ Külön mérjük az üresjáratot, a node működését, a bányászatot és eze
 3. **Hatály.** A végleges kizárás a hatályától a visszaosztást érinti. A tárcából továbbra is lehet küldeni és fogadni, és a tulajdonos helyreállíthatja a tárcát. A helyreállítás és az újraközlés nem törli a döntést. A gazdasági jogosultság, az M03/M05, az önkéntes kilépés és a közösségi kizárás külön okként maradjon lekérdezhető.
 4. **Felajánlás.** A résztvevő felajánlás nélkül megtartja a teljes járandóságát. Egy évre **25%, 50%, 75% vagy 100%** választható hitelesített segélyszervezeteknek, a hálózatot fenntartó bányászoknak vagy megosztva. A teljes felajánlást egyszer számoljuk az adott ciklusban ténylegesen járó részből. A saját rész és az összes kedvezményezettnek könyvelt atomok összege egyezzen a járandósággal. A bányászoknak felajánlott rész külön tétel. Az alapjutalom és az üzemeltetési díj változatlan. Az elszámolás offline Wallet mellett is egyszer történjen meg. Lejárat után a régi rendelkezésből ne induljon új továbbítás. A nyilatkozat és a felajánlás neve csak külön-külön engedéllyel kerülhet nyilvánosságra.
 
+<a id="eco-r005-pairs"></a>
+**Magántárcák közötti teljesült utalások · [Wallet WS06](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/05_SPRINTEK.md#eco-r005-pairs)**
+
+Elsőként azt mérjük, hogy ugyanabban az időszakban melyik privát cím melyik másik privát címnek hányszor utalt. A közös címzett próbája külön kontroll marad.
+
+- **Számlálás.** Rögzített hálózaton és végleges ellenőrzőpontnál a kezdőponttól a végpontig, a végpontot már kihagyva számoljuk az időszakban véglegessé vált átutalásokat. Az A → B és B → A irányhoz külön darabszám, atomösszeg és időrend tartozzon. Azonos összegű, önálló utalások külön számítanak. Egy teljesítés egyedi főkönyvi azonosítója csak egyszer számít, akkor is, ha több blokk vagy nyugta tartalmazza. Kérelem, foglalás, függő vagy elutasított megbízás nem teljesítés.
+- **Besorolás.** Két különböző, a teljesítéskor magáncímként besorolt végpont szükséges. A szervezeti és az ismeretlen eseteket külön mérjük. A nyilvános névjegy hiánya nem bizonyít magánstátuszt. Több cím egy tárcaként csak igazolt összerendelés esetén kezelhető. A történeti besorolás hálózati forrását még ellenőrizni kell.
+- **Vizsgálandó javaslat.** Mutassuk meg a kétirányú forgalom időbeli közelségét is. Minden A → B teljesítés után keressük az első szigorúan későbbi B → A teljesítést, és fordítva. Hiányzó ellenirányt külön jelöljünk. Egy ellenirányú esemény több megfigyelésben is a következő lehet, de az összegbe csak egyszer kerül. Az időbeli közelségből nem következik azonos pénz eredete vagy közös tulajdon.
+
+**Kis szintetikus próba · 2026-12-24.** A [0, 180) időablakban A → B a 0., 60. és 120. időegységben teljesült. B → A az első esetben a 15., 75. és 135., a másodikban az 1., 61. és 121. időegységben. Utalásonként 1 000 000 atommal mindkét esetben irányonként 3 teljesítés és 3 000 000 atom adódott. A → B után az ellenirányig eltelt idő rendre 15, 15, 15 és 1, 1, 1. Ezek próbaadatok, nincs kijelölt riasztási küszöb.
+
+Az eredeti hat rekordhoz sorrendben az első rekord másolatát és foglalását, egy függő, egy elutasított, egy bolti, egy ismeretlen címzettű és egy pontosan a végpontra eső tételt adtunk. A 13 rekord minden ciklikus eltolását kipróbáltuk eredeti és fordított sorrendben is. A két mintán mind az 52 sorrendi ellenőrzés a várt eredményt adta. Helyi számlálási próba előre megadott státuszokkal. A node-ok és a Wallet közös mérése még hátravan.
+
+**Következő szimuláció.** Azonos időtáv, tranzakciószám és bruttó forgalom mellett hasonlítsuk össze a családi támogatást, a közös kiadások gyors rendezését, az ismétlődő oda-vissza utalást és az A → B → C → A kört. Legyen azonos eseménysor eltérő valós indokkal is. Ilyenkor ugyanazt kell mérni, és az indok nem dönthető el a főkönyvből. Mérjük a téves jelzést és a kihagyott esetet mintánként. Teszteljük külön az egyes párokban nem látható köröket. A darabszám és az időzítés önmagában nem indít szavazást vagy felfüggesztést.
+
 <a id="eco-r005-evidence"></a>
 **Főkönyvi hivatkozások ellenőrzése · [Wallet WS06](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/05_SPRINTEK.md#eco-r005-evidence)**
 

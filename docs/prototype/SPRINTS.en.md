@@ -261,6 +261,21 @@ Separate idle, node-only, mining and combined consumption. Record instruments, t
 3. **Effect.** Final exclusion applies only to redistribution once effective. Sending, receiving and recovery remain available. Restoring or republishing cannot erase a decision. Expose economic eligibility, M03/M05, voluntary exit and community exclusion as distinct reasons.
 4. **Donations.** Participants keep their full share without an instruction. For one year choose **25%, 50%, 75% or 100%** for verified aid organisations, miners maintaining the network or a split between both. Calculate the aggregate donation once from the actual entitlement for that cycle. Retained atoms plus all beneficiary credits must equal the entitlement. Account for miner support separately without changing base rewards or operating fees. Settle once even when the Wallet is offline. Expired instructions cannot start new transfers. Declaration and donation each require independent consent to publish a name.
 
+<a id="eco-r005-pairs"></a>
+**Completed transfers between private wallets · [Wallet WS06](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#eco-r005-pairs)**
+
+Start by measuring how often one private address paid another during the same window. Retain the shared recipient test as a separate control.
+
+- **Counting.** At a fixed network and final checkpoint, include transfers finalised in the window, inclusive of its start and exclusive of its end. Track A → B and B → A separately by count, total atoms and chronology. Independent transfers of equal amounts count separately. Count a unique ledger settlement ID only once across blocks and receipts. Requests, holds, pending transfers and rejections do not count.
+- **Classification.** Require distinct endpoints classified as private at settlement. Measure organisational and unknown cases separately. A missing public profile does not prove private status. Aggregate addresses into a wallet only with verified linkage. The network source for historical classification still needs verification.
+- **Proposed measurement.** For each A → B settlement, find the first strictly later B → A settlement, and vice versa. Mark missing reverse transfers separately. One reverse transfer may be the next event for multiple observations but contributes its amount only once. Timing does not establish common ownership or the origin of funds.
+
+**Small synthetic trial · 2026-12-24.** Within [0, 180), A → B settled at 0, 60 and 120. B → A settled at 15, 75 and 135 in the first case and 1, 61 and 121 in the second. With 1,000,000 atoms per transfer, both cases produced 3 settlements and 3,000,000 atoms per direction. Delays from A → B to the next reverse transfer were 15, 15, 15 and 1, 1, 1 respectively. These inputs establish no alert threshold.
+
+Append a duplicate and a hold for the first record, a pending transfer, a rejection, a merchant payment, an unknown recipient and a transfer at the excluded endpoint. Testing all 13 rotations in forward and reverse order for both fixtures yielded 52 successful ordering checks. This local counting trial used predefined statuses. Joint node and Wallet testing remains open.
+
+**Next simulation.** Match duration, transaction count and gross volume across family support, prompt expense sharing, repeated two-way transfers and an A → B → C → A cycle. Include identical traces with different real motives. These must give identical measurements and the ledger cannot decide the motive. Measure false positives and missed cases by scenario. Test cycles invisible to individual pairs separately. Counts and timing alone trigger neither voting nor suspension.
+
 <a id="eco-r005-evidence"></a>
 **Ledger reference verification · [Wallet WS06](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#eco-r005-evidence)**
 
