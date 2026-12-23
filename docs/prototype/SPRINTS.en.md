@@ -261,6 +261,20 @@ Separate idle, node-only, mining and combined consumption. Record instruments, t
 3. **Effect.** Final exclusion applies only to redistribution once effective. Sending, receiving and recovery remain available. Restoring or republishing cannot erase a decision. Expose economic eligibility, M03/M05, voluntary exit and community exclusion as distinct reasons.
 4. **Donations.** Participants keep their full share without an instruction. For one year choose **25%, 50%, 75% or 100%** for verified aid organisations, miners maintaining the network or a split between both. Calculate the aggregate donation once from the actual entitlement for that cycle. Retained atoms plus all beneficiary credits must equal the entitlement. Account for miner support separately without changing base rewards or operating fees. Settle once even when the Wallet is offline. Expired instructions cannot start new transfers. Declaration and donation each require independent consent to publish a name.
 
+<a id="eco-r005-evidence"></a>
+**Ledger reference verification · [Wallet WS06](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#eco-r005-evidence)**
+
+Proposed algorithm and tests. Specific suspicious patterns and thresholds remain open. The ledger can substantiate a sequence of events. The sequence alone establishes neither intent nor fraud.
+
+1. **Fixed inputs.** Bind the [S05 case](#eco-r005-records) to the network, final checkpoint, target declaration and wallet, observation window, rule ID and version, transaction IDs, allegation and rationale. The signed ballot must reference this exact revision. Prevent later substitution.
+2. **Verification.** Each node reads its verified ledger. Check finality, time window, target role, transfer direction and the relationship required by the rule. Count each transaction once even across blocks. Reconstruct the entire scope required by the rule at the fixed checkpoint to prevent selective reporting. Use the same rule version, integer atoms and ledger order throughout.
+3. **Outcome and effect.** A node missing history waits to catch up. Reject demonstrably invalid, unrelated or insufficient references with a reason. An unknown rule cannot verify a pattern. A successful receipt identifies the rule, checkpoint, supporting entries and outcome. Only the [first valid negative ballot](#eco-r005-appeal) tied to a verified case can suspend eligibility. An alert, receipt or appeal carries no vote.
+4. **Replay.** For the same target, rule and verified events, reordering references, changing the reporter, rewording the rationale or using a fresh submission ID must never restart suspension. Replay the evidence after a successful appeal. Handling partially overlapping cases and genuinely new evidence requires separate review.
+
+**Control test.** Use transfers from two distinct senders to B as a test fixture only. A → B and C → B match. A → B twice, or A → B and C → D, fail. Two customers paying the same shop also match despite potentially legitimate trade. Measure this false alarm risk. Never enable the fixture as a suspension rule. Require the same final outcome and reason code on four nodes after different arrival orders, restart and catch-up. Track false alerts, wrongful suspensions and missed cases separately.
+
+**Reference check in isolation.** Synthetic ledger entries in order are 1 (A → B), 2 (C → B), 3 (C → D), 4 (A → B) and another copy of 1. Expected results for the supplied references only are [1,2] and [2,1,1] → same match, [1,1] and [1,4] → insufficient distinct senders, [1,3] → unrelated, [1,9] → missing on a complete ledger, [1,2] before sync → pending. Repeat in original order, reverse order and with left rotations of one and two entries. This isolated check covers neither full-window analysis nor voting.
+
 <a id="eco-r005-appeal"></a>
 **Suspension, appeal and retroactive settlement · 2026-12-24**
 
