@@ -18,6 +18,18 @@ ALL-is segélyezési rendszerének és Hálózatának koncepciója
 
 Aktualizálva: 2026. december 5.
 
+## Az UCSN alapítói hitvallása
+
+Nem kívánom megvédeni az emberiséget a saját árnyékától. Arról az emberiség maga döntsön.
+
+Én csupán megalkotni kívánok egy olyan lehetőséget, amelyben az ember szabad akaratából választhatja az együttműködést, a segítségnyújtást és a közös felemelkedést.
+
+Ugyanakkor saját erkölcsi normái szerint dönthet úgy is, hogy visszaél ezzel a lehetőséggel, és ezáltal többletet teremt önmaga számára.
+
+Hogy miként él ezzel a lehetőséggel, az már az ő döntése és felelőssége.
+
+**Az ítélet joga pedig a közösségé.**
+
 ## Tartalom
 Bevezetés
 
