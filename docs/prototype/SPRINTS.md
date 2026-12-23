@@ -166,6 +166,27 @@ Két külön, érvényes és elfogadott blokk azonos koordinátán is külön-k�
 
 **Állapot** – folyamatban. A [külön kulcsú v2 csomópont](S05_NODE.md) TCP-n üres könyvtárból felzárkózott, majd megszakítás után egyező blokkot és egyenlegeket adott. T06–T09. [Q20–Q25](QUESTIONS.md#q20) · [Q65](QUESTIONS.md#q65) · [Q66](QUESTIONS.md#q66)
 
+<a id="eco-r005-records"></a>
+**ECO-R005 · Visszaosztási események rögzítése és visszakeresése**
+
+2026-12-24 · **Nyitott fejlesztési feladat** · [Nyilatkozat](../../research/hu/2026-12-23_onkentes_jutalekfelajanlas.md#eco-r005-declaration) · [Wallet WS04](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/05_SPRINTEK.md#ws04) · [WS06–WS07](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/05_SPRINTEK.md#ws06) · [S08 elszámolás](#eco-r005-settlement)
+
+A node ellenőrizze a hálózatot, az eseménytípust és verziót, az aláíró jogosultságát, az aláírást és az előzményhivatkozásokat. Az eseményhez tartozzon egyedi azonosító, érintett tárca, időpont és véglegesítéskor blokkhivatkozás, blokkon belüli sorrend és nyugta. A függő kérelem különüljön el a végleges eseményektől.
+
+| Esemény | Rögzítendő adatok |
+|---|---|
+| Nyilatkozat | Tárca, szöveg és verzió, aláírás, közzététel, külön engedélyezett név. A végleges közzététellel a semleges tárca résztvevővé válik. |
+| Szokásfigyelő jelzés | Jelzésazonosító, algoritmusverzió, időablak, ok és ellenőrizhető eseményhivatkozások. |
+| Vétóügy és válasz | Ügyazonosító, jelzés, érintett nyilatkozat, indoklás, válasz és állapot. |
+| Szavazat | Ügy, jogosultság igazolása, szavazó és előjel. Ügyenként és jogosultanként legfeljebb egy érvényes szavazat számít. |
+| Döntés és kizárás | Ügy, érvényes pozitív és negatív darabszám, lezárás, döntési bizonyíték, hatály és eredmény. A korábbi nyilatkozat visszakereshető marad. |
+| Egyéves felajánlás | Rendelkezésazonosító, kedvezményezetti típus és azonosító, megosztás, 25%, 50%, 75% vagy 100%, kezdet, lejárat, önálló névjóváhagyás, aláírás. |
+| Elszámolás | Ciklus, rendelkezés, tényleges járandóság, saját rész, kedvezményezettenkénti atomösszeg és végleges nyugta. |
+
+**Lekérdezés.** Tárcaazonosítóval kérhető legyen az aktuális állapot és a lapozható időrend. Esemény-, ügy-, rendelkezés- vagy nyugtaazonosítóval a kapcsolódó előzményeket is adjuk vissza. A kedvezményezett azonosítója és a ciklus alapján ellenőrizhetők legyenek a jóváírások. A lekérdezés adja meg a vizsgált végleges blokkot. Az eredmény korábbi blokkig visszajátszható legyen. A nyilvános név nem egyedi kulcs. Jóváhagyás nélkül a név a beküldött adatból is maradjon ki. A nyilvános válaszban ne legyen saját pénzügyi kimutatás vagy magánadat.
+
+**Lezárási próba.** Azonos beadáskor ugyanaz az azonosító és végleges nyugta jár. Azonos azonosító eltérő tartalommal, hamis aláírás és idegen ügyhöz csatolt szavazat elutasítandó. A napló és az indexek újraindítás, index-újraépítés, kapcsolatszakadás, újbóli beadás és negyedik node felzárkózása után is ugyanazt az állapotot, sorrendet és nyugtát adják ugyanazon végleges blokknál. Az ellenőrzés fedje le a bejelentés előtti, a nyitott és a lezárt ügy állapotát is.
+
 **[Cake Wallet alapváltozat · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/hu/07_CAKE_INTEGRACIOS_SPRINT.md#coin).** A tárca fejlesztése párhuzamosan indulhat, egyértelműen jelölt helyi tesztadatokkal. Az aláírás maradjon a készüléken, a Coin elérését közös modul kezelje. Az első közös próbához egyeztetett tesztcímek és aláírási példák ([Q21](QUESTIONS.md#q21)), valamint verziózott felület ([Q25](QUESTIONS.md#q25)) kell a hálózat azonosításához, az egyenleg, az előzmények és a díjak lekéréséhez, az aláírt utalás beküldéséhez és az állapot újracsatlakozás utáni egyeztetéséhez. A [Coin belső A → B próbája](../../simulations/computational/system_lab/test_wallet_baseline.py) összehasonlítási alapot ad az egyenlegekhez és az igazolt jóváíráshoz. A labor maga ír alá. A [közös WS06–S05 próbában](../../simulations/computational/system_lab/s05_exit_roundtrip_test.dart) a tárcák a végleges részvételhez tartozó díjat mutatták és írták alá, az oda-vissza utalás nyugtái egyeztek. A sprint sorrendje változatlan.
 
 A v2 a [Q25 szerinti címenkénti egyenleget](S05_NODE.md) a végleges összeggel, foglalással, elkölthető összeggel és függő bejövő jóváírással adja vissza. A három szavazó és az olvasó próbája a kétaláírásos foglalástól az újraindításon át a végleges nyugtáig ellenőrzi a nézetet.
@@ -223,6 +244,20 @@ Külön mérjük az üresjáratot, a node működését, a bányászatot és eze
 ### S08 · M01–M10 és gazdasági önfenntartás
 
 **Állapot** – a motor részben működik, véglegesítés az S07 után. I5–I6, SIM-013. [Q32–Q45](QUESTIONS.md#q32) · [Q68](QUESTIONS.md#q68) · [Q69](QUESTIONS.md#q69)
+
+<a id="eco-r005-settlement"></a>
+**ECO-R005 · Szokásfigyelés, közösségi vétó és egyéves felajánlás**
+
+2026-12-24 · **Nyitott fejlesztési feladat** · [S05 napló](#eco-r005-records) · [Wallet WS07](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/05_SPRINTEK.md#ws07) · [WS08](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/05_SPRINTEK.md#ws08) · [ECO-R005](../../research/hu/2026-12-23_onkentes_jutalekfelajanlas.md) · [Korábbi csalásmérés](../../experiments/redistribution/README.md)
+
+1. **Jelzés.** Összehasonlítandó minták az ismétlődő közös pénzforrás, az összehangolt fizetési időpontok és a visszaosztás közös célra gyűjtése. Mérjük a találatokat és a téves jelzéseket azonos terhelés mellett egy- és többtárcás kontrollon, családokon és telefonfarmon. A jelzés indoklása legyen reprodukálható. Közös node, IP-cím, név vagy felajánlás önmagában nem alap kizárásra. A jelzés nem szavazat, nem függeszt fel, és nem terheli a tárcát.
+2. **Szavazás.** Csak az adott ügy érvényes szavazatait számoljuk. N a kizárást támogató negatív, P a részvételt támogató pozitív darabszám. Ha N + P pozitív, a százalékok rendre 100 × N / (N + P) és 100 × P / (N + P). Nulla voksnál nincs százalék. Szabályos lezáráskor a közösségi vétó feltétele **N > P**, a kijelzett százalék kerekítésétől függetlenül. A névjegy értékelése nem szavazat ebben az ügyben.
+3. **Hatály.** A végleges kizárás a hatályától a visszaosztást érinti. A tárcából továbbra is lehet küldeni és fogadni, és a tulajdonos helyreállíthatja a tárcát. A helyreállítás és az újraközlés nem törli a döntést. A gazdasági jogosultság, az M03/M05, az önkéntes kilépés és a közösségi kizárás külön okként maradjon lekérdezhető.
+4. **Felajánlás.** A résztvevő felajánlás nélkül megtartja a teljes járandóságát. Egy évre **25%, 50%, 75% vagy 100%** választható hitelesített segélyszervezeteknek, a hálózatot fenntartó bányászoknak vagy megosztva. A teljes felajánlást egyszer számoljuk az adott ciklusban ténylegesen járó részből. A saját rész és az összes kedvezményezettnek könyvelt atomok összege egyezzen a járandósággal. A bányászoknak felajánlott rész külön tétel. Az alapjutalom és az üzemeltetési díj változatlan. Az elszámolás offline Wallet mellett is egyszer történjen meg. Lejárat után a régi rendelkezésből ne induljon új továbbítás. A nyilatkozat és a felajánlás neve csak külön-külön engedéllyel kerülhet nyilvánosságra.
+
+**Közös próba a Wallettel.** Lezárt ügyben 51/49 negatív/pozitív voks kizárást eredményez, 49/51, 50/50 és 0/0 nem. A 10 001/10 000 esetben azonosra kerekített százalék mellett is a negatív többlet dönt. 1 000 000 atom járandóságnál a négy arány rendre 250 000, 500 000, 750 000 és 1 000 000 atomot irányít át. A 75%-os vegyes próbában például 500 000 atom jut a segélyszervezetnek, 250 000 a bányászoknak és 250 000 marad a tárcánál. Teszteljük a nulla járandóságot, a lejáratot, a hibás arányt, a megismételt elszámolást és a két névengedély mind a négy kombinációját.
+
+**Nyitott döntések.** A jelzési küszöb, szavazói jogosultság, részvételi minimum, lezárási idő, felülvizsgálat, hatálybalépés, az egyéves időszak határesetei, atomkerekítés és a bányászok közötti felosztás szabálya még tisztázandó.
 
 **Kiegészítő próba.** Azonos egységben és időszakban hasonlítsuk össze a mért költséget és az elérhető bevételt. A szezon és a jutalomszünet külön sor. Mindkét keret kifutása után elegendő fedezetnél az erre szolgáló U nulla. Hiány esetén a vizsgált pótdíj teljesen a bányászati fenntartásé. A közösségi 67% és az M08 arány érintetlen. Külön, kapcsolható ECO-R004 próbán vizsgáljuk a kétoldalú, oszthatatlan elszámolást az M01 kontroll mellett.
 

@@ -4,9 +4,9 @@
 
 ## Kiinduló kérdés és döntési állapot
 
-Hogyan támogathat a résztvevő rendszeresen egy általa választott segélyszervezetet a neki járó közösségi jutalékrészből? A saját jóváírást követő kézi utalás mellett a Walletben előre megadható rendelkezést javasoljuk. Ez ismételt utalások nélkül is lehetővé tenné a rendszeres segítségnyújtást.
+Hogyan támogathat a résztvevő rendszeresen segélyszervezeteket és a hálózatot fenntartó bányászokat a neki járó közösségi jutalékrészből? A saját jóváírást követő kézi utalás mellett a Walletben előre megadható rendelkezést javasoljuk. Ez ismételt utalások nélkül is lehetővé tenné a rendszeres segítségnyújtást.
 
-A következő szabályok a 2026. december 23-án pontosított javaslatot írják le. A prototípus jelenlegi működése változatlan. A részvétel és az adott ciklusban ténylegesen járó összeg két külön kérdés.
+A következő szabályok a 2026. december 24-én pontosított javaslatot írják le. A prototípus jelenlegi működése változatlan. A részvétel és az adott ciklusban ténylegesen járó összeg két külön kérdés.
 
 ## Részvétel és közösségi felülvizsgálat
 
@@ -20,37 +20,50 @@ A gyanú felülvizsgálatot indíthat. A kizáráshoz közösségi döntés szü
 
 ## Egyéves felajánlás a Walletben
 
-A résztvevő a neki járó közösségi visszaosztás egészét vagy egy részét egy vagy több, a közösség által hitelesített segélyszervezetnek ajánlhatja fel. A Walletben kiválaszthatja a kedvezményezetteket és az arányokat.
+**2026. december 24. · Sprintkövetelmények** · [S05 – rögzítés és lekérdezés](../../docs/prototype/SPRINTS.md#eco-r005-records) · [S08 – vétó és elszámolás](../../docs/prototype/SPRINTS.md#eco-r005-settlement) · [Wallet W05.4–6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/01_OTLETJEGYZEK.md#w05-4)
 
-**A felajánlás egy évre szól.** Az érvényességi idő alatt a rendszer ciklusonként automatikusan felosztja az adott ciklusban járó összeget. A korábbi egyenleget érintetlenül hagyja. A felajánlás lejártával az adott rendelkezés alapján megszűnik a továbbítás. A tárca részvételét a lejárat önmagában nem érinti.
+A résztvevő egy évre rendelkezhet a neki járó közösségi visszaosztásról. A választható arány **25%, 50%, 75% vagy 100%**. A felajánlás önkéntes. Aki nem rendelkezik róla, a teljes járandóságát megtartja. A sprintben ez a négy választható arány váltja fel a korábbi szabad százalékbevitelt.
 
-| Példa | Saját tárca | Segélyszervezetek együtt |
+| Választás | Saját tárca | Kedvezményezettek együtt |
 |---|---:|---:|
-| Teljes összeg megtartása | 100% | 0% |
-| Részleges felajánlás | 75% | 25% |
-| Egyenlő megosztás | 50% | 50% |
+| Nincs felajánlás | 100% | 0% |
+| Egynegyed | 75% | 25% |
+| Fele | 50% | 50% |
+| Háromnegyed | 25% | 75% |
 | Teljes felajánlás | 0% | 100% |
 
-Az arányok példák. Egyéni megosztás is választható lenne. A szervezeteknek jóváírt támogatások a főkönyvben ellenőrizhetők lennének.
+Kedvezményezettként egy vagy több **közösségileg hitelesített segélyszervezet**, illetve a **hálózatot fenntartó bányászok** jelölhetők meg. Megosztáskor a kedvezményezettek együtt kapják a választott részt. A bányászok támogatása külön könyvelendő az alapjutalomtól, az üzemeltetési díjtól és a protokoll szerinti bányászrésztől.
+
+Az érvényes rendelkezést a rendszer minden érintett ciklusban automatikusan alkalmazza, kizárólag a ténylegesen járó összegre. A korábbi egyenleg érintetlen marad. A lejárt rendelkezés alapján több továbbítás nem indul. A részvétel ettől függetlenül megmarad.
+
+A felajánláshoz a tulajdonos külön nyilvános nevet adhat meg. A nyilatkozathoz adott hozzájárulás nem terjed ki a felajánlásra. A név alapból kimarad, csak kifejezett jóváhagyással szerepelhet az aláírt nyilvános adatok között.
+
+## Szokásfigyelés és közösségi vétó
+
+Az algoritmus az ismétlődő főkönyvi mintákat jelezheti. A közösség a jelzés indoklását, az ellenőrizhető eseményeket és az érintett válaszát mérlegeli. A jelzésnek nincs szavazati súlya, és nem eredményez automatikus kizárást.
+
+Az érvényes szavazatok alapján a Wallet mindkét oldal darabszámát és százalékát megjeleníti. A negatív voks a kizárást, a pozitív a részvétel fenntartását támogatja. Szabályosan lezárt szavazáskor **több negatív, mint pozitív voks** eredményez közösségi vétót és kizárást a visszaosztásból. Döntetlennél, pozitív többségnél vagy érvényes szavazat híján nincs kizárás.
 
 ## Nyilatkozat névvel vagy név nélkül
 
-A [Wallet W05.4 követelménye](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/66776936414e65f8efb6cadf1f89c8a7f520ba07/docs/hu/01_OTLETJEGYZEK.md#w05-4) szerint a tulajdonos a nyilatkozatot a tárcaazonosítója mellett saját nevével is vállalhatja. Alapértelmezésben a név kimarad. A név közzétételéhez külön jóváhagyás szükséges az aláírás előtt. A név a tárcaazonosítóhoz kapcsolódik, és a főkönyvi előzményben tartósan olvasható maradhat. Az önként megadott név nem bizonyít személyazonosságot, és nem befolyásolja a jogosultságot vagy a visszaosztott összeget.
+A [Wallet W05.4 követelménye](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/hu/01_OTLETJEGYZEK.md#w05-4) szerint a tulajdonos a nyilatkozatot a tárcaazonosítója mellett saját nevével is vállalhatja. Alapértelmezésben a név kimarad. A név közzétételéhez külön jóváhagyás szükséges az aláírás előtt. A név a tárcaazonosítóhoz kapcsolódik, és a főkönyvi előzményben tartósan olvasható maradhat. Az önként megadott név nem bizonyít személyazonosságot, és nem befolyásolja a jogosultságot vagy a visszaosztott összeget.
 
+<a id="eco-r005-declaration"></a>
 ## Közösségi részvételi nyilatkozat
 
 > E nyilatkozat közzétételével önkéntesen csatlakozom az UCSN közösségi visszaosztási rendszeréhez. Vállalom, hogy annak működésével nem élek vissza.
 >
-> A részemre járó közösségi jutalékot részben vagy teljes egészében egy évre felajánlhatom az általam kiválasztott, hitelesített segélyszervezetek javára.
+> A nekem járó közösségi visszaosztás 25, 50, 75 vagy 100 százalékát egy évre felajánlhatom az általam választott hitelesített segélyszervezeteknek, a hálózatot fenntartó bányászoknak vagy mindkét csoportnak. A felajánlást külön, névvel vagy név nélkül vállalhatom.
 >
-> Hozzájárulok, hogy a rendszer a tárcám digitális aláírásával ellátott részvételi nyilatkozatomat nyilvánosan rögzítse. A nevemet csak külön jóváhagyásommal teheti közzé a tárcaazonosítóm mellett. Elfogadom, hogy csalás gyanúja esetén a közösség felülvizsgálhatja a részvételemet, és szavazással kizárhatja a tárcámat a visszaosztásból.
+> Hozzájárulok, hogy a rendszer a tárcám digitális aláírásával ellátott részvételi nyilatkozatomat nyilvánosan rögzítse. A nevemet csak külön jóváhagyásommal teheti közzé a tárcaazonosítóm mellett. Elfogadom, hogy csalás gyanúja esetén a közösség felülvizsgálhatja a részvételemet, és ha a lezárt szavazáson több érvényes voks támogatja a kizárást, mint a részvétel fenntartását, a tárcám kiesik a visszaosztásból.
 
 ## Nyitott kérdések
 
 - Mikortól számít az egy év, és hogyan kezeljük a lejáratot átfedő elszámolási ciklust?
 - A korábbi tervezet bármikori módosítást és visszavonást engedett a jövőbeli elszámolásokra. Hogyan érvényesüljön ez az egyéves időszak alatt, és hogyan lehet megújítani a felajánlást?
-- A felajánlás mely részletei nyilvánosak? Mi történik, ha a kedvezményezett elveszíti a hitelesítését?
-- Ki szavazhat, milyen bizonyíték és mekkora többség szükséges? Hogyan biztosítható a válaszadás, a felülvizsgálat és a többszörös szavazás elleni védelem?
+- Az önként megadott néven túl a felajánlás mely részletei nyilvánosak? Mi történik, ha a kedvezményezett elveszíti a hitelesítését?
+- Ki szavazhat, mikor zárulhat le egy ügy, kell-e minimális részvétel, és milyen eljárás védi a válaszadás, illetve a felülvizsgálat lehetőségét? A negatív többlet szabálya rögzített.
+- Hogyan igazoljuk a jogosult bányászokat, és hogyan oszlik meg köztük a felajánlott rész? Mi a kerekítés szabálya, ha nem egész atom jutna valamelyik címzettnek?
 - Mikortól hatályos a kizárás, hogyan érinti a folyamatban lévő elszámolást és a felajánlást, és milyen feltételekkel lehetséges újra részt venni?
 
 ## Összevetés az első tanulmánnyal

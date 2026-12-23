@@ -166,6 +166,27 @@ Two distinct valid accepted blocks at one coordinate each earn their scheduled b
 
 **Status** – in progress. The [standalone v2 node](S05_NODE.en.md) caught up from an empty directory over TCP and matched the final block and balances after interruption. T06–T09. [Q20–Q25](QUESTIONS.en.md#q20) · [Q65](QUESTIONS.en.md#q65) · [Q66](QUESTIONS.en.md#q66)
 
+<a id="eco-r005-records"></a>
+**ECO-R005 · Persist and retrieve redistribution events**
+
+2026-12-24 · **Open development task** · [Declaration](../../research/en/2026-12-23_voluntary_redistribution_donation.md#eco-r005-declaration) · [Wallet WS04](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#ws04) · [WS06–WS07](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#ws06) · [S08 settlement](#eco-r005-settlement)
+
+Validate the network, event type and version, signer authority, signature and prior references. Record a unique ID, target wallet and timestamp for each event, adding the block reference, position within the block and receipt at finality. Keep pending requests separate from final records.
+
+| Event | Required data |
+|---|---|
+| Declaration | Wallet, text and version, signature, publication and separately approved name. Final publication enrols a neutral wallet. |
+| Behavioural alert | Alert ID, algorithm version, observation window, reason and verifiable event references. |
+| Veto case and response | Case ID, alert, target declaration, reasoning, response and status. |
+| Vote | Case, eligibility proof, voter and polarity. Count at most one valid vote per eligible voter per case. |
+| Decision and exclusion | Case, valid positive and negative counts, closure, decision evidence, effective time and outcome. Preserve access to the prior declaration. |
+| One-year donation | Instruction ID, beneficiary types and identifiers, split, 25%, 50%, 75% or 100%, start, expiry, independent name consent and signature. |
+| Settlement | Cycle, instruction, actual entitlement, retained share, atoms per beneficiary and final receipt. |
+
+**Lookup.** Return current status and paginated history by wallet ID. Return related history by event, case, instruction or receipt ID. Support checking credits by beneficiary ID and cycle. Identify the final block in each response and allow replay up to a historical block. A public name is not a unique key. Omit unapproved names at submission. Keep personal financial statements and private data out of public responses.
+
+**Acceptance test.** An identical submission returns the same ID and final receipt. Reject conflicting content under the same ID, invalid signatures and votes bound to another case. After restart, index rebuild, connection loss, retry and a fourth node catching up, verify matching state, order and receipts at the same final block. Check the history before a report, during review and after closure.
+
 **[Cake Wallet base version · W08.3](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/45c2a17ad6cf20fe2ebae81e60512e31516f6942/docs/en/07_CAKE_INTEGRATION_SPRINT.md#coin).** Wallet development can start in parallel using clearly labelled local test data. Keep signing on the device and isolate Coin access behind the same module. For the first joint trial, agree on test addresses and signatures ([Q21](QUESTIONS.en.md#q21)) and a versioned interface ([Q25](QUESTIONS.en.md#q25)) for network identity, balances, history, quotes, signed submission and status after reconnect. The [Coin-only A → B test](../../simulations/computational/system_lab/test_wallet_baseline.py) provides expected balances and a durable credit for comparison. The lab signs internally. The [joint WS06–S05 trial](../../simulations/computational/system_lab/s05_exit_roundtrip_test.dart) verified the fee preview, signatures and final receipts for transfers in both directions using finalized sender participation. Sprint order is unchanged.
 
 The [v2 per-owner Q25 balance query](S05_NODE.en.md) reports finalized, reserved, available and pending incoming amounts. The three-voter and reader trial checks this view across certified hold, reader restart and final credit.
@@ -223,6 +244,20 @@ Separate idle, node-only, mining and combined consumption. Record instruments, t
 ### S08 · M01–M10 and economic sustainability
 
 **Status** – engine partly operational, final review after S07. I5–I6, SIM-013. [Q32–Q45](QUESTIONS.en.md#q32) · [Q68](QUESTIONS.en.md#q68) · [Q69](QUESTIONS.en.md#q69)
+
+<a id="eco-r005-settlement"></a>
+**ECO-R005 · Behavioural alerts, community veto and one-year donations**
+
+2026-12-24 · **Open development task** · [S05 log](#eco-r005-records) · [Wallet WS07](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#ws07) · [WS08](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#ws08) · [ECO-R005](../../research/en/2026-12-23_voluntary_redistribution_donation.md) · [Earlier fraud experiment](../../experiments/redistribution/README.md)
+
+1. **Alerts.** Compare recurring common funding, coordinated payment times and redistribution converging on a common destination. Measure detections and false positives under equal load with single and multiple wallets, families and a phone farm. Make reasons reproducible. A shared node, IP address, name or donation alone cannot justify exclusion. An alert carries no vote, suspension or debit.
+2. **Voting.** Count only valid votes in that case. N is the number of negative votes for exclusion and P the number of positive votes for continued participation. For positive N + P, display 100 × N / (N + P) and 100 × P / (N + P). Show no percentages for zero votes. At valid closure a community veto requires **N > P**, independent of display rounding. Profile ratings do not count.
+3. **Effect.** Final exclusion applies only to redistribution once effective. Sending, receiving and recovery remain available. Restoring or republishing cannot erase a decision. Expose economic eligibility, M03/M05, voluntary exit and community exclusion as distinct reasons.
+4. **Donations.** Participants keep their full share without an instruction. For one year choose **25%, 50%, 75% or 100%** for verified aid organisations, miners maintaining the network or a split between both. Calculate the aggregate donation once from the actual entitlement for that cycle. Retained atoms plus all beneficiary credits must equal the entitlement. Account for miner support separately without changing base rewards or operating fees. Settle once even when the Wallet is offline. Expired instructions cannot start new transfers. Declaration and donation each require independent consent to publish a name.
+
+**Joint Wallet test.** For validly closed cases, 51/49 negative/positive votes exclude, while 49/51, 50/50 and 0/0 do not. At 10,001/10,000 a negative majority still decides even when rounded percentages look equal. With 1,000,000 atoms due, the four rates divert 250,000, 500,000, 750,000 and 1,000,000 atoms respectively. One mixed 75% example gives 500,000 atoms to an aid organisation, 250,000 to miners and 250,000 to the owner. Test zero entitlement, expiry, invalid rates, repeated settlement and all four combinations of the two name permissions.
+
+**Open decisions.** Alert thresholds, voter eligibility, quorum, closure time, review, effective time, one-year boundary cases, atom rounding and allocation among miners are still open.
 
 **Additional test.** Compare measured cost and available revenue in matching periods and units. Separate season and reward gaps. After both reserves end, sufficient coverage implies zero supplementary U for this purpose. Any supplement studied for a shortfall goes entirely to mining operations. Preserve the community 67% and M08 split. Test two-party atomic settlement in an isolated ECO-R004 experiment alongside M01.
 

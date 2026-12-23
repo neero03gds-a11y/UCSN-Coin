@@ -4,9 +4,9 @@
 
 ## Problem and decision status
 
-How can participants regularly support an aid organisation of their choice from their own share of the community levy? One option is to transfer funds manually after each credit. A standing instruction in the Wallet would let participants provide recurring support without initiating a separate transfer every cycle.
+How can participants regularly support aid organisations and miners maintaining the network from their own share of the community levy? One option is to transfer funds manually after each credit. A standing instruction in the Wallet would let participants provide recurring support without initiating a separate transfer every cycle.
 
-These rules describe the proposal as clarified on 23 December 2026. The current prototype is unchanged. Participation and the amount due in a particular cycle are separate questions.
+These rules describe the proposal as clarified on 24 December 2026. The current prototype is unchanged. Participation and the amount due in a particular cycle are separate questions.
 
 ## Participation and community review
 
@@ -20,37 +20,50 @@ Suspicion can trigger a review. Exclusion requires a community decision. The pub
 
 ## One-year donation instructions in the Wallet
 
-Participants may donate part or all of their share of community levy redistribution to one or more aid organisations verified by the community. The Wallet lets them choose the recipients and proportions.
+**24 December 2026 · Sprint requirements** · [S05 – recording and lookup](../../docs/prototype/SPRINTS.en.md#eco-r005-records) · [S08 – veto and settlement](../../docs/prototype/SPRINTS.en.md#eco-r005-settlement) · [Wallet W05.4–6](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/01_IDEA_REGISTER.md#w05-4)
 
-**Each donation instruction lasts one year.** While it is valid, the system automatically splits the amount due each settlement cycle. The existing balance remains untouched. Transfers under that instruction end when it expires. Expiry alone does not affect the wallet’s participation.
+Participants may donate **25%, 50%, 75% or 100%** of their community levy redistribution for one year. Donations are voluntary. Without an instruction the participant retains the entire amount. These four choices replace the previous free-form percentage in this sprint.
 
-| Example | Owner’s wallet | Aid organisations combined |
+| Choice | Owner’s wallet | All beneficiaries combined |
 |---|---:|---:|
-| Keep the full amount | 100% | 0% |
-| Partial donation | 75% | 25% |
-| Equal split | 50% | 50% |
-| Donate the full amount | 0% | 100% |
+| No donation | 100% | 0% |
+| One quarter | 75% | 25% |
+| Half | 50% | 50% |
+| Three quarters | 25% | 75% |
+| Full donation | 0% | 100% |
 
-These percentages are examples. Participants could choose a custom split. Credits to aid organisations would be verifiable on the ledger.
+Eligible recipients include one or more **community-verified aid organisations** and **miners maintaining the network**. All recipients together share the chosen amount. Track support for miners separately from base rewards, operating fees and the protocol’s miner share.
+
+The system applies the instruction automatically to the actual entitlement for each applicable cycle. Existing balances remain untouched. No further transfers start under an expired instruction. Participation continues independently.
+
+Owners may opt into a public name on the donation separately. Consent on the declaration does not carry over. Omit the name by default and include it in signed public data only with explicit approval.
+
+## Behavioural alerts and community veto
+
+The algorithm may flag repeated ledger patterns. The community reviews the explanation, verifiable events and the target’s response. An alert has no voting weight and cannot automatically exclude anyone.
+
+The Wallet displays counts and percentages for both sides using valid ballots. Negative votes support exclusion and positive votes support continued participation. At a valid close, **more negative than positive votes** results in a community veto and exclusion from redistribution. A tie, positive majority or no valid votes leaves participation unchanged.
 
 ## Optional publication of the owner’s name
 
-Under [Wallet requirement W05.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/66776936414e65f8efb6cadf1f89c8a7f520ba07/docs/en/01_IDEA_REGISTER.md#w05-4), owners may include their name alongside the wallet identifier on the declaration. The default omits the name. Publishing it requires separate approval before signing. Publication links the name to the wallet identifier and may leave a permanent record on the ledger. A self-declared name does not prove identity or affect eligibility or the amount distributed.
+Under [Wallet requirement W05.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/01_IDEA_REGISTER.md#w05-4), owners may include their name alongside the wallet identifier on the declaration. The default omits the name. Publishing it requires separate approval before signing. Publication links the name to the wallet identifier and may leave a permanent record on the ledger. A self-declared name does not prove identity or affect eligibility or the amount distributed.
 
+<a id="eco-r005-declaration"></a>
 ## Draft community participation declaration
 
 > By publishing this declaration, I voluntarily join the UCSN community redistribution programme. I undertake to refrain from abusing it.
 >
-> I may direct part or all of my share of the community levy to verified aid organisations of my choice for one year.
+> I may donate 25, 50, 75 or 100 percent of my community redistribution for one year to verified aid organisations of my choice, miners maintaining the network, or both. I may make the donation separately with or without my name.
 >
-> I consent to the public recording of this declaration with my wallet’s digital signature. My name may be published alongside my wallet identifier only with my separate approval. I accept that, in the event of suspected fraud, the community may review my participation and vote to exclude my wallet from redistribution.
+> I consent to the public recording of this declaration with my wallet’s digital signature. My name may be published alongside my wallet identifier only with my separate approval. I accept that, in the event of suspected fraud, the community may review my participation and my wallet will be excluded from redistribution if more valid votes favour exclusion than continued participation at the close of voting.
 
 ## Open questions
 
 - When does the year start and how should a settlement cycle spanning expiry be handled?
 - The earlier draft allowed changes and revocation at any time for future settlements. How should those options work during the year, and how can the instruction be renewed?
-- Which donation details are public? What happens if a recipient loses verified status?
-- Who may vote, what evidence and majority are required, and how should the process allow a response, provide for review and prevent duplicate votes?
+- Which donation details beyond an optional name are public? What happens if a recipient loses verified status?
+- Who may vote, when can a case close, is a quorum required, and how are response and review rights protected? The strict negative majority rule is settled.
+- How are eligible miners verified, how is the donated share allocated among them, and how should fractional atoms be handled?
 - When does exclusion take effect, how does it affect pending settlements and donations, and under what conditions can participation resume?
 
 ## Comparison with the first study
