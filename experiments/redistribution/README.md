@@ -87,3 +87,7 @@ diff -r experiments/redistribution/data replay
 ```
 
 [Program](simulate.py) · [Összesített atomadatok](data/summary.json) · [Ciklusonkénti eredmények](data/cycles.csv) · [Szűrőpróbák](data/detector.csv)
+
+## További mérések
+
+[2026. december 24. · Privát utalások, családi elszámolás és a téves jelzések vizsgálata](private_pairs/README.md) · [English](private_pairs/README.en.md)
