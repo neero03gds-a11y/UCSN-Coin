@@ -15,3 +15,5 @@ Státusz: PROPOSED, RESEARCHING, ACCEPTED, INTEGRATED, SUPERSEDED, REJECTED.
 - M01–M10 (v0.1, pre-simulation synthesis / szimuláció előtti szintézis; not INTEGRATED) [HU](hu/2026-12-07_matematikai_gazdasagi_koncepcio.md) | [EN](en/2026-12-07_mathematical_economic_concept.md) | [Kalkulátorok / Calculators (offline HTML)](tools/2026-12-07_M01-M10_calculators.html)
 
 - POST-R001 (PROPOSED, deferred until working version / működőképes verzió után): [HU](hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md) | [EN](en/2026-12-14_post_working_version_integrations.md)
+
+- ECO-R005 (PROPOSED) · A közösségi jutalék önkéntes felajánlása / Voluntary donations from community levy redistribution · [HU](hu/2026-12-23_onkentes_jutalekfelajanlas.md) | [EN](en/2026-12-23_voluntary_redistribution_donation.md)
