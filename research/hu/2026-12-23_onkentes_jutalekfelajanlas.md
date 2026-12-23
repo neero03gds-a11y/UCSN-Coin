@@ -1,4 +1,4 @@
-# ECO-R005 – A közösségi jutalék önkéntes felajánlása
+# ECO-R005 – Önkéntes részvétel a visszaosztásban és egyéves felajánlás
 
 **2026. december 23. · PROPOSED · UCSN Wallet és Coin** · [English](../en/2026-12-23_voluntary_redistribution_donation.md) · [Kutatási napló](../README.md)
 
@@ -6,13 +6,23 @@
 
 Hogyan támogathat a résztvevő rendszeresen egy általa választott segélyszervezetet a neki járó közösségi jutalékrészből? A saját jóváírást követő kézi utalás mellett a Walletben előre megadható rendelkezést javasoljuk. Ez ismételt utalások nélkül is lehetővé tenné a rendszeres segítségnyújtást.
 
-A javaslatot vizsgálatra rögzítettük. A jogosultsági szabályok, a díjak és a visszaosztás számítása változatlanok. A bevezetés és a közösségi kizárás feltételei külön döntést igényelnek.
+A következő szabályok a 2026. december 23-án pontosított javaslatot írják le. A prototípus jelenlegi működése változatlan. A részvétel és az adott ciklusban ténylegesen járó összeg két külön kérdés.
 
-A tárcatulajdonos a neki járó közösségi visszaosztás egészét vagy egy részét felajánlhatná egy vagy több, a közösség által hitelesített segélyszervezetnek. A felajánlás kizárólag az adott ciklusban járó összegből történne. A tárca korábbi egyenlege érintetlen maradna.
+## Részvétel és közösségi felülvizsgálat
 
-## Rendelkezés a Walletben
+| Tárca állapota | Hogyan jön létre? | Hatás a visszaosztásra |
+|---|---|---|
+| Semleges | Minden tárca ebből az állapotból indul. | A tárca nyilatkozat nélkül kimarad a visszaosztásból. |
+| Résztvevő | A tulajdonos közzéteszi a tárcával digitálisan aláírt részvételi nyilatkozatot a nyilvános főkönyvben. | A közzététellel a tárca belép a visszaosztási rendszerbe. Felajánlás nélkül is részt vehet. |
+| Kizárt | Csalás gyanúja miatt a közösség felülvizsgálja a részvételt, és szavazással a kizárás mellett dönt. | A tárca kiesik a visszaosztásból. A tulajdonos továbbra is rendelkezik a meglévő egyenlegével, fizethet és fogadhat utalásokat. |
 
-A résztvevő kiválaszthatná a kedvezményezetteket és az arányokat. A rendszer minden elszámolási ciklusban automatikusan végrehajtaná az érvényes rendelkezést. A tulajdonos a jövőbeli elszámolásokra bármikor módosíthatná vagy visszavonhatná a felajánlást.
+A gyanú felülvizsgálatot indíthat. A kizáráshoz közösségi döntés szükséges. A nyilvános nyilvántartásban a tárca azonosítója, a nyilatkozat verziója, a közzététel időpontja és a digitális aláírás szerepelne.
+
+## Egyéves felajánlás a Walletben
+
+A résztvevő a neki járó közösségi visszaosztás egészét vagy egy részét egy vagy több, a közösség által hitelesített segélyszervezetnek ajánlhatja fel. A Walletben kiválaszthatja a kedvezményezetteket és az arányokat.
+
+**A felajánlás egy évre szól.** Az érvényességi idő alatt a rendszer ciklusonként automatikusan felosztja az adott ciklusban járó összeget. A korábbi egyenleget érintetlenül hagyja. A felajánlás lejártával az adott rendelkezés alapján megszűnik a továbbítás. A tárca részvételét a lejárat önmagában nem érinti.
 
 | Példa | Saját tárca | Segélyszervezetek együtt |
 |---|---:|---:|
@@ -25,17 +35,19 @@ Az arányok példák. Egyéni megosztás is választható lenne. A szervezetekne
 
 ## Közösségi részvételi nyilatkozat
 
-> Önkéntesen csatlakozom az UCSN közösségi jutalékrendszeréhez. Vállalom, hogy annak működésével nem élek vissza.
+> E nyilatkozat közzétételével önkéntesen csatlakozom az UCSN közösségi visszaosztási rendszeréhez. Vállalom, hogy annak működésével nem élek vissza.
 >
-> A részemre járó közösségi jutalékot részben vagy teljes egészében felajánlhatom az általam kiválasztott, hitelesített segélyszervezetek javára. Rendelkezésemet a jövőbeli elszámolásokra vonatkozóan bármikor módosíthatom vagy visszavonhatom.
+> A részemre járó közösségi jutalékot részben vagy teljes egészében egy évre felajánlhatom az általam kiválasztott, hitelesített segélyszervezetek javára.
 >
-> Hozzájárulok, hogy a rendszer a tárcám digitális aláírásával ellátott részvételi nyilatkozatomat nyilvánosan rögzítse. Elfogadom, hogy bizonyított visszaélés esetén a közösség szavazással kizárhatja a tárcámat a jutalékrendszerből.
+> Hozzájárulok, hogy a rendszer a tárcám digitális aláírásával ellátott részvételi nyilatkozatomat nyilvánosan rögzítse. Elfogadom, hogy csalás gyanúja esetén a közösség felülvizsgálhatja a részvételemet, és szavazással kizárhatja a tárcámat a visszaosztásból.
 
 ## Nyitott kérdések
 
-Tisztázandó, hogy az egyéni felajánlás mely részletei lennének nyilvánosak, és mi történne, ha egy kedvezményezett az elszámolás előtt elveszítené a hitelesítését.
-
-Hogyan biztosítható a szavazás tisztasága, az érintett válaszadási lehetősége és a döntés felülvizsgálata? A kizárási javaslat kizárólag a jutalékrendszerben való részvételre vonatkozik. A tulajdonos továbbra is rendelkezik a tárca egyenlegével.
+- Mikortól számít az egy év, és hogyan kezeljük a lejáratot átfedő elszámolási ciklust?
+- A korábbi tervezet bármikori módosítást és visszavonást engedett a jövőbeli elszámolásokra. Hogyan érvényesüljön ez az egyéves időszak alatt, és hogyan lehet megújítani a felajánlást?
+- A felajánlás mely részletei nyilvánosak? Mi történik, ha a kedvezményezett elveszíti a hitelesítését?
+- Ki szavazhat, milyen bizonyíték és mekkora többség szükséges? Hogyan biztosítható a válaszadás, a felülvizsgálat és a többszörös szavazás elleni védelem?
+- Mikortól hatályos a kizárás, hogyan érinti a folyamatban lévő elszámolást és a felajánlást, és milyen feltételekkel lehetséges újra részt venni?
 
 ## Összevetés az első tanulmánnyal
 
@@ -47,4 +59,4 @@ Az [UCSN filozófiai koncepciótanulmánya](../../docs/hu/01_FILOZOFIA.md) alapj
 | III. 17. A közösségi visszaosztás díjmentessége | Egyeztetendő | Tisztázni kell, hogyan számolható el a felajánlás a visszaosztáson belül. |
 | IV. 19–20. Szabadon választott támogatás és hitelesítés | Kiegészítés | A közösség hitelesítheti a szervezetet, a tulajdonos választja ki a kedvezményezetteket. |
 | IV. 22. Átlátható segélyezés | Kiegészítés | A szervezeti jóváírások ellenőrizhetősége mellett külön kérdés az adományozó adatainak védelme. |
-| V. 25–27. Önrendelkezés és automatizálás | Megőrzés | A jövőbeli rendelkezést a tulajdonos módosíthatja vagy visszavonhatja. |
+| V. 25–27. Önrendelkezés és automatizálás | Megőrzés | A tulajdonos dönt a felajánlásról. A közösségi kizárás nem ad rendelkezési jogot a tárca vagyona felett. |

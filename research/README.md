@@ -16,4 +16,4 @@ Státusz: PROPOSED, RESEARCHING, ACCEPTED, INTEGRATED, SUPERSEDED, REJECTED.
 
 - POST-R001 (PROPOSED, deferred until working version / működőképes verzió után): [HU](hu/2026-12-14_mukodokepes_verzio_utani_integraciok.md) | [EN](en/2026-12-14_post_working_version_integrations.md)
 
-- ECO-R005 (PROPOSED) · A közösségi jutalék önkéntes felajánlása / Voluntary donations from community levy redistribution · [HU](hu/2026-12-23_onkentes_jutalekfelajanlas.md) | [EN](en/2026-12-23_voluntary_redistribution_donation.md)
+- ECO-R005 (PROPOSED) · Önkéntes részvétel a visszaosztásban és egyéves felajánlás / Voluntary participation in redistribution and one-year donations · [HU](hu/2026-12-23_onkentes_jutalekfelajanlas.md) | [EN](en/2026-12-23_voluntary_redistribution_donation.md)
