@@ -33,13 +33,17 @@ Participants may donate part or all of their share of community levy redistribut
 
 These percentages are examples. Participants could choose a custom split. Credits to aid organisations would be verifiable on the ledger.
 
+## Optional publication of the owner’s name
+
+Under [Wallet requirement W05.4](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/66776936414e65f8efb6cadf1f89c8a7f520ba07/docs/en/01_IDEA_REGISTER.md#w05-4), owners may include their name alongside the wallet identifier on the declaration. The default omits the name. Publishing it requires separate approval before signing. Publication links the name to the wallet identifier and may leave a permanent record on the ledger. A self-declared name does not prove identity or affect eligibility or the amount distributed.
+
 ## Draft community participation declaration
 
 > By publishing this declaration, I voluntarily join the UCSN community redistribution programme. I undertake to refrain from abusing it.
 >
 > I may direct part or all of my share of the community levy to verified aid organisations of my choice for one year.
 >
-> I consent to the public recording of this declaration with my wallet’s digital signature. I accept that, in the event of suspected fraud, the community may review my participation and vote to exclude my wallet from redistribution.
+> I consent to the public recording of this declaration with my wallet’s digital signature. My name may be published alongside my wallet identifier only with my separate approval. I accept that, in the event of suspected fraud, the community may review my participation and vote to exclude my wallet from redistribution.
 
 ## Open questions
 

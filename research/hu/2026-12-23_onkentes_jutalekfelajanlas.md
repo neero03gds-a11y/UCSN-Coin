@@ -33,13 +33,17 @@ A résztvevő a neki járó közösségi visszaosztás egészét vagy egy rész�
 
 Az arányok példák. Egyéni megosztás is választható lenne. A szervezeteknek jóváírt támogatások a főkönyvben ellenőrizhetők lennének.
 
+## Nyilatkozat névvel vagy név nélkül
+
+A [Wallet W05.4 követelménye](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/66776936414e65f8efb6cadf1f89c8a7f520ba07/docs/hu/01_OTLETJEGYZEK.md#w05-4) szerint a tulajdonos a nyilatkozatot a tárcaazonosítója mellett saját nevével is vállalhatja. Alapértelmezésben a név kimarad. A név közzétételéhez külön jóváhagyás szükséges az aláírás előtt. A név a tárcaazonosítóhoz kapcsolódik, és a főkönyvi előzményben tartósan olvasható maradhat. Az önként megadott név nem bizonyít személyazonosságot, és nem befolyásolja a jogosultságot vagy a visszaosztott összeget.
+
 ## Közösségi részvételi nyilatkozat
 
 > E nyilatkozat közzétételével önkéntesen csatlakozom az UCSN közösségi visszaosztási rendszeréhez. Vállalom, hogy annak működésével nem élek vissza.
 >
 > A részemre járó közösségi jutalékot részben vagy teljes egészében egy évre felajánlhatom az általam kiválasztott, hitelesített segélyszervezetek javára.
 >
-> Hozzájárulok, hogy a rendszer a tárcám digitális aláírásával ellátott részvételi nyilatkozatomat nyilvánosan rögzítse. Elfogadom, hogy csalás gyanúja esetén a közösség felülvizsgálhatja a részvételemet, és szavazással kizárhatja a tárcámat a visszaosztásból.
+> Hozzájárulok, hogy a rendszer a tárcám digitális aláírásával ellátott részvételi nyilatkozatomat nyilvánosan rögzítse. A nevemet csak külön jóváhagyásommal teheti közzé a tárcaazonosítóm mellett. Elfogadom, hogy csalás gyanúja esetén a közösség felülvizsgálhatja a részvételemet, és szavazással kizárhatja a tárcámat a visszaosztásból.
 
 ## Nyitott kérdések
 
