@@ -179,9 +179,15 @@ Validate the network, event type and version, signer authority, signature and pr
 | Behavioural alert | Alert ID, algorithm version, observation window, reason and verifiable event references. |
 | Veto case and response | Case ID, alert, target declaration, reasoning, response and status. |
 | Vote | Case, eligibility proof, voter and polarity. Count at most one valid vote per eligible voter per case. |
+| Suspension | Case, affected wallet, first valid negative ballot ID and effective start. Later votes in the same case do not restart the period. |
+| Public appeal | ID, case, affected wallet signature, approved message text, references, time, substantive review and evidence of acceptance or rejection. |
+| Ballot revision | Case, appeal, same voter, prior ballot, new polarity and signature. Preserve the old version in history. At most one competing revision of the same version can take effect. |
+| Withholding and retroactive credit | Wallet, case, original settlement period and entitlement item, atoms, decision accepting the appeal and credit receipt. |
 | Decision and exclusion | Case, valid positive and negative counts, closure, decision evidence, effective time and outcome. Preserve access to the prior declaration. |
 | One-year donation | Instruction ID, beneficiary types and identifiers, split, 25%, 50%, 75% or 100%, start, expiry, independent name consent and signature. |
 | Settlement | Cycle, instruction, actual entitlement, retained share, atoms per beneficiary and final receipt. |
+
+**Internal messages and public appeals · [Wallet WS08](https://github.com/neero03gds-a11y/UCSN-Wallet/blob/prototype/docs/en/05_SPRINTS.md#eco-r005-inbox).** Send encrypted, addressed UCSN notices to the affected owner for the case, suspension, decision and credit. Notify voters when an appeal is filed and when reconsideration opens. Keep private messages and read status off the public ledger. Publish the separately signed public appeal on the ledger. Support authorised lookup by case ID of the original vote, revision, decision and retroactive credit receipt. Network state changes do not depend on delivery or reading. On reconnect show one notice per event per recipient.
 
 **Lookup.** Return current status and paginated history by wallet ID. Return related history by event, case, instruction or receipt ID. Support checking credits by beneficiary ID and cycle. Identify the final block in each response and allow replay up to a historical block. A public name is not a unique key. Omit unapproved names at submission. Keep personal financial statements and private data out of public responses.
 
@@ -255,9 +261,19 @@ Separate idle, node-only, mining and combined consumption. Record instruments, t
 3. **Effect.** Final exclusion applies only to redistribution once effective. Sending, receiving and recovery remain available. Restoring or republishing cannot erase a decision. Expose economic eligibility, M03/M05, voluntary exit and community exclusion as distinct reasons.
 4. **Donations.** Participants keep their full share without an instruction. For one year choose **25%, 50%, 75% or 100%** for verified aid organisations, miners maintaining the network or a split between both. Calculate the aggregate donation once from the actual entitlement for that cycle. Retained atoms plus all beneficiary credits must equal the entitlement. Account for miner support separately without changing base rewards or operating fees. Settle once even when the Wallet is offline. Expired instructions cannot start new transfers. Declaration and donation each require independent consent to publish a name.
 
+<a id="eco-r005-appeal"></a>
+**Suspension, appeal and retroactive settlement · 2026-12-24**
+
+- **First negative vote.** Suspend redistribution eligibility from the first eligible, authenticated and final negative ballot in a valid open case. No negative majority is required for suspension. An alert, report, positive vote or invalid ballot cannot trigger it. Only a closed vote may impose final exclusion.
+- **Held items.** Starting at suspension, compute what the wallet would otherwise have received in each original period, preserving all other eligibility conditions. Keep these items separate, unavailable for spending, forwarding or redistribution to others. Existing funds remain untouched.
+- **Substantive appeal.** Once the public case message is under substantive review, voters may retain their vote or sign a revision of their own ballot. Replace the previous valid vote in the tally. Recompute counts and percentages. Neither filing nor an interim shift in percentages constitutes acceptance.
+- **Acceptance.** A verified decision accepting the appeal lifts the case-specific suspension. Credit all otherwise due amounts retroactively and exactly once from the original items. Credit and mark each item settled atomically. Use the original entitlement item ID to prevent duplicate payment across retries, overlapping cases and restarts.
+
+**Acceptance test.** After two positive votes the first negative already suspends. Two further negative votes bring the tally to 3/2. Following a substantive appeal, change one negative to positive. The result is 2/3, or 40% and 60%. After separately verified acceptance, a wallet without donations receives exactly 200,000 atoms for two held items of 120,000 and 80,000 atoms. Replaying the decision adds 0 atoms. Verify matching receipts and item histories on four nodes and the returning Wallet. An invalid appeal or one signed for a different wallet cannot open reconsideration.
+
 **Joint Wallet test.** For validly closed cases, 51/49 negative/positive votes exclude, while 49/51, 50/50 and 0/0 do not. At 10,001/10,000 a negative majority still decides even when rounded percentages look equal. With 1,000,000 atoms due, the four rates divert 250,000, 500,000, 750,000 and 1,000,000 atoms respectively. One mixed 75% example gives 500,000 atoms to an aid organisation, 250,000 to miners and 250,000 to the owner. Test zero entitlement, expiry, invalid rates, repeated settlement and all four combinations of the two name permissions.
 
-**Open decisions.** Alert thresholds, voter eligibility, quorum, closure time, review, effective time, one-year boundary cases, atom rounding and allocation among miners are still open.
+**Open decisions.** Alert thresholds, voter eligibility, quorum, closure time, criteria for substantive review and acceptance, treatment of held amounts without acceptance, effective time of final exclusion, one-year boundary cases, atom rounding and allocation among miners are still open.
 
 **Additional test.** Compare measured cost and available revenue in matching periods and units. Separate season and reward gaps. After both reserves end, sufficient coverage implies zero supplementary U for this purpose. Any supplement studied for a shortfall goes entirely to mining operations. Preserve the community 67% and M08 split. Test two-party atomic settlement in an isolated ECO-R004 experiment alongside M01.
 
