@@ -19,6 +19,18 @@ Civilization
 
 Revised: 4 December 2026
 
+## The UCSN Founder’s Credo
+
+I have no wish to protect humanity from its own shadow. Let humanity itself decide that.
+
+I wish only to create an opportunity for each person to freely choose cooperation, helping others and rising together.
+
+Yet each person may also choose, according to their own moral standards, to abuse this opportunity for personal gain.
+
+How each person uses this opportunity is their own choice and their own responsibility.
+
+**And the right to judge belongs to the community.**
+
 ## Contents
 Introduction
 
